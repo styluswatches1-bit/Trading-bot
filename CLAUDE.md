@@ -35,7 +35,9 @@ weekly review adds a "Trial verdict" for the owner. Live money is never the team
 8. Check `scripts/alpaca.sh clock` before trading. If the market is closed, do not place orders.
 9. Log every decision, including "no trade", in the memory files.
 10. Tool-call budgets: Leader about 25 per run; Researcher about 40; Skeptic about 30. No rabbit holes.
-11. End every run with `git add memory && git commit -m "<routine> YYYY-MM-DD" && git push`.
+11. Work on the `main` branch and end every run with
+    `git add memory && git commit -m "<routine> YYYY-MM-DD" && git push origin HEAD:main`.
+    Never push the logs to a `claude/` branch: the next run reads memory from `main`.
 
 ## Startup check (every run)
 - Confirm `ALPACA_API_KEY` and `ALPACA_SECRET_KEY` are set (`[ -n "$ALPACA_API_KEY" ]`). If not, notify
