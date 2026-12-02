@@ -1,0 +1,79 @@
+# Trading Strategy (the agent reads this first, every run)
+
+Version 1 — start date: Day 0. The weekly review may edit this file; every edit gets a dated note at the bottom.
+
+## Scope
+- US stocks and ETFs only. No options, crypto, leverage, or shorting.
+- Universe: liquid large caps and major ETFs (average volume > 1M shares/day, price > $10).
+
+## Market regime (check FIRST, every pre-market and market-open run)
+Run `scripts/indicators.py --regime` and look up today's VIX.
+- RISK-ON (SPY above its 50- and 200-day averages, VIX <= 25): normal trading.
+- CAUTION (SPY above 200-day but below 50-day, OR VIX > 25): half-size positions, max 1 new trade that day.
+- RISK-OFF (SPY below its 200-day, or CAUTION plus VIX > 25): NO new buys. Manage what we hold.
+Why: this is a trend-following strategy, and trend strategies lose slowly in choppy or falling markets.
+
+## Circuit breakers (protect the green-day goal)
+- Account down 2% or more today → no new buys for the rest of the day.
+- Account down 5% from its highest equity → no new buys until the Friday review, which must explain why.
+- 3 losing trades in a row → next trade is half size.
+
+## Position limits
+- Max 6 open positions.
+- Size every position with `scripts/indicators.py --size EQUITY ENTRY STOP`:
+  risk at most 1% of equity per trade (loss if the stop is hit), and never more than 20% of equity.
+  Sizing matters more than picking: a good stock with a too-big position can still sink the account.
+- Target 75–85% of capital invested; keep at least 15% cash.
+- Max 3 NEW trades per calendar week.
+
+## Entry checklist (all must be written down before buying)
+1. Catalyst — a specific, dated reason (earnings beat, upgrade, product news, sector rotation).
+2. Sector momentum — the sector ETF is above its 20-day average.
+3. Trend — the stock is above its 20-day and 50-day moving averages (use `scripts/alpaca.sh bars SYM 60`).
+4. Stop level — 7–10% below entry.
+5. Target — at least 2x the distance to the stop (2:1 reward-to-risk).
+6. Proof-it's-wrong level — a specific price or event that means the idea failed (e.g. "closes below
+   $142, the breakout level" or "guidance cut"). Vague answers like "if sentiment turns" = no trade.
+7. Earnings — no buying within 7 trading days BEFORE the company's next earnings report.
+8. Not chasing — `scripts/indicators.py SYM` shows no CHASING or EXTENDED flag.
+9. Similar past trades — search TRADE-LOG for trades with the same setup tag; note how they did.
+
+## BUY GATE (every check must pass; log failures)
+- [ ] Open positions < 6
+- [ ] New trades this week < 3
+- [ ] Position cost <= 20% of equity
+- [ ] Enough cash after buying to keep >= 15% cash
+- [ ] daytrade_count leaves room (PDT rule) if equity < $25k
+- [ ] Catalyst documented in today's RESEARCH-LOG entry
+- [ ] Instrument is a stock or ETF
+- [ ] Market is open
+- [ ] Regime is not RISK-OFF; no circuit breaker active
+- [ ] Earnings not within 7 trading days
+- [ ] Size from `indicators.py --size` (1% risk, 20% cap)
+
+## Order sequence for a new position
+1. Market buy: `{"symbol":"SYM","qty":"N","side":"buy","type":"market","time_in_force":"day"}`
+2. After it fills, 10% trailing stop:
+   `{"symbol":"SYM","qty":"N","side":"sell","type":"trailing_stop","trail_percent":"10","time_in_force":"gtc"}`
+3. If rejected (PDT), place a fixed stop: `"type":"stop","stop_price":"<entry*0.90>"`.
+4. If that is also blocked, note "STOP PENDING" in TRADE-LOG and place it at the next market-open run.
+
+## Managing positions
+- Losers: close at -7% from entry, or sooner if the thesis breaks (news invalidates the catalyst).
+- Winners: at +15%, tighten trail to 7%. At +20%, tighten to 5%.
+- Never move a stop down. Never place a stop within 3% of the current price.
+- Earnings: if a position reports within 2 trading days and is up less than 5%, sell half before the
+  report (one bad report can wipe out weeks of gains).
+- Sector rule: after 2 losing trades in a row in one sector, exit that sector and avoid it for 2 weeks.
+
+## Days with no good setup
+HOLD. No trade is better than a forced trade.
+
+## Numbers rule
+Prices, averages, % moves and sizes come from `scripts/alpaca.sh` and `scripts/indicators.py`, never
+from memory or an agent's estimate. If the script and an agent disagree, the script wins.
+
+## Change log
+- Day 0: initial rules from the "24/7 AI Trading Bot with Claude" setup guide.
+- Day 0: added regime filter, circuit breakers, 1%-risk sizing, proof-it's-wrong level, earnings rule,
+  similar-trade check, and numbers rule, from research on other Claude trading bots.

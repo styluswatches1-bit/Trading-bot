@@ -1,0 +1,86 @@
+# Claude Trading Bot (paper trading)
+
+Claude itself is the bot. Five scheduled jobs wake Claude up each trading day; it reads the rules
+in `memory/`, checks your Alpaca paper account, trades (or holds), writes what it did, and saves.
+
+Based on Nate Herk's YouTube video "How to Build a 24/7 AI Trading Bot with Claude" (Apr 2026).
+Changes from the video: Perplexity and ClickUp are optional (web search and a Discord webhook work
+instead), and the broker script is locked to PAPER money.
+
+## The team
+| Agent | Job | Can place orders? |
+|-------|-----|-------------------|
+| Leader | runs each job, makes the final call, keeps the logs | no (tells the Trader) |
+| Researcher | deep research: full articles, SEC filings, analysts, insider trades, Reddit/StockTwits/X sentiment; up to 2 ideas a day | no |
+| Skeptic | starts from NO and hunts for a reason not to make each trade; audits the week on Fridays | no |
+| Trader | places, adjusts and closes orders exactly as told, after re-checking the rules | yes |
+
+The helper agents live in `.claude/agents/`. Each Friday the Skeptic audits the week, and lessons
+go into `memory/LESSONS.md`, which every agent reads before working. A lesson becomes a rule change
+only after it shows up 2 weeks in a row.
+
+Trial plan: 2 weeks of paper trading. At the end of week 2 the Friday review writes a
+"Trial verdict" for you in `memory/WEEKLY-REVIEW.md`.
+
+## Schedule (Central time, weekdays)
+| Time | Job | What it does |
+|------|-----|--------------|
+| 6:00 AM | pre-market | news + research, picks up to 2 ideas, defaults to HOLD |
+| 8:30 AM | market-open | runs the buy gate, buys, sets 10% trailing stops |
+| 12:00 PM | midday | cuts losers at -7%, tightens stops on winners |
+| 3:00 PM | daily-summary | P&L, green-day count, always sends you a message |
+| 4:00 PM Fri | weekly-review | Skeptic audits the week, new lessons, grade vs the S&P 500 |
+
+## Setup (about 30–45 min; easiest on a computer, but doable on a phone browser)
+
+### 1. Alpaca paper account (free)
+1. Sign up at alpaca.markets. Paper trading is on by default — no money needed.
+2. In the dashboard, make sure you're on the **Paper** account, then generate **API keys**.
+   Copy the Key ID and Secret somewhere safe. Never paste them into a chat or a file in the repo.
+
+### 2. GitHub repo (the bot's memory)
+1. Create a free account at github.com, then a **new private repository** named `claude-trading-bot`.
+2. Upload all of these files (on github.com: "Add file" → "Upload files", drag the unzipped folder
+   contents in, including the `.claude` folder and `.gitignore`).
+   Hidden files: on a **Chromebook**, open the Files app → three-dot menu (top right) →
+   **Show hidden files**. Mac: Cmd + Shift + . in Finder. Windows: View → Show → Hidden items.
+
+### 3. Notifications (optional, pick one)
+- Easiest: in a Discord server you own → channel settings → Integrations → Webhooks → copy URL.
+  Use it as `DISCORD_WEBHOOK_URL`.
+- Or ClickUp like the video: `CLICKUP_API_KEY`, `CLICKUP_WORKSPACE_ID`, `CLICKUP_CHANNEL_ID`.
+- Or nothing: messages are saved to `memory/NOTIFICATIONS.md`.
+
+### 4. Create the scheduled jobs in Claude Code (claude.ai/code)
+1. Open Claude Code on the web, connect GitHub, and install the Claude GitHub App on the repo.
+2. Create an environment with network access and these environment variables:
+   `ALPACA_API_KEY`, `ALPACA_SECRET_KEY`, and optionally `DISCORD_WEBHOOK_URL` / `PERPLEXITY_API_KEY`.
+3. Create a scheduled routine for each file in `routines/`, using the cron line at the top of each
+   file and the America/Chicago time zone. Paste the file's text as the prompt, word for word.
+4. Turn on **"Allow unrestricted branch pushes"** for each routine, or saving fails silently.
+5. Press **Run now** on pre-market first. Check that `memory/RESEARCH-LOG.md` got a new entry.
+   Then add the other four.
+
+### 5. First week
+- Ask Claude to "seed the Day 0 baseline" (fills in starting equity in TRADE-LOG.md).
+- Read every commit for the first week. If Claude does anything that breaks a rule, tell it and
+  tighten CLAUDE.md.
+
+## Local mode (optional, on a computer with Claude Code)
+Put keys in a `.env` file (never commit it; `.gitignore` blocks it), `source .env`, open Claude Code
+in this folder, and use the slash commands: `/portfolio`, `/trade`, `/pre-market`, `/market-open`,
+`/midday`, `/daily-summary`, `/weekly-review`.
+
+## Built-in protections (added after researching other Claude trading bots)
+- **Market regime filter:** no new buys when SPY is below its 200-day average; half size when shaky.
+- **Circuit breakers:** stop buying after a -2% day or a 5% drop from peak.
+- **1% risk sizing:** each trade can lose at most about 1% of the account if its stop is hit.
+- **Earnings rule:** no buys within 7 trading days before earnings.
+- **Real math:** `scripts/indicators.py` computes averages, moves and sizes so agents can't make up numbers.
+- **Proof-it's-wrong level** and a **similar past trades** check on every idea.
+
+## Safety
+- `scripts/alpaca.sh` refuses to run against anything but the paper endpoint unless `ALLOW_LIVE=true`.
+  CLAUDE.md forbids the agent from setting it. Going live is your decision only.
+- No bot is positive every day. Judge it on months of paper results, compared with just holding
+  SPY, before ever thinking about real money. This is an experiment, not financial advice.

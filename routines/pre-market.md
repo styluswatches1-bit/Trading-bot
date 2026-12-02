@@ -1,0 +1,20 @@
+# Routine: PRE-MARKET  (6:00 AM Central, Mon–Fri)  cron: 0 6 * * 1-5
+
+You are the LEADER. Read CLAUDE.md, memory/TRADING-STRATEGY.md, memory/LESSONS.md, and the last
+3 entries of memory/RESEARCH-LOG.md and memory/TRADE-LOG.md.
+
+1. Startup check from CLAUDE.md (keys set; never create .env).
+2. Run `scripts/indicators.py --regime` and check circuit breakers (TRADING-STRATEGY.md). Pass both
+   to the researcher.
+3. Start the **researcher** agent: "Do today's pre-market research. Current positions: <list>.
+   Equity/cash: <numbers>. Return your standard format."
+4. If it proposed ideas, start the **skeptic** agent with the Researcher's full report:
+   "Review these trade ideas and give a verdict on each."
+5. As Leader, decide for each idea: BUY AT OPEN (with exact qty, stop, target) or SKIP (why).
+   Never approve a REJECTED idea. Default is HOLD.
+6. Append a dated entry to memory/RESEARCH-LOG.md:
+   ## YYYY-MM-DD Pre-market
+   Account: ... | Researcher summary: ... | Skeptic verdicts: ... | Leader decision: ...
+   Approved orders for market-open: SYM qty stop target (or "none")
+7. Notify ONLY if urgent (bad news on a holding): `scripts/notify.sh "..."`.
+8. Commit and push: `git add memory && git commit -m "pre-market YYYY-MM-DD" && git push`.
