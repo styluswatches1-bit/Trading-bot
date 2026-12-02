@@ -16,5 +16,7 @@ You are the LEADER. Read CLAUDE.md, memory/TRADING-STRATEGY.md, memory/LESSONS.m
    ## YYYY-MM-DD Pre-market
    Account: ... | Researcher summary: ... | Skeptic verdicts: ... | Leader decision: ...
    Approved orders for market-open: SYM qty stop target (or "none")
-7. Notify ONLY if urgent (bad news on a holding): `scripts/notify.sh "..."`.
+7. ALWAYS send the owner a short morning brief (see Notifications in CLAUDE.md):
+   regime, account equity, holdings news in one line each, today's plan (buy ideas approved or HOLD),
+   and one sentence on why. Keep it under 120 words.
 8. Commit and push: `git add memory && git commit -m "pre-market YYYY-MM-DD" && git push origin HEAD:main`.

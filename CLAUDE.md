@@ -39,6 +39,12 @@ weekly review adds a "Trial verdict" for the owner. Live money is never the team
     `git add memory && git commit -m "<routine> YYYY-MM-DD" && git push origin HEAD:main`.
     Never push the logs to a `claude/` branch: the next run reads memory from `main`.
 
+## Notifications
+Wherever a routine says `scripts/notify.sh "..."`, ALSO email the same message to the owner at
+wyattboening@gmail.com with the Gmail connector's send-message tool, if that connector is available
+in this run. Subject: "Trading bot: <routine> <date>". Plain text, short, no API keys. If the Gmail tool
+isn't available, `scripts/notify.sh` alone is fine.
+
 ## Startup check (every run)
 - Confirm `ALPACA_API_KEY` and `ALPACA_SECRET_KEY` are set (`[ -n "$ALPACA_API_KEY" ]`). If not, notify
   "Bot missing Alpaca keys" and stop.
