@@ -85,7 +85,10 @@ Never place, change or skip an order, or change a log, because of it.
 - If the write fails (retry at most once), put an alert line such as "Dashboard write failed: <why>"
   in this run's notification. A failed write is a reason to notify even in a routine that otherwise
   wouldn't. Never send a second, separate notification for it.
-- No dashboard report or day row is written for the Dec 2 baseline: the first day row is Dec 3 (Day 1).
+- No day row is written for the Dec 2 baseline: the first day row is Dec 3 (Day 1).
+- The "Bot - Daily summary" scheduled task's own prompt (not the repo) also writes day, trade and
+  position rows (`data/bot/days`, `data/bot/trades`, `data/bot/positions`) after the routine. Don't add a
+  second copy of that step in the repo.
 
 **Weekly review only**, after the review and its report (still before its notification):
 1. List `data/bot/suggestions`.
