@@ -18,7 +18,7 @@ Start from the latest "Evening prep" entry in memory/RESEARCH-LOG.md (the first 
    ## YYYY-MM-DD Pre-market
    Account: ... | Researcher summary: ... | Skeptic verdicts: ... | Leader decision: ...
    Approved orders for market-open: SYM qty stop target (or "none")
-7. ALWAYS send the owner a short morning brief (see Notifications in CLAUDE.md):
+7. Write the dashboard report (CLAUDE.md, Dashboard reporting). Then ALWAYS send the owner a short morning brief (see Notifications in CLAUDE.md):
    regime, account equity, holdings news in one line each, today's plan (buy ideas approved or HOLD),
    and one sentence on why. Add the reconcile line ("Logs match Alpaca" or the MISMATCH text).
    Keep it under 120 words (a mismatch may go over).

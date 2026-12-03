@@ -12,5 +12,6 @@ You are the LEADER. Read CLAUDE.md, memory/TRADING-STRATEGY.md, memory/LESSONS.m
 4. Send each action to the **trader** agent as an exact instruction (e.g. "Close SYM: cancel its stop
    order, then close the position" or "Replace SYM's stop with a 7% trailing stop").
 5. Append a short midday note to memory/TRADE-LOG.md (actions, or "no action").
-6. Notify ONLY if action was taken or the startup reconcile found a mismatch (include its line).
+6. Write the dashboard report (CLAUDE.md, Dashboard reporting). Then notify ONLY if action was taken,
+   the startup reconcile found a mismatch (include its line), or the dashboard write failed.
    Commit and push.

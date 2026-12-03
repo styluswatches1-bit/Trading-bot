@@ -20,7 +20,9 @@ TOP: this week's entries are the first ones).
 6. Strategy changes: only from a CONFIRMED lesson. Change at most one rule per week, never loosen a
    risk limit, and add a dated line to the Change log in memory/TRADING-STRATEGY.md.
 7. Append to memory/WEEKLY-REVIEW.md: stats, Skeptic audit summary, grade, lessons, any rule change.
-8. If this is the end of trial week 2, also add "## Trial verdict" for the owner: results vs SPY,
+8. Trial days: Day 1 = Thu 2026-12-03 (Dec 2 is the baseline only), Day 10 = Wed 2026-12-16. The Fri
+   2026-12-04 review covers Days 1-2, Fri 2026-12-11 covers Days 3-7. If this is the Fri 2026-12-18
+   review (Days 8-12, the first Friday after Day 10), also add "## Trial verdict" for the owner: results vs SPY,
    green-day rate, rules followed or broken, pre-trade BLOCKs and reconcile mismatches, biggest risks,
    and whether to keep paper trading longer, change the strategy, or stop. It MUST include:
    - "Is 2 weeks enough data?" — answer honestly with the counts: trading sessions so far and closed
@@ -29,5 +31,6 @@ TOP: this week's entries are the first ones).
      logged, and the session count still to go, before real money is even discussed. Even then,
      going live is the owner's decision, never the team's.
    Do NOT recommend going live after only 2 weeks.
-9. Include the reconcile line if it found a mismatch this week. Notify: `scripts/notify.sh "Week 1: +1.2% vs SPY +0.8%, 4/5 green, grade B. New lesson: ..."`.
+9. Write the dashboard report and the suggestions (CLAUDE.md, Dashboard reporting), then notify.
+   Include the reconcile line if it found a mismatch this week, and any dashboard-write failure. Notify: `scripts/notify.sh "Week 1: +1.2% vs SPY +0.8%, 4/5 green, grade B. New lesson: ..."`.
 10. Commit and push.

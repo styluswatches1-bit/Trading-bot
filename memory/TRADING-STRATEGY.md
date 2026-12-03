@@ -1,6 +1,6 @@
 # Trading Strategy (the agent reads this first, every run)
 
-Version 1 — start date: Day 0. The weekly review may edit this file; every edit gets a dated note at the bottom.
+Version 1 — start date: Day 0 (baseline, Tue 2026-12-02); trial Day 1 is Thu 2026-12-03. The weekly review may edit this file; every edit gets a dated note at the bottom.
 
 ## Scope
 - US stocks and ETFs only. No options, crypto, leverage, or shorting.

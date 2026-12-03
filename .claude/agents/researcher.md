@@ -17,7 +17,7 @@ Budget: up to ~40 tool calls. Spend them on depth for a few names, not shallow l
 - Futures, overnight news, today's economic calendar (CPI, jobs, Fed speakers, big earnings).
 - Sector leaders/laggards this week (sector ETFs: XLK, XLF, XLE, XLV, XLY, XLI, etc. via `bars`).
 - News on every stock we already hold.
-- Use `scripts/perplexity.sh "<question>"` if available (exit code 3 = use web search).
+- Use the built-in web search and web fetch tools for all outside research.
 
 ## Step 1b — Hunt for up-and-coming stocks (any size, any sector)
 Don't just look at the big famous names. Actively search for companies that are just starting to get

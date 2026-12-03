@@ -4,8 +4,8 @@ Claude itself is the bot. Five scheduled jobs wake Claude up each trading day; i
 in `memory/`, checks your Alpaca paper account, trades (or holds), writes what it did, and saves.
 
 Based on Nate Herk's YouTube video "How to Build a 24/7 AI Trading Bot with Claude" (Apr 2026).
-Changes from the video: Perplexity and ClickUp are optional (web search and a Discord webhook work
-instead), and the broker script is locked to PAPER money.
+Changes from the video: research uses Claude's built-in web search only, ClickUp is
+optional (a Discord webhook works instead), and the broker script is locked to PAPER money.
 
 ## The team
 | Agent | Job | Can place orders? |
@@ -19,8 +19,8 @@ The helper agents live in `.claude/agents/`. Each Friday the Skeptic audits the 
 go into `memory/LESSONS.md`, which every agent reads before working. A lesson becomes a rule change
 only after it shows up 2 weeks in a row.
 
-Trial plan: 2 weeks of paper trading. At the end of week 2 the Friday review writes a
-"Trial verdict" for you in `memory/WEEKLY-REVIEW.md`. It will say whether 2 weeks is enough data
+Trial plan: 2 weeks (10 trading sessions) of paper trading. Dec 2, 2026 is the $100,000 baseline only;
+Day 1 is Thu Dec 3, Day 10 is Wed Dec 16, and the Fri Dec 18 review writes a "Trial verdict" for you in `memory/WEEKLY-REVIEW.md`. It will say whether 2 weeks is enough data
 (it isn't) and recommend paper trading for at least 30 trading sessions before any real money.
 
 ## Schedule (Central time, weekdays)
@@ -55,7 +55,7 @@ Trial plan: 2 weeks of paper trading. At the end of week 2 the Friday review wri
 ### 4. Create the scheduled jobs in Claude Code (claude.ai/code)
 1. Open Claude Code on the web, connect GitHub, and install the Claude GitHub App on the repo.
 2. Create an environment with network access and these environment variables:
-   `ALPACA_API_KEY`, `ALPACA_SECRET_KEY`, and optionally `DISCORD_WEBHOOK_URL` / `PERPLEXITY_API_KEY`.
+   `ALPACA_API_KEY`, `ALPACA_SECRET_KEY`, and optionally `DISCORD_WEBHOOK_URL`.
 3. Create a scheduled routine for each file in `routines/`, using the cron line at the top of each
    file and the America/Chicago time zone. Paste the file's text as the prompt, word for word.
 4. Turn on **"Allow unrestricted branch pushes"** for each routine, or saving fails silently.

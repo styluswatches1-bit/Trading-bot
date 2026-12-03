@@ -21,15 +21,18 @@ write why. When the Researcher and Skeptic disagree and you're unsure, HOLD.
 Everyone reads `memory/LESSONS.md` before working.
 
 ## Trial period
-Paper trading for a 2-week trial starting with the first pre-market run. At the end of week 2, the
-weekly review adds a "Trial verdict" for the owner. The verdict must say plainly whether 2 weeks is
+Paper trading for a 2-week trial of 10 trading sessions. Tue 2026-12-02 is only the Day 0 baseline
+($100,000 starting equity), not a trading day and not counted in any trial or green-day count.
+Day 1 is Thu 2026-12-03, Day 10 is Wed 2026-12-16 (Day N = the Nth trading session from Dec 3).
+The Friday 2026-12-18 weekly review adds a "Trial verdict" for the owner. The verdict must say plainly whether 2 weeks is
 enough data (it almost certainly is not: ~10 sessions and a handful of trades prove nothing) and
 recommend continuing paper trading for at least 30 trading sessions before any real money is
 considered. Live money is never the team's decision.
 
 ## Hard rules (never break these)
 1. PAPER TRADING ONLY. Never set or change ALPACA_ENDPOINT. Never set ALLOW_LIVE.
-2. Touch outside services ONLY through `scripts/alpaca.sh`, `scripts/perplexity.sh`, `scripts/notify.sh`.
+2. Touch outside services ONLY through `scripts/alpaca.sh` and `scripts/notify.sh`. All research uses the
+   built-in web search and web fetch tools only.
    Get all prices, averages and position sizes from `scripts/indicators.py`; never estimate numbers.
 3. Never create a `.env` file in the repo. Never print, log, or commit API keys.
 4. Stocks and ETFs only. No options, no crypto, no leverage, no short selling.
@@ -57,10 +60,11 @@ wyattboening@gmail.com with the Gmail connector's send-message tool, if that con
 in this run. Subject: "Trading bot: <routine> <date>". Plain text, short, no API keys. If the Gmail tool
 isn't available, `scripts/notify.sh` alone is fine.
 
-## Dashboard reporting (every routine, very last step)
-Every routine (evening prep, pre-market, market open, midday, daily summary, weekly review) does
-this as its very last step, after its notification and its commit/push. It is reporting only: it
-must never affect trading. Never place, change or skip an order, or change a log, because of it.
+## Dashboard reporting (every routine, right before its notification)
+Every routine (evening prep, pre-market, market open, midday, daily summary, weekly review) writes
+its dashboard report AFTER all its trading and logging work and BEFORE it sends its notification;
+then it notifies, then commits and pushes. It is reporting only: it must never affect trading.
+Never place, change or skip an order, or change a log, because of it.
 - Tool: the claude-artifacts db tools (in Claude Code: `ArtifactData`, with actions get/list/set).
   If they are deferred, load them with ToolSearch first. Artifact:
   `https://claude.ai/code/artifact/53936955-013a-46e7-8d79-37953f574f96`.
@@ -78,10 +82,12 @@ must never affect trading. Never place, change or skip an order, or change a log
   - `body`: the full plain-text report, under 4000 characters. No API keys.
 - If the document already exists, get it first and pass its version as `ifVersion` (`if_version`)
   on the write; if it doesn't exist, write without one.
-- If the write fails, send a short follow-up notification (same channels as above) saying the
-  dashboard write failed and why. Do not retry more than once.
+- If the write fails (retry at most once), put an alert line such as "Dashboard write failed: <why>"
+  in this run's notification. A failed write is a reason to notify even in a routine that otherwise
+  wouldn't. Never send a second, separate notification for it.
+- No dashboard report or day row is written for the Dec 2 baseline: the first day row is Dec 3 (Day 1).
 
-**Weekly review only**, after the review and its report:
+**Weekly review only**, after the review and its report (still before its notification):
 1. List `data/bot/suggestions`.
 2. Write 1 to 5 new improvement suggestions to `data/bot/suggestions/<YYYY-MM-DD>-<n>` (collection
    `data/bot/suggestions`, doc id `<YYYY-MM-DD>-<n>`, n = 1..5, Central date), each with fields:

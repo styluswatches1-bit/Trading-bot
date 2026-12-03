@@ -2,7 +2,9 @@
 
 ## Day 0 baseline
 Date: 2026-12-02 | Starting equity: $100,000.00 | Positions: none
-(Seeded by the first daily-summary run from Alpaca account equity; the trial starts with the first pre-market run.)
+(Seeded by the first daily-summary run from Alpaca account equity. Dec 2 is the starting baseline only, not a
+trading day: it is not counted as a trial day or a green/red day. Trial Day 1 is Thu 2026-12-03; Day 10 is
+Wed 2026-12-16; the trial verdict comes in the Fri 2026-12-18 weekly review.)
 
 ## Trades
 Action values: BUY, SELL, CLOSE, TRIM, STOP-HIT (a stop fired), STOP (new/changed stop; put it in the

@@ -15,5 +15,6 @@ memory/RESEARCH-LOG.md entry (newest entries are at the TOP: read from the top),
 5. If the Trader reports a failed check, a pre-trade BLOCKED, or a >3% gap, do not retry; log SKIPPED
    with the reason (paste the failed pre-trade checks).
 6. Make sure TRADE-LOG has a row for every buy and every skip.
-7. Notify if a trade fired OR the startup reconcile found a mismatch: `scripts/notify.sh "BUY 5 XYZ @ 101.20, 10% trail, target 121"`.
+7. Write the dashboard report (CLAUDE.md, Dashboard reporting). Then notify if a trade fired, the startup
+   reconcile found a mismatch, or the dashboard write failed: `scripts/notify.sh "BUY 5 XYZ @ 101.20, 10% trail, target 121"`.
 8. Commit and push.
