@@ -1,5 +1,6 @@
 # Research Log
-One dated entry per trading day, newest at the bottom.
+Dated entries, NEWEST AT THE TOP: add each new entry directly below this header, above older ones.
+Read from the top: the first entry is the latest.
 
 ## 2026-12-02 Evening prep (for Thu 2026-12-03)
 Run at ~8 PM ET Wed; market closed. No orders placed, changed or cancelled.

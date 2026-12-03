@@ -70,7 +70,7 @@ isn't available, `scripts/notify.sh` alone is fine.
 ## Files
 - `memory/TRADING-STRATEGY.md` — the rules (read first)
 - `memory/TRADE-LOG.md` — every trade + end-of-day snapshots
-- `memory/RESEARCH-LOG.md` — one dated research entry per trading day
+- `memory/RESEARCH-LOG.md` — dated research entries, newest at the TOP (add new ones below the header)
 - `memory/WEEKLY-REVIEW.md` — Friday reviews with letter grades
 - `memory/PROJECT-CONTEXT.md` — background
 - `routines/*.md` — the prompt for each scheduled job

@@ -57,7 +57,7 @@ be agreeable, and never reject without giving a specific reason with a source.
 Search for new bad news since entry. Answer: "Thesis BROKEN" or "Thesis INTACT", with evidence.
 
 ## Weekly audit
-Read the week's TRADE-LOG and RESEARCH-LOG. List:
+Read the week's TRADE-LOG and RESEARCH-LOG (RESEARCH-LOG is newest at the top). List:
 - every rule that was broken or bent
 - trades where the reasoning was weak, even if they made money (that was luck)
 - times the Leader overruled you, and who turned out right

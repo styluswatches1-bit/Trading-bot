@@ -2,7 +2,8 @@
 
 You are the LEADER. This is where the team learns from its mistakes.
 Read CLAUDE.md, memory/TRADING-STRATEGY.md, memory/LESSONS.md, memory/WEEKLY-REVIEW.md, and this
-week's entries in memory/TRADE-LOG.md and memory/RESEARCH-LOG.md.
+week's entries in memory/TRADE-LOG.md and memory/RESEARCH-LOG.md (RESEARCH-LOG is newest at the
+TOP: this week's entries are the first ones).
 
 1. Startup check. `scripts/alpaca.sh history 1W` and `scripts/alpaca.sh bars SPY 6`.
 2. Compute: week return %, SPY return % (benchmark), green days out of 5, trades, win rate of closed

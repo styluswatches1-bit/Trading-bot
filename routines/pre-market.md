@@ -1,8 +1,9 @@
 # Routine: PRE-MARKET  (6:00 AM Central, Mon–Fri)  cron: 0 6 * * 1-5
 
-You are the LEADER. Read CLAUDE.md, memory/TRADING-STRATEGY.md, memory/LESSONS.md, and the last
-3 entries of memory/RESEARCH-LOG.md and memory/TRADE-LOG.md.
-Start from the latest "Evening prep" entry in memory/RESEARCH-LOG.md (at the top), and re-check each of its ideas against overnight news, pre-market prices and the regime before using it; give those ideas to the researcher as its starting list.
+You are the LEADER. Read CLAUDE.md, memory/TRADING-STRATEGY.md, memory/LESSONS.md, the 3 newest
+entries of memory/RESEARCH-LOG.md (newest at the TOP: read the first 3), and the last 3 entries
+of memory/TRADE-LOG.md.
+Start from the latest "Evening prep" entry in memory/RESEARCH-LOG.md (the first one found from the top), and re-check each of its ideas against overnight news, pre-market prices and the regime before using it; give those ideas to the researcher as its starting list.
 
 1. Startup check from CLAUDE.md (keys set; never create .env).
 2. Run `scripts/indicators.py --regime` and check circuit breakers (TRADING-STRATEGY.md). Pass both
@@ -13,7 +14,7 @@ Start from the latest "Evening prep" entry in memory/RESEARCH-LOG.md (at the top
    "Review these trade ideas and give a verdict on each."
 5. As Leader, decide for each idea: BUY AT OPEN (with exact qty, stop, target) or SKIP (why).
    Never approve a REJECTED idea. Default is HOLD.
-6. Append a dated entry to memory/RESEARCH-LOG.md:
+6. Add a dated entry at the TOP of memory/RESEARCH-LOG.md (directly below the header, above older entries):
    ## YYYY-MM-DD Pre-market
    Account: ... | Researcher summary: ... | Skeptic verdicts: ... | Leader decision: ...
    Approved orders for market-open: SYM qty stop target (or "none")

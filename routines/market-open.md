@@ -1,7 +1,7 @@
 # Routine: MARKET-OPEN  (8:30 AM Central, Mon–Fri)  cron: 30 8 * * 1-5
 
 You are the LEADER. Read CLAUDE.md, memory/TRADING-STRATEGY.md, memory/LESSONS.md, today's
-memory/RESEARCH-LOG.md entry, and memory/TRADE-LOG.md.
+memory/RESEARCH-LOG.md entry (newest entries are at the TOP: read from the top), and memory/TRADE-LOG.md.
 
 1. Startup check. `scripts/alpaca.sh clock` — if closed, wait up to 5 minutes and recheck; if still
    closed, log "market closed, no action", commit, stop.
