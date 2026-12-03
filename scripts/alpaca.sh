@@ -49,12 +49,17 @@ case "$cmd" in
   activities) # order fills, oldest first; pass the last id as a page token for the next 100
               get "$ENDPOINT/v2/account/activities/FILL?direction=asc&page_size=100${1:+&page_token=$1}" ;;
   history)    get "$ENDPOINT/v2/account/portfolio/history?period=${1:-1M}&timeframe=1D" ;;
+  movers)     # today's top % gainers and losers (Alpaca screener; read-only market data)
+              get "$DATA/v1beta1/screener/stocks/movers?top=${1:-50}" ;;
+  most-active) # today's most-traded stocks by volume (Alpaca screener; read-only market data)
+              get "$DATA/v1beta1/screener/stocks/most-actives?by=volume&top=${1:-50}" ;;
   *) cat <<EOF
 Usage: scripts/alpaca.sh <command>
   account | clock | positions | position SYM | quote SYM | bars SYM [N] | asset SYM | liquidity SYM
   orders [open|closed|all] | cancel ID | cancel-all | close SYM | close-all
   order '<json>' [--stop PRICE [--adv-cited]]   (buys need --stop)
   activities [PAGE_TOKEN] | history [1W|1M|3M|1A]
+  movers [N] | most-active [N]   (idea scanners: read-only, never trade from these alone)
 Every 'order' runs scripts/pretrade.py first; if any check fails the order is NOT sent.
 Note: numbers in order JSON must be strings, e.g. "qty":"5", "trail_percent":"10".
 EOF

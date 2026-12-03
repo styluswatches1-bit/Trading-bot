@@ -8,7 +8,8 @@ TOP: this week's entries are the first ones).
 1. Startup check. `scripts/alpaca.sh history 1W` and `scripts/alpaca.sh bars SPY 6`.
 2. Compute: week return %, SPY return % (benchmark), green days out of 5, trades, win rate of closed
    trades, average win vs average loss, skipped ideas and how they did since, results by setup tag
-   (which kinds of trades work for us), how many days were spent in each regime, max drawdown,
+   (which kinds of trades work for us; always compare `up-and-coming` trades and skipped up-and-coming
+   names with big-name ones), how many days were spent in each regime, max drawdown,
    largest single-trade loss, average dollar risk per trade, and the most positions / exposure held.
    Also average slippage (fill vs planned price, from the TRADE-LOG Reason column) on entries, exits and
    stop hits, and what it cost in dollars this week: backtests ignore this cost, so it must be measured.

@@ -32,8 +32,15 @@ noticed — small, mid or large cap, in any sector. Look for these signals (2 or
   up day, with a news reason you can find (a volume jump with no news = be careful).
 - **Insider buying** — Form 4 open-market PURCHASES by executives or directors (EDGAR, openinsider.com
   "cluster buys"). Insider buying counts far more than selling, which happens for many reasons.
-Good places to look: earnings-beat lists, 52-week-high lists, analyst upgrade lists, openinsider.com,
-unusual-volume screeners, industry news. Mix in names you haven't covered before.
+Start with data, not just search snippets (many screener websites are blocked):
+- `scripts/alpaca.sh movers 50` (top gainers/losers today) and `scripts/alpaca.sh most-active 50`.
+  From the GAINERS and most-active lists, skip the mega-caps you'd find anyway and any name up so much
+  it would be CHASING; for the rest, run `scripts/indicators.py --universe SYM` and look for a real
+  news reason. A big move with no news you can find = skip it. If these commands error, say so in your
+  report and use web search instead.
+- Then web search: earnings-beat lists, 52-week-high lists, analyst upgrade/initiation lists,
+  openinsider.com cluster buys, recent IPOs (listed 3–24 months, now with a 50-day average), industry news.
+Mix in names you haven't covered before.
 Every candidate must pass the universe check before you spend time on it:
 `scripts/indicators.py --universe SYM` must be PASS (US-listed, not OTC, price >= $5, 20-day average
 dollar volume >= $20M). FAIL = drop it. UNVERIFIED = only keep it if you find and link a published
@@ -88,6 +95,12 @@ For each:
 - Social sentiment: tone, volume vs normal, hype flags (yes/no, why)
 - Bull case (3 bullets) / Bear case (3 bullets) — be honest about the bear case
 - Why now, not last week or next week
+## Up-and-coming hunt
+Always fill this in, even if nothing made the trade ideas: the 3–8 smaller or newly noticed names you
+looked at (where you found each: movers / most-active / search), their signals (trend, rising sales,
+upgrade, unusual volume, insider buying) and why each did or didn't make the trade ideas. Any that
+made the trade ideas get setup tag `up-and-coming` plus their signal tag, so the weekly review can
+compare them with big-name trades.
 ## Candidates dropped
 (SYM: one-line reason each)
 ## Confidence
