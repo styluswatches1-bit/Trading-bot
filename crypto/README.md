@@ -1,0 +1,58 @@
+# Crypto bot (Solana, simulation mode)
+
+A separate bot from the stock bot. It's a Python program that GitHub runs every 30 minutes. It
+trades any Solana coin, big or small, with **fake money and real live prices**. There is no
+live-trading code yet: it refuses to run in any mode except `paper`.
+
+## The agents
+| Agent | File | Job |
+|-------|------|-----|
+| Scout | `scout.py` | Trending Solana coins from DexScreener + a watchlist of bigger coins (BONK, JUP, WIF) |
+| Signal | `signals.py` | Buys only rising coins with more buyers than sellers and real volume; skips coins that already pumped |
+| Rug Checker | `rug_checker.py` | Every coin must pass ALL checks below. Missing data = no buy |
+| News | `news.py` | Optional (needs `PERPLEXITY_API_KEY`). Blocks coins with scam/rug/hack reports |
+| Risk | `risk.py` | Can only say no: trade size, max coins, daily loss limit, kill switch, cooldown |
+| Executor + Exit | `executor.py` | Simulated buys/sells at real Jupiter quotes; stop-loss, trailing stop, take profit, rug alarms |
+
+### Rug checks (all required)
+- Pool has at least $25k and is at least 2 hours old
+- RugCheck.xyz: not marked rugged, **mint authority off**, **freeze authority off**, no "danger" risks,
+  liquidity at least 80% locked or burned, no insider wallet network, no wallet over 15%,
+  top 10 wallets under 35% (the pool's own account doesn't count)
+- GoPlus second opinion: no mint/freeze/close/balance-change powers, no transfer hooks or taxes
+- **Honeypot test**: quote a $2 buy on Jupiter, then quote selling it right back. No sell route,
+  or losing more than 8% on the round trip, means no buy.
+- Big, long-lived coins (over $1M liquidity and 60 days old) skip only the locked-liquidity and
+  insider rules, which would wrongly reject coins like JUP.
+
+### Exits (checked every run)
+Stop-loss -15% · trailing stop 12% once up 20% · take profit +60% · 48-hour time limit ·
+sell at once if the pool loses 40% of its money or RugCheck marks it rugged · a coin that
+can't be sold 3 runs in a row is counted as a total loss.
+
+### Money limits
+$20 fake wallet · $2 max per coin · 3 coins at once · $0.02 fee per swap · no new buys after
+losing $5 in a day · stop buying for good if the wallet drops under $10 · no rebuying a coin for 24h.
+All numbers are in `config.py`.
+
+## Setup (5 minutes, on github.com)
+1. Repo → **Settings → Secrets and variables → Actions → New repository secret**:
+   - `DISCORD_WEBHOOK_URL` (same webhook as the stock bot, or a new channel's)
+   - optional: `PERPLEXITY_API_KEY`, `JUPITER_API_KEY`
+2. Repo → **Actions** tab → enable workflows if asked → **crypto-bot** → **Run workflow** for a first run.
+3. After that it runs by itself every 30 minutes.
+
+## Where to look
+- `crypto/state/trades.csv` — every buy and sell, with the reason
+- `crypto/state/runs.log` — one line per run: what it scouted, what it rejected and why
+- `crypto/state/paper_state.json` — wallet, open coins
+- Discord — buys, sells, and a daily summary after 8 PM Central
+
+## Honest limits
+- Checking every 30 minutes is slow for small coins; a coin can drop more than 15% between checks.
+  The simulation shows that honestly. Faster checks would need a small always-on server.
+- GitHub gives private repos 2,000 free Action minutes a month; this uses roughly 1,500.
+- The rug checks cut down scams a lot, but can't catch everything. Judge it on weeks of results
+  compared with just holding SOL before any real money.
+- Going live needs a new Solana wallet, its private key stored as a secret, and live swap code.
+  That is a separate step that only the owner decides on.

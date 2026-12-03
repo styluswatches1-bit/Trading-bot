@@ -66,6 +66,9 @@ Scope and process rules (also kept):
   Universe: any size and any sector, but only US-listed (NYSE/Nasdaq/NYSE Arca/NYSE American/Cboe;
   never OTC or pink sheets), price at least $5, and 20-day average daily dollar volume at least
   $20 million. Check with `scripts/indicators.py --universe SYM`; FAIL = no trade (pretrade checks it).
+- `crypto/` and `.github/workflows/crypto-bot.yml` are a SEPARATE Python crypto bot that GitHub
+  Actions runs by itself (see `crypto/README.md`). The stock routines never read, run, edit or
+  commit anything in `crypto/`, and the "no crypto" rule above still applies to the stock team.
 - Always read `memory/TRADING-STRATEGY.md` first. Its hard rules win over your own ideas; its
   guidelines are defaults you may break with a logged reason.
 - Never place a stop within 3% of the current price.

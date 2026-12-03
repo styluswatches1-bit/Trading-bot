@@ -1,0 +1,287 @@
+#!/usr/bin/env python3
+"""Offline tests for the crypto bot. No network: every outside service is faked.
+
+Run:  python3 -m unittest discover -s tests -v
+"""
+import copy
+import datetime as dt
+import os
+import sys
+import tempfile
+import unittest
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, ROOT)
+from crypto import bot, config, executor, risk, rug_checker, signals  # noqa: E402
+
+NOW = dt.datetime(2026, 12, 3, 18, 0, tzinfo=dt.timezone.utc)  # noon Central
+MINT = "GoodCoin1111111111111111111111111111111111"
+HOUR_MS = 3_600_000
+
+
+def make_pair(mint=MINT, symbol="GOOD", liq=80_000, age_h=48, h1=12.0, m5=1.0, h24=40.0,
+              buys=300, sells=150, vol_h1=50_000):
+    return {"chainId": "solana", "url": f"https://dexscreener.com/solana/{mint}",
+            "baseToken": {"address": mint, "symbol": symbol}, "priceUsd": "0.01",
+            "liquidity": {"usd": liq}, "pairCreatedAt": NOW.timestamp() * 1000 - age_h * HOUR_MS,
+            "priceChange": {"m5": m5, "h1": h1, "h24": h24}, "volume": {"h1": vol_h1},
+            "txns": {"h1": {"buys": buys, "sells": sells}}}
+
+
+def good_report():
+    return {"rugged": False, "mintAuthority": None, "freezeAuthority": None,
+            "token": {"mintAuthority": None, "freezeAuthority": None},
+            "risks": [{"name": "Low amount of LP providers", "level": "warn"}],
+            "markets": [{"pubkey": "POOL1", "liquidityA": "VAULT_A", "lp": {"lpLockedPct": 100}}],
+            "topHolders": [{"address": "VAULT_A", "owner": "POOL1", "pct": 30.0}]
+                          + [{"address": f"H{i}", "owner": f"O{i}", "pct": 2.0} for i in range(10)],
+            "graphInsidersDetected": 0}
+
+
+class FakeClients:
+    """Default: one healthy coin that passes everything; sell quotes return 97% of the buy."""
+
+    def __init__(self):
+        self.pairs = {MINT: make_pair()}
+        self.reports = {MINT: good_report()}
+        self.goplus = {MINT: {"mintable": {"status": "0"}, "freezable": {"status": "0"}}}
+        self.price_mult = {}        # mint -> value multiplier on sell quotes
+        self.no_sell = set()
+        self.no_buy = set()
+        self.news = None
+        self.messages = []
+
+    def trending_tokens(self):
+        return list(self.pairs)
+
+    def pairs_for_tokens(self, mints):
+        return [self.pairs[m] for m in mints if m in self.pairs]
+
+    def rugcheck_report(self, mint):
+        return copy.deepcopy(self.reports.get(mint))
+
+    def goplus_solana(self, mint):
+        return self.goplus.get(mint)
+
+    def quote(self, input_mint, output_mint, amount_raw):
+        if input_mint == config.USDC_MINT:          # buying: 1 USDC unit -> 1000 token units
+            if output_mint in self.no_buy:
+                return None
+            return {"outAmount": str(amount_raw * 1000), "priceImpactPct": "0.001"}
+        if input_mint in self.no_sell:
+            return None
+        mult = self.price_mult.get(input_mint, 1.0)
+        return {"outAmount": str(int(amount_raw / 1000 * 0.97 * mult)), "priceImpactPct": "0.001"}
+
+    def news_check(self, symbol, mint):
+        return self.news
+
+    def notify(self, message):
+        self.messages.append(message)
+
+
+class Base(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.trades = os.path.join(self.tmp.name, "trades.csv")
+        self.c = FakeClients()
+        self.state = bot.new_state()
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def run_bot(self, now=NOW):
+        return bot.run(self.c, self.state, now, self.trades)
+
+    def vet(self):
+        return rug_checker.check(self.c, MINT, self.c.pairs[MINT], NOW.timestamp())
+
+
+class RugCheckerTests(Base):
+    def test_healthy_coin_passes(self):
+        v = self.vet()
+        self.assertTrue(v.ok, v.reasons)
+        self.assertIsNotNone(v.buy_quote)
+
+    def test_mint_authority_rejected(self):
+        self.c.reports[MINT]["mintAuthority"] = "Creator111"
+        self.assertIn("mint authority", " ".join(self.vet().reasons))
+
+    def test_freeze_authority_rejected(self):
+        self.c.reports[MINT]["token"]["freezeAuthority"] = "Creator111"
+        self.assertIn("freeze authority", " ".join(self.vet().reasons))
+
+    def test_rugged_rejected(self):
+        self.c.reports[MINT]["rugged"] = True
+        self.assertFalse(self.vet().ok)
+
+    def test_danger_risk_rejected(self):
+        self.c.reports[MINT]["risks"].append({"name": "Large Amount of LP Unlocked", "level": "danger"})
+        self.assertIn("danger", " ".join(self.vet().reasons))
+
+    def test_unlocked_liquidity_rejected(self):
+        self.c.reports[MINT]["markets"][0]["lp"]["lpLockedPct"] = 10
+        self.assertIn("not locked", " ".join(self.vet().reasons))
+
+    def test_whale_wallet_rejected_but_pool_vault_ignored(self):
+        self.assertTrue(self.vet().ok)  # pool vault holds 30% but is ignored
+        self.c.reports[MINT]["topHolders"].append({"address": "WHALE", "owner": "W", "pct": 25.0})
+        self.assertIn("one wallet holds 25.0%", " ".join(self.vet().reasons))
+
+    def test_top10_concentration_rejected(self):
+        self.c.reports[MINT]["topHolders"] = [{"address": f"H{i}", "pct": 5.0} for i in range(10)]
+        self.assertIn("top 10 wallets hold 50.0%", " ".join(self.vet().reasons))
+
+    def test_insiders_rejected(self):
+        self.c.reports[MINT]["graphInsidersDetected"] = 12
+        self.assertIn("insider", " ".join(self.vet().reasons))
+
+    def test_no_rugcheck_report_means_no_buy(self):
+        self.c.reports.pop(MINT)
+        self.assertIn("unavailable", " ".join(self.vet().reasons))
+
+    def test_goplus_second_opinion_rejects(self):
+        self.c.goplus[MINT]["balance_mutable_authority"] = {"status": "1"}
+        self.assertIn("change balances", " ".join(self.vet().reasons))
+
+    def test_goplus_missing_is_not_fatal(self):
+        self.c.goplus.pop(MINT)
+        self.assertTrue(self.vet().ok)
+
+    def test_honeypot_no_sell_route_rejected(self):
+        self.c.no_sell.add(MINT)
+        self.assertIn("HONEYPOT", " ".join(self.vet().reasons))
+
+    def test_hidden_tax_rejected(self):
+        self.c.price_mult[MINT] = 0.8  # buy-then-sell loses ~22%
+        self.assertIn("buy-then-sell loses", " ".join(self.vet().reasons))
+
+    def test_small_pool_and_new_pair_rejected_without_api_calls(self):
+        self.c.pairs[MINT] = make_pair(liq=5_000, age_h=0.5)
+        self.c.reports.pop(MINT)
+        reasons = " ".join(self.vet().reasons)
+        self.assertIn("pool too small", reasons)
+        self.assertIn("too new", reasons)
+        self.assertNotIn("RugCheck", reasons)
+
+    def test_established_coin_skips_lp_lock_rule(self):
+        self.c.pairs[MINT] = make_pair(liq=5_000_000, age_h=24 * 400)
+        self.c.reports[MINT]["markets"][0]["lp"]["lpLockedPct"] = 0
+        self.assertTrue(self.vet().ok)
+
+
+class SignalTests(unittest.TestCase):
+    def test_good_momentum(self):
+        self.assertIsNotNone(signals.evaluate(make_pair())[0])
+
+    def test_rejects(self):
+        for kw, word in [({"h1": 150}, "pumped"), ({"h1": -5}, "not rising"), ({"m5": -10}, "dumping"),
+                         ({"sells": 400}, "sellers"), ({"vol_h1": 100}, "volume")]:
+            score, reasons = signals.evaluate(make_pair(**kw))
+            self.assertIsNone(score, kw)
+            self.assertIn(word, " ".join(reasons))
+
+
+class BotFlowTests(Base):
+    def test_buys_good_coin_with_capped_size(self):
+        self.run_bot()
+        self.assertIn(MINT, self.state["positions"])
+        p = self.state["positions"][MINT]
+        self.assertAlmostEqual(p["cost_usd"], config.MAX_TRADE_USD + config.FEE_USD_PER_SWAP)
+        self.assertAlmostEqual(self.state["cash"], config.START_BALANCE_USD - p["cost_usd"])
+        self.assertTrue(any("BOUGHT" in m for m in self.c.messages))
+
+    def test_news_scam_blocks(self):
+        self.c.news = {"verdict": "scam", "reason": "dev dumped"}
+        line = self.run_bot()
+        self.assertEqual(self.state["positions"], {})
+        self.assertIn("dev dumped", line)
+
+    def test_max_open_positions(self):
+        for i in range(6):
+            m = f"Coin{i}" + "1" * 38
+            self.c.pairs[m] = make_pair(mint=m, symbol=f"C{i}")
+            self.c.reports[m] = good_report()
+        self.run_bot()
+        self.assertEqual(len(self.state["positions"]), config.MAX_OPEN_POSITIONS)
+
+    def test_stop_loss_sells(self):
+        self.run_bot()
+        self.c.price_mult[MINT] = 0.8
+        self.run_bot(NOW + dt.timedelta(minutes=30))
+        self.assertNotIn(MINT, self.state["positions"])
+        self.assertIn(MINT, self.state["cooldown"])
+        self.assertTrue(any("stop-loss" in m for m in self.c.messages))
+
+    def test_cooldown_prevents_rebuy(self):
+        self.run_bot()
+        self.c.price_mult[MINT] = 0.8
+        self.run_bot(NOW + dt.timedelta(minutes=30))
+        self.c.price_mult[MINT] = 1.0
+        self.run_bot(NOW + dt.timedelta(minutes=60))
+        self.assertNotIn(MINT, self.state["positions"])
+
+    def test_trailing_stop(self):
+        self.run_bot()
+        self.c.price_mult[MINT] = 1.4
+        self.run_bot(NOW + dt.timedelta(minutes=30))
+        self.assertIn(MINT, self.state["positions"])  # up ~33%, below take-profit
+        self.c.price_mult[MINT] = 1.15
+        self.run_bot(NOW + dt.timedelta(minutes=60))
+        self.assertNotIn(MINT, self.state["positions"])
+        self.assertTrue(any("trailing stop" in m for m in self.c.messages))
+
+    def test_liquidity_pulled_sells(self):
+        self.run_bot()
+        self.c.pairs[MINT] = make_pair(liq=10_000)
+        self.run_bot(NOW + dt.timedelta(minutes=30))
+        self.assertTrue(any("pool money dropped" in m for m in self.c.messages))
+
+    def test_cant_sell_gets_written_off(self):
+        self.run_bot()
+        self.c.no_sell.add(MINT)
+        for i in range(1, config.SELL_FAIL_WRITE_OFF + 1):
+            self.run_bot(NOW + dt.timedelta(minutes=30 * i))
+        self.assertNotIn(MINT, self.state["positions"])
+        with open(self.trades) as f:
+            self.assertIn("written off", f.read())
+
+    def test_daily_loss_limit_blocks_buys(self):
+        self.state["daily"] = {"date": "2026-12-03", "realized": -config.DAILY_LOSS_LIMIT_USD}
+        line = self.run_bot()
+        self.assertEqual(self.state["positions"], {})
+        self.assertIn("daily loss limit", line)
+
+    def test_kill_switch_latches(self):
+        self.state["cash"] = config.KILL_SWITCH_EQUITY_USD - 1
+        self.run_bot()
+        self.assertTrue(self.state["halted"])
+        self.state["cash"] = 100
+        line = self.run_bot(NOW + dt.timedelta(minutes=30))
+        self.assertIn("kill switch", line)
+        self.assertEqual(self.state["positions"], {})
+
+    def test_only_paper_mode(self):
+        old = config.MODE
+        try:
+            config.MODE = "live"
+            self.assertFalse(risk.can_buy_anything(self.state, NOW)[0])
+            self.assertEqual(bot.main(), 1)
+        finally:
+            config.MODE = old
+
+    def test_daily_summary_once(self):
+        evening = dt.datetime(2026, 12, 4, 2, 30, tzinfo=dt.timezone.utc)  # 8:30 PM Central
+        self.run_bot(evening)
+        self.run_bot(evening + dt.timedelta(minutes=30))
+        self.assertEqual(sum("daily summary" in m for m in self.c.messages), 1)
+
+    def test_state_round_trip(self):
+        self.run_bot()
+        path = os.path.join(self.tmp.name, "s.json")
+        bot.save_state(self.state, path)
+        self.assertEqual(bot.load_state(path), self.state)
+
+
+if __name__ == "__main__":
+    unittest.main()

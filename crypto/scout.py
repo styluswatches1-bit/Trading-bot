@@ -1,0 +1,26 @@
+"""SCOUT agent: finds coins worth a look. Trending Solana coins from DexScreener plus the
+watchlist of bigger coins. For each coin it keeps its single deepest USD trading pair."""
+from crypto import config
+
+
+def best_pairs(pairs):
+    """One pair per token: the one with the most USD liquidity, where our coin is the base token."""
+    best = {}
+    for p in pairs:
+        if p.get("chainId") != "solana":
+            continue
+        mint = (p.get("baseToken") or {}).get("address")
+        if not mint or mint in config.SKIP_MINTS:
+            continue
+        liq = ((p.get("liquidity") or {}).get("usd")) or 0
+        if not p.get("priceUsd"):
+            continue
+        if mint not in best or liq > ((best[mint].get("liquidity") or {}).get("usd") or 0):
+            best[mint] = p
+    return best
+
+
+def scout(clients):
+    mints = list(config.WATCHLIST) + list(clients.trending_tokens() or [])
+    mints = [m for m in dict.fromkeys(mints) if m not in config.SKIP_MINTS]
+    return best_pairs(clients.pairs_for_tokens(mints) or [])
