@@ -2,6 +2,7 @@
 
 You are the LEADER. Read CLAUDE.md, memory/TRADING-STRATEGY.md, memory/LESSONS.md, and the last
 3 entries of memory/RESEARCH-LOG.md and memory/TRADE-LOG.md.
+Start from the latest "Evening prep" entry in memory/RESEARCH-LOG.md (at the top), and re-check each of its ideas against overnight news, pre-market prices and the regime before using it; give those ideas to the researcher as its starting list.
 
 1. Startup check from CLAUDE.md (keys set; never create .env).
 2. Run `scripts/indicators.py --regime` and check circuit breakers (TRADING-STRATEGY.md). Pass both
