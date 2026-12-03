@@ -39,3 +39,15 @@ Format:
   Cap 30%: +17.9% / +25.6%, -12.5% / -7.1%. NONE kept drawdown within 10% in both periods while
   beating random-day entries; capped versions lost most of their edge over random days.
 - Verdict: not adopted. Caps roughly halve returns but only trim the worst drop by a few points.
+
+## Momentum ranking and earnings-beat trades (added 2026-12-03, Wyatt's Colab backtest v4)
+- Idea: prefer stocks beating SPY over 6 months / buy strongest first; add earnings beats (>=5% surprise)
+  as a second setup. All with version D exits and the market filter.
+- Evidence (2015-20 / 2021-now): current bot +91.3% / +120.9%. Momentum-first +59.4% / +125.4%.
+  Beating-SPY-only +88.2% / +95.1%. Earnings beats only +69.4% / +8.8%. Upgrades + earnings +67.8% /
+  +115.5%. None passed; final exam (2013-14) not reached.
+- Warning sign: with prices from 2012 (more signals), buying the current bot's stocks on RANDOM days
+  did +95.5% / +94.7%, about as well as the real upgrade timing. The upgrade timing's edge looks fragile;
+  most of the result likely comes from the exits + market filter + uptrend stocks, not the catalyst.
+- Verdict: not adopted. Stop adding entry signals; let the paper trial show whether the bot's research
+  and judgment add value. Possible fair test later: same rules with NO catalyst (uptrend stocks only).
