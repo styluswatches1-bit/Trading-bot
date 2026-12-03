@@ -1,11 +1,18 @@
 # Trade Log
 
 ## Day 0 baseline
-Fill this in during the first run (or ask Claude: "seed the Day 0 baseline"):
-Date: ____ | Starting equity: $____ | Positions: none
+Date: 2026-12-02 | Starting equity: $100,000.00 | Positions: none
+(Seeded by the first daily-summary run from Alpaca account equity; the trial starts with the first pre-market run.)
 
 ## Trades
 | Date | Action | Symbol | Setup tag | Qty | Price | Stop | Target | Proof-it's-wrong | Reason / Catalyst | Result |
 |------|--------|--------|-----------|-----|-------|------|--------|------------------|-------------------|--------|
 
 ## End-of-day snapshots
+
+### EOD 2026-12-02
+Equity: $100,000.00 | Day: +$0.00 (+0.00%) | Total: +$0.00 (+0.00%) vs Day 0 | Green days: 0 of 0 (Day 0, flat, not counted)
+SPY: -0.04% | Cash: $100,000.00 | Peak equity: $100,000.00 | Drawdown: 0.00% | Circuit breakers: none
+Positions: none
+Trades today: none (no orders placed; trial not yet started)
+One-line lesson: Baseline recorded; no pre-market research yet, so no trades was the correct outcome.

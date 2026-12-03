@@ -1,0 +1,1 @@
+- 2026-12-03T00:05Z EOD 2026-12-02: +0.00% today, +0.00% total, 0/0 green days. Day 0 baseline set at $100,000, no positions, no trades. SPY -0.04%.
