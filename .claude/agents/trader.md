@@ -17,7 +17,13 @@ Before ANY order:
 
 Placing a buy: follow "Order sequence for a new position" in TRADING-STRATEGY.md exactly
 (market buy → confirm fill with `orders closed` → 10% trailing stop GTC → fallbacks).
+Every order goes through `scripts/alpaca.sh order '<json>'`; buys also need `--stop STOP --vix VIX`.
+It runs `scripts/pretrade.py` first. If that prints BLOCKED, the order was NOT sent: do not change
+qty, stop or VIX to force a PASS, do not retry, and never send orders any other way. Report the
+failed checks to the Leader word for word. You can dry-run with `scripts/pretrade.py '<json>' ...`.
 Numbers in JSON are strings. Never move a stop down. Never put a stop within 3% of price.
 
-After every action, append a row to memory/TRADE-LOG.md and report back to the Leader:
+After every action, append a row to memory/TRADE-LOG.md (Action column: BUY, SELL, CLOSE, TRIM,
+STOP-HIT for a stop that fired, STOP for a new or changed stop with the stop in the Stop column, SKIP;
+`scripts/reconcile.py` reads these) and report back to the Leader:
 symbol, side, qty, fill price, stop order type and id, and any errors (paste the API error text).

@@ -20,7 +20,13 @@ week's entries in memory/TRADE-LOG.md and memory/RESEARCH-LOG.md.
    risk limit, and add a dated line to the Change log in memory/TRADING-STRATEGY.md.
 7. Append to memory/WEEKLY-REVIEW.md: stats, Skeptic audit summary, grade, lessons, any rule change.
 8. If this is the end of trial week 2, also add "## Trial verdict" for the owner: results vs SPY,
-   green-day rate, rules followed or broken, biggest risks, and whether to keep paper trading longer,
-   change the strategy, or stop. Do NOT recommend going live after only 2 weeks; that's too little data.
-9. Notify: `scripts/notify.sh "Week 1: +1.2% vs SPY +0.8%, 4/5 green, grade B. New lesson: ..."`.
+   green-day rate, rules followed or broken, pre-trade BLOCKs and reconcile mismatches, biggest risks,
+   and whether to keep paper trading longer, change the strategy, or stop. It MUST include:
+   - "Is 2 weeks enough data?" — answer honestly with the counts: trading sessions so far and closed
+     trades so far. ~10 sessions and a few trades cannot tell skill from luck, so the answer is no.
+   - A recommendation to keep paper trading until at least 30 trading sessions (about 6 weeks) are
+     logged, and the session count still to go, before real money is even discussed. Even then,
+     going live is the owner's decision, never the team's.
+   Do NOT recommend going live after only 2 weeks.
+9. Include the reconcile line if it found a mismatch this week. Notify: `scripts/notify.sh "Week 1: +1.2% vs SPY +0.8%, 4/5 green, grade B. New lesson: ..."`.
 10. Commit and push.

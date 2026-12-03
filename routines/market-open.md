@@ -10,8 +10,10 @@ memory/RESEARCH-LOG.md entry, and memory/TRADE-LOG.md.
 3. If TRADE-LOG lists any "STOP PENDING", have the **trader** agent place those stops first.
 4. For each order approved in today's pre-market "Leader decision" (and ONLY those):
    start the **trader** agent with the exact instruction:
-   "Buy <qty> <SYM>, planned entry <price>, stop <type/level>, target <price>. Run your checks first."
-5. If the Trader reports a failed check or a >3% gap, do not retry; log SKIPPED with the reason.
+   "Buy <qty> <SYM>, planned entry <price>, stop <type/level>, target <price>, today's VIX <n>.
+   Run your checks first." (The pre-trade script needs the stop level and VIX.)
+5. If the Trader reports a failed check, a pre-trade BLOCKED, or a >3% gap, do not retry; log SKIPPED
+   with the reason (paste the failed pre-trade checks).
 6. Make sure TRADE-LOG has a row for every buy and every skip.
-7. Notify ONLY if a trade fired: `scripts/notify.sh "BUY 5 XYZ @ 101.20, 10% trail, target 121"`.
+7. Notify if a trade fired OR the startup reconcile found a mismatch: `scripts/notify.sh "BUY 5 XYZ @ 101.20, 10% trail, target 121"`.
 8. Commit and push.

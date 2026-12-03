@@ -20,7 +20,8 @@ go into `memory/LESSONS.md`, which every agent reads before working. A lesson be
 only after it shows up 2 weeks in a row.
 
 Trial plan: 2 weeks of paper trading. At the end of week 2 the Friday review writes a
-"Trial verdict" for you in `memory/WEEKLY-REVIEW.md`.
+"Trial verdict" for you in `memory/WEEKLY-REVIEW.md`. It will say whether 2 weeks is enough data
+(it isn't) and recommend paper trading for at least 30 trading sessions before any real money.
 
 ## Schedule (Central time, weekdays)
 | Time | Job | What it does |
@@ -84,3 +85,9 @@ in this folder, and use the slash commands: `/portfolio`, `/trade`, `/pre-market
   CLAUDE.md forbids the agent from setting it. Going live is your decision only.
 - No bot is positive every day. Judge it on months of paper results, compared with just holding
   SPY, before ever thinking about real money. This is an experiment, not financial advice.
+- **Pre-trade check script:** `scripts/alpaca.sh order` runs `scripts/pretrade.py` before sending
+  anything. It blocks the order unless risk <= 1% of equity, a stop is attached (7-10% below), open
+  positions stay at 5 or fewer, the regime isn't RISK-OFF and no circuit breaker is on. It also
+  blocks short sells and stops within 3% of the price.
+- **Log check every run:** `scripts/reconcile.py` compares Alpaca's real positions, fills and stop
+  orders with `memory/TRADE-LOG.md` and puts any mismatch in your notification.

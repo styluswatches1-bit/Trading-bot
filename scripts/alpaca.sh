@@ -15,6 +15,7 @@ if [[ "$ENDPOINT" != "$PAPER_URL" && "${ALLOW_LIVE:-false}" != "true" ]]; then
   exit 2
 fi
 
+HERE="$(cd "$(dirname "$0")" && pwd)"
 hdr=(-H "APCA-API-KEY-ID: $ALPACA_API_KEY" -H "APCA-API-SECRET-KEY: $ALPACA_SECRET_KEY" -H "Content-Type: application/json")
 get()  { curl -sS "${hdr[@]}" "$1"; echo; }
 post() { curl -sS -X POST "${hdr[@]}" -d "$2" "$1"; echo; }
@@ -35,17 +36,26 @@ case "$cmd" in
               start=$(date -u -d "-45 days" +%Y-%m-%d); end=$(date -u -d "-16 min" +%Y-%m-%dT%H:%M:%SZ)
               get "$DATA/v2/stocks/${1:?symbol}/bars?timeframe=1Day&start=$start&end=$end&limit=1000&feed=sip&adjustment=split" ;;
   orders)     get "$ENDPOINT/v2/orders?status=${1:-open}" ;;
-  order)      post "$ENDPOINT/v2/orders" "${1:?json body}" ;;
+  order)      # Every order goes through the pre-trade check script first. If it fails, nothing is sent.
+              body="${1:?json body}"; shift
+              if ! python3 "$HERE/pretrade.py" "$body" "$@"; then
+                echo "ORDER NOT SENT: pre-trade check BLOCKED it (see checks above)." >&2; exit 3
+              fi
+              post "$ENDPOINT/v2/orders" "$body" ;;
   cancel)     del "$ENDPOINT/v2/orders/${1:?order id}" ;;
   cancel-all) del "$ENDPOINT/v2/orders" ;;
   close)      del "$ENDPOINT/v2/positions/${1:?symbol}" ;;
   close-all)  del "$ENDPOINT/v2/positions" ;;
+  activities) # order fills, oldest first; pass the last id as a page token for the next 100
+              get "$ENDPOINT/v2/account/activities/FILL?direction=asc&page_size=100${1:+&page_token=$1}" ;;
   history)    get "$ENDPOINT/v2/account/portfolio/history?period=${1:-1M}&timeframe=1D" ;;
   *) cat <<EOF
 Usage: scripts/alpaca.sh <command>
   account | clock | positions | position SYM | quote SYM | bars SYM [N] | asset SYM | liquidity SYM
-  orders [open|closed|all] | order '<json>' | cancel ID | cancel-all
-  close SYM | close-all | history [1W|1M|3M]
+  orders [open|closed|all] | cancel ID | cancel-all | close SYM | close-all
+  order '<json>' [--stop PRICE --vix N [--adv-cited]]   (buys need --stop and --vix)
+  activities [PAGE_TOKEN] | history [1W|1M|3M|1A]
+Every 'order' runs scripts/pretrade.py first; if any check fails the order is NOT sent.
 Note: numbers in order JSON must be strings, e.g. "qty":"5", "trail_percent":"10".
 EOF
   ;;

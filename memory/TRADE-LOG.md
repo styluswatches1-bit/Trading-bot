@@ -5,6 +5,8 @@ Date: 2026-12-02 | Starting equity: $100,000.00 | Positions: none
 (Seeded by the first daily-summary run from Alpaca account equity; the trial starts with the first pre-market run.)
 
 ## Trades
+Action values: BUY, SELL, CLOSE, TRIM, STOP-HIT (a stop fired), STOP (new/changed stop; put it in the
+Stop column, e.g. "10% trail" or "$92.50"), SKIP. `scripts/reconcile.py` adds/subtracts shares from these.
 | Date | Action | Symbol | Setup tag | Qty | Price | Stop | Target | Proof-it's-wrong | Reason / Catalyst | Result |
 |------|--------|--------|-----------|-----|-------|------|--------|------------------|-------------------|--------|
 
