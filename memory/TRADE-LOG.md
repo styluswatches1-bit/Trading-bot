@@ -29,3 +29,12 @@ One-line lesson: Baseline recorded; no pre-market research yet, so no trades was
 No action. Startup: keys set, market open, equity $100,000, cash $100,000, 0 positions, 0 open orders, RECONCILE OK. Brake OFF.
 Positions to manage: none. Sector check: no losses yet.
 Midday buy re-looks (from pre-market): DG 132.96 < 135.90 trigger (below 20d 135.47, 5d -4.52%) → no trade, no Skeptic review needed. G 44.79 (still < 45.00; needs a fresh Researcher/Skeptic plan per market-open) → no trade. Regime CAUTION. Holding cash.
+
+### EOD 2026-12-03
+Equity: $100,000.00 | Day: +$0.00 (+0.00%) | Total: +$0.00 (+0.00%) vs Day 0 | Green days: 0 of 1 (flat day, not positive) | Trial day: 1 of 10
+SPY: +0.03% (738.85 -> 739.03, IEX) | Cash: $100,000.00 | Peak equity: $100,000.00 | Drawdown: 0.00% | Emergency brake: OFF
+Green-day streak: 0 | Avg green-day gain: n/a | Avg red-day loss: n/a | Market filter: ON (SPY 739.03 > 200d 734.42) | Regime: CAUTION
+Positions: none
+Trades today: none. G conditional buy SKIPPED (trigger 45.00 never hit; Skeptic conditions followed); DG below trigger at midday. $ risk taken: $0 (0% of 2% max). No trades over a Skeptic objection.
+Reconcile (post-log): RECONCILE OK (0 positions, 0 stop orders, 0 fills since Day 0)
+One-line lesson: Conditional triggers did their job: no forced entry in a CAUTION regime; holding cash cost nothing on a flat SPY day.
