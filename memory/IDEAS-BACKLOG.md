@@ -30,3 +30,12 @@ Format:
 - 2026-12-03 v2 test: 7% trailing + SPY 200-day market filter (+ sell all when SPY < 200d) PASSED
   (+91.3% / +120.9%, drawdown -18.2% / -12.0%). ADOPTED as Strategy v2.1 (see TRADING-STRATEGY.md).
   Still open: no version met the 10% drawdown limit; a cap on total % invested is the next thing to test.
+
+## Cap on % of account invested (added 2026-12-03, Wyatt's Colab backtest v3)
+- Idea: limit how much of the account can be in stocks at once, to keep the worst drop under 10%.
+- Evidence (version D rules, 2015-20 / 2021-now): no cap +91.3% / +120.9% (11.4% / 14.4% a year),
+  drawdown -18.2% / -12.0%. Cap 70%: +48.6% / +66.2%, -12.8% / -10.3%. Cap 60%: +47.1% / +52.1%,
+  -11.8% / -10.0%. Cap 50%: +32.7% / +44.3%, -11.5% / -10.2%. Cap 40%: +20.3% / +42.3%, -12.9% / -9.0%.
+  Cap 30%: +17.9% / +25.6%, -12.5% / -7.1%. NONE kept drawdown within 10% in both periods while
+  beating random-day entries; capped versions lost most of their edge over random days.
+- Verdict: not adopted. Caps roughly halve returns but only trim the worst drop by a few points.
