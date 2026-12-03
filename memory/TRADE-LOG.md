@@ -14,6 +14,7 @@ Stop column, e.g. "10% trail" or "$92.50"), SKIP. `scripts/reconcile.py` adds/su
 Leader went ahead if it objected.
 | Date | Action | Symbol | Setup tag | Qty | Price | Stop | Target | Proof-it's-wrong | Reason / Catalyst | Skeptic objections | $ Risk | Result |
 |------|--------|--------|-----------|-----|-------|------|--------|------------------|-------------------|--------------------|--------|--------|
+| 2026-12-03 | SKIP | G | analyst-upgrade | 0 | 44.80 | 41.00 (planned) | 54 | close < 43.00 | Conditional pre-market BUY (224 sh, 1% risk) NOT triggered. Check at 10:06 ET (indicators.py/bars, IEX feed): G 44.80 < 45.00 required; day low 44.42 < 44.59 required (opened 44.63, high 44.875, never reached 45.00). Peer filter passed (ACN 236.83 >= 230.75; CTSH 63.74 >= 62.61). Regime CAUTION (SPY 735.55: >20d 734.24, <50d 754.64, >200d 734.40). No retry. | Skeptic APPROVE WITH CHANGES; its conditions (>= 45.00 after 10:00, no trade < 44.59) are what failed, so Skeptic is followed. | $0 | Skipped; no order sent, no trader started |
 
 ## End-of-day snapshots
 

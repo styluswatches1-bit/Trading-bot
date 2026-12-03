@@ -2,6 +2,15 @@
 Dated entries, NEWEST AT THE TOP: add each new entry directly below this header, above older ones.
 Read from the top: the first entry is the latest.
 
+## 2026-12-03 Market-open
+Run ~10:06 ET Thu (Day 1); market OPEN. No orders placed, changed or cancelled; trader not started.
+Startup: keys set. Equity $100,000, cash $100,000, 0 positions. **RECONCILE OK** (0 positions, 0 stops, 0 fills). Emergency brake OFF. No STOP PENDING.
+Regime re-check (context): SPY 735.55 | 20d 734.24 (above, +0.18%) | 50d 754.64 (below) | 200d 734.40 (above); 5.89% under 52w high. Still CAUTION, little change from pre-market. VIX not re-checked (no orders depended on it).
+Conditional G order check at 10:06 ET (indicators.py G + daily bars; IEX feed, partial volume):
+- G 44.80 vs >= 45.00 required: **FAIL**. Day low 44.42 vs >= 44.59 required: **FAIL** (open 44.63, high 44.875). Indicators: 20d 43.25, 50d 39.27, no flags.
+- ACN 236.83 vs >= 230.75: pass (day low 230.985). CTSH 63.74 vs >= 62.61: pass.
+Leader decision: **SKIP G today**, as pre-market required (all conditions must hold). G gapped ~-1.4% at the open after the Dec 2 upgrade-day fade and broke the Dec 1 low; the Skeptic's "upgrade fading" objection is holding so far. Not retried. G stays on the watchlist: a fresh plan (new Researcher/Skeptic review) is needed before any later buy; it remains above its 20d, so proof-it's-wrong (close < 43.00) is not hit. DG midday re-look stands per pre-market (only above 135.90, no CHASING flag, fresh Skeptic review).
+
 ## 2026-12-03 Pre-market
 Run ~7:10-7:30 AM ET Thu (Day 1); market closed (opens 09:30 ET). No orders placed, changed or cancelled.
 Account: equity $100,000, cash $100,000, 0 positions, daytrade_count n/a. **RECONCILE OK** (0 positions, 0 stops, 0 fills). Emergency brake OFF ($100,000 vs $90,000). Drawdown 0%, no losing streak.
