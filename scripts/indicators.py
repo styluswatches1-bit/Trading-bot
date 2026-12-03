@@ -5,6 +5,8 @@ Usage:
   scripts/indicators.py SYM            # trend, moves, volume, ATR for one stock (needs 250 bars)
   scripts/indicators.py --regime       # market regime check using SPY
   scripts/indicators.py --size EQUITY ENTRY STOP   # position size from the 1%-risk rule
+  scripts/indicators.py --universe SYM # universe check: US exchange (not OTC), price >= $5,
+                                       # 20-day average daily dollar volume >= $20M
 
 Agents must use these numbers, not their own estimates. If a number here disagrees with
 what an agent "thinks", this script wins.
@@ -88,12 +90,58 @@ def size(equity, entry, stop):
             "limited_by": "1% risk rule" if by_risk <= by_cap else "20% position cap"}
 
 
+US_EXCHANGES = {"NYSE", "NASDAQ", "ARCA", "AMEX", "BATS"}   # Alpaca names; "OTC" = pink sheets
+MIN_PRICE = 5.0
+MIN_DOLLAR_VOLUME = 20_000_000
+
+
+def run_json(*args):
+    out = subprocess.run([os.path.join(HERE, "alpaca.sh"), *args],
+                         capture_output=True, text=True).stdout
+    try:
+        return json.loads(out)
+    except ValueError:
+        return {"error": out[:200]}
+
+
+def universe(sym):
+    fails, notes = [], []
+    a = run_json("asset", sym)
+    exch, cls = a.get("exchange"), a.get("class")
+    if exch not in US_EXCHANGES or cls != "us_equity":
+        fails.append(f"NOT A US-LISTED STOCK/ETF: exchange={exch}, class={cls} (OTC/pink sheets not allowed)")
+    if not a.get("tradable"):
+        fails.append("Alpaca says not tradable")
+    b = run_json("liquidity", sym).get("bars") or []
+    source = "SIP (whole market)"
+    if not b:
+        # IEX volume is only a small slice of total market volume, so it cannot prove the $20M rule.
+        b, source = bars(sym, 20)[-20:], "IEX ONLY (understates volume)"
+    b = b[-20:]
+    price = b[-1]["c"]
+    adv = sum(x["c"] * x["v"] for x in b) / len(b)
+    if price < MIN_PRICE:
+        fails.append(f"PRICE UNDER $5: {price}")
+    if adv < MIN_DOLLAR_VOLUME:
+        if source.startswith("IEX"):
+            notes.append("Dollar volume UNVERIFIED: SIP data unavailable. Use a cited published average "
+                         "volume (e.g. nasdaq.com) x this price; if you can't, skip the trade.")
+        else:
+            fails.append(f"ILLIQUID: 20-day avg dollar volume ${adv:,.0f} < $20,000,000")
+    verdict = "FAIL" if fails else ("UNVERIFIED" if notes else "PASS")
+    return {"symbol": sym, "verdict": verdict, "exchange": exch, "price": price,
+            "avg_dollar_volume_20d": round(adv), "volume_source": source,
+            "fails": fails, "notes": notes}
+
+
 if __name__ == "__main__":
     a = sys.argv[1:]
     if not a:
         print(__doc__); sys.exit(1)
     if a[0] == "--regime":
         print(json.dumps(regime(), indent=2))
+    elif a[0] == "--universe":
+        print(json.dumps(universe(a[1].upper()), indent=2))
     elif a[0] == "--size":
         print(json.dumps(size(float(a[1]), float(a[2]), float(a[3])), indent=2))
     else:

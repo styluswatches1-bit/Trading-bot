@@ -4,7 +4,15 @@ Version 1 — start date: Day 0. The weekly review may edit this file; every edi
 
 ## Scope
 - US stocks and ETFs only. No options, crypto, leverage, or shorting.
-- Universe: liquid large caps and major ETFs (average volume > 1M shares/day, price > $10).
+- Universe: US-listed stocks and ETFs of ANY size and sector (small, mid and large caps all welcome),
+  as long as every one of these holds:
+  - Listed on a US exchange (NYSE, Nasdaq, NYSE Arca, NYSE American, Cboe). Never OTC / pink sheets.
+  - Share price at least $5.
+  - 20-day average daily dollar volume (price x shares) at least $20 million, so orders fill cleanly.
+  Check with `scripts/indicators.py --universe SYM`. FAIL = no trade. UNVERIFIED = only if a cited
+  published average volume x the script's price clears $20M; otherwise no trade.
+- The universe rule only widens WHERE we look. Every other rule below (regime, circuit breakers,
+  1% risk sizing, 20% cap, 10% trailing stop, earnings rule, Skeptic review) applies unchanged.
 
 ## Market regime (check FIRST, every pre-market and market-open run)
 Run `scripts/indicators.py --regime` and look up today's VIX.
@@ -46,6 +54,7 @@ Why: this is a trend-following strategy, and trend strategies lose slowly in cho
 - [ ] daytrade_count leaves room (PDT rule) if equity < $25k
 - [ ] Catalyst documented in today's RESEARCH-LOG entry
 - [ ] Instrument is a stock or ETF
+- [ ] `indicators.py --universe SYM` = PASS (US-listed, not OTC, price >= $5, avg dollar volume >= $20M)
 - [ ] Market is open
 - [ ] Regime is not RISK-OFF; no circuit breaker active
 - [ ] Earnings not within 7 trading days
@@ -77,3 +86,6 @@ from memory or an agent's estimate. If the script and an agent disagree, the scr
 - Day 0: initial rules from the "24/7 AI Trading Bot with Claude" setup guide.
 - Day 0: added regime filter, circuit breakers, 1%-risk sizing, proof-it's-wrong level, earnings rule,
   similar-trade check, and numbers rule, from research on other Claude trading bots.
+- 2026-12-03 (owner request): widened the universe from "liquid large caps, > 1M shares/day, > $10"
+  to US-listed stocks/ETFs of any size and sector with price >= $5 and 20-day average dollar volume
+  >= $20M (no OTC). Added the `--universe` check to the BUY GATE. All other protections unchanged.

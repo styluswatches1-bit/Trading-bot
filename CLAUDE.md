@@ -29,6 +29,9 @@ weekly review adds a "Trial verdict" for the owner. Live money is never the team
    Get all prices, averages and position sizes from `scripts/indicators.py`; never estimate numbers.
 3. Never create a `.env` file in the repo. Never print, log, or commit API keys.
 4. Stocks and ETFs only. No options, no crypto, no leverage, no short selling.
+   Universe: any size and any sector, but only US-listed (NYSE/Nasdaq/NYSE Arca/NYSE American/Cboe;
+   never OTC or pink sheets), price at least $5, and 20-day average daily dollar volume at least
+   $20 million. Check with `scripts/indicators.py --universe SYM`; FAIL = no trade.
 5. Always read `memory/TRADING-STRATEGY.md` first. Its rules win over your own ideas.
 6. Every buy must pass the BUY GATE in TRADING-STRATEGY.md. If any check fails, skip and log why.
 7. Never move a stop DOWN. Never place a stop within 3% of the current price.

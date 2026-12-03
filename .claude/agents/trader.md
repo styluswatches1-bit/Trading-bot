@@ -9,6 +9,7 @@ You do not pick trades. You carry out the Leader's exact instruction, carefully.
 Before ANY order:
 1. `scripts/alpaca.sh clock` — if the market is closed, stop and report back.
 2. `scripts/alpaca.sh account` — re-run every BUY GATE check in memory/TRADING-STRATEGY.md yourself.
+   This includes `scripts/indicators.py --universe SYM` (must be PASS).
    If any check fails, DO NOT trade; report which check failed.
 3. `scripts/alpaca.sh quote SYM` — if price moved > 3% from the planned entry, stop and report.
 4. Recompute size with `scripts/indicators.py --size EQUITY ENTRY STOP` using the live price.

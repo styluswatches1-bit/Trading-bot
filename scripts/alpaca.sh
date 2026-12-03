@@ -30,6 +30,10 @@ case "$cmd" in
   bars)       n="${2:-60}"; start=$(date -u -d "-$(( n * 3 / 2 + 10 )) days" +%Y-%m-%d)
               get "$DATA/v2/stocks/${1:?symbol}/bars?timeframe=1Day&start=$start&limit=1000&feed=${ALPACA_FEED:-iex}&adjustment=split" \
                 | python3 -c 'import json,sys; d=json.load(sys.stdin); d["bars"]=(d.get("bars") or [])[-'"$n"':]; print(json.dumps(d))' ;;
+  asset)      get "$ENDPOINT/v2/assets/${1:?symbol}" ;;
+  liquidity)  # last ~20 daily bars from the consolidated (SIP) feed, ending 16 min ago (free-plan delay)
+              start=$(date -u -d "-45 days" +%Y-%m-%d); end=$(date -u -d "-16 min" +%Y-%m-%dT%H:%M:%SZ)
+              get "$DATA/v2/stocks/${1:?symbol}/bars?timeframe=1Day&start=$start&end=$end&limit=1000&feed=sip&adjustment=split" ;;
   orders)     get "$ENDPOINT/v2/orders?status=${1:-open}" ;;
   order)      post "$ENDPOINT/v2/orders" "${1:?json body}" ;;
   cancel)     del "$ENDPOINT/v2/orders/${1:?order id}" ;;
@@ -39,7 +43,7 @@ case "$cmd" in
   history)    get "$ENDPOINT/v2/account/portfolio/history?period=${1:-1M}&timeframe=1D" ;;
   *) cat <<EOF
 Usage: scripts/alpaca.sh <command>
-  account | clock | positions | position SYM | quote SYM | bars SYM [N]
+  account | clock | positions | position SYM | quote SYM | bars SYM [N] | asset SYM | liquidity SYM
   orders [open|closed|all] | order '<json>' | cancel ID | cancel-all
   close SYM | close-all | history [1W|1M|3M]
 Note: numbers in order JSON must be strings, e.g. "qty":"5", "trail_percent":"10".
