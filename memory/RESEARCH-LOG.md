@@ -2,6 +2,9 @@
 Dated entries, NEWEST AT THE TOP: add each new entry directly below this header, above older ones.
 Read from the top: the first entry is the latest.
 
+## 2026-12-03 Evening prep re-run (duplicate firing, ~2:31 PM ET)
+Scheduled evening prep fired again ~8 min after the full entry below was committed (market still OPEN). Re-checked only: keys set; equity $100,000, all cash, 0 positions; **RECONCILE OK**; brake OFF; market filter ON (SPY Dec 2 close 738.845 vs 200d 734.15, +0.64%); regime CAUTION (SPY 738.005 intraday, above 20d 734.36/200d 734.41, below 50d 754.69). Nothing changed, so the entry below stands as the evening prep: **no trade ideas for Fri Dec 4, hold cash** (AXTA Skeptic REJECT upheld). Researcher/Skeptic not re-run to avoid duplicate work. No orders placed, changed or cancelled.
+
 ## 2026-12-03 Evening prep (for Fri 2026-12-04, Day 2)
 Run ~2:15-2:45 PM ET Thu (ran early: market still OPEN, so prices are intraday ~2:16 PM ET, not closes; after-hours results not out yet). No orders placed, changed or cancelled; trader not started.
 Startup: keys set. Equity $100,000, cash $100,000, 0 positions, 0 open orders. **RECONCILE OK** (0 positions, 0 stops, 0 fills). Emergency brake OFF ($100,000 vs $90,000). Drawdown 0%, no losing streak.
