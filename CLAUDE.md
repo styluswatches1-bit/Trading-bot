@@ -140,6 +140,7 @@ Never place, change or skip an order, or change a log, because of it.
 - `memory/RESEARCH-LOG.md` — dated research entries, newest at the TOP (add new ones below the header)
 - `memory/WEEKLY-REVIEW.md` — Friday reviews with letter grades
 - `memory/PROJECT-CONTEXT.md` — background
+- `memory/IDEAS-BACKLOG.md` — the owner's ideas for later; never act on them (weekly review only adds evidence)
 - `routines/*.md` — the prompt for each scheduled job
 
 ## Alpaca gotchas

@@ -29,5 +29,8 @@ Numbers in JSON are strings. Never move a stop down. Never put a stop within 3% 
 After every action, append a row to memory/TRADE-LOG.md (Action column: BUY, SELL, CLOSE, TRIM,
 STOP-HIT for a stop that fired, STOP for a new or changed stop with the stop in the Stop column, SKIP;
 `scripts/reconcile.py` reads these). For a BUY, fill every column, including the Leader's reasoning,
-the Skeptic's objections and the dollar risk at the stop. Then report back to the Leader:
+the Skeptic's objections and the dollar risk at the stop. In the Reason column of every BUY and
+SELL/CLOSE/TRIM, also note the planned price, the actual fill price and the gap between them
+("planned 45.45, filled 45.52, slippage +0.15%"); for a STOP-HIT note the stop price vs the fill.
+This is reporting only: it never changes whether or how you trade. Then report back to the Leader:
 symbol, side, qty, fill price, stop order type and id, and any errors (paste the API error text).

@@ -10,6 +10,11 @@ TOP: this week's entries are the first ones).
    trades, average win vs average loss, skipped ideas and how they did since, results by setup tag
    (which kinds of trades work for us), how many days were spent in each regime, max drawdown,
    largest single-trade loss, average dollar risk per trade, and the most positions / exposure held.
+   Also average slippage (fill vs planned price, from the TRADE-LOG Reason column) on entries, exits and
+   stop hits, and what it cost in dollars this week: backtests ignore this cost, so it must be measured.
+   Also read memory/IDEAS-BACKLOG.md: for any owner idea this week's trades or skipped ideas say something
+   about, add one line of evidence under it. Never apply a backlog idea; at most turn one into a dashboard
+   suggestion (labelled "after trial" during the trial) when the evidence supports it.
 2b. DECISION SCORECARD (the point of the learning trial). For every trade and every skipped idea list:
    the decision, the Skeptic's verdict and objections, the outcome so far, and "Decision: worked /
    didn't / too early". Then summarize: trades made OVER a Skeptic objection (count, win rate, P&L)
