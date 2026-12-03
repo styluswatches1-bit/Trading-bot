@@ -27,5 +27,6 @@ Format:
   - Did NOT pass the pre-set "proven better" bar (failed the random-days check in 2015-20; 20-day hold
     also had a deeper 2015-20 drawdown). Main lesson: analyst upgrades alone showed no clear edge over
     random days, nothing beat SPY in both periods, and every version's drawdown was far past 10%.
-- Next: after the trial, re-test with a market filter (no buys when SPY is below its 200-day average)
-  to see if it cuts drawdowns toward the 10% limit.
+- 2026-12-03 v2 test: 7% trailing + SPY 200-day market filter (+ sell all when SPY < 200d) PASSED
+  (+91.3% / +120.9%, drawdown -18.2% / -12.0%). ADOPTED as Strategy v2.1 (see TRADING-STRATEGY.md).
+  Still open: no version met the 10% drawdown limit; a cap on total % invested is the next thing to test.
