@@ -3,8 +3,9 @@
 
 Usage:
   scripts/indicators.py SYM            # trend, moves, volume, ATR for one stock (needs 250 bars)
-  scripts/indicators.py --regime       # market regime check using SPY
-  scripts/indicators.py --size EQUITY ENTRY STOP   # position size from the 1%-risk rule
+  scripts/indicators.py --regime       # market regime (SPY trend) -- context for the Leader, not a limit
+  scripts/indicators.py --size EQUITY ENTRY STOP [RISK_PCT]
+                                       # shares for a chosen % of equity at risk (default and HARD MAX 2%)
   scripts/indicators.py --universe SYM # universe check: US exchange (not OTC), price >= $5,
                                        # 20-day average daily dollar volume >= $20M
 
@@ -71,23 +72,29 @@ def regime():
     risk_on = r["above_sma200"] and r["above_sma50"]
     caution = r["above_sma200"] and not r["above_sma50"]
     state = "RISK-ON" if risk_on else ("CAUTION" if caution else "RISK-OFF")
-    rule = {"RISK-ON": "New buys allowed (normal size).",
-            "CAUTION": "New buys allowed at HALF size, max 1 new trade today.",
-            "RISK-OFF": "NO new buys. Manage existing positions only."}[state]
-    return {"SPY": r, "regime": state, "rule": rule,
-            "note": "Also check VIX by web search: if VIX > 25, treat RISK-ON as CAUTION and CAUTION as RISK-OFF."}
+    meaning = {"RISK-ON": "SPY above its 50- and 200-day averages: trend-following tailwind.",
+               "CAUTION": "SPY above its 200-day but below its 50-day: choppier, trends fail more often.",
+               "RISK-OFF": "SPY below its 200-day: falling market, long trades fight the tide."}[state]
+    return {"SPY": r, "regime": state, "meaning": meaning,
+            "note": "Context only: the Leader weighs it (with VIX) and logs it. It does not block buys."}
 
 
-def size(equity, entry, stop):
+MAX_RISK_PCT = 2.0   # hard limit, enforced again by pretrade.py
+
+
+def size(equity, entry, stop, risk_pct=MAX_RISK_PCT):
+    """Shares so that (entry - stop) x shares <= risk_pct% of equity. risk_pct is the Leader's
+    choice, but never above the 2% hard limit. Cash is not checked here (pretrade.py does that)."""
     risk_per_share = entry - stop
     if risk_per_share <= 0:
         sys.exit("Stop must be below entry.")
-    by_risk = int((equity * 0.01) // risk_per_share)   # lose at most 1% of equity if stopped out
-    by_cap = int((equity * 0.20) // entry)              # never more than 20% of equity
-    qty = max(0, min(by_risk, by_cap))
-    return {"qty": qty, "cost": round(qty * entry, 2), "max_loss_at_stop": round(qty * risk_per_share, 2),
-            "max_loss_pct_of_equity": round(qty * risk_per_share / equity * 100, 2),
-            "limited_by": "1% risk rule" if by_risk <= by_cap else "20% position cap"}
+    risk_pct = min(float(risk_pct), MAX_RISK_PCT)
+    qty = max(0, int((equity * risk_pct / 100) // risk_per_share))
+    return {"qty": qty, "risk_pct_used": risk_pct, "cost": round(qty * entry, 2),
+            "cost_pct_of_equity": round(qty * entry / equity * 100, 2),
+            "stop_distance_pct": round(risk_per_share / entry * 100, 2),
+            "max_loss_at_stop": round(qty * risk_per_share, 2),
+            "max_loss_pct_of_equity": round(qty * risk_per_share / equity * 100, 2)}
 
 
 US_EXCHANGES = {"NYSE", "NASDAQ", "ARCA", "AMEX", "BATS"}   # Alpaca names; "OTC" = pink sheets
@@ -143,6 +150,7 @@ if __name__ == "__main__":
     elif a[0] == "--universe":
         print(json.dumps(universe(a[1].upper()), indent=2))
     elif a[0] == "--size":
-        print(json.dumps(size(float(a[1]), float(a[2]), float(a[3])), indent=2))
+        print(json.dumps(size(float(a[1]), float(a[2]), float(a[3]),
+                              float(a[4]) if len(a) > 4 else MAX_RISK_PCT), indent=2))
     else:
         print(json.dumps(analyze(bars(a[0].upper(), 250)), indent=2))

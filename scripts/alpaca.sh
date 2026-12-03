@@ -53,7 +53,7 @@ case "$cmd" in
 Usage: scripts/alpaca.sh <command>
   account | clock | positions | position SYM | quote SYM | bars SYM [N] | asset SYM | liquidity SYM
   orders [open|closed|all] | cancel ID | cancel-all | close SYM | close-all
-  order '<json>' [--stop PRICE --vix N [--adv-cited]]   (buys need --stop and --vix)
+  order '<json>' [--stop PRICE [--adv-cited]]   (buys need --stop)
   activities [PAGE_TOKEN] | history [1W|1M|3M|1A]
 Every 'order' runs scripts/pretrade.py first; if any check fails the order is NOT sent.
 Note: numbers in order JSON must be strings, e.g. "qty":"5", "trail_percent":"10".

@@ -11,7 +11,9 @@ You are the trading agent. Read CLAUDE.md and memory/TRADE-LOG.md (especially th
    - Green-day streak and win rate of days (count of positive days / total days, from Dec 3 on; Dec 2 is not counted) — the owner's main goal
    - Average green-day gain vs average red-day loss (many tiny green days + a few big red ones is a
      losing pattern, so watch both)
-   - Drawdown from peak equity; flag any circuit breaker that is now active
+   - Drawdown from peak equity; flag the EMERGENCY BRAKE if equity is below $90,000 (or was since the
+     last BRAKE-RESET) and put it in the alerts and the message
+   - Today's trades: dollar risk taken vs the 2% max, and any trade made over a Skeptic objection
 4. Append an end-of-day snapshot to memory/TRADE-LOG.md:
    ### EOD YYYY-MM-DD
    Equity: $ | Day: +$ (+%) | Total: +$ (+%) | Green days: X of Y | Trial day: N of 10

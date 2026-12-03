@@ -11,8 +11,8 @@ optional (a Discord webhook works instead), and the broker script is locked to P
 | Agent | Job | Can place orders? |
 |-------|-----|-------------------|
 | Leader | runs each job, makes the final call, keeps the logs | no (tells the Trader) |
-| Researcher | deep research: full articles, SEC filings, analysts, insider trades, Reddit/StockTwits/X sentiment; up to 2 ideas a day | no |
-| Skeptic | starts from NO and hunts for a reason not to make each trade; audits the week on Fridays | no |
+| Researcher | deep research: full articles, SEC filings, analysts, insider trades, Reddit/StockTwits/X sentiment; proposes ideas | no |
+| Skeptic | starts from NO and hunts for a reason not to make each trade; its objections are logged, but it advises rather than blocks; audits the week on Fridays | no |
 | Trader | places, adjusts and closes orders exactly as told, after re-checking the rules | yes |
 
 The helper agents live in `.claude/agents/`. Each Friday the Skeptic audits the week, and lessons
@@ -26,7 +26,7 @@ Day 1 is Thu Dec 3, Day 10 is Wed Dec 16, and the Fri Dec 18 review writes a "Tr
 ## Schedule (Central time, weekdays)
 | Time | Job | What it does |
 |------|-----|--------------|
-| 6:00 AM | pre-market | news + research, picks up to 2 ideas, defaults to HOLD |
+| 6:00 AM | pre-market | news + research, Skeptic review, Leader picks the trades (or HOLD) |
 | 8:30 AM | market-open | runs the buy gate, buys, sets 10% trailing stops |
 | 12:00 PM | midday | cuts losers at -7%, tightens stops on winners |
 | 3:00 PM | daily-summary | P&L, green-day count, always sends you a message |
@@ -72,13 +72,24 @@ Put keys in a `.env` file (never commit it; `.gitignore` blocks it), `source .en
 in this folder, and use the slash commands: `/portfolio`, `/trade`, `/pre-market`, `/market-open`,
 `/midday`, `/daily-summary`, `/weekly-review`.
 
-## Built-in protections (added after researching other Claude trading bots)
-- **Market regime filter:** no new buys when SPY is below its 200-day average; half size when shaky.
-- **Circuit breakers:** stop buying after a -2% day or a 5% drop from peak.
-- **1% risk sizing:** each trade can lose at most about 1% of the account if its stop is hit.
-- **Earnings rule:** no buys within 7 trading days before earnings.
-- **Real math:** `scripts/indicators.py` computes averages, moves and sizes so agents can't make up numbers.
-- **Proof-it's-wrong level** and a **similar past trades** check on every idea.
+## Paper-trial "learning mode" (from Dec 3, 2026)
+For the paper trial the bot trades how it judges best, so the data shows which limits really help.
+There is no weekly trade cap, no position-count or position-size limit, no cash floor, no market-regime
+or circuit-breaker block and no earnings blackout. The Skeptic still reviews every idea; it advises
+instead of blocking, and its objections are logged. Only these hard rules remain:
+- **Paper only:** the ALLOW_LIVE lock in `scripts/alpaca.sh` is unchanged.
+- **Stop on every buy:** attached to the order, at most 10% below entry, then a 10% trailing stop.
+- **Max loss per trade:** 2% of current equity if the stop is hit.
+- **Emergency brake:** if equity falls below $90,000, no new buys until a weekly review explains it and
+  writes `BRAKE-RESET: YYYY-MM-DD` (sells and stop changes always allowed).
+- **Full logging:** reasoning, Skeptic objections, size, stop and dollar risk for every trade.
+The weekly review grades each decision (especially ones the Skeptic objected to), turns repeated
+mistakes into suggestions on the dashboard, and the trial verdict recommends which removed limits to
+bring back before any real money is discussed.
+
+Also kept: **real math** (`scripts/indicators.py` computes averages, moves and sizes so agents can't
+make up numbers), the universe check, and the **proof-it's-wrong level** and **similar past trades**
+notes on every idea.
 
 ## Safety
 - `scripts/alpaca.sh` refuses to run against anything but the paper endpoint unless `ALLOW_LIVE=true`.
@@ -86,9 +97,9 @@ in this folder, and use the slash commands: `/portfolio`, `/trade`, `/pre-market
 - No bot is positive every day. Judge it on months of paper results, compared with just holding
   SPY, before ever thinking about real money. This is an experiment, not financial advice.
 - **Pre-trade check script:** `scripts/alpaca.sh order` runs `scripts/pretrade.py` before sending
-  anything. It blocks the order unless risk <= 1% of equity, a fixed stop-loss is attached to the buy order itself
-  (7-10% below; swapped for the 10% trailing stop after the fill), open
-  positions stay at 5 or fewer, the regime isn't RISK-OFF and no circuit breaker is on. It also
-  blocks short sells and stops within 3% of the price.
+  anything. It blocks a buy unless a fixed stop-loss is attached to the order (at most 10% below, never
+  within 3%; swapped for the 10% trailing stop after the fill), the loss at the stop is at most 2% of
+  equity, the emergency brake is off, the stock passes the universe check and the cost fits in cash.
+  It also blocks short sells and stops within 3% of the price. Tests: `python3 -m unittest discover -s tests -v`.
 - **Log check every run:** `scripts/reconcile.py` compares Alpaca's real positions, fills and stop
   orders with `memory/TRADE-LOG.md` and puts any mismatch in your notification.
