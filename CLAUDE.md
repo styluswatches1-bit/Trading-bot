@@ -40,8 +40,8 @@ limit, position-size cap, cash floor, regime/VIX buying limit, daily-loss or dra
 or earnings blackout. Only these hard rules, plus the scope and process rules after them:
 1. PAPER TRADING ONLY. The ALLOW_LIVE lock in `scripts/alpaca.sh` stays exactly as is. Never set or
    change ALPACA_ENDPOINT. Never set ALLOW_LIVE.
-2. STOP ON EVERY BUY. Every buy is an OTO order with a stop-loss attached (`--stop`), at most 10% below
-   the entry price (tighter is allowed; never within 3% of the price), then the usual 10% trailing stop
+2. STOP ON EVERY BUY. Every buy is an OTO order with a stop-loss attached (`--stop`), at most 7% below
+   the entry price (tighter is allowed; never within 3% of the price), then a 7% trailing stop
    after the fill. Never move a stop DOWN. `scripts/reconcile.py` flags any position without a stop:
    the trader fixes it at once.
 3. MAX LOSS PER TRADE: (entry price - stop price) x shares <= 2% of current equity.
@@ -50,7 +50,10 @@ or earnings blackout. Only these hard rules, plus the scope and process rules af
    does not unlock it while equity is still under $90,000). Sells and stop changes are always allowed.
 5. LOG EVERY TRADE: reasoning, the Skeptic's objections, size, stop and dollar risk at the stop
    (TRADE-LOG row + RESEARCH-LOG entry). Log every "no trade" decision too.
-Rules 2-4 are checked by `scripts/pretrade.py`, which `scripts/alpaca.sh order` runs before every
+6. MARKET FILTER: buy only while `scripts/indicators.py --market-filter` is ON (SPY's last completed
+   close above its 200-day average). When it is OFF, the market-open run sells every position and
+   the bot holds cash until it is ON again (backtested; see memory/TRADING-STRATEGY.md change log).
+Rules 2-4 and 6 (for buys) are checked by `scripts/pretrade.py`, which `scripts/alpaca.sh order` runs before every
 order. If it says BLOCKED, the order is not sent. Never bypass it (no raw curl to the broker, no editing
 the script during a run) and never retry the same order with changed inputs just to get a PASS.
 
@@ -144,7 +147,7 @@ Never place, change or skip an order, or change a log, because of it.
 - `routines/*.md` — the prompt for each scheduled job
 
 ## Alpaca gotchas
-- Numbers in order JSON must be strings: `"qty":"3"`, `"trail_percent":"10"`.
+- Numbers in order JSON must be strings: `"qty":"3"`, `"trail_percent":"7"`.
 - Trailing stops only work during market hours.
 - Quotes: `ap` = ask price, `bp` = bid price.
 - Pattern Day Trader rule: under $25k equity, max 3 day trades per rolling 5 days. Check

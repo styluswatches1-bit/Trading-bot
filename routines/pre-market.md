@@ -15,7 +15,7 @@ Start from the latest "Evening prep" entry in memory/RESEARCH-LOG.md (the first 
    "Review these trade ideas and give a verdict and your objections on each." (It advises; it does not block.)
 5. As Leader, decide for each idea: BUY AT OPEN (with exact qty, stop, target, risk % and dollar risk
    from `scripts/indicators.py --size EQUITY ENTRY STOP [RISK_PCT]`) or SKIP (why). You decide how many.
-   Hard limits: stop at most 10% below entry, dollar risk <= 2% of equity, brake off. If you go
+   Hard limits: stop at most 7% below entry, dollar risk <= 2% of equity, brake off, market filter ON. If you go
    against a Skeptic REJECT or "approve with changes", write why the Skeptic is wrong.
 6. Add a dated entry at the TOP of memory/RESEARCH-LOG.md (directly below the header, above older entries):
    ## YYYY-MM-DD Pre-market

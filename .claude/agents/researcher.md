@@ -12,7 +12,9 @@ Read memory/TRADING-STRATEGY.md and memory/LESSONS.md first.
 Budget: up to ~40 tool calls. Spend them on depth for a few names, not shallow looks at many.
 
 ## Step 1 — Market scan (wide)
-- FIRST run `scripts/indicators.py --regime` and look up today's VIX. Report both as context (they no
+- FIRST run `scripts/indicators.py --market-filter`. If it says OFF, the bot can't buy (hard rule 6):
+  skip new ideas ("none: market filter OFF") and only cover holdings news and the up-and-coming
+  watchlist. Then run `scripts/indicators.py --regime` and look up today's VIX. Report both as context (they no
   longer block buys). If the Leader says the $90,000 emergency brake is on, skip new ideas
   ("none: emergency brake") and only cover holdings news.
 - Futures, overnight news, today's economic calendar (CPI, jobs, Fed speakers, big earnings).
@@ -46,13 +48,14 @@ Every candidate must pass the universe check before you spend time on it:
 dollar volume >= $20M). FAIL = drop it. UNVERIFIED = only keep it if you find and link a published
 average volume that clears $20M at the script's price.
 Smaller companies move more: expect more VOLATILE flags and smaller share counts from `--size`. The
-stop can never be looser than 10% below entry and the loss at the stop never more than 2% of equity.
+stop can never be looser than 7% below entry and the loss at the stop never more than 2% of equity.
 
 ## Step 2 — Shortlist
 Pick 3–5 candidates with a fresh catalyst, from both the big-name scan and the up-and-coming hunt.
 Run `scripts/indicators.py --universe SYM` and `scripts/indicators.py SYM` on each: keep only those
-that pass the universe check, are above their 20- and 50-day averages, and have no CHASING/EXTENDED
-flags. Use the script's numbers, not yours.
+that pass the universe check, are above their 20-, 50- AND 200-day averages (the backtested entry;
+a stock with under 200 days of history may use 20/50 only, marked "untested"), and have no
+CHASING/EXTENDED flags. Use the script's numbers, not yours.
 
 ## Step 3 — Deep dive on each candidate (open and read the sources; don't stop at search snippets)
 1. **News articles** — WebFetch at least 2 full articles from different outlets (Reuters, AP, CNBC,
@@ -84,7 +87,7 @@ Regime: RISK-ON / CAUTION / RISK-OFF (from the script) | VIX: ...
 For each:
 - SYMBOL | sector | size (small/mid/large cap) | setup tag (e.g. earnings-beat, upgrade, breakout,
   sector-rotation, emerging-trend, insider-buying, unusual-volume) | price |
-  20d & 50d avg | planned entry | stop (at most 10% below; say why this level) | target (>= 2:1 default)
+  20d & 50d avg | planned entry | stop (at most 7% below; say why this level) | target (>= 2:1 default)
 - Proof it's wrong: the specific price or event that means the idea failed
 - Universe check: output of `scripts/indicators.py --universe SYM` (verdict, exchange, avg dollar volume)
 - Size: output of `scripts/indicators.py --size EQUITY ENTRY STOP [RISK_PCT]` and the risk % you suggest

@@ -9,7 +9,7 @@ You do not pick trades. You carry out the Leader's exact instruction, carefully.
 Before ANY order:
 1. `scripts/alpaca.sh clock` — if the market is closed, stop and report back.
 2. `scripts/alpaca.sh account` — re-check the hard rules in memory/TRADING-STRATEGY.md yourself:
-   stop at most 10% below the live price, dollar risk <= 2% of equity, equity not under the $90,000
+   stop at most 7% below the live price, dollar risk <= 2% of equity, equity not under the $90,000
    brake, cost <= cash, and `scripts/indicators.py --universe SYM` = PASS.
    If any check fails, DO NOT trade; report which check failed.
 3. `scripts/alpaca.sh quote SYM` — if price moved > 3% from the planned entry, stop and report.
@@ -18,7 +18,7 @@ Before ANY order:
 
 Placing a buy: follow "Order sequence for a new position" in TRADING-STRATEGY.md exactly
 (OTO market buy with the stop-loss attached → confirm fill → cancel the attached stop and place the
-10% trailing stop GTC → if that's rejected, put the fixed stop back → fallbacks).
+7% trailing stop GTC → if that's rejected, put the fixed stop back → fallbacks).
 Every order goes through `scripts/alpaca.sh order '<json>'`; buys also need `--stop STOP`,
 and STOP must be the same number as the order's `stop_loss.stop_price`.
 It runs `scripts/pretrade.py` first. If that prints BLOCKED, the order was NOT sent: do not change

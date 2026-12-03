@@ -15,11 +15,12 @@ when. This script enforces ONLY the hard rules below; everything else is the Lea
 BUY checks (all must pass):
   - market open; stock/ETF only; whole-share qty (no notional); universe = PASS; no leverage (cost <= cash)
   - a stop is attached TO THE ORDER: OTO/bracket with stop_loss.stop_price (no limit_price), GTC so
-    it can't expire, equal to --stop, at most 10% below the live price (tighter allowed, but never
+    it can't expire, equal to --stop, at most 7% below the live price (tighter allowed, but never
     within 3% of the price)
   - max loss: (price - stop) x qty <= 2% of current equity
   - emergency brake: no buys if equity is below $90,000 now, or was at any daily close after the
     latest "BRAKE-RESET: YYYY-MM-DD" line in WEEKLY-REVIEW.md (latched until a weekly review resets it)
+  - market filter ON: SPY's last completed close above its 200-day average (hard rule 6)
   - PDT room if equity < $25k
   (--vix is still accepted for older instructions, but it is ignored.)
 SELL checks (always allowed apart from these): market open; we hold the stock; qty <= shares held
@@ -38,7 +39,7 @@ import indicators  # noqa: E402
 ET = ZoneInfo("America/New_York")
 BRAKE_EQUITY = 90_000.0          # emergency brake: 10% under the $100,000 start
 MAX_RISK_PCT = 2.0               # max loss per trade if the stop is hit, % of current equity
-STOP_MAX_PCT = 10.0              # attached stop at most 10% below the price
+STOP_MAX_PCT = 7.0               # attached stop at most 7% below the price (backtested version D)
 STOP_MIN_GAP_PCT = 3.0           # never a stop within 3% of the price
 REVIEW_FILE = os.path.join(ROOT, "memory", "WEEKLY-REVIEW.md")
 
@@ -140,7 +141,15 @@ def check(order, stop, adv_cited):
     on, detail = brake_status(equity)
     add("emergency brake off (equity has not fallen below $90,000 since the last BRAKE-RESET)", not on, detail)
 
-    # Hard rule 2: stop attached to the order itself, equal to the approved --stop, <= 10% below
+    # Hard rule 6: market filter (SPY's last completed close above its 200-day average)
+    try:
+        mf = indicators.market_filter()
+        add("market filter ON (SPY's last close above its 200-day average)", mf["on"],
+            f"SPY {mf['spy_close']} on {mf['close_date']} vs 200d {mf['spy_sma200']} ({mf['pct_vs_sma200']:+.2f}%)")
+    except (Exception, SystemExit) as e:
+        add("market filter ON (SPY's last close above its 200-day average)", False, f"could not check: {e}")
+
+    # Hard rule 2: stop attached to the order itself, equal to the approved --stop, <= 7% below
     oc, sl = order.get("order_class"), order.get("stop_loss") or {}
     try:
         leg_stop = float(sl.get("stop_price"))
@@ -157,7 +166,7 @@ def check(order, stop, adv_cited):
     add("attached stop == approved --stop", leg_stop is not None and abs(leg_stop - stop) < 0.005,
         f"stop_loss.stop_price={leg_stop}, --stop={stop}")
     dist = (price - stop) / price * 100
-    add("stop at most 10% below price (and not within 3%)",
+    add("stop at most 7% below price (and not within 3%)",
         STOP_MIN_GAP_PCT - 0.005 <= dist <= STOP_MAX_PCT + 0.005,
         f"stop={stop}, price={price}, distance={dist:.2f}%")
 

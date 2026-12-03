@@ -3,7 +3,8 @@
 
 Usage:
   scripts/indicators.py SYM            # trend, moves, volume, ATR for one stock (needs 250 bars)
-  scripts/indicators.py --regime       # market regime (SPY trend) -- context for the Leader, not a limit
+  scripts/indicators.py --regime       # market regime (SPY trend) -- context for the Leader
+  scripts/indicators.py --market-filter # HARD RULE 6: is SPY's last completed close above its 200-day avg?
   scripts/indicators.py --size EQUITY ENTRY STOP [RISK_PCT]
                                        # shares for a chosen % of equity at risk (default and HARD MAX 2%)
   scripts/indicators.py --universe SYM # universe check: US exchange (not OTC), price >= $5,
@@ -61,8 +62,8 @@ def analyze(b):
         flags.append("CHASING: up more than 8% in 5 days")
     if r["pct_above_sma20"] is not None and r["pct_above_sma20"] > 10:
         flags.append("EXTENDED: more than 10% above the 20-day average")
-    if r["atr14_pct"] and r["atr14_pct"] * 2 > 10:
-        flags.append("VOLATILE: normal 2-day swings could hit a 10% stop")
+    if r["atr14_pct"] and r["atr14_pct"] * 2 > 7:
+        flags.append("VOLATILE: normal 2-day swings could hit a 7% stop")
     r["flags"] = flags
     return r
 
@@ -77,6 +78,27 @@ def regime():
                "RISK-OFF": "SPY below its 200-day: falling market, long trades fight the tide."}[state]
     return {"SPY": r, "regime": state, "meaning": meaning,
             "note": "Context only: the Leader weighs it (with VIX) and logs it. It does not block buys."}
+
+
+def market_filter():
+    """Hard rule 6 (backtested 2026-12-03, version D). ON = SPY's last COMPLETED daily close is above
+    its 200-day average. OFF = no new buys (pretrade.py blocks them) and the next market-open run
+    sells every position. Today's bar is ignored until 4:00 PM ET, so the answer is the same all day."""
+    import datetime as dt
+    from zoneinfo import ZoneInfo
+    now = dt.datetime.now(ZoneInfo("America/New_York"))
+    b = bars("SPY", 260)
+    if now.hour < 16:
+        b = [x for x in b if not str(x.get("t", "")).startswith(now.date().isoformat())]
+    c = [x["c"] for x in b]
+    s200 = sma(c, 200)
+    if not s200:
+        raise RuntimeError(f"only {len(c)} SPY closes; need 200")
+    on = c[-1] > s200
+    return {"market_filter": "ON" if on else "OFF", "on": on,
+            "spy_close": c[-1], "close_date": str(b[-1].get("t", ""))[:10],
+            "spy_sma200": round(s200, 2), "pct_vs_sma200": round((c[-1] / s200 - 1) * 100, 2),
+            "rule": "ON: buys allowed. OFF: no new buys; the next market-open run sells all positions."}
 
 
 MAX_RISK_PCT = 2.0   # hard limit, enforced again by pretrade.py
@@ -147,6 +169,8 @@ if __name__ == "__main__":
         print(__doc__); sys.exit(1)
     if a[0] == "--regime":
         print(json.dumps(regime(), indent=2))
+    elif a[0] == "--market-filter":
+        print(json.dumps(market_filter(), indent=2))
     elif a[0] == "--universe":
         print(json.dumps(universe(a[1].upper()), indent=2))
     elif a[0] == "--size":

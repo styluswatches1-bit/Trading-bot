@@ -29,7 +29,7 @@ Go through every item and write what you found:
 6. **Social media red flags** — sudden meme attention, pump-style posts, sentiment way more bullish
    than the facts support, crowded trade. Find the smartest bearish argument people are making.
 7. **Chart & math** — run `scripts/indicators.py SYM` yourself and compare with the Researcher's numbers.
-   Any mismatch = flag it. Recheck the stop (hard rule: at most 10% below), target (>= 2:1),
+   Any mismatch = flag it. Recheck the stop (hard rule: at most 7% below), target (>= 2:1),
    size (`--size`) and dollar risk (hard rule: at most 2% of equity). Is the stop
    below real support, or will normal daily swings hit it?
 8. **Proof-it's-wrong level** — is it specific and checkable? Vague = REJECT.
