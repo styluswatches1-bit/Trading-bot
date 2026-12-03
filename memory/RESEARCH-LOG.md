@@ -62,7 +62,6 @@ Skeptic objections:
 ## 2026-12-02 Evening prep (for Thu 2026-12-03)
 Run at ~8 PM ET Wed; market closed. No orders placed, changed or cancelled.
 Reconcile: RECONCILE OK (0 positions, 0 stop orders, 0 fills). Account: equity $100,000, cash $100,000, no positions.
-Tools note: Perplexity returned 401 (invalid key via proxy), so all outside research used web search.
 
 **Market check (scripts/indicators.py --regime):** SPY 738.85 | 50d 755.29 (below) | 200d 734.15 (above) | 20d 735.80 (above).
 VIX close Dec 2: 18.38 (-4.6%), below 25. → **Regime: CAUTION** (half size, 0.5% risk = $500 max loss, max 1 new trade).
