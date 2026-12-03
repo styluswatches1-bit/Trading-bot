@@ -2,6 +2,12 @@
 Dated entries, NEWEST AT THE TOP: add each new entry directly below this header, above older ones.
 Read from the top: the first entry is the latest.
 
+## 2026-12-03 Midday
+Run ~13:08 ET Thu (Day 1); market OPEN. No orders placed, changed or cancelled; trader not started.
+Startup: keys set. Equity $100,000, cash $100,000, 0 positions, 0 open orders. **RECONCILE OK**. Brake OFF. Regime CAUTION (indicators.py --regime).
+Re-looks: DG 132.96 vs > 135.90 required (20d 135.47, 50d 131.00; 5d -4.52%, no flags) → condition not met, **no trade** (logged "no trade" decision). G 44.79 (20d 43.25, no flags; still below 45.00 and the market-open run required a fresh plan before any later buy) → **no trade**.
+Leader decision: hold cash. Nothing to manage.
+
 ## 2026-12-03 Market-open
 Run ~10:06 ET Thu (Day 1); market OPEN. No orders placed, changed or cancelled; trader not started.
 Startup: keys set. Equity $100,000, cash $100,000, 0 positions. **RECONCILE OK** (0 positions, 0 stops, 0 fills). Emergency brake OFF. No STOP PENDING.

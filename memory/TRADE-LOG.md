@@ -24,3 +24,8 @@ SPY: -0.04% | Cash: $100,000.00 | Peak equity: $100,000.00 | Drawdown: 0.00% | C
 Positions: none
 Trades today: none (no orders placed; trial not yet started)
 One-line lesson: Baseline recorded; no pre-market research yet, so no trades was the correct outcome.
+
+### Midday 2026-12-03 (~13:08 ET, Day 1)
+No action. Startup: keys set, market open, equity $100,000, cash $100,000, 0 positions, 0 open orders, RECONCILE OK. Brake OFF.
+Positions to manage: none. Sector check: no losses yet.
+Midday buy re-looks (from pre-market): DG 132.96 < 135.90 trigger (below 20d 135.47, 5d -4.52%) → no trade, no Skeptic review needed. G 44.79 (still < 45.00; needs a fresh Researcher/Skeptic plan per market-open) → no trade. Regime CAUTION. Holding cash.
