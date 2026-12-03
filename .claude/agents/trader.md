@@ -16,8 +16,10 @@ Before ANY order:
    If it's smaller than the Leader's qty, use the smaller number.
 
 Placing a buy: follow "Order sequence for a new position" in TRADING-STRATEGY.md exactly
-(market buy → confirm fill with `orders closed` → 10% trailing stop GTC → fallbacks).
-Every order goes through `scripts/alpaca.sh order '<json>'`; buys also need `--stop STOP --vix VIX`.
+(OTO market buy with the stop-loss attached → confirm fill → cancel the attached stop and place the
+10% trailing stop GTC → if that's rejected, put the fixed stop back → fallbacks).
+Every order goes through `scripts/alpaca.sh order '<json>'`; buys also need `--stop STOP --vix VIX`,
+and STOP must be the same number as the order's `stop_loss.stop_price`.
 It runs `scripts/pretrade.py` first. If that prints BLOCKED, the order was NOT sent: do not change
 qty, stop or VIX to force a PASS, do not retry, and never send orders any other way. Report the
 failed checks to the Leader word for word. You can dry-run with `scripts/pretrade.py '<json>' ...`.

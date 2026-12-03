@@ -4,12 +4,15 @@
 `scripts/alpaca.sh order` runs this automatically before sending ANY order. If it exits non-zero,
 the order is NOT sent. You can also run it by hand as a dry run:
 
-  scripts/pretrade.py '<order json>' --stop PRICE --vix N [--adv-cited]   # buy
+  scripts/pretrade.py '<OTO buy json>' --stop PRICE --vix N [--adv-cited]   # buy
+     (buy json must carry "order_class":"oto" (or "bracket"), "time_in_force":"gtc" and
+      "stop_loss":{"stop_price":"PRICE"}, the same PRICE as --stop)
   scripts/pretrade.py '<order json>'                                     # sell / stop order
 
 BUY checks (all must pass):
   - market open; stock/ETF only; whole-share qty (no notional); universe = PASS
-  - a stop is attached: --stop given, 7-10% below the live price, not within 3% of it
+  - a stop is attached TO THE ORDER: OTO/bracket with stop_loss.stop_price (no limit_price), GTC so
+    it can't expire, equal to --stop, 7-10% below the live price
   - risk at most 1% of equity (0.5% when half size applies) and cost at most 20% of equity
   - open positions after this buy <= 5 (pending buy orders count)
   - cash after buy >= 15% of equity; new trades this week < 3; PDT room if equity < $25k
@@ -136,6 +139,8 @@ def check(order, stop, vix, adv_cited):
     price = live_price(sym)
 
     if side == "sell":
+        add("sell is a plain order (no order_class)", order.get("order_class") in (None, "simple"),
+            f"order_class={order.get('order_class')}")
         have = held.get(sym, 0)
         add("we hold this stock (no short selling)", have > 0, f"held={have}")
         add("sell qty <= shares held", qty <= have, f"qty={qty}, held={have}")
@@ -159,10 +164,22 @@ def check(order, stop, vix, adv_cited):
     equity, last_eq = float(acct["equity"]), float(acct["last_equity"])
     cash = float(acct["cash"])
 
-    # Stop attached
+    # Stop attached to the order itself (Alpaca OTO/bracket stop_loss leg), equal to the approved --stop
+    oc, sl = order.get("order_class"), order.get("stop_loss") or {}
+    try:
+        leg_stop = float(sl.get("stop_price"))
+    except (TypeError, ValueError):
+        leg_stop = None
+    add("stop-loss attached to the buy (order_class oto/bracket + stop_loss.stop_price)",
+        oc in ("oto", "bracket") and leg_stop is not None and "limit_price" not in sl,
+        f"order_class={oc}, stop_loss={sl}")
+    add("attached stop is GTC (time_in_force gtc, so it can't expire tonight)",
+        order.get("time_in_force") == "gtc", f"time_in_force={order.get('time_in_force')}")
     if stop is None:
-        add("stop attached (--stop PRICE)", False, "no --stop given; every buy needs a planned stop")
+        add("approved stop given (--stop PRICE)", False, "no --stop given; every buy needs a planned stop")
         return results
+    add("attached stop == approved --stop", leg_stop is not None and abs(leg_stop - stop) < 0.005,
+        f"stop_loss.stop_price={leg_stop}, --stop={stop}")
     dist = (price - stop) / price * 100
     add("stop attached and 7-10% below price", STOP_MIN_PCT - 0.05 <= dist <= STOP_MAX_PCT + 0.05,
         f"stop={stop}, price={price}, distance={dist:.2f}%")

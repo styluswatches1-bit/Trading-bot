@@ -64,13 +64,20 @@ Why: this is a trend-following strategy, and trend strategies lose slowly in cho
       above are still required: the script is a second, independent lock, not a replacement.
 
 ## Order sequence for a new position
-1. Market buy, with its planned stop and today's VIX for the pre-trade check:
-   `scripts/alpaca.sh order '{"symbol":"SYM","qty":"N","side":"buy","type":"market","time_in_force":"day"}' --stop STOP --vix VIX`
+1. OTO market buy with a fixed stop-loss ATTACHED, at the stop price the pre-trade check approves
+   (the same number as `--stop`), plus today's VIX:
+   `scripts/alpaca.sh order '{"symbol":"SYM","qty":"N","side":"buy","type":"market","time_in_force":"gtc","order_class":"oto","stop_loss":{"stop_price":"STOP"}}' --stop STOP --vix VIX`
    (`--adv-cited` only when the universe check was UNVERIFIED and the cited volume source is in the log.)
-2. After it fills, 10% trailing stop:
+   GTC so the attached stop can't expire overnight. The pre-trade check blocks a buy without it.
+2. Confirm the fill with `orders closed`. The attached stop is now live: find it with `orders open`
+   (SYM, side sell, type stop) and note its id.
+3. Replace it with the usual 10% trailing stop: `scripts/alpaca.sh cancel <stop id>`, confirm it shows
+   canceled, then right away:
    `{"symbol":"SYM","qty":"N","side":"sell","type":"trailing_stop","trail_percent":"10","time_in_force":"gtc"}`
-3. If rejected (PDT), place a fixed stop: `"type":"stop","stop_price":"<entry*0.90>"`.
-4. If that is also blocked, note "STOP PENDING" in TRADE-LOG and place it at the next market-open run.
+4. If the trailing stop is rejected (e.g. PDT), put the fixed stop back at once at the same price:
+   `{"symbol":"SYM","qty":"N","side":"sell","type":"stop","stop_price":"STOP","time_in_force":"gtc"}`.
+5. If that is also blocked, note "STOP PENDING" in TRADE-LOG, notify the owner, and place it at the next
+   market-open run.
 
 ## Managing positions
 - Losers: close at -7% from entry, or sooner if the thesis breaks (news invalidates the catalyst).
@@ -103,3 +110,6 @@ the peak from that date. Never add one outside a weekly review.
   before every order (1% risk, stop attached, positions, regime, circuit breakers, no short sells,
   no stop within 3%). Max open positions lowered from 6 to 5. Added `scripts/reconcile.py` every run.
   No other rule changed.
+- 2026-12-03 (owner request): buys are now Alpaca OTO orders with a fixed stop-loss attached at the
+  approved stop (GTC), replaced by the 10% trailing stop after the fill. `pretrade.py` blocks any buy
+  without that attached stop, or whose stop differs from `--stop`. No other rule changed.

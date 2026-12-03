@@ -86,7 +86,8 @@ in this folder, and use the slash commands: `/portfolio`, `/trade`, `/pre-market
 - No bot is positive every day. Judge it on months of paper results, compared with just holding
   SPY, before ever thinking about real money. This is an experiment, not financial advice.
 - **Pre-trade check script:** `scripts/alpaca.sh order` runs `scripts/pretrade.py` before sending
-  anything. It blocks the order unless risk <= 1% of equity, a stop is attached (7-10% below), open
+  anything. It blocks the order unless risk <= 1% of equity, a fixed stop-loss is attached to the buy order itself
+  (7-10% below; swapped for the 10% trailing stop after the fill), open
   positions stay at 5 or fewer, the regime isn't RISK-OFF and no circuit breaker is on. It also
   blocks short sells and stops within 3% of the price.
 - **Log check every run:** `scripts/reconcile.py` compares Alpaca's real positions, fills and stop
