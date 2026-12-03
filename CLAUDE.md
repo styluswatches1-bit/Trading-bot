@@ -57,6 +57,43 @@ wyattboening@gmail.com with the Gmail connector's send-message tool, if that con
 in this run. Subject: "Trading bot: <routine> <date>". Plain text, short, no API keys. If the Gmail tool
 isn't available, `scripts/notify.sh` alone is fine.
 
+## Dashboard reporting (every routine, very last step)
+Every routine (evening prep, pre-market, market open, midday, daily summary, weekly review) does
+this as its very last step, after its notification and its commit/push. It is reporting only: it
+must never affect trading. Never place, change or skip an order, or change a log, because of it.
+- Tool: the claude-artifacts db tools (in Claude Code: `ArtifactData`, with actions get/list/set).
+  If they are deferred, load them with ToolSearch first. Artifact:
+  `https://claude.ai/code/artifact/53936955-013a-46e7-8d79-37953f574f96`.
+- Write the document `data/bot/reports/<YYYY-MM-DD>-<type>` (collection `data/bot/reports`,
+  doc id `<YYYY-MM-DD>-<type>`). The date is the Central (America/Chicago) date of the run; type is
+  one of `evening-prep`, `pre-market`, `market-open`, `midday`, `daily-summary`, `weekly-review`.
+- Fields (all strings):
+  - `type`: the type above.
+  - `at`: run time, ISO 8601 with offset, e.g. `2026-12-03T15:12:00-06:00` (`TZ=America/Chicago date -Iseconds`).
+  - `status`: `ok`; `warning` if anything needs the owner's attention; `error` if a step failed.
+  - `headline`: one line.
+  - `alerts`: one per line: reconcile mismatches, missing stops, STOP PENDING, rejected orders,
+    failed steps, blocked tools or sites. Empty string if none.
+  - `tickers`: comma-separated tickers acted on or proposed (empty if none).
+  - `body`: the full plain-text report, under 4000 characters. No API keys.
+- If the document already exists, get it first and pass its version as `ifVersion` (`if_version`)
+  on the write; if it doesn't exist, write without one.
+- If the write fails, send a short follow-up notification (same channels as above) saying the
+  dashboard write failed and why. Do not retry more than once.
+
+**Weekly review only**, after the review and its report:
+1. List `data/bot/suggestions`.
+2. Write 1 to 5 new improvement suggestions to `data/bot/suggestions/<YYYY-MM-DD>-<n>` (collection
+   `data/bot/suggestions`, doc id `<YYYY-MM-DD>-<n>`, n = 1..5, Central date), each with fields:
+   `date`; `title`; `area` (`rules`, `research`, `risk`, `code`, `schedule` or `reporting`);
+   `priority` (`high`, `medium` or `low`); `problem`; `change`; `evidence` (from this week's trades
+   and logs); `status` = `new`; `prompt` (a complete, self-contained instruction the owner can paste
+   into a Claude Code session to make exactly that change).
+3. Only suggest changes backed by evidence. Mark safety fixes `high`. During the 2-week trial, label
+   strategy changes "after trial" (in the title). Don't repeat a suggestion that is already listed
+   with status `new` or `approved`.
+4. Never make a suggested change yourself. The owner approves them on the dashboard.
+
 ## Startup check (every run)
 - Confirm `ALPACA_API_KEY` and `ALPACA_SECRET_KEY` are set (`[ -n "$ALPACA_API_KEY" ]`). If not, notify
   "Bot missing Alpaca keys" and stop.
