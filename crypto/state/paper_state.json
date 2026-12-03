@@ -1,0 +1,17 @@
+{
+  "cash": 20.0,
+  "cooldown": {},
+  "daily": {
+    "date": "2026-12-03",
+    "realized": 0.0
+  },
+  "halted": "",
+  "last_summary": "",
+  "positions": {},
+  "start_balance": 20.0,
+  "stats": {
+    "realized": 0.0,
+    "trades": 0,
+    "wins": 0
+  }
+}
