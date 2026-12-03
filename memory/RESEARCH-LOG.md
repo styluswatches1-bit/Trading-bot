@@ -2,6 +2,37 @@
 Dated entries, NEWEST AT THE TOP: add each new entry directly below this header, above older ones.
 Read from the top: the first entry is the latest.
 
+## 2026-12-02 Evening prep v2 (for Thu 2026-12-03, Day 1) — re-run under Version 2 learning-mode rules
+Run ~9:45 PM ET Wed; market closed (next open Thu 09:30 ET). No orders placed, changed or cancelled. This supersedes the earlier Dec 2 prep below, which used the old CAUTION half-size/1-trade limits (now removed).
+Startup: keys set. Account equity $100,000, cash $100,000, 0 positions. **RECONCILE OK** (0 positions, 0 stops, 0 fills). Emergency brake: OFF (equity $100,000 vs $90,000).
+Tools note: WebFetch blocked (DNS/ENOTFOUND) for cnbc, tokenpost, tipranks, yahoo, marketbeat; research relied on web-search summaries; EDGAR not opened.
+
+**Market check (indicators.py --regime):** SPY 738.845 | 20d 735.80 (above) | 50d 755.29 (below) | 200d 734.15 (above); 5.47% below 52w high. VIX close Dec 2 ~18.38. **Regime: CAUTION** (context only). 10y yield >5%.
+Sector ETFs vs 20d: above XLC +3.98%, XLI +3.11%, XLE +2.19%, XLU +2.07%, IGV +2.01%, XLY +1.99%, XLP +0.37%; flat XLF, XLB; below SMH -1.39%, XLV -0.42%, XLK -0.31%, XLRE -0.25%.
+
+**Calendar Thu Dec 3:** 8:30 ET jobless claims; 9:45 S&P services PMI; 10:00 ISM services + factory orders. Fed in blackout (FOMC Dec 8-9, hike reportedly possible). Huang Senate testimony / GTC ends Dec 3. BMO: KR, DG, HRL (HRL unverified). AMC: ULTA confirmed (cons. EPS $5.60, rev $2.99B); DOCU/IOT/RBRK/HPE unconfirmed. Later: **Nov jobs report Fri Dec 4**, **FOMC Wed Dec 9** (AVGO reports Dec 9).
+**After-hours / news (Dec 2):** GTLB +~28%, NTSK +~10%, FIVE +~7%, SNOW +~7%, WMB +~5%; CRM -~10% (weak guide; software/IT-services read-through risk), AI -~17%, AEO -10-14%, BLBD -15-20%. Warren Buffett's death reported (BRK headline). Holdings: none.
+All AH winners re-checked: GTLB, NTSK CHASING+EXTENDED+VOLATILE; SNOW CHASING+VOLATILE below 50d; WMB CHASING below 200d; FIVE below 20/50/200d → none buyable.
+
+**Candidates (Researcher) and Skeptic verdicts (advisory):**
+| Ticker | Thesis | Catalyst | Proves wrong | Next earnings | Stop | Size (script) | Skeptic |
+|---|---|---|---|---|---|---|---|
+| G (NYSE, IT services) 45.45 | AI-services segment (+30%, 29% of rev) re-rating a cheap services stock | Susquehanna upgrade to Positive, PT $54 (from $42), Dec 2 (verified); Q3 Nov 5 beat, EPS guide raised | Daily close < 43.00, or IT-services peer guide cut with G -5% | ~Feb 3-4 2027 | 41.00 (-9.79%) | 2%: 449 sh, $20,407, risk $1,998; 1%: 224 sh, $10,181, risk $996.80 | **APPROVE WITH CHANGES** |
+| AMGN (Nasdaq, healthcare) 482.445 | Base-business growth re-rating at record high | Wells Fargo upgrade to OW, PT $550 (from $460), Dec 2 (verified) | Close < 462 | ~Feb 9 2027 | 440 (-8.8%) | 2%: 47 sh, $22,675, risk $1,995 | **REJECT** |
+| OGS (NYSE, utilities) 85.66 | Raised LT EPS growth 6-8% | Nov 30 8-K guidance raise | Close < 82.50 | ~late Feb 2027 | 79.60 (-7.07%) | 2%: 330 sh, risk $2,000; 1%: 165 sh, $14,134, risk $999.90 | **APPROVE WITH CHANGES** (unchanged) |
+Indicators: G 20d 43.05, 50d 39.05, 200d 35.61, no flags, universe PASS ($102.4M ADV); AMGN 20d 462.56, 50d 442.06, no flags, PASS ($1.38B); OGS 20d 82.57, 50d 77.94, no flags, PASS ($59.0M).
+Skeptic objections:
+- G: stop 41.00 is above the Nov 19 low 40.65 (going below it breaks the 10% rule); R:R to $54 = 1.92:1, single-upgrade target; MarketBeat consensus Hold, avg PT $43.50 (below price); JPM downgrade to Neutral (date unconfirmed); upgrade day faded (open 45.87, close 45.45); +12.96% over 20d, 52w high 48.63 overhead; CRM read-through untested at Thu open; Accenture FQ1 report likely ~Dec 17-18 (unconfirmed) = sector landmine; jobs + FOMC inside first 5 sessions. Changes: 1% risk (224 sh); no buy at the open — only if G holds >= 45.00 after 10:00 ET, skip if it trades < 44.59 (Dec 1 low); recompute stop/size at fill price; exit on close < 43.00 or peer guide cut; confirm ACN date and decide hold/sell before it.
+- AMGN: chasing (+10.6% in 8 sessions from 436.05 to a record on upgrade day); XLV below 20d; R:R 1.59:1 to the single bull PT; stop 440 above Nov 19-20 lows 434.60-435.52; multi-year thesis, no catalyst inside the trial; IRA/MFN pricing risk. Re-review on a pullback to ~462-470 holding, with XLV back above 20d.
+- OGS: target above every analyst PT ($93-95), realistic R:R 0.8-1.5:1; rate-sensitive before FOMC with 10y >5%; $225M ATM supply; max 1% risk; no entry before the Dec 10 run, then only if close > 82.50 and XLU above 20d.
+- Portfolio: G + AMGN at 2% each = 4% at risk on Day 1 in CAUTION before jobs/FOMC, both single-upgrade theses. Tag setup "analyst-upgrade".
+
+**Leader decision (for pre-market / market-open to execute or drop):**
+- **G — conditional BUY at 1% risk**, on the Skeptic's terms: after 10:00 ET Thu, only if G holds >= 45.00 and has not traded below 44.59; stop 41.00 or recomputed (<=10% below fill, >=3% away); size from `--size EQUITY ENTRY STOP 1` (~224 sh, ~$997 risk at 45.45). Why 1% not 2%: R:R just under 2:1, stop not below all support, macro events within days. Setup tag "analyst-upgrade". If CRM drags IT services lower at the open, HOLD.
+- **AMGN — no trade.** I agree with the Skeptic: chasing a record-high pop with sub-2:1 R:R. Watchlist for a pullback.
+- **OGS — watchlist only**, re-check at the Dec 10 run under the Skeptic's conditions, max 1% risk.
+- Otherwise HOLD cash: a valid Day 1 outcome with jobs (Fri) and FOMC (Wed) ahead.
+
 ## 2026-12-02 Evening prep (for Thu 2026-12-03)
 Run at ~8 PM ET Wed; market closed. No orders placed, changed or cancelled.
 Reconcile: RECONCILE OK (0 positions, 0 stop orders, 0 fills). Account: equity $100,000, cash $100,000, no positions.
