@@ -1,23 +1,23 @@
 {
  "summary": [
   {
-   "updated_at": "2026-12-04T15:03+00:00",
+   "updated_at": "2026-12-04T15:30+00:00",
    "mode": "paper",
-   "wallet": 19.8207,
-   "cash": 17.98,
+   "wallet": 19.0183,
+   "cash": 19.0183,
    "start": 20.0,
-   "change_pct": -0.9,
-   "realized": 0.0,
-   "trades": 0,
+   "change_pct": -4.91,
+   "realized": -0.9817,
+   "trades": 1,
    "wins": 0,
-   "win_rate": null,
+   "win_rate": 0.0,
    "writeoffs": 0,
-   "open_count": 1,
+   "open_count": 0,
    "max_open": 3,
    "halted": "",
    "days": 2,
-   "runs_24h": 42,
-   "today_realized": 0.0
+   "runs_24h": 43,
+   "today_realized": -0.9817
   }
  ],
  "equity": [
@@ -212,19 +212,15 @@
    "wallet": 20.0,
    "cash": 17.98,
    "holding": 1
-  }
- ],
- "positions": [
+  },
   {
-   "symbol": "BRUH",
-   "cost": 2.02,
-   "value": 1.8407,
-   "pnl_pct": -8.87,
-   "best_pct": 0.0,
-   "opened": "2026-12-04T15:00+00:00",
-   "url": "https://dexscreener.com/solana/ehpzesdxtymvwz1iy5nt3lrnjy1xbc1kgqspl1kqnyiv"
+   "time": "2026-12-04T15:30+00:00",
+   "wallet": 19.0183,
+   "cash": 19.0183,
+   "holding": 0
   }
  ],
+ "positions": [],
  "trades": [
   {
    "time": "2026-12-04T15:00+00:00",
@@ -234,6 +230,16 @@
    "pnl_usd": null,
    "pnl_pct": null,
    "reason": "signal 41.6 (1h +3.5%, 395 buys / 303 sells, vol $103,517/h); sell test ok (round trip -0.6%); news check skipped",
+   "url": "https://dexscreener.com/solana/ehpzesdxtymvwz1iy5nt3lrnjy1xbc1kgqspl1kqnyiv"
+  },
+  {
+   "time": "2026-12-04T15:30+00:00",
+   "action": "SELL",
+   "symbol": "BRUH",
+   "usd": 1.04,
+   "pnl_usd": -0.98,
+   "pnl_pct": -48.6,
+   "reason": "stop-loss (-47.6%)",
    "url": "https://dexscreener.com/solana/ehpzesdxtymvwz1iy5nt3lrnjy1xbc1kgqspl1kqnyiv"
   }
  ],
@@ -453,7 +459,7 @@
   {
    "step": 1,
    "stage": "Coin checks (Scout)",
-   "coins": 1830
+   "coins": 1875
   },
   {
    "step": 2,
@@ -474,23 +480,23 @@
  "skips": [
   {
    "reason": "low volume",
-   "count": 1189
+   "count": 1215
   },
   {
    "reason": "not rising",
-   "count": 1159
+   "count": 1187
   },
   {
    "reason": "sellers winning",
-   "count": 1024
+   "count": 1045
+  },
+  {
+   "reason": "dumping now",
+   "count": 185
   },
   {
    "reason": "already pumped",
    "count": 177
-  },
-  {
-   "reason": "dumping now",
-   "count": 175
   }
  ],
  "checklist": [
@@ -503,9 +509,9 @@
   },
   {
    "item": "Closed trades",
-   "current": 0,
+   "current": 1,
    "target": 30,
-   "progress": 0.0,
+   "progress": 0.033,
    "status": "not yet"
   },
   {

@@ -1,25 +1,15 @@
 {
-  "cash": 17.98,
-  "cooldown": {},
+  "cash": 19.01827,
+  "cooldown": {
+    "PgFtGGquvnv2zEkjG2N2QPvBTBrafuExGYEqahRpump": "2026-12-05T15:30:19.093134+00:00"
+  },
   "daily": {
     "date": "2026-12-04",
-    "realized": 0.0
+    "realized": -0.98173
   },
   "halted": "",
   "last_summary": "2026-12-03",
-  "positions": {
-    "PgFtGGquvnv2zEkjG2N2QPvBTBrafuExGYEqahRpump": {
-      "cost_usd": 2.02,
-      "entry_liq": 242163.18,
-      "last_value": 1.840733,
-      "opened_at": "2026-12-04T15:00:24.224513+00:00",
-      "peak_value": 2.02,
-      "qty_raw": "219972222",
-      "sell_fails": 0,
-      "symbol": "BRUH",
-      "url": "https://dexscreener.com/solana/ehpzesdxtymvwz1iy5nt3lrnjy1xbc1kgqspl1kqnyiv"
-    }
-  },
+  "positions": {},
   "reject_cache": {
     "7NgmuLkA8Xo17rigj9xzUkUAFYDcKabH1vTscUk4pump": "2026-12-04T15:33:46.820001+00:00",
     "B5tVST6Y9xHAHkgSLBLpUgReHB6mjLUUMMZkbFg3pump": "2026-12-04T15:30:24.224513+00:00"
@@ -27,8 +17,8 @@
   "start_balance": 20.0,
   "started": "2026-12-03",
   "stats": {
-    "realized": 0.0,
-    "trades": 0,
+    "realized": -0.98173,
+    "trades": 1,
     "wins": 0,
     "writeoffs": 0
   }
