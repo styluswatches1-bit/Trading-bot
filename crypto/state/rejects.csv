@@ -14,3 +14,4 @@ time,symbol,mint,price,liquidity,stage,reason
 2026-12-04T06:00:22.173561+00:00,q-pad,AJd45AWijXBYkcjpp62g8UuLEaQcU1UfmhgrRYmCqpad,0.000002145,,rug_checker,pool too small ($0); too new (or unknown age)
 2026-12-04T07:00:23.499941+00:00,PQBTC,4nt9EEzERkxcyErXp46rWNq6832yHgQ74ZqgR1Pupump,0.00004025,12733.89,rug_checker,"pool too small ($12,734); too new (or unknown age)"
 2026-12-04T07:00:23.499941+00:00,SUZY,AUjM4bZpYBCSzsT4gLJUHfh61PJ4HnJXhCTenc15pump,0.00004144,13050.42,rug_checker,"pool too small ($13,050)"
+2026-12-04T07:58:27.979881+00:00,VEIL,fpWyJiu45soSpkYrDPeduZvMU9TgNjGVy2wQv3Cpump,0.000002492,,rug_checker,pool too small ($0); too new (or unknown age)
