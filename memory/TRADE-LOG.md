@@ -39,3 +39,9 @@ Positions: none
 Trades today: none. G conditional buy SKIPPED (trigger 45.00 never hit; Skeptic conditions followed); DG below trigger at midday. $ risk taken: $0 (0% of 2% max). No trades over a Skeptic objection.
 Reconcile (post-log): RECONCILE OK (0 positions, 0 stop orders, 0 fills since Day 0)
 One-line lesson: Conditional triggers did their job: no forced entry in a CAUTION regime; holding cash cost nothing on a flat SPY day.
+
+### Midday 2026-12-04 (~13:08 ET, Day 2)
+No action. Startup: keys set, market open, equity $100,000, cash $100,000, 0 positions, 0 open orders, RECONCILE OK. Brake OFF.
+Positions to manage: none. Sector check: no losses yet. Midday buy re-looks: none approved by pre-market (IOT cancelled per Skeptic REJECT; G needs a fresh plan).
+Market filter ON (Dec 3 close 739.03 vs 200d 734.42) but regime RISK-OFF intraday: SPY 727.73 < 20d 734.13 / 200d 734.63. A close near here turns the filter OFF for Monday. Holding cash.
+
