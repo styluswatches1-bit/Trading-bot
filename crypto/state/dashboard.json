@@ -1,7 +1,7 @@
 {
  "summary": [
   {
-   "updated_at": "2026-12-04T13:51+00:00",
+   "updated_at": "2026-12-04T14:00+00:00",
    "mode": "paper",
    "wallet": 20.0,
    "cash": 20.0,
@@ -16,7 +16,7 @@
    "max_open": 3,
    "halted": "",
    "days": 2,
-   "runs_24h": 38,
+   "runs_24h": 39,
    "today_realized": 0.0
   }
  ],
@@ -379,23 +379,30 @@
    "stage": "rug_checker",
    "category": "insider wallet network detected",
    "reason": "insider wallet network detected (2682 wallets); one wallet holds 24.8%; top 10 wallets hold 64.6%"
+  },
+  {
+   "time": "2026-12-04T14:00+00:00",
+   "symbol": "SON",
+   "stage": "rug_checker",
+   "category": "pool too small",
+   "reason": "pool too small ($12,979); too new (or unknown age)"
   }
  ],
  "funnel": [
   {
    "step": 1,
    "stage": "Coin checks (Scout)",
-   "coins": 1664
+   "coins": 1707
   },
   {
    "step": 2,
    "stage": "Had a buy signal",
-   "coins": 26
+   "coins": 27
   },
   {
    "step": 3,
    "stage": "Blocked by Rug Checker / News",
-   "coins": 26
+   "coins": 27
   },
   {
    "step": 4,
@@ -406,19 +413,19 @@
  "skips": [
   {
    "reason": "low volume",
-   "count": 1089
+   "count": 1118
   },
   {
    "reason": "not rising",
-   "count": 1050
+   "count": 1081
   },
   {
    "reason": "sellers winning",
-   "count": 947
+   "count": 970
   },
   {
    "reason": "already pumped",
-   "count": 169
+   "count": 177
   },
   {
    "reason": "dumping now",
