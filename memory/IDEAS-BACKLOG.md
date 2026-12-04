@@ -51,6 +51,7 @@ Format:
   most of the result likely comes from the exits + market filter + uptrend stocks, not the catalyst.
 - Verdict: not adopted. Stop adding entry signals; let the paper trial show whether the bot's research
   and judgment add value. Possible fair test later: same rules with NO catalyst (uptrend stocks only).
+- 2026-12-04 week 1 (paper, not traded): earnings-beat ideas 1 of 3 would have gained (DOCU +; IOT, PD lost, ~-$1,590 combined); far too few to judge.
 
 ## Day-trading strategies vs a coin flip (added 2026-12-04, Wyatt)
 - Idea: lean the bot toward day trading, but only with a strategy that beats a coin flip on 10+ years of data.
@@ -99,6 +100,7 @@ Format:
   stocks on random nearby days did about as well, so the edge looks like WHICH stocks get upgraded, not the
   exact day. It did not show up in 2013-2014. Returns were close to SPY's, with smaller drops than SPY's
   2020 and 2022 crashes. No change to the bot; supports keeping the research step.
+- 2026-12-04 week 1 (paper, not traded): both analyst-upgrade ideas (G, AXTA) rose a little in 1-2 days (~+$480 combined at 1% risk); 2 data points, no evidence yet.
 
 ## How long until paper results mean anything? (added 2026-12-04, Wyatt; research/backtest_v8_how_long.py)
 - Evidence (version D on upgrades, 2015-now, 1,114 trades, replayed 4,000 times in 2-week chunks):
