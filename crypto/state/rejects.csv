@@ -23,3 +23,4 @@ time,symbol,mint,price,liquidity,stage,reason
 2026-12-04T11:29:57.455395+00:00,JEW,Bw5AEnpqicEHExFRNMrX7DmSuXwAgF1CENAA6LYypump,0.000007923,,rug_checker,pool too small ($0); too new (or unknown age)
 2026-12-04T12:00:22.884966+00:00,Lucy,J3YGucjN813yWeCER9FNKZhy8yLstFhitMn8CbAgpump,0.00007752,18318.38,rug_checker,"pool too small ($18,318); too new (or unknown age)"
 2026-12-04T12:00:22.884966+00:00,jewdog,5G5CJmKLYQJkgYf231C591W8dzvzquToEm8kSxj5pump,0.000004325,,rug_checker,pool too small ($0); too new (or unknown age)
+2026-12-04T12:35:35.607319+00:00,JUP,JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN,0.2301,458193.27,rug_checker,insider wallet network detected (2682 wallets); one wallet holds 24.8%; top 10 wallets hold 64.6%
