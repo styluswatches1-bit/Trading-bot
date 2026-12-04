@@ -1,12 +1,12 @@
 {
  "summary": [
   {
-   "updated_at": "2026-12-04T23:24+00:00",
+   "updated_at": "2026-12-04T23:27+00:00",
    "mode": "paper",
-   "wallet": 19.8759,
+   "wallet": 19.8616,
    "cash": 16.9983,
    "start": 20.0,
-   "change_pct": -0.62,
+   "change_pct": -0.69,
    "realized": -0.9817,
    "trades": 1,
    "wins": 0,
@@ -16,7 +16,7 @@
    "max_open": 3,
    "halted": "",
    "days": 2,
-   "runs_24h": 66,
+   "runs_24h": 67,
    "today_realized": -0.9817
   }
  ],
@@ -320,8 +320,8 @@
   {
    "symbol": "VIDA",
    "cost": 2.02,
-   "value": 2.8776,
-   "pnl_pct": 42.46,
+   "value": 2.8634,
+   "pnl_pct": 41.75,
    "best_pct": 42.46,
    "opened": "2026-12-04T16:00+00:00",
    "url": "https://dexscreener.com/solana/ghdzwoggfverbwbjtawbnj3n4bptxi3gafyuqz5bx3uc"
@@ -688,23 +688,30 @@
    "stage": "rug_checker",
    "category": "pool too small",
    "reason": "pool too small ($0); too new (or unknown age)"
+  },
+  {
+   "time": "2026-12-04T23:27+00:00",
+   "symbol": "LTCE",
+   "stage": "rug_checker",
+   "category": "pool too small",
+   "reason": "pool too small ($0); too new (or unknown age)"
   }
  ],
  "funnel": [
   {
    "step": 1,
    "stage": "Coin checks (Scout)",
-   "coins": 3049
+   "coins": 3106
   },
   {
    "step": 2,
    "stage": "Had a buy signal",
-   "coins": 50
+   "coins": 51
   },
   {
    "step": 3,
    "stage": "Blocked by Rug Checker / News",
-   "coins": 48
+   "coins": 49
   },
   {
    "step": 4,
@@ -714,24 +721,24 @@
  ],
  "skips": [
   {
-   "reason": "low volume",
-   "count": 1944
+   "reason": "not rising",
+   "count": 1990
   },
   {
-   "reason": "not rising",
-   "count": 1943
+   "reason": "low volume",
+   "count": 1987
   },
   {
    "reason": "sellers winning",
-   "count": 1682
+   "count": 1718
+  },
+  {
+   "reason": "dumping now",
+   "count": 311
   },
   {
    "reason": "already pumped",
    "count": 309
-  },
-  {
-   "reason": "dumping now",
-   "count": 300
   }
  ],
  "checklist": [

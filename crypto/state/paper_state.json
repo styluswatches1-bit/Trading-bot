@@ -14,7 +14,7 @@
     "13qp25B4TbLcFeYY1Rs27mug1fYKDmfCqkzfj9uwpump": {
       "cost_usd": 2.02,
       "entry_liq": 1680012.89,
-      "last_value": 2.877635,
+      "last_value": 2.863361,
       "opened_at": "2026-12-04T16:00:23.698505+00:00",
       "peak_value": 2.877635,
       "qty_raw": "3246283",
@@ -25,7 +25,8 @@
   },
   "reject_cache": {
     "4JkrvS6heDQvXMQE43NSEoquVimHaf2QQdfrUHPtFMNp": "2026-12-04T23:30:18.712690+00:00",
-    "4NTZdkXVUV2b2hoVW7gBhtGfUAieTZYYiWrdZnk6pump": "2026-12-04T23:30:18.712690+00:00"
+    "4NTZdkXVUV2b2hoVW7gBhtGfUAieTZYYiWrdZnk6pump": "2026-12-04T23:30:18.712690+00:00",
+    "F9P2ZBWDrqprDdijQMWkY87FuEdLeDH1Eg2iBcFypump": "2026-12-04T23:57:35.606888+00:00"
   },
   "start_balance": 20.0,
   "started": "2026-12-03",
