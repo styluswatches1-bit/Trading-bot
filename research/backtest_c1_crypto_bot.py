@@ -119,7 +119,7 @@ def bars(pool):
         return pd.read_csv(path, parse_dates=["t"])
     out, before = [], None
     oldest = time.time() - DAYS * 86400
-    while True:
+    for _ in range(DAYS * 24 * 60 // BAR_MIN // 1000 + 2):     # never more pages than 90 days can need
         params = {"aggregate": BAR_MIN, "limit": 1000, "currency": "usd", "token": "base"}
         if before:
             params["before_timestamp"] = int(before)
@@ -128,9 +128,10 @@ def bars(pool):
         if not rows:
             break
         out += rows
-        before = min(r[0] for r in rows)
-        if before <= oldest or len(rows) < 1000:
-            break
+        new_before = min(r[0] for r in rows)
+        if (before is not None and new_before >= before) or new_before <= oldest or len(rows) < 1000:
+            break                                                # no older data, or the site repeated itself
+        before = new_before
     df = pd.DataFrame(out, columns=["ts", "o", "h", "l", "c", "v"]).drop_duplicates("ts")
     df = df[df.ts >= oldest].sort_values("ts")
     df["t"] = pd.to_datetime(df.ts, unit="s", utc=True)
@@ -333,8 +334,7 @@ else:
             continue
         if len(df) > 200:
             data[r.pool] = df.reset_index(drop=True)
-        if k % 10 == 0:
-            print(f"  {k}/{len(pools)} coins done")
+        print(f"  {k + 1}/{len(pools)} {r.name}: {len(df)} price bars", flush=True)
 pools = pools[pools.pool.isin(data)]
 
 rng = np.random.default_rng(SEED)
