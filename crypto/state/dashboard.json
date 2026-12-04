@@ -1,7 +1,7 @@
 {
  "summary": [
   {
-   "updated_at": "2026-12-04T05:30+00:00",
+   "updated_at": "2026-12-04T06:00+00:00",
    "mode": "paper",
    "wallet": 20.0,
    "cash": 20.0,
@@ -15,8 +15,8 @@
    "open_count": 0,
    "max_open": 3,
    "halted": "",
-   "days": 1,
-   "runs_24h": 15,
+   "days": 2,
+   "runs_24h": 16,
    "today_realized": 0.0
   }
  ],
@@ -89,6 +89,12 @@
   },
   {
    "time": "2026-12-04T05:30+00:00",
+   "wallet": 20.0,
+   "cash": 20.0,
+   "holding": 0
+  },
+  {
+   "time": "2026-12-04T06:00+00:00",
    "wallet": 20.0,
    "cash": 20.0,
    "holding": 0
@@ -173,23 +179,37 @@
    "stage": "rug_checker",
    "category": "pool too small",
    "reason": "pool too small ($22,078); too new (or unknown age)"
+  },
+  {
+   "time": "2026-12-04T06:00+00:00",
+   "symbol": "FSD",
+   "stage": "rug_checker",
+   "category": "pool too small",
+   "reason": "pool too small ($20,629); too new (or unknown age)"
+  },
+  {
+   "time": "2026-12-04T06:00+00:00",
+   "symbol": "q-pad",
+   "stage": "rug_checker",
+   "category": "pool too small",
+   "reason": "pool too small ($0); too new (or unknown age)"
   }
  ],
  "funnel": [
   {
    "step": 1,
    "stage": "Coin checks (Scout)",
-   "coins": 697
+   "coins": 744
   },
   {
    "step": 2,
    "stage": "Had a buy signal",
-   "coins": 12
+   "coins": 14
   },
   {
    "step": 3,
    "stage": "Blocked by Rug Checker / News",
-   "coins": 12
+   "coins": 14
   },
   {
    "step": 4,
@@ -200,15 +220,15 @@
  "skips": [
   {
    "reason": "not rising",
-   "count": 415
+   "count": 445
   },
   {
    "reason": "low volume",
-   "count": 392
+   "count": 424
   },
   {
    "reason": "sellers winning",
-   "count": 346
+   "count": 375
   },
   {
    "reason": "already pumped",
@@ -216,15 +236,15 @@
   },
   {
    "reason": "dumping now",
-   "count": 35
+   "count": 46
   }
  ],
  "checklist": [
   {
    "item": "Days in simulation",
-   "current": 1,
+   "current": 2,
    "target": 28,
-   "progress": 0.036,
+   "progress": 0.071,
    "status": "not yet"
   },
   {
