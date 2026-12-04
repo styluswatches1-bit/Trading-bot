@@ -1,12 +1,12 @@
 {
  "summary": [
   {
-   "updated_at": "2026-12-04T18:54+00:00",
+   "updated_at": "2026-12-04T19:25+00:00",
    "mode": "paper",
-   "wallet": 19.1252,
+   "wallet": 19.1513,
    "cash": 16.9983,
    "start": 20.0,
-   "change_pct": -4.37,
+   "change_pct": -4.24,
    "realized": -0.9817,
    "trades": 1,
    "wins": 0,
@@ -16,7 +16,7 @@
    "max_open": 3,
    "halted": "",
    "days": 2,
-   "runs_24h": 53,
+   "runs_24h": 54,
    "today_realized": -0.9817
   }
  ],
@@ -260,15 +260,21 @@
    "wallet": 19.1252,
    "cash": 16.9983,
    "holding": 1
+  },
+  {
+   "time": "2026-12-04T19:25+00:00",
+   "wallet": 19.1513,
+   "cash": 16.9983,
+   "holding": 1
   }
  ],
  "positions": [
   {
    "symbol": "VIDA",
    "cost": 2.02,
-   "value": 2.1269,
-   "pnl_pct": 5.29,
-   "best_pct": 6.05,
+   "value": 2.153,
+   "pnl_pct": 6.59,
+   "best_pct": 7.03,
    "opened": "2026-12-04T16:00+00:00",
    "url": "https://dexscreener.com/solana/ghdzwoggfverbwbjtawbnj3n4bptxi3gafyuqz5bx3uc"
   }
@@ -522,23 +528,30 @@
    "stage": "rug_checker",
    "category": "too new",
    "reason": "too new (or unknown age)"
+  },
+  {
+   "time": "2026-12-04T19:00+00:00",
+   "symbol": "HANUKKOIN",
+   "stage": "rug_checker",
+   "category": "pool too small",
+   "reason": "pool too small ($22,176); too new (or unknown age)"
   }
  ],
  "funnel": [
   {
    "step": 1,
    "stage": "Coin checks (Scout)",
-   "coins": 2335
+   "coins": 2387
   },
   {
    "step": 2,
    "stage": "Had a buy signal",
-   "coins": 34
+   "coins": 35
   },
   {
    "step": 3,
    "stage": "Blocked by Rug Checker / News",
-   "coins": 32
+   "coins": 33
   },
   {
    "step": 4,
@@ -549,19 +562,19 @@
  "skips": [
   {
    "reason": "low volume",
-   "count": 1496
+   "count": 1525
   },
   {
    "reason": "not rising",
-   "count": 1473
+   "count": 1502
   },
   {
    "reason": "sellers winning",
-   "count": 1289
+   "count": 1315
   },
   {
    "reason": "already pumped",
-   "count": 235
+   "count": 247
   },
   {
    "reason": "dumping now",
