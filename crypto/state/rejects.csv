@@ -9,3 +9,4 @@ time,symbol,mint,price,liquidity,stage,reason
 2026-12-04T04:30:15.574043+00:00,VAEL,Fa9ASfq1oTMkC9yVwXjFbHPCcdnkFZHy9aZ9DE1qpump,0.00005160,14791.1,rug_checker,"pool too small ($14,791); too new (or unknown age)"
 2026-12-04T05:00:19.934250+00:00,MERIDIAN,9rCwx3igkmPk1WaZenitthbKKy6YisvUeYsFktxBpump,0.000002756,,rug_checker,pool too small ($0); too new (or unknown age)
 2026-12-04T05:00:19.934250+00:00,2FA,PL6Cj8sGLB7TpRvofg4gJi5ZSfL3En4RKxppz4kpump,0.000002023,,rug_checker,pool too small ($0); too new (or unknown age)
+2026-12-04T05:30:16.796912+00:00,FSD,Ab7qr3b7pTrwYGpfYFQTp149Y5wTButKCmJxNxjtpump,0.00007556,22078.36,rug_checker,"pool too small ($22,078); too new (or unknown age)"
