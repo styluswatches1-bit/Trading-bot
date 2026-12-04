@@ -334,12 +334,40 @@ class LearningTests(Base):
         self.assertEqual(rows[0]["symbol"], "GOOD")
         self.assertIn("HONEYPOT", rows[0]["reason"])
 
-    def test_outbox_sent_once_then_cleared(self):
+    def test_outbox_sent_once_per_version(self):
         with open(self.outbox, "w") as f:
             f.write("Weekly review: lesson one")
         self.run_bot()
         self.run_bot(NOW + dt.timedelta(minutes=30))
         self.assertEqual(sum("lesson one" in m for m in self.c.messages), 1)
+        with open(self.outbox) as f:
+            self.assertIn("lesson one", f.read())      # the bot never edits the review's file
+        with open(self.outbox, "w") as f:
+            f.write("Weekly review: lesson two")
+        self.run_bot(NOW + dt.timedelta(minutes=60))
+        self.assertEqual(sum("lesson two" in m for m in self.c.messages), 1)
+
+    def test_rejected_coin_not_rechecked_every_minute(self):
+        self.c.no_sell.add(MINT)
+        self.run_bot()
+        self.run_bot(NOW + dt.timedelta(minutes=1))
+        self.assertEqual(len(learning.read_csv(self.rejects)), 1)
+        self.run_bot(NOW + dt.timedelta(minutes=config.REJECT_CACHE_MIN + 1))
+        self.assertEqual(len(learning.read_csv(self.rejects)), 2)
+
+    def test_removed_tuning_goes_back_to_default(self):
+        path = os.path.join(self.tmp.name, "tuning.json")
+        try:
+            with open(path, "w") as f:
+                f.write('{"values": {"STOP_LOSS_PCT": 20}}')
+            config.apply_tuning(path)
+            self.assertEqual(config.STOP_LOSS_PCT, 20)
+            with open(path, "w") as f:
+                f.write('{"values": {}}')
+            config.apply_tuning(path)
+            self.assertEqual(config.STOP_LOSS_PCT, config.DEFAULTS["STOP_LOSS_PCT"])
+        finally:
+            config.apply_tuning(os.path.join(self.tmp.name, "none.json"))
 
     def test_weekly_report_shows_what_happened_after(self):
         friday = dt.datetime(2026, 12, 4, 22, 0, tzinfo=dt.timezone.utc)  # Fri 4 PM Central

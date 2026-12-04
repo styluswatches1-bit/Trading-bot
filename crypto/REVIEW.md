@@ -67,7 +67,7 @@ Update `crypto/LESSONS.md`:
 - "Weekly grades": one line: date, letter grade (A-F), wallet $, week result $, trades, wins.
 
 ## 6. Report to Wyatt
-Write `crypto/state/outbox.md` (the bot sends it to the crypto Discord on its next run). Plain text,
+Write `crypto/outbox.md` (the bot sends it to the crypto Discord on its next run). Plain text,
 under 1800 characters, short and readable for a beginner:
 ```
 📘 Crypto weekly review: <date> — Grade <A-F>
@@ -83,7 +83,7 @@ report to wyattboening@gmail.com (subject "Crypto bot weekly review <date>").
 
 ## 7. Save
 ```
-git add crypto/LESSONS.md crypto/tuning.json crypto/state/outbox.md
+git add crypto/LESSONS.md crypto/tuning.json crypto/outbox.md
 git commit -m "crypto weekly review YYYY-MM-DD"
 git pull --rebase origin main && git push origin HEAD:main
 ```

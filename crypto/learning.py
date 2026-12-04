@@ -2,10 +2,11 @@
   1. records every coin the Rug Checker / News agent turned down (crypto/state/rejects.csv),
   2. every Friday afternoon, checks what happened AFTER each sell and each rejection and writes
      crypto/state/weekly_data.md for the Friday Claude review (crypto/REVIEW.md) to learn from,
-  3. sends anything the review leaves in crypto/state/outbox.md to the crypto Discord.
+  3. sends the Friday review's report (crypto/outbox.md) to the crypto Discord once.
 """
 import csv
 import datetime as dt
+import hashlib
 import os
 from zoneinfo import ZoneInfo
 
@@ -15,7 +16,7 @@ STATE_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "state")
 REJECTS_CSV = os.path.join(STATE_DIR, "rejects.csv")
 TRADES_CSV = os.path.join(STATE_DIR, "trades.csv")
 WEEKLY_FILE = os.path.join(STATE_DIR, "weekly_data.md")
-OUTBOX_FILE = os.path.join(STATE_DIR, "outbox.md")
+OUTBOX_FILE = os.path.join(os.path.dirname(STATE_DIR), "outbox.md")
 REJECT_FIELDS = ["time", "symbol", "mint", "price", "liquidity", "stage", "reason"]
 CENTRAL = ZoneInfo("America/Chicago")
 WEEKLY_DAY = 4          # Friday
@@ -43,8 +44,9 @@ def read_csv(path):
         return list(csv.DictReader(f))
 
 
-def send_outbox(clients, path=None):
-    """Sends and clears crypto/state/outbox.md (written by the Friday review). Returns True if sent."""
+def send_outbox(clients, state, path=None):
+    """Sends crypto/outbox.md (written by the Friday review) once: the bot remembers which version it
+    already sent, so the file is never edited by the bot. Returns True if sent."""
     path = path or OUTBOX_FILE
     if not os.path.exists(path):
         return False
@@ -52,10 +54,12 @@ def send_outbox(clients, path=None):
         text = f.read().strip()
     if not text:
         return False
+    digest = hashlib.sha256(text.encode()).hexdigest()[:16]
+    if state.get("outbox_sent") == digest:
+        return False
     for i in range(0, len(text), 1900):
         clients.notify(text[i:i + 1900])
-    with open(path, "w") as f:
-        f.write("")
+    state["outbox_sent"] = digest
     return True
 
 

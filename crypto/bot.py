@@ -45,7 +45,7 @@ def save_state(state, path=STATE_FILE):
     os.replace(tmp, path)
 
 
-def append_run_log(line, path=RUN_LOG, keep=300):
+def append_run_log(line, path=RUN_LOG, keep=3000):
     lines = []
     if os.path.exists(path):
         with open(path) as f:
@@ -67,6 +67,8 @@ def run(clients, state, now=None, trades_path=None, rejects_path=None, weekly_pa
     if state["daily"]["date"] != today:
         state["daily"] = {"date": today, "realized": 0.0}
     state["cooldown"] = {m: t for m, t in state["cooldown"].items() if dt.datetime.fromisoformat(t) > now}
+    cache = {m: t for m, t in state.get("reject_cache", {}).items() if dt.datetime.fromisoformat(t) > now}
+    state["reject_cache"] = cache
     log = []
 
     # 1. Scout first, so the exit agent can see current pool sizes for coins we hold.
@@ -85,7 +87,7 @@ def run(clients, state, now=None, trades_path=None, rejects_path=None, weekly_pa
         ranked = []
         skipped = {}
         for mint, pair in pairs.items():
-            if mint in state["positions"] or mint in state["cooldown"]:
+            if mint in state["positions"] or mint in state["cooldown"] or mint in cache:
                 continue
             score, reasons = signals.evaluate(pair)
             if score is not None:
@@ -113,6 +115,8 @@ def run(clients, state, now=None, trades_path=None, rejects_path=None, weekly_pa
             if not verdict.ok:
                 log.append(f"REJECT {sym}: {'; '.join(verdict.reasons)}")
                 learning.log_reject(now, sym, mint, pair, "rug_checker", "; ".join(verdict.reasons), rejects_path)
+                if not any("unavailable" in r for r in verdict.reasons):  # don't re-check it every minute
+                    cache[mint] = (now + dt.timedelta(minutes=config.REJECT_CACHE_MIN)).isoformat()
                 continue
             news_note = "news check skipped"
             if news_checks < config.MAX_NEWS_CHECKS_PER_RUN:
@@ -121,6 +125,7 @@ def run(clients, state, now=None, trades_path=None, rejects_path=None, weekly_pa
                 if blocked:
                     log.append(f"REJECT {sym}: {news_note}")
                     learning.log_reject(now, sym, mint, pair, "news", news_note, rejects_path)
+                    cache[mint] = (now + dt.timedelta(minutes=config.REJECT_CACHE_MIN)).isoformat()
                     continue
             ok, why, size = risk.approve(state, mint, now)
             if not ok:
@@ -136,7 +141,7 @@ def run(clients, state, now=None, trades_path=None, rejects_path=None, weekly_pa
     # 4. Learning: Friday data report for the weekly review, and the review's Discord report
     if learning.maybe_weekly(clients, state, now, trades_path, rejects_path, weekly_path):
         log.append("built weekly_data.md for the Friday review")
-    if learning.send_outbox(clients, outbox_path):
+    if learning.send_outbox(clients, state, outbox_path):
         log.append("sent the weekly review report")
 
     # 5. Daily summary (a manual "Run workflow" on GitHub always sends one, as a test)
@@ -171,18 +176,23 @@ def summary(state):
             f"All closed trades: ${st['realized']:+.2f}, {win}\nHolding: {held}{ready}{halted}")
 
 
+def cycle(clients):
+    """One full run: load state, run, save state, log, and refresh the dashboard file."""
+    from crypto import dashboard_export
+    state = load_state()
+    line = run(clients, state)
+    save_state(state)
+    append_run_log(line)
+    dashboard_export.write(state, dt.datetime.now(dt.timezone.utc))
+    return line
+
+
 def main():
     if config.MODE != "paper":
         print(f"CRYPTO_MODE={config.MODE!r}: only 'paper' exists. Live trading is not built. Exiting.")
         return 1
     from crypto.clients import Clients
-    state = load_state()
-    line = run(Clients(), state)
-    save_state(state)
-    append_run_log(line)
-    from crypto import dashboard_export
-    dashboard_export.write(state, dt.datetime.now(dt.timezone.utc))
-    print(line)
+    print(cycle(Clients()))
     return 0
 
 

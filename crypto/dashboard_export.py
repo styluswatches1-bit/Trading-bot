@@ -27,12 +27,27 @@ TARGET_DAYS, TARGET_TRADES = 28, 30
 
 def record_equity(state, now, path=EQUITY_CSV, keep=4000):
     rows = learning.read_csv(path)
+    if rows:
+        try:
+            last = dt.datetime.fromisoformat(rows[-1]["time"])
+            if (now - last).total_seconds() < config.EQUITY_EVERY_MIN * 60 - 30:
+                return
+        except ValueError:
+            pass
     rows.append({"time": now.isoformat(timespec="minutes"), "wallet": f"{risk.equity(state):.4f}",
                  "cash": f"{state['cash']:.4f}", "holding": str(len(state["positions"]))})
     with open(path, "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=["time", "wallet", "cash", "holding"])
         w.writeheader()
         w.writerows(rows[-keep:])
+
+
+def _t(iso):
+    """ISO time to the minute, keeping its UTC offset (so the dashboard shows the right local time)."""
+    try:
+        return dt.datetime.fromisoformat(iso).isoformat(timespec="minutes")
+    except (TypeError, ValueError):
+        return iso or ""
 
 
 def _f(v, default=None):
@@ -100,17 +115,17 @@ def build(state, now, trades_path=None, rejects_path=None, equity_path=EQUITY_CS
         positions.append({"symbol": p["symbol"], "cost": round(p["cost_usd"], 4), "value": round(value, 4),
                           "pnl_pct": round((value / p["cost_usd"] - 1) * 100, 2),
                           "best_pct": round((p.get("peak_value", p["cost_usd"]) / p["cost_usd"] - 1) * 100, 2),
-                          "opened": p["opened_at"][:16], "url": p.get("url", "")})
+                          "opened": _t(p["opened_at"]), "url": p.get("url", "")})
     trades = []
     for r in learning.read_csv(trades_path or learning.TRADES_CSV)[-300:]:
-        trades.append({"time": r["time"][:16], "action": r["action"], "symbol": r["symbol"], "usd": _f(r["usd"]),
+        trades.append({"time": _t(r["time"]), "action": r["action"], "symbol": r["symbol"], "usd": _f(r["usd"]),
                        "pnl_usd": _f(r.get("pnl_usd")), "pnl_pct": _f(r.get("pnl_pct")),
                        "reason": r.get("reason", "")[:200], "url": r.get("url", "")})
     week_ago = now - dt.timedelta(days=7)
     rejects = []
     for r in learning.read_csv(rejects_path or learning.REJECTS_CSV):
         if dt.datetime.fromisoformat(r["time"]) >= week_ago:
-            rejects.append({"time": r["time"][:16], "symbol": r["symbol"], "stage": r["stage"],
+            rejects.append({"time": _t(r["time"]), "symbol": r["symbol"], "stage": r["stage"],
                             "category": learning._category(r["reason"]), "reason": r["reason"][:200]})
     funnel, skips, runs_24h = funnel_and_skips(now, runlog_path)
     writeoffs = st.get("writeoffs", 0)

@@ -54,6 +54,10 @@ MAX_HOLD_HOURS = 48          # sell anything held longer than this
 LIQUIDITY_DROP_EXIT_PCT = 40  # pool money dropped this much since we bought = possible rug, sell now
 SELL_FAIL_WRITE_OFF = 3      # can't get a sell quote this many runs in a row = counted as lost
 
+# ---- Server mode ------------------------------------------------------------------------
+REJECT_CACHE_MIN = 30        # a coin the Rug Checker rejected isn't re-checked for this long
+EQUITY_EVERY_MIN = 10        # wallet history point at most this often
+
 # ---- How much work per run ----------------------------------------------------------------
 MAX_RUG_CHECKS_PER_RUN = 10
 MAX_NEWS_CHECKS_PER_RUN = 3
@@ -94,11 +98,14 @@ TUNABLE = {
     "MIN_PAIR_AGE_HOURS": (2, 168),
 }
 TUNING_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "tuning.json")
+DEFAULTS = {name: globals()[name] for name in TUNABLE}   # values before tuning, for the dashboard
 
 
 def apply_tuning(path=TUNING_FILE):
     """Loads crypto/tuning.json {"values": {NAME: number}} and applies each value, clamped to its
     limits. Unknown names are ignored. Returns what was applied."""
+    for name, val in DEFAULTS.items():   # start from the defaults, so a removed change is undone
+        globals()[name] = val
     try:
         with open(path) as f:
             values = (json.load(f) or {}).get("values") or {}
@@ -115,5 +122,4 @@ def apply_tuning(path=TUNING_FILE):
     return applied
 
 
-DEFAULTS = {name: globals()[name] for name in TUNABLE}   # values before tuning, for the dashboard
 TUNING_APPLIED = apply_tuning()
