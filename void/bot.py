@@ -92,6 +92,7 @@ class Runner:
         self.coins, self.discovered = {}, []
         self.fails, self.down = 0, False
         self.counts = {"ticks": 0, "buys": 0, "sells": 0, "fails": 0}
+        self.skips = {}          # why coins were not bought: rule -> coin checks that failed it first
         self.s.setdefault("staleWarned", {})
 
     def ms(self):
@@ -154,7 +155,7 @@ class Runner:
         for c in self.coins.values():
             engine.score_coin(c, self.s["rug"], now_ms)
         if ok:
-            engine.step(self.s, self.coins, self.s["rug"], now_ms, self.notify)
+            engine.step(self.s, self.coins, self.s["rug"], now_ms, self.notify, self.skips)
         self.stale_alerts(now_ms)
         engine.daily(self.s, self.coins, now_ms, self.notify)
         self.counts["ticks"] += 1
@@ -223,6 +224,9 @@ def main():
     line = (f"{start.isoformat(timespec='minutes')} {r.counts['ticks']} price checks, {r.counts['buys']} buys, "
             f"{r.counts['sells']} sells, {r.counts['fails']} failed updates | equity ${s['equity']:.2f} "
             f"cash ${s['cash']:.2f} holding {len(s['pos'])}")
+    if r.skips:
+        top = sorted(r.skips.items(), key=lambda kv: -kv[1])[:5]
+        line += " | no buy because: " + ", ".join(f"{k} x{v}" for k, v in top)
     print(line)
     with open(RUN_LOG, "a") as f:
         f.write(line + "\n")

@@ -224,7 +224,37 @@ def sell(s, coins, a, why, now_ms):
     return f"Sold {p['sym']} for {usd(out)} ({'+' if pnl >= 0 else ''}{usd(pnl)})."
 
 
-def step(s, coins, rug, now_ms, notify):
+def skip_reason(s, c, now_ms):
+    """The first entry rule a coin fails (same rules as the app), or None if it qualifies."""
+    R, k = s["rules"], c.get("k") or {}
+    m5 = (c.get("ch") or {}).get("m5")
+    m5 = None if m5 is None else float(m5)
+    if c["a"] in s["pos"]:
+        return "held"
+    if not fresh(c, now_ms):
+        return "old price"
+    if not k.get("known"):
+        return "no RugCheck answer"
+    if c.get("tag") == "dnb":
+        return "do not buy"
+    if m5 is None or m5 < R["minM5"]:
+        return "5m rise too small"
+    if m5 > R["maxM5"]:
+        return "5m rise too big"
+    if c.get("score", 0) < R["minScore"]:
+        return "safety score too low"
+    if c["liq"] < R["minLiq"]:
+        return "pool too small"
+    if k.get("age") is None or k["age"] < R["minAge"]:
+        return "too new"
+    if not k["b"] > k["s"]:
+        return "sellers winning"
+    if s["last"].get(c["a"]) and now_ms - s["last"][c["a"]] < R["cool"] * 60000:
+        return "cooldown"
+    return None
+
+
+def step(s, coins, rug, now_ms, notify, skips=None):
     """The app's bot(): sells first, then buys the safest candidates. Only called on fresh data."""
     learn(s, coins, now_ms, notify)
     R = s["rules"]
@@ -246,13 +276,10 @@ def step(s, coins, rug, now_ms, notify):
             learn(s, coins, now_ms, notify)
     cands = []
     for c in coins.values():
-        k = c.get("k") or {}
-        m5 = (c.get("ch") or {}).get("m5")
-        if (c["a"] in s["pos"] or not fresh(c, now_ms) or not k.get("known") or c.get("score", 0) < R["minScore"]
-                or c["liq"] < R["minLiq"] or k.get("age") is None or k["age"] < R["minAge"]
-                or m5 is None or float(m5) < R["minM5"] or float(m5) > R["maxM5"]
-                or not k["b"] > k["s"] or c.get("tag") == "dnb"
-                or (s["last"].get(c["a"]) and now_ms - s["last"][c["a"]] < R["cool"] * 60000)):
+        why = skip_reason(s, c, now_ms)
+        if why:
+            if skips is not None and why != "held":
+                skips[why] = skips.get(why, 0) + 1
             continue
         cands.append(c)
     for c in sorted(cands, key=lambda c: -c["score"]):

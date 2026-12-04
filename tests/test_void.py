@@ -176,6 +176,14 @@ class SellingTests(Base):
         self.assertIn(MINT, self.s["pos"])
 
 
+class SkipReasonTests(Base):
+    def test_counts_why_coins_were_skipped(self):
+        self.c.p[MINT] = pair(m5=2)
+        r = self.run_for(1)
+        self.assertEqual(self.s["pos"], {})
+        self.assertGreater(r.skips.get("5m rise too small", 0), 0)
+
+
 class ScoreTests(Base):
     def test_score_matches_the_app(self):
         now = T0.timestamp() * 1000
