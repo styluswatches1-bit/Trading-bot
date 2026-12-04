@@ -69,6 +69,8 @@ Scope and process rules (also kept):
 - `crypto/` and `.github/workflows/crypto-bot.yml` are a SEPARATE Python crypto bot that GitHub
   Actions runs by itself (see `crypto/README.md`). The stock routines never read, run, edit or
   commit anything in `crypto/`, and the "no crypto" rule above still applies to the stock team.
+  The same goes for `void/` and `.github/workflows/void-bot.yml` (the VOID memecoin bot, see
+  `void/README.md`).
 - Always read `memory/TRADING-STRATEGY.md` first. Its hard rules win over your own ideas; its
   guidelines are defaults you may break with a logged reason.
 - Never place a stop within 3% of the current price.

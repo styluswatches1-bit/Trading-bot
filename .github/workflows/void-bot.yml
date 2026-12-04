@@ -1,0 +1,69 @@
+# Runs the VOID memecoin bot (PAPER / simulation mode) around the clock. Each run loops for about
+# 25 minutes (prices every 15 s), saves its state to void/state/, then starts the next run.
+# The schedule below is only a backup that restarts the chain if it ever stops.
+# Secret (repo Settings -> Secrets and variables -> Actions), optional:
+#   VOID_DISCORD_WEBHOOK_URL - the Discord webhook for VOID alerts
+name: void-bot
+
+on:
+  schedule:
+    - cron: "11,41 * * * *"   # backup start every 30 min (does nothing extra if a run is going)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write              # lets a run start the next one
+
+concurrency:
+  group: void-bot
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main   # always the latest saved state
+      - name: Only run while the repo is public (free run-time)
+        id: vis
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "$(gh api repos/${{ github.repository }} --jq .private 2>/dev/null)" = "false" ]; then
+            echo "public=yes" >> "$GITHUB_OUTPUT"
+          else
+            echo "Repo is private (or unknown): VOID bot skipped so it can't use up the free minutes."
+            echo "public=no" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/setup-python@v5
+        if: steps.vis.outputs.public == 'yes'
+        with:
+          python-version: "3.12"
+      - if: steps.vis.outputs.public == 'yes'
+        run: pip install requests
+      - name: Tests (the bot won't run if a test fails)
+        if: steps.vis.outputs.public == 'yes'
+        run: python -m unittest tests.test_void
+      - name: Run the VOID bot (about 25 minutes)
+        if: steps.vis.outputs.public == 'yes'
+        env:
+          VOID_MODE: paper
+          VOID_DISCORD_WEBHOOK_URL: ${{ secrets.VOID_DISCORD_WEBHOOK_URL }}
+        run: python -m void.bot
+      - name: Save state
+        if: steps.vis.outputs.public == 'yes'
+        run: |
+          git config user.name "void-bot"
+          git config user.email "void-bot@users.noreply.github.com"
+          git add void/state
+          git diff --cached --quiet && exit 0
+          git commit -m "void bot run $(date -u +%Y-%m-%dT%H:%MZ)"
+          for i in 1 2 3 4; do git pull --rebase origin main && git push origin HEAD:main && exit 0; sleep 5; done
+          exit 1
+      - name: Start the next run
+        if: steps.vis.outputs.public == 'yes'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run void-bot.yml --ref main --repo ${{ github.repository }}
