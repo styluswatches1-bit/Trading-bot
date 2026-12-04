@@ -52,7 +52,7 @@ class FakeBroker:
         raise AssertionError(f"unexpected broker call {args}")
 
 
-def buy(qty="100", stop="92", **extra):
+def buy(qty="100", stop="93", **extra):
     o = {"symbol": "XYZ", "qty": qty, "side": "buy", "type": "market", "time_in_force": "gtc",
          "order_class": "oto", "stop_loss": {"stop_price": stop}}
     o.update(extra)
@@ -66,8 +66,8 @@ class PretradeTest(unittest.TestCase):
         self.tmp.close()
         self.addCleanup(os.unlink, self.tmp.name)
 
-    def run_check(self, order, stop=92.0, price=100.0, broker=None, universe="PASS", review=None,
-                  adv_cited=False):
+    def run_check(self, order, stop=93.0, price=100.0, broker=None, universe="PASS", review=None,
+                  adv_cited=False, market_on=True):
         broker = broker or FakeBroker()
         if review is not None:
             with open(self.tmp.name, "w") as f:
@@ -76,7 +76,11 @@ class PretradeTest(unittest.TestCase):
                 mock.patch.object(pretrade, "live_price", lambda s: price), \
                 mock.patch.object(pretrade, "REVIEW_FILE", self.tmp.name), \
                 mock.patch.object(pretrade.indicators, "universe",
-                                  lambda s: {"verdict": universe, "fails": [], "notes": []}):
+                                  lambda s: {"verdict": universe, "fails": [], "notes": []}), \
+                mock.patch.object(pretrade.indicators, "market_filter",
+                                  lambda: {"on": market_on, "spy_close": 600.0, "close_date": "2026-12-02",
+                                           "spy_sma200": 580.0 if market_on else 620.0,
+                                           "pct_vs_sma200": 3.45 if market_on else -3.23}):
             res = pretrade.check(order, stop, adv_cited)
         return {r["check"]: r for r in res}, all(r["result"] == "PASS" for r in res)
 
@@ -89,11 +93,11 @@ class PretradeTest(unittest.TestCase):
         self.assertTrue(ok, self.failed(res))
 
     def test_risk_between_1_and_2_pct_passes(self):  # old 1% limit is gone
-        res, ok = self.run_check(buy(qty="200"))      # 200 x $8 = $1,600 = 1.6%
+        res, ok = self.run_check(buy(qty="200"))      # 200 x $7 = $1,400 = 1.4%
         self.assertTrue(ok, self.failed(res))
 
     def test_exactly_2_pct_passes(self):
-        res, ok = self.run_check(buy(qty="250"))      # 250 x $8 = $2,000 = 2.0%
+        res, ok = self.run_check(buy(qty="400", stop="95"), stop=95.0)  # 400 x $5 = $2,000 = 2.0%
         self.assertTrue(ok, self.failed(res))
 
     def test_big_position_over_20pct_passes(self):    # old 20% cap and 15% cash floor are gone
@@ -118,14 +122,14 @@ class PretradeTest(unittest.TestCase):
         res, _ = self.run_check(buy())
         self.assertFalse(any("regime" in k.lower() or "vix" in k.lower() for k in res))
 
-    # ---- hard rule 2: stop attached, <= 10% below ----
-    def test_stop_more_than_10pct_blocked(self):
-        res, ok = self.run_check(buy(stop="89.5"), stop=89.5)
+    # ---- hard rule 2: stop attached, <= 7% below ----
+    def test_stop_more_than_7pct_blocked(self):
+        res, ok = self.run_check(buy(stop="92.5"), stop=92.5)
         self.assertFalse(ok)
-        self.assertIn("stop at most 10% below price (and not within 3%)", self.failed(res))
+        self.assertIn("stop at most 7% below price (and not within 3%)", self.failed(res))
 
-    def test_stop_exactly_10pct_passes(self):
-        res, ok = self.run_check(buy(qty="100", stop="90"), stop=90.0)
+    def test_stop_exactly_7pct_passes(self):
+        res, ok = self.run_check(buy(qty="100", stop="93"), stop=93.0)
         self.assertTrue(ok, self.failed(res))
 
     def test_stop_within_3pct_blocked(self):
@@ -144,7 +148,7 @@ class PretradeTest(unittest.TestCase):
         self.assertFalse(ok)
 
     def test_attached_stop_differs_from_arg_blocked(self):
-        res, ok = self.run_check(buy(stop="91"), stop=92.0)
+        res, ok = self.run_check(buy(stop="94"), stop=93.0)
         self.assertFalse(ok)
 
     def test_day_order_blocked(self):
@@ -153,16 +157,28 @@ class PretradeTest(unittest.TestCase):
 
     # ---- hard rule 3: max loss <= 2% of equity ----
     def test_risk_over_2pct_blocked(self):
-        res, ok = self.run_check(buy(qty="251"))      # 251 x $8 = $2,008
+        res, ok = self.run_check(buy(qty="401", stop="95"), stop=95.0)  # 401 x $5 = $2,005
         self.assertFalse(ok)
         self.assertEqual(self.failed(res), ["max loss at stop <= 2% of equity"])
 
     def test_risk_uses_current_equity(self):
-        b = FakeBroker(equity=95_000.0)               # 2% = $1,900 -> 238 sh max at $8 risk
-        _, ok = self.run_check(buy(qty="237"), broker=b)
+        b = FakeBroker(equity=95_000.0)               # 2% = $1,900 -> 380 sh max at $5 risk
+        _, ok = self.run_check(buy(qty="380", stop="95"), stop=95.0, broker=b)
         self.assertTrue(ok)
-        _, ok = self.run_check(buy(qty="238"), broker=b)
+        _, ok = self.run_check(buy(qty="381", stop="95"), stop=95.0, broker=b)
         self.assertFalse(ok)
+
+    # ---- hard rule 6: market filter ----
+    def test_market_filter_off_blocks_buys(self):
+        res, ok = self.run_check(buy(), market_on=False)
+        self.assertFalse(ok)
+        self.assertEqual(self.failed(res), ["market filter ON (SPY's last close above its 200-day average)"])
+
+    def test_market_filter_off_does_not_block_sells(self):
+        o = {"symbol": "XYZ", "qty": "50", "side": "sell", "type": "market", "time_in_force": "day"}
+        _, ok = self.run_check(o, stop=None, market_on=False,
+                               broker=FakeBroker(positions=[{"symbol": "XYZ", "qty": "50"}]))
+        self.assertTrue(ok)
 
     # ---- hard rule 4: emergency brake ----
     def test_brake_on_when_equity_below_90k(self):
@@ -214,7 +230,7 @@ class PretradeTest(unittest.TestCase):
         self.assertFalse(ok)
 
     def test_no_leverage(self):
-        _, ok = self.run_check(buy(qty="250", stop="92"), broker=FakeBroker(cash=20_000.0))  # $25k cost
+        _, ok = self.run_check(buy(qty="250"), broker=FakeBroker(cash=20_000.0))  # $25k cost
         self.assertFalse(ok)
 
     def test_universe_fail_blocked(self):
