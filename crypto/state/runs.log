@@ -33,3 +33,4 @@
 2026-12-04T12:00+00:00 equity $20.00 cash $20.00 holding 0 | scouted 38 coins, 2 with a buy signal (skipped: low volume x29, not rising x27, sellers winning x25, dumping now x8) | REJECT Lucy: pool too small ($18,318); too new (or unknown age) | REJECT jewdog: pool too small ($0); too new (or unknown age)
 2026-12-04T12:30+00:00 equity $20.00 cash $20.00 holding 0 | scouted 38 coins, 0 with a buy signal (skipped: low volume x26, sellers winning x25, not rising x22, dumping now x5)
 2026-12-04T12:35+00:00 equity $20.00 cash $20.00 holding 0 | scouted 38 coins, 1 with a buy signal (skipped: low volume x25, not rising x25, sellers winning x24, dumping now x9) | REJECT JUP: insider wallet network detected (2682 wallets); one wallet holds 24.8%; top 10 wallets hold 64.6%
+2026-12-04T13:00+00:00 equity $20.00 cash $20.00 holding 0 | scouted 39 coins, 0 with a buy signal (skipped: sellers winning x27, low volume x25, not rising x24, dumping now x8)
