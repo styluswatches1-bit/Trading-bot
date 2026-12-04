@@ -51,3 +51,15 @@ Format:
   most of the result likely comes from the exits + market filter + uptrend stocks, not the catalyst.
 - Verdict: not adopted. Stop adding entry signals; let the paper trial show whether the bot's research
   and judgment add value. Possible fair test later: same rules with NO catalyst (uptrend stocks only).
+
+## Day-trading strategies vs a coin flip (added 2026-12-04, Wyatt)
+- Idea: lean the bot toward day trading, but only with a strategy that beats a coin flip on 10+ years of data.
+- Test: research/backtest_v5_daytrading.py (Colab). Part A: 20 years of daily prices, 12 symbols (gap
+  trades, after-3-down-days, one-night holds, RSI(2) dips). Part B (optional, Alpaca paper keys): 5-minute
+  prices 2016-now, 6 symbols (5-min opening-range breakout, 15/30-min range breakouts). Each setup vs the
+  same trade on 1,000 sets of random days; pass = profit after costs AND p < 0.05 in both the training and
+  test years, then positive on a final exam (2023/2024-now). Long only. Self-tested on fake prices: no
+  false passes on random data, and a planted edge was caught.
+- Note: opening-range stops sit well inside 3% of the price, so hard rule "never place a stop within 3%"
+  would have to change (owner decision) before any such strategy could be used. Not before the trial ends.
+- Evidence: (results pending; owner runs the Colab file)
