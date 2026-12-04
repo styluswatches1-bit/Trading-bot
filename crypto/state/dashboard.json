@@ -1,12 +1,12 @@
 {
  "summary": [
   {
-   "updated_at": "2026-12-04T20:55+00:00",
+   "updated_at": "2026-12-04T21:25+00:00",
    "mode": "paper",
-   "wallet": 19.2325,
+   "wallet": 19.323,
    "cash": 16.9983,
    "start": 20.0,
-   "change_pct": -3.84,
+   "change_pct": -3.38,
    "realized": -0.9817,
    "trades": 1,
    "wins": 0,
@@ -16,7 +16,7 @@
    "max_open": 3,
    "halted": "",
    "days": 2,
-   "runs_24h": 59,
+   "runs_24h": 60,
    "today_realized": -0.9817
   }
  ],
@@ -284,15 +284,21 @@
    "wallet": 19.2325,
    "cash": 16.9983,
    "holding": 1
+  },
+  {
+   "time": "2026-12-04T21:25+00:00",
+   "wallet": 19.323,
+   "cash": 16.9983,
+   "holding": 1
   }
  ],
  "positions": [
   {
    "symbol": "VIDA",
    "cost": 2.02,
-   "value": 2.2342,
-   "pnl_pct": 10.6,
-   "best_pct": 10.6,
+   "value": 2.3247,
+   "pnl_pct": 15.09,
+   "best_pct": 15.44,
    "opened": "2026-12-04T16:00+00:00",
    "url": "https://dexscreener.com/solana/ghdzwoggfverbwbjtawbnj3n4bptxi3gafyuqz5bx3uc"
   }
@@ -574,23 +580,58 @@
    "stage": "rug_checker",
    "category": "pool too small",
    "reason": "pool too small ($0); too new (or unknown age)"
+  },
+  {
+   "time": "2026-12-04T21:00+00:00",
+   "symbol": "NORESTOCK",
+   "stage": "rug_checker",
+   "category": "pool too small",
+   "reason": "pool too small ($19,244)"
+  },
+  {
+   "time": "2026-12-04T21:00+00:00",
+   "symbol": "CLAIM",
+   "stage": "rug_checker",
+   "category": "pool too small",
+   "reason": "pool too small ($0); too new (or unknown age)"
+  },
+  {
+   "time": "2026-12-04T21:00+00:00",
+   "symbol": "SNIFFER",
+   "stage": "rug_checker",
+   "category": "pool too small",
+   "reason": "pool too small ($0); too new (or unknown age)"
+  },
+  {
+   "time": "2026-12-04T21:00+00:00",
+   "symbol": "Burger",
+   "stage": "rug_checker",
+   "category": "pool too small",
+   "reason": "pool too small ($17,038); too new (or unknown age)"
+  },
+  {
+   "time": "2026-12-04T21:00+00:00",
+   "symbol": "ZERO",
+   "stage": "rug_checker",
+   "category": "pool too small",
+   "reason": "pool too small ($0); too new (or unknown age)"
   }
  ],
  "funnel": [
   {
    "step": 1,
    "stage": "Coin checks (Scout)",
-   "coins": 2652
+   "coins": 2708
   },
   {
    "step": 2,
    "stage": "Had a buy signal",
-   "coins": 38
+   "coins": 43
   },
   {
    "step": 3,
    "stage": "Blocked by Rug Checker / News",
-   "coins": 36
+   "coins": 41
   },
   {
    "step": 4,
@@ -601,19 +642,19 @@
  "skips": [
   {
    "reason": "low volume",
-   "count": 1680
+   "count": 1712
   },
   {
    "reason": "not rising",
-   "count": 1670
+   "count": 1708
   },
   {
    "reason": "sellers winning",
-   "count": 1447
+   "count": 1482
   },
   {
    "reason": "already pumped",
-   "count": 302
+   "count": 309
   },
   {
    "reason": "dumping now",

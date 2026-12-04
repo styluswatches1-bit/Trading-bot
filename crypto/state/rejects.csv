@@ -34,3 +34,8 @@ time,symbol,mint,price,liquidity,stage,reason
 2026-12-04T19:30:20.559485+00:00,Zpepe,EFUXB51cysVms5T4Qc8h8xGJL8CVGLKv3UHgDSLsguYU,0.00007742,19136.91,rug_checker,"pool too small ($19,137)"
 2026-12-04T20:25:12.752333+00:00,NORESTOCK,9f8hKnnu4aJ3bfaX9ecaga1ozS23xRqbCxVmY18dpump,0.00007426,16994.71,rug_checker,"pool too small ($16,995); too new (or unknown age)"
 2026-12-04T20:25:12.752333+00:00,KERNEL,BsfUXVZDG8TbyZ4264q7h6HnfLR1QPYqSuBhKHjvpump,0.00001418,,rug_checker,pool too small ($0); too new (or unknown age)
+2026-12-04T21:00:28.172731+00:00,NORESTOCK,9f8hKnnu4aJ3bfaX9ecaga1ozS23xRqbCxVmY18dpump,0.00009206,19244,rug_checker,"pool too small ($19,244)"
+2026-12-04T21:00:28.172731+00:00,CLAIM,A1q4tubHAPS2wYrwd5crVg44PDZgE2zVoj98ypeDpump,0.000002389,,rug_checker,pool too small ($0); too new (or unknown age)
+2026-12-04T21:00:28.172731+00:00,SNIFFER,37gNhrXaY6XskKLCdUHgC9zHKyEtNy5bywfYb1vopump,0.00001186,,rug_checker,pool too small ($0); too new (or unknown age)
+2026-12-04T21:00:28.172731+00:00,Burger,HzRu91N93FKR3swwYvT1Pet8jcCri2EfwQQBRZQopump,0.00006855,17038.16,rug_checker,"pool too small ($17,038); too new (or unknown age)"
+2026-12-04T21:00:28.172731+00:00,ZERO,6fmakKeWwdtcdVxAZ7URFUCR5Atvr924HfdDUDoPpump,0.000004595,,rug_checker,pool too small ($0); too new (or unknown age)

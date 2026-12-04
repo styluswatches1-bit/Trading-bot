@@ -9,13 +9,14 @@
   },
   "halted": "",
   "last_summary": "2026-12-03",
+  "last_weekly": "2026-12-04",
   "positions": {
     "13qp25B4TbLcFeYY1Rs27mug1fYKDmfCqkzfj9uwpump": {
       "cost_usd": 2.02,
       "entry_liq": 1680012.89,
-      "last_value": 2.234211,
+      "last_value": 2.32473,
       "opened_at": "2026-12-04T16:00:23.698505+00:00",
-      "peak_value": 2.234211,
+      "peak_value": 2.331929,
       "qty_raw": "3246283",
       "sell_fails": 0,
       "symbol": "VIDA",
@@ -23,8 +24,11 @@
     }
   },
   "reject_cache": {
-    "9f8hKnnu4aJ3bfaX9ecaga1ozS23xRqbCxVmY18dpump": "2026-12-04T20:55:12.752333+00:00",
-    "BsfUXVZDG8TbyZ4264q7h6HnfLR1QPYqSuBhKHjvpump": "2026-12-04T20:55:12.752333+00:00"
+    "37gNhrXaY6XskKLCdUHgC9zHKyEtNy5bywfYb1vopump": "2026-12-04T21:30:28.172731+00:00",
+    "6fmakKeWwdtcdVxAZ7URFUCR5Atvr924HfdDUDoPpump": "2026-12-04T21:30:28.172731+00:00",
+    "9f8hKnnu4aJ3bfaX9ecaga1ozS23xRqbCxVmY18dpump": "2026-12-04T21:30:28.172731+00:00",
+    "A1q4tubHAPS2wYrwd5crVg44PDZgE2zVoj98ypeDpump": "2026-12-04T21:30:28.172731+00:00",
+    "HzRu91N93FKR3swwYvT1Pet8jcCri2EfwQQBRZQopump": "2026-12-04T21:30:28.172731+00:00"
   },
   "start_balance": 20.0,
   "started": "2026-12-03",
