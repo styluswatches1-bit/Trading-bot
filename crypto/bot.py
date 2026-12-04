@@ -78,14 +78,21 @@ def run(clients, state, now=None, trades_path=None):
     else:
         # 3. Signal -> Rug Checker -> News -> Risk -> Execute
         ranked = []
+        skipped = {}
         for mint, pair in pairs.items():
             if mint in state["positions"] or mint in state["cooldown"]:
                 continue
             score, reasons = signals.evaluate(pair)
             if score is not None:
                 ranked.append((score, mint, pair, reasons))
+            else:
+                for r in reasons:
+                    key = r.split(" (")[0].split(" $")[0]
+                    skipped[key] = skipped.get(key, 0) + 1
         ranked.sort(key=lambda r: r[0], reverse=True)
-        log.append(f"scouted {len(pairs)} coins, {len(ranked)} with a buy signal")
+        top_skips = ", ".join(f"{k} x{n}" for k, n in sorted(skipped.items(), key=lambda kv: -kv[1])[:4])
+        log.append(f"scouted {len(pairs)} coins, {len(ranked)} with a buy signal"
+                   + (f" (skipped: {top_skips})" if top_skips else ""))
 
         checks = news_checks = 0
         for score, mint, pair, reasons in ranked:
