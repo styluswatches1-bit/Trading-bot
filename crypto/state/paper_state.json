@@ -8,10 +8,7 @@
   "halted": "",
   "last_summary": "2026-12-03",
   "positions": {},
-  "reject_cache": {
-    "AJd45AWijXBYkcjpp62g8UuLEaQcU1UfmhgrRYmCqpad": "2026-12-04T06:30:22.173561+00:00",
-    "Ab7qr3b7pTrwYGpfYFQTp149Y5wTButKCmJxNxjtpump": "2026-12-04T06:30:22.173561+00:00"
-  },
+  "reject_cache": {},
   "start_balance": 20.0,
   "started": "2026-12-03",
   "stats": {
