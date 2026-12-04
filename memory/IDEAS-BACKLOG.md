@@ -76,3 +76,13 @@ Format:
     4 PM ET (market-on-close order). A7 fits the current hard rules (7% stop, market filter); ORB would not.
   - Next before adopting (after the trial): re-test A7 on ETFs only and on the full S&P 500 list (less
     survivorship), with the bot's 7% stop and 1% risk sizing on a $100k account.
+- v6 re-test (2026-12-04, research/backtest_v6_rsi2_sp500.py; $100k account, 7% stop, 1% risk, SPY>200d
+  filter, $90k brake; periods 2005-14 / 2015-22 / 2023-now):
+  - ETFs only: FAIL (coin-flip edge only in 2005-14 and 2023-now; account +9.9% / +0.7% / +12.8%).
+  - S&P 500 stocks: met the pre-set bar (coin p 0.000 / 0.030 / 0.016; beat 20/20 random accounts each
+    period). Account +102.9% / +66.4% / +9.3% (7.3% / 6.6% / 2.3% a year), max drop -19.1% / -23.1% / -36.2%,
+    ~20 trades a week. SPY buy-and-hold: +109.2% / +115.5% / +101.0%.
+  - Verdict: beats a coin flip but NOT worth adopting. It lost to simply holding SPY in every period, its
+    drops were 2-3.5x the 10% limit, and the edge per trade (+0.02% to +0.10% after 0.03%/side costs) is thin
+    enough that real fills at the close could erase it. ~20 trades a week is also far more than the
+    Researcher/Skeptic/Leader flow can review. Kept here as evidence only.
