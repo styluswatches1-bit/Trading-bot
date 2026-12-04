@@ -1,12 +1,12 @@
 {
  "summary": [
   {
-   "updated_at": "2026-12-04T21:54+00:00",
+   "updated_at": "2026-12-04T22:25+00:00",
    "mode": "paper",
-   "wallet": 19.3807,
+   "wallet": 19.45,
    "cash": 16.9983,
    "start": 20.0,
-   "change_pct": -3.1,
+   "change_pct": -2.75,
    "realized": -0.9817,
    "trades": 1,
    "wins": 0,
@@ -16,7 +16,7 @@
    "max_open": 3,
    "halted": "",
    "days": 2,
-   "runs_24h": 62,
+   "runs_24h": 63,
    "today_realized": -0.9817
   }
  ],
@@ -296,15 +296,21 @@
    "wallet": 19.3807,
    "cash": 16.9983,
    "holding": 1
+  },
+  {
+   "time": "2026-12-04T22:25+00:00",
+   "wallet": 19.45,
+   "cash": 16.9983,
+   "holding": 1
   }
  ],
  "positions": [
   {
    "symbol": "VIDA",
    "cost": 2.02,
-   "value": 2.3824,
-   "pnl_pct": 17.94,
-   "best_pct": 18.1,
+   "value": 2.4517,
+   "pnl_pct": 21.37,
+   "best_pct": 21.37,
    "opened": "2026-12-04T16:00+00:00",
    "url": "https://dexscreener.com/solana/ghdzwoggfverbwbjtawbnj3n4bptxi3gafyuqz5bx3uc"
   }
@@ -642,23 +648,30 @@
    "stage": "rug_checker",
    "category": "pool too small",
    "reason": "pool too small ($9,710); too new (or unknown age)"
+  },
+  {
+   "time": "2026-12-04T22:00+00:00",
+   "symbol": "Qvault",
+   "stage": "rug_checker",
+   "category": "pool too small",
+   "reason": "pool too small ($10,438); too new (or unknown age)"
   }
  ],
  "funnel": [
   {
    "step": 1,
    "stage": "Coin checks (Scout)",
-   "coins": 2822
+   "coins": 2879
   },
   {
    "step": 2,
    "stage": "Had a buy signal",
-   "coins": 46
+   "coins": 47
   },
   {
    "step": 3,
    "stage": "Blocked by Rug Checker / News",
-   "coins": 44
+   "coins": 45
   },
   {
    "step": 4,
@@ -669,15 +682,15 @@
  "skips": [
   {
    "reason": "not rising",
-   "count": 1784
+   "count": 1825
   },
   {
    "reason": "low volume",
-   "count": 1780
+   "count": 1820
   },
   {
    "reason": "sellers winning",
-   "count": 1544
+   "count": 1578
   },
   {
    "reason": "already pumped",
@@ -685,7 +698,7 @@
   },
   {
    "reason": "dumping now",
-   "count": 259
+   "count": 266
   }
  ],
  "checklist": [
