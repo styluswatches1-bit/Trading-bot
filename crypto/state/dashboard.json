@@ -1,7 +1,7 @@
 {
  "summary": [
   {
-   "updated_at": "2026-12-04T10:30+00:00",
+   "updated_at": "2026-12-04T11:00+00:00",
    "mode": "paper",
    "wallet": 20.0,
    "cash": 20.0,
@@ -16,7 +16,7 @@
    "max_open": 3,
    "halted": "",
    "days": 2,
-   "runs_24h": 29,
+   "runs_24h": 30,
    "today_realized": 0.0
   }
  ],
@@ -158,6 +158,12 @@
    "wallet": 20.0,
    "cash": 20.0,
    "holding": 0
+  },
+  {
+   "time": "2026-12-04T11:00+00:00",
+   "wallet": 20.0,
+   "cash": 20.0,
+   "holding": 0
   }
  ],
  "positions": [],
@@ -295,23 +301,37 @@
    "stage": "rug_checker",
    "category": "pool too small",
    "reason": "pool too small ($14,946); too new (or unknown age)"
+  },
+  {
+   "time": "2026-12-04T11:00+00:00",
+   "symbol": "\u05d7\u05ea\u05d5\u05dc",
+   "stage": "rug_checker",
+   "category": "pool too small",
+   "reason": "pool too small ($0); too new (or unknown age)"
+  },
+  {
+   "time": "2026-12-04T11:00+00:00",
+   "symbol": "RIZZMAS3",
+   "stage": "rug_checker",
+   "category": "pool too small",
+   "reason": "pool too small ($12,507); too new (or unknown age)"
   }
  ],
  "funnel": [
   {
    "step": 1,
    "stage": "Coin checks (Scout)",
-   "coins": 1309
+   "coins": 1350
   },
   {
    "step": 2,
    "stage": "Had a buy signal",
-   "coins": 20
+   "coins": 22
   },
   {
    "step": 3,
    "stage": "Blocked by Rug Checker / News",
-   "coins": 20
+   "coins": 22
   },
   {
    "step": 4,
@@ -322,15 +342,15 @@
  "skips": [
   {
    "reason": "low volume",
-   "count": 848
+   "count": 874
   },
   {
    "reason": "not rising",
-   "count": 817
+   "count": 839
   },
   {
    "reason": "sellers winning",
-   "count": 725
+   "count": 750
   },
   {
    "reason": "already pumped",
@@ -338,7 +358,7 @@
   },
   {
    "reason": "dumping now",
-   "count": 84
+   "count": 89
   }
  ],
  "checklist": [

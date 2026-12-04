@@ -18,3 +18,5 @@ time,symbol,mint,price,liquidity,stage,reason
 2026-12-04T08:30:18.845146+00:00,OPCAT,9ebU8NAv26Sj5XpfVQc81pgfH33LizusJRYb81WYKXCh,0.0001232,31210.25,rug_checker,insider wallet network detected (44 wallets)
 2026-12-04T09:00:20.641880+00:00,OPCAT,9ebU8NAv26Sj5XpfVQc81pgfH33LizusJRYb81WYKXCh,0.0001286,32223.98,rug_checker,insider wallet network detected (44 wallets)
 2026-12-04T10:30:17.310445+00:00,Speter,FirtzLWYUwoSPMZ5MQsSFfggzpH2vWD6KMwryV69pump,0.00004827,14945.66,rug_checker,"pool too small ($14,946); too new (or unknown age)"
+2026-12-04T11:00:24.326642+00:00,חתול,Br4CDtgH1xtrro8urJ8CNv4mvxWMRvKBobHR14ocpump,0.000004903,,rug_checker,pool too small ($0); too new (or unknown age)
+2026-12-04T11:00:24.326642+00:00,RIZZMAS3,B5tVST6Y9xHAHkgSLBLpUgReHB6mjLUUMMZkbFg3pump,0.00003896,12506.78,rug_checker,"pool too small ($12,507); too new (or unknown age)"
