@@ -1,12 +1,12 @@
 {
  "summary": [
   {
-   "updated_at": "2026-12-04T16:55+00:00",
+   "updated_at": "2026-12-04T16:58+00:00",
    "mode": "paper",
-   "wallet": 19.0325,
+   "wallet": 19.0374,
    "cash": 16.9983,
    "start": 20.0,
-   "change_pct": -4.84,
+   "change_pct": -4.81,
    "realized": -0.9817,
    "trades": 1,
    "wins": 0,
@@ -16,7 +16,7 @@
    "max_open": 3,
    "halted": "",
    "days": 2,
-   "runs_24h": 47,
+   "runs_24h": 48,
    "today_realized": -0.9817
   }
  ],
@@ -242,9 +242,9 @@
   {
    "symbol": "VIDA",
    "cost": 2.02,
-   "value": 2.0343,
-   "pnl_pct": 0.71,
-   "best_pct": 0.77,
+   "value": 2.0392,
+   "pnl_pct": 0.95,
+   "best_pct": 0.95,
    "opened": "2026-12-04T16:00+00:00",
    "url": "https://dexscreener.com/solana/ghdzwoggfverbwbjtawbnj3n4bptxi3gafyuqz5bx3uc"
   }
@@ -504,7 +504,7 @@
   {
    "step": 1,
    "stage": "Coin checks (Scout)",
-   "coins": 2057
+   "coins": 2103
   },
   {
    "step": 2,
@@ -525,15 +525,15 @@
  "skips": [
   {
    "reason": "low volume",
-   "count": 1325
+   "count": 1353
   },
   {
    "reason": "not rising",
-   "count": 1299
+   "count": 1329
   },
   {
    "reason": "sellers winning",
-   "count": 1143
+   "count": 1171
   },
   {
    "reason": "dumping now",
@@ -541,7 +541,7 @@
   },
   {
    "reason": "already pumped",
-   "count": 196
+   "count": 204
   }
  ],
  "checklist": [
