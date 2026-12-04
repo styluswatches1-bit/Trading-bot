@@ -1,7 +1,7 @@
 {
  "summary": [
   {
-   "updated_at": "2026-12-04T04:30+00:00",
+   "updated_at": "2026-12-04T05:00+00:00",
    "mode": "paper",
    "wallet": 20.0,
    "cash": 20.0,
@@ -16,7 +16,7 @@
    "max_open": 3,
    "halted": "",
    "days": 1,
-   "runs_24h": 12,
+   "runs_24h": 13,
    "today_realized": 0.0
   }
  ],
@@ -80,6 +80,12 @@
    "wallet": 20.0,
    "cash": 20.0,
    "holding": 0
+  },
+  {
+   "time": "2026-12-04T05:00+00:00",
+   "wallet": 20.0,
+   "cash": 20.0,
+   "holding": 0
   }
  ],
  "positions": [],
@@ -140,23 +146,37 @@
    "stage": "rug_checker",
    "category": "pool too small",
    "reason": "pool too small ($14,791); too new (or unknown age)"
+  },
+  {
+   "time": "2026-12-04T05:00+00:00",
+   "symbol": "MERIDIAN",
+   "stage": "rug_checker",
+   "category": "pool too small",
+   "reason": "pool too small ($0); too new (or unknown age)"
+  },
+  {
+   "time": "2026-12-04T05:00+00:00",
+   "symbol": "2FA",
+   "stage": "rug_checker",
+   "category": "pool too small",
+   "reason": "pool too small ($0); too new (or unknown age)"
   }
  ],
  "funnel": [
   {
    "step": 1,
    "stage": "Coin checks (Scout)",
-   "coins": 554
+   "coins": 602
   },
   {
    "step": 2,
    "stage": "Had a buy signal",
-   "coins": 9
+   "coins": 11
   },
   {
    "step": 3,
    "stage": "Blocked by Rug Checker / News",
-   "coins": 9
+   "coins": 11
   },
   {
    "step": 4,
@@ -167,19 +187,19 @@
  "skips": [
   {
    "reason": "not rising",
-   "count": 312
+   "count": 348
   },
   {
    "reason": "low volume",
-   "count": 293
+   "count": 325
   },
   {
    "reason": "sellers winning",
-   "count": 263
+   "count": 290
   },
   {
    "reason": "already pumped",
-   "count": 98
+   "count": 107
   },
   {
    "reason": "dumping now",
