@@ -1,0 +1,2 @@
+time,symbol,mint,price,liquidity,stage,reason
+2026-12-04T01:39:34.679616+00:00,Roth,7aTxEdqc8EN92F3HnkExKTAmN74ZCsVxry2gv6iP45cz,0.00003784,8553.36,rug_checker,"pool too small ($8,553)"
