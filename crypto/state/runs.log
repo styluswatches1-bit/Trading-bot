@@ -17,3 +17,4 @@
 2026-12-04T06:30+00:00 equity $20.00 cash $20.00 holding 0 | scouted 46 coins, 0 with a buy signal (skipped: low volume x34, not rising x28, sellers winning x24, already pumped x8)
 2026-12-04T06:32+00:00 equity $20.00 cash $20.00 holding 0 | scouted 46 coins, 0 with a buy signal (skipped: low volume x35, not rising x29, sellers winning x24, dumping now x10)
 2026-12-04T07:00+00:00 equity $20.00 cash $20.00 holding 0 | scouted 47 coins, 2 with a buy signal (skipped: low volume x35, sellers winning x28, not rising x26, already pumped x6) | REJECT PQBTC: pool too small ($12,734); too new (or unknown age) | REJECT SUZY: pool too small ($13,050)
+2026-12-04T07:30+00:00 equity $20.00 cash $20.00 holding 0 | scouted 45 coins, 0 with a buy signal (skipped: low volume x33, sellers winning x27, not rising x26, dumping now x5)
