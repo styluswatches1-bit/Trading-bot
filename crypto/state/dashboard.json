@@ -1,10 +1,10 @@
 {
  "summary": [
   {
-   "updated_at": "2026-12-04T14:30+00:00",
+   "updated_at": "2026-12-04T15:00+00:00",
    "mode": "paper",
    "wallet": 20.0,
-   "cash": 20.0,
+   "cash": 17.98,
    "start": 20.0,
    "change_pct": 0.0,
    "realized": 0.0,
@@ -12,11 +12,11 @@
    "wins": 0,
    "win_rate": null,
    "writeoffs": 0,
-   "open_count": 0,
+   "open_count": 1,
    "max_open": 3,
    "halted": "",
    "days": 2,
-   "runs_24h": 40,
+   "runs_24h": 41,
    "today_realized": 0.0
   }
  ],
@@ -206,10 +206,37 @@
    "wallet": 20.0,
    "cash": 20.0,
    "holding": 0
+  },
+  {
+   "time": "2026-12-04T15:00+00:00",
+   "wallet": 20.0,
+   "cash": 17.98,
+   "holding": 1
   }
  ],
- "positions": [],
- "trades": [],
+ "positions": [
+  {
+   "symbol": "BRUH",
+   "cost": 2.02,
+   "value": 2.02,
+   "pnl_pct": 0.0,
+   "best_pct": 0.0,
+   "opened": "2026-12-04T15:00+00:00",
+   "url": "https://dexscreener.com/solana/ehpzesdxtymvwz1iy5nt3lrnjy1xbc1kgqspl1kqnyiv"
+  }
+ ],
+ "trades": [
+  {
+   "time": "2026-12-04T15:00+00:00",
+   "action": "BUY",
+   "symbol": "BRUH",
+   "usd": 2.02,
+   "pnl_usd": null,
+   "pnl_pct": null,
+   "reason": "signal 41.6 (1h +3.5%, 395 buys / 303 sells, vol $103,517/h); sell test ok (round trip -0.6%); news check skipped",
+   "url": "https://dexscreener.com/solana/ehpzesdxtymvwz1iy5nt3lrnjy1xbc1kgqspl1kqnyiv"
+  }
+ ],
  "rejects": [
   {
    "time": "2026-12-04T01:39+00:00",
@@ -406,42 +433,49 @@
    "stage": "rug_checker",
    "category": "insider wallet network detected",
    "reason": "insider wallet network detected (2697 wallets); one wallet holds 24.8%; top 10 wallets hold 64.6%"
+  },
+  {
+   "time": "2026-12-04T15:00+00:00",
+   "symbol": "RIZZMAS3",
+   "stage": "rug_checker",
+   "category": "pool too small",
+   "reason": "pool too small ($13,449)"
   }
  ],
  "funnel": [
   {
    "step": 1,
    "stage": "Coin checks (Scout)",
-   "coins": 1746
+   "coins": 1788
   },
   {
    "step": 2,
    "stage": "Had a buy signal",
-   "coins": 29
+   "coins": 31
   },
   {
    "step": 3,
    "stage": "Blocked by Rug Checker / News",
-   "coins": 29
+   "coins": 30
   },
   {
    "step": 4,
    "stage": "Bought",
-   "coins": 0
+   "coins": 1
   }
  ],
  "skips": [
   {
    "reason": "low volume",
-   "count": 1139
+   "count": 1163
   },
   {
    "reason": "not rising",
-   "count": 1101
+   "count": 1130
   },
   {
    "reason": "sellers winning",
-   "count": 985
+   "count": 1005
   },
   {
    "reason": "already pumped",
@@ -449,7 +483,7 @@
   },
   {
    "reason": "dumping now",
-   "count": 151
+   "count": 162
   }
  ],
  "checklist": [
