@@ -86,11 +86,15 @@ def exit_reason(p, value, pair, report, now):
     return None
 
 
-def manage_exits(clients, state, pairs, now, notify, trades_path=None):
-    """Checks every open coin; sells when an exit rule fires."""
+def manage_exits(clients, state, pairs, now, notify, trades_path=None, quick=False, count_fails=True):
+    """Checks every open coin; sells when an exit rule fires. In the watch loop between runs,
+    quick=True skips the RugCheck call, and count_fails=False keeps a failed quote from counting
+    toward a write-off (write-offs stay "3 full runs in a row")."""
     for mint in list(state["positions"]):
         p = state["positions"][mint]
         q = clients.quote(mint, config.USDC_MINT, int(p["qty_raw"]))
+        if not q and not count_fails:
+            continue
         if not q:
             p["sell_fails"] = p.get("sell_fails", 0) + 1
             if p["sell_fails"] >= config.SELL_FAIL_WRITE_OFF:
@@ -102,7 +106,7 @@ def manage_exits(clients, state, pairs, now, notify, trades_path=None):
         p["sell_fails"] = 0
         value = int(q["outAmount"]) / 10 ** config.USDC_DECIMALS
         p["last_value"] = round(value, 6)
-        report = clients.rugcheck_report(mint)
+        report = None if quick else clients.rugcheck_report(mint)
         pair = pairs.get(mint)
         why = exit_reason(p, value, pair, report, now)
         p["peak_value"] = max(p.get("peak_value", p["cost_usd"]), value)

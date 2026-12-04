@@ -25,7 +25,7 @@ concurrency:
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 30         # long enough for the watch loop (repo must be public for free minutes)
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -34,9 +34,20 @@ jobs:
       - run: pip install requests
       - name: Tests (the bot won't run if a safety test fails)
         run: python -m unittest tests.test_crypto
+      - name: Watch held coins only if the repo is public (free run-time)
+        id: vis
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "$(gh api repos/${{ github.repository }} --jq .private 2>/dev/null)" = "false" ]; then
+            echo "watch=25" >> "$GITHUB_OUTPUT"
+          else
+            echo "watch=0" >> "$GITHUB_OUTPUT"
+          fi
       - name: Run one bot cycle
         env:
           CRYPTO_MODE: paper
+          CRYPTO_WATCH_MAX_MIN: ${{ steps.vis.outputs.watch }}
           CRYPTO_FORCE_SUMMARY: ${{ github.event_name == 'workflow_dispatch' && inputs.send_summary }}
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
           PERPLEXITY_API_KEY: ${{ secrets.PERPLEXITY_API_KEY }}

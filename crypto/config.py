@@ -54,6 +54,15 @@ MAX_HOLD_HOURS = 48          # sell anything held longer than this
 LIQUIDITY_DROP_EXIT_PCT = 40  # pool money dropped this much since we bought = possible rug, sell now
 SELL_FAIL_WRITE_OFF = 3      # can't get a sell quote this many runs in a row = counted as lost
 
+# ---- Watching held coins between runs ------------------------------------------------------
+# While the bot holds a coin, each run stays open and re-checks the exits every WATCH_EVERY_SEC
+# seconds (instead of only every 30 minutes), until just before the next run is due. Needs a PUBLIC
+# repo (free GitHub run-time): the workflow turns it on by itself once the repo is public.
+WATCH_EVERY_SEC = _num("CRYPTO_WATCH_EVERY", 30)
+WATCH_MAX_MIN = _num("CRYPTO_WATCH_MAX_MIN", 0)    # minutes; 0 = off. The workflow sets 25 only when the repo is public
+WATCH_END_BEFORE_SLOT_SEC = 120                     # stop this long before the next :00 / :30 run
+WATCH_RUG_EVERY = 10                                # RugCheck + pool size re-checked every 10th look
+
 # ---- Server mode ------------------------------------------------------------------------
 REJECT_CACHE_MIN = 30        # a coin the Rug Checker rejected isn't re-checked for this long
 EQUITY_EVERY_MIN = 10        # wallet history point at most this often

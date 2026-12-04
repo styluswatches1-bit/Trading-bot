@@ -417,3 +417,66 @@ class DashboardExportTests(Base):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class WatchLoopTests(unittest.TestCase):
+    """The watch loop between runs: re-checks held coins every 30 s, only sells, stops in time."""
+
+    def setUp(self):
+        self.tmp = tempfile.mkdtemp()
+        self.trades = os.path.join(self.tmp, "trades.csv")
+        self.c = FakeClients()
+        self.state = bot.new_state()
+        self.state["started"] = "2026-12-03"
+        bot.run(self.c, self.state, now=NOW, trades_path=self.trades,
+                rejects_path=os.path.join(self.tmp, "r.csv"), weekly_path=os.path.join(self.tmp, "w.md"),
+                outbox_path=os.path.join(self.tmp, "o.md"))
+        self.assertIn(MINT, self.state["positions"])
+
+    def clock(self, start=NOW):
+        t = {"now": start}
+        def sleep(sec):
+            t["now"] += dt.timedelta(seconds=sec)
+        return (lambda: t["now"]), sleep
+
+    def test_crash_between_runs_is_sold_within_seconds(self):
+        clock, sleep = self.clock()
+        calls = {"n": 0}
+        real_quote = self.c.quote
+        def quote(i, o, amt):          # coin crashes 50% after the 3rd look
+            calls["n"] += 1
+            if i == MINT and calls["n"] > 3:
+                self.c.price_mult[MINT] = 0.5
+            return real_quote(i, o, amt)
+        self.c.quote = quote
+        until = NOW + dt.timedelta(minutes=25)
+        looks, sold = bot.watch(self.c, self.state, until, trades_path=self.trades, sleep=sleep, clock=clock)
+        self.assertEqual(sold, 1)
+        self.assertEqual(self.state["positions"], {})
+        self.assertLess(looks, 6)                      # stopped watching once nothing was held
+        self.assertTrue(any("SOLD" in m and "stop-loss" in m for m in self.c.messages))
+
+    def test_never_buys_and_stops_before_the_next_run(self):
+        clock, sleep = self.clock()
+        until = NOW + dt.timedelta(minutes=10)
+        cash = self.state["cash"]
+        looks, sold = bot.watch(self.c, self.state, until, sleep=sleep, clock=clock)
+        self.assertEqual(sold, 0)
+        self.assertEqual(looks, 20)                    # 10 minutes / 30 s
+        self.assertLessEqual(clock(), until)
+        self.assertEqual(self.state["cash"], cash)
+        self.assertEqual(len(self.state["positions"]), 1)
+
+    def test_failed_quotes_in_the_watch_loop_are_not_write_offs(self):
+        clock, sleep = self.clock()
+        self.c.no_sell.add(MINT)
+        bot.watch(self.c, self.state, NOW + dt.timedelta(minutes=10), sleep=sleep, clock=clock)
+        self.assertIn(MINT, self.state["positions"])
+        self.assertEqual(self.state["positions"][MINT]["sell_fails"], 0)
+        self.assertEqual(self.state["stats"]["writeoffs"], 0)
+
+    def test_watch_window_ends_before_the_next_run(self):
+        t = lambda h, m, s=0: dt.datetime(2026, 12, 4, h, m, s, tzinfo=dt.timezone.utc)
+        self.assertEqual(bot.watch_until(t(15, 0, 10)), t(15, 25, 10))   # 25-minute cap
+        self.assertEqual(bot.watch_until(t(15, 3, 34)), t(15, 28))       # 2 min before 15:30
+        self.assertLess(bot.watch_until(t(15, 29)), t(15, 29))           # too late: no watching

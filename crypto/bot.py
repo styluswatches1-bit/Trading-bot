@@ -13,6 +13,7 @@ import datetime as dt
 import json
 import os
 import sys
+import time
 from zoneinfo import ZoneInfo
 
 from crypto import config, executor, learning, news, risk, rug_checker, scout, signals
@@ -176,11 +177,51 @@ def summary(state):
             f"All closed trades: ${st['realized']:+.2f}, {win}\nHolding: {held}{ready}{halted}")
 
 
+def watch_until(start):
+    """When the watch loop must stop: just before the next :00 or :30 run, and at most
+    WATCH_MAX_MIN after this run started."""
+    slot = start.replace(second=0, microsecond=0) + dt.timedelta(minutes=30 - start.minute % 30)
+    end_slot = slot - dt.timedelta(seconds=config.WATCH_END_BEFORE_SLOT_SEC)
+    return min(end_slot, start + dt.timedelta(minutes=config.WATCH_MAX_MIN))
+
+
+def watch(clients, state, until, trades_path=None, sleep=time.sleep,
+          clock=lambda: dt.datetime.now(dt.timezone.utc), on_sale=None):
+    """Re-checks the exits of held coins every WATCH_EVERY_SEC seconds until `until`, or until
+    nothing is held. Only sells, never buys. Returns (looks, coins sold)."""
+    looks = sold = 0
+    every = max(5.0, config.WATCH_EVERY_SEC)
+    while state["positions"] and clock() + dt.timedelta(seconds=every) <= until:
+        sleep(every)
+        now = clock()
+        full = (looks + 1) % config.WATCH_RUG_EVERY == 0
+        pairs = {}
+        if full:
+            pairs = scout.best_pairs(clients.pairs_for_tokens(list(state["positions"])) or [])
+        before = len(state["positions"])
+        executor.manage_exits(clients, state, pairs, now, clients.notify, trades_path,
+                               quick=not full, count_fails=False)
+        looks += 1
+        if len(state["positions"]) < before:
+            sold += before - len(state["positions"])
+            if on_sale:
+                on_sale(state)
+    return looks, sold
+
+
 def cycle(clients):
-    """One full run: load state, run, save state, log, and refresh the dashboard file."""
+    """One full run: load state, run, watch held coins, save state, log, refresh the dashboard."""
     from crypto import dashboard_export
+    start = dt.datetime.now(dt.timezone.utc)
     state = load_state()
-    line = run(clients, state)
+    line = run(clients, state, now=start)
+    save_state(state)
+    if state["positions"] and config.WATCH_MAX_MIN > 0:
+        looks, sold = watch(clients, state, watch_until(start), on_sale=save_state)
+        if looks:
+            eq = risk.equity(state)
+            line += f" | watched {looks}x every {config.WATCH_EVERY_SEC:.0f}s, sold {sold}, " \
+                    f"equity now ${eq:.2f} holding {len(state['positions'])}"
     save_state(state)
     append_run_log(line)
     dashboard_export.write(state, dt.datetime.now(dt.timezone.utc))

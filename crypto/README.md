@@ -25,10 +25,18 @@ live-trading code yet: it refuses to run in any mode except `paper`.
 - Big, long-lived coins (over $1M liquidity and 60 days old) skip only the locked-liquidity and
   insider rules, which would wrongly reject coins like JUP.
 
-### Exits (checked every run)
+### Exits (checked every run, and every 30 seconds while holding a coin)
 Stop-loss -15% · trailing stop 12% once up 20% · take profit +60% · 48-hour time limit ·
 sell at once if the pool loses 40% of its money or RugCheck marks it rugged · a coin that
 can't be sold 3 runs in a row is counted as a total loss.
+
+**Watching between runs:** while the bot holds a coin, the run stays open and re-checks the price
+every 30 seconds until just before the next :00 / :30 run, so a crash is caught in seconds instead of
+up to 30 minutes later (on Dec 4 a coin fell 48% between two runs, past the -15% stop). It only sells,
+never buys. RugCheck and the pool size are re-checked every 5 minutes. This needs the repo to be
+**public** (GitHub run-time is free for public repos): the workflow checks and turns it on by itself
+only when the repo is public, so a private repo never burns its free minutes on it.
+A stop can still fill below -15% if a coin drops a lot within 30 seconds.
 
 ### Money limits
 $20 fake wallet · $2 max per coin · 3 coins at once · $0.02 fee per swap · no new buys after
