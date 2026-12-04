@@ -5,3 +5,4 @@
 2026-12-04T02:00+00:00 equity $20.00 cash $20.00 holding 0 | scouted 41 coins, 0 with a buy signal (skipped: not rising x23, sellers winning x23, low volume x23, already pumped x11)
 2026-12-04T02:10+00:00 equity $20.00 cash $20.00 holding 0 | scouted 45 coins, 1 with a buy signal (skipped: not rising x25, low volume x25, sellers winning x23, already pumped x12) | REJECT Roth: pool too small ($10,036)
 2026-12-04T02:30+00:00 equity $20.00 cash $20.00 holding 0 | scouted 47 coins, 0 with a buy signal (skipped: not rising x27, low volume x27, sellers winning x19, already pumped x16)
+2026-12-04T03:00+00:00 equity $20.00 cash $20.00 holding 0 | scouted 47 coins, 1 with a buy signal (skipped: low volume x28, not rising x26, sellers winning x20, already pumped x13) | REJECT MAXXAURAPEPE: pool too small ($0); too new (or unknown age)

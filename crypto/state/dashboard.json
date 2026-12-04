@@ -1,7 +1,7 @@
 {
  "summary": [
   {
-   "updated_at": "2026-12-04T02:30+00:00",
+   "updated_at": "2026-12-04T03:00+00:00",
    "mode": "paper",
    "wallet": 20.0,
    "cash": 20.0,
@@ -16,7 +16,7 @@
    "max_open": 3,
    "halted": "",
    "days": 1,
-   "runs_24h": 7,
+   "runs_24h": 8,
    "today_realized": 0.0
   }
  ],
@@ -56,6 +56,12 @@
    "wallet": 20.0,
    "cash": 20.0,
    "holding": 0
+  },
+  {
+   "time": "2026-12-04T03:00+00:00",
+   "wallet": 20.0,
+   "cash": 20.0,
+   "holding": 0
   }
  ],
  "positions": [],
@@ -81,23 +87,30 @@
    "stage": "rug_checker",
    "category": "pool too small",
    "reason": "pool too small ($10,036)"
+  },
+  {
+   "time": "2026-12-04T03:00+00:00",
+   "symbol": "MAXXAURAPEPE",
+   "stage": "rug_checker",
+   "category": "pool too small",
+   "reason": "pool too small ($0); too new (or unknown age)"
   }
  ],
  "funnel": [
   {
    "step": 1,
    "stage": "Coin checks (Scout)",
-   "coins": 307
+   "coins": 354
   },
   {
    "step": 2,
    "stage": "Had a buy signal",
-   "coins": 4
+   "coins": 5
   },
   {
    "step": 3,
    "stage": "Blocked by Rug Checker / News",
-   "coins": 4
+   "coins": 5
   },
   {
    "step": 4,
@@ -107,20 +120,20 @@
  ],
  "skips": [
   {
-   "reason": "not rising",
-   "count": 151
+   "reason": "low volume",
+   "count": 177
   },
   {
-   "reason": "low volume",
-   "count": 149
+   "reason": "not rising",
+   "count": 177
   },
   {
    "reason": "sellers winning",
-   "count": 129
+   "count": 149
   },
   {
    "reason": "already pumped",
-   "count": 60
+   "count": 73
   },
   {
    "reason": "dumping now",
