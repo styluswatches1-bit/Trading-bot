@@ -1,7 +1,7 @@
 {
  "summary": [
   {
-   "updated_at": "2026-12-04T05:00+00:00",
+   "updated_at": "2026-12-04T05:09+00:00",
    "mode": "paper",
    "wallet": 20.0,
    "cash": 20.0,
@@ -16,7 +16,7 @@
    "max_open": 3,
    "halted": "",
    "days": 1,
-   "runs_24h": 13,
+   "runs_24h": 14,
    "today_realized": 0.0
   }
  ],
@@ -166,7 +166,7 @@
   {
    "step": 1,
    "stage": "Coin checks (Scout)",
-   "coins": 602
+   "coins": 650
   },
   {
    "step": 2,
@@ -187,19 +187,19 @@
  "skips": [
   {
    "reason": "not rising",
-   "count": 348
+   "count": 384
   },
   {
    "reason": "low volume",
-   "count": 325
+   "count": 359
   },
   {
    "reason": "sellers winning",
-   "count": 290
+   "count": 319
   },
   {
    "reason": "already pumped",
-   "count": 107
+   "count": 116
   },
   {
    "reason": "dumping now",
