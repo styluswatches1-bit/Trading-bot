@@ -1,12 +1,12 @@
 {
  "summary": [
   {
-   "updated_at": "2026-12-04T22:27+00:00",
+   "updated_at": "2026-12-04T22:54+00:00",
    "mode": "paper",
-   "wallet": 19.4562,
+   "wallet": 19.5836,
    "cash": 16.9983,
    "start": 20.0,
-   "change_pct": -2.72,
+   "change_pct": -2.08,
    "realized": -0.9817,
    "trades": 1,
    "wins": 0,
@@ -16,7 +16,7 @@
    "max_open": 3,
    "halted": "",
    "days": 2,
-   "runs_24h": 64,
+   "runs_24h": 65,
    "today_realized": -0.9817
   }
  ],
@@ -302,15 +302,21 @@
    "wallet": 19.45,
    "cash": 16.9983,
    "holding": 1
+  },
+  {
+   "time": "2026-12-04T22:54+00:00",
+   "wallet": 19.5836,
+   "cash": 16.9983,
+   "holding": 1
   }
  ],
  "positions": [
   {
    "symbol": "VIDA",
    "cost": 2.02,
-   "value": 2.4579,
-   "pnl_pct": 21.68,
-   "best_pct": 21.71,
+   "value": 2.5853,
+   "pnl_pct": 27.99,
+   "best_pct": 28.32,
    "opened": "2026-12-04T16:00+00:00",
    "url": "https://dexscreener.com/solana/ghdzwoggfverbwbjtawbnj3n4bptxi3gafyuqz5bx3uc"
   }
@@ -655,23 +661,30 @@
    "stage": "rug_checker",
    "category": "pool too small",
    "reason": "pool too small ($10,438); too new (or unknown age)"
+  },
+  {
+   "time": "2026-12-04T22:30+00:00",
+   "symbol": "Jeff",
+   "stage": "rug_checker",
+   "category": "pool too small",
+   "reason": "pool too small ($10,469); too new (or unknown age)"
   }
  ],
  "funnel": [
   {
    "step": 1,
    "stage": "Coin checks (Scout)",
-   "coins": 2936
+   "coins": 2993
   },
   {
    "step": 2,
    "stage": "Had a buy signal",
-   "coins": 47
+   "coins": 48
   },
   {
    "step": 3,
    "stage": "Blocked by Rug Checker / News",
-   "coins": 45
+   "coins": 46
   },
   {
    "step": 4,
@@ -682,15 +695,15 @@
  "skips": [
   {
    "reason": "low volume",
-   "count": 1863
+   "count": 1905
   },
   {
    "reason": "not rising",
-   "count": 1862
+   "count": 1901
   },
   {
    "reason": "sellers winning",
-   "count": 1611
+   "count": 1645
   },
   {
    "reason": "already pumped",
@@ -698,7 +711,7 @@
   },
   {
    "reason": "dumping now",
-   "count": 277
+   "count": 288
   }
  ],
  "checklist": [

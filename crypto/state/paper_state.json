@@ -14,9 +14,9 @@
     "13qp25B4TbLcFeYY1Rs27mug1fYKDmfCqkzfj9uwpump": {
       "cost_usd": 2.02,
       "entry_liq": 1680012.89,
-      "last_value": 2.457938,
+      "last_value": 2.5853,
       "opened_at": "2026-12-04T16:00:23.698505+00:00",
-      "peak_value": 2.458603,
+      "peak_value": 2.5921,
       "qty_raw": "3246283",
       "sell_fails": 0,
       "symbol": "VIDA",
@@ -24,6 +24,7 @@
     }
   },
   "reject_cache": {
+    "9Yihe6MfjYJd4w78CDYLFACkLDuYtomZWtynX7Ropump": "2026-12-04T23:00:17.110477+00:00",
     "BvuoUwzsAJXFpSGBamKU1Ph4R2wYxm5X9LRpxQVTpump": "2026-12-04T22:30:21.114272+00:00"
   },
   "start_balance": 20.0,
