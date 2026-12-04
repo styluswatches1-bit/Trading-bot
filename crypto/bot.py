@@ -126,8 +126,10 @@ def run(clients, state, now=None, trades_path=None):
                 clients.notify(f"🛒 BOUGHT {sym} for ${pos['cost_usd']:.2f} [paper]\n"
                                f"Why: {', '.join(reasons)}. Passed all rug checks. {news_note}\n{pair.get('url', '')}")
 
-    # 4. Daily summary
-    if local.hour >= config.SUMMARY_HOUR_CENTRAL and state.get("last_summary") != today:
+    # 4. Daily summary (a manual "Run workflow" on GitHub always sends one, as a test)
+    if os.environ.get("CRYPTO_FORCE_SUMMARY") == "true":
+        clients.notify(summary(state) + "\n(manual run)")
+    elif local.hour >= config.SUMMARY_HOUR_CENTRAL and state.get("last_summary") != today:
         state["last_summary"] = today
         clients.notify(summary(state))
 

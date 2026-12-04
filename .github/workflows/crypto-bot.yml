@@ -32,6 +32,7 @@ jobs:
       - name: Run one bot cycle
         env:
           CRYPTO_MODE: paper
+          CRYPTO_FORCE_SUMMARY: ${{ github.event_name == 'workflow_dispatch' }}
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
           PERPLEXITY_API_KEY: ${{ secrets.PERPLEXITY_API_KEY }}
           JUPITER_API_KEY: ${{ secrets.JUPITER_API_KEY }}
