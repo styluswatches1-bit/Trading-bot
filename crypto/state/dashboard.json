@@ -1,23 +1,23 @@
 {
  "summary": [
   {
-   "updated_at": "2026-12-04T23:27+00:00",
+   "updated_at": "2026-12-04T23:48+00:00",
    "mode": "paper",
-   "wallet": 19.8616,
-   "cash": 16.9983,
+   "wallet": 20.2339,
+   "cash": 20.2339,
    "start": 20.0,
-   "change_pct": -0.69,
-   "realized": -0.9817,
-   "trades": 1,
-   "wins": 0,
-   "win_rate": 0.0,
+   "change_pct": 1.17,
+   "realized": 0.2339,
+   "trades": 2,
+   "wins": 1,
+   "win_rate": 50.0,
    "writeoffs": 0,
-   "open_count": 1,
+   "open_count": 0,
    "max_open": 3,
    "halted": "",
    "days": 2,
-   "runs_24h": 67,
-   "today_realized": -0.9817
+   "runs_24h": 68,
+   "today_realized": 0.2339
   }
  ],
  "equity": [
@@ -314,19 +314,15 @@
    "wallet": 19.8759,
    "cash": 16.9983,
    "holding": 1
-  }
- ],
- "positions": [
+  },
   {
-   "symbol": "VIDA",
-   "cost": 2.02,
-   "value": 2.8634,
-   "pnl_pct": 41.75,
-   "best_pct": 42.46,
-   "opened": "2026-12-04T16:00+00:00",
-   "url": "https://dexscreener.com/solana/ghdzwoggfverbwbjtawbnj3n4bptxi3gafyuqz5bx3uc"
+   "time": "2026-12-04T23:48+00:00",
+   "wallet": 20.2339,
+   "cash": 20.2339,
+   "holding": 0
   }
  ],
+ "positions": [],
  "trades": [
   {
    "time": "2026-12-04T15:00+00:00",
@@ -356,6 +352,16 @@
    "pnl_usd": null,
    "pnl_pct": null,
    "reason": "signal 54.9 (1h +1.7%, 2868 buys / 902 sells, vol $44,483/h); sell test ok (round trip -0.6%); news check skipped",
+   "url": "https://dexscreener.com/solana/ghdzwoggfverbwbjtawbnj3n4bptxi3gafyuqz5bx3uc"
+  },
+  {
+   "time": "2026-12-04T23:48+00:00",
+   "action": "SELL",
+   "symbol": "VIDA",
+   "usd": 3.24,
+   "pnl_usd": 1.22,
+   "pnl_pct": 60.2,
+   "reason": "take profit (+61.2%)",
    "url": "https://dexscreener.com/solana/ghdzwoggfverbwbjtawbnj3n4bptxi3gafyuqz5bx3uc"
   }
  ],
@@ -701,7 +707,7 @@
   {
    "step": 1,
    "stage": "Coin checks (Scout)",
-   "coins": 3106
+   "coins": 3163
   },
   {
    "step": 2,
@@ -722,19 +728,19 @@
  "skips": [
   {
    "reason": "not rising",
-   "count": 1990
+   "count": 2037
   },
   {
    "reason": "low volume",
-   "count": 1987
+   "count": 2030
   },
   {
    "reason": "sellers winning",
-   "count": 1718
+   "count": 1754
   },
   {
    "reason": "dumping now",
-   "count": 311
+   "count": 320
   },
   {
    "reason": "already pumped",
@@ -751,9 +757,9 @@
   },
   {
    "item": "Closed trades",
-   "current": 1,
+   "current": 2,
    "target": 30,
-   "progress": 0.033,
+   "progress": 0.067,
    "status": "not yet"
   },
   {

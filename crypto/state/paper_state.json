@@ -1,28 +1,17 @@
 {
-  "cash": 16.99827,
+  "cash": 20.233911,
   "cooldown": {
+    "13qp25B4TbLcFeYY1Rs27mug1fYKDmfCqkzfj9uwpump": "2026-12-05T23:48:24.539704+00:00",
     "PgFtGGquvnv2zEkjG2N2QPvBTBrafuExGYEqahRpump": "2026-12-05T15:30:19.093134+00:00"
   },
   "daily": {
     "date": "2026-12-04",
-    "realized": -0.98173
+    "realized": 0.233911
   },
   "halted": "",
   "last_summary": "2026-12-03",
   "last_weekly": "2026-12-04",
-  "positions": {
-    "13qp25B4TbLcFeYY1Rs27mug1fYKDmfCqkzfj9uwpump": {
-      "cost_usd": 2.02,
-      "entry_liq": 1680012.89,
-      "last_value": 2.863361,
-      "opened_at": "2026-12-04T16:00:23.698505+00:00",
-      "peak_value": 2.877635,
-      "qty_raw": "3246283",
-      "sell_fails": 0,
-      "symbol": "VIDA",
-      "url": "https://dexscreener.com/solana/ghdzwoggfverbwbjtawbnj3n4bptxi3gafyuqz5bx3uc"
-    }
-  },
+  "positions": {},
   "reject_cache": {
     "4JkrvS6heDQvXMQE43NSEoquVimHaf2QQdfrUHPtFMNp": "2026-12-04T23:30:18.712690+00:00",
     "4NTZdkXVUV2b2hoVW7gBhtGfUAieTZYYiWrdZnk6pump": "2026-12-04T23:30:18.712690+00:00",
@@ -31,9 +20,9 @@
   "start_balance": 20.0,
   "started": "2026-12-03",
   "stats": {
-    "realized": -0.98173,
-    "trades": 1,
-    "wins": 0,
+    "realized": 0.233911,
+    "trades": 2,
+    "wins": 1,
     "writeoffs": 0
   }
 }
