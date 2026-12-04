@@ -62,4 +62,17 @@ Format:
   false passes on random data, and a planted edge was caught.
 - Note: opening-range stops sit well inside 3% of the price, so hard rule "never place a stop within 3%"
   would have to change (owner decision) before any such strategy could be used. Not before the trial ends.
-- Evidence: (results pending; owner runs the Colab file)
+- Evidence (2026-12-04 run, costs 0.03%/side, 1,000 coin flips; train 2005-14 / test 2015-22 / exam 2023-now):
+  - PASSED all checks: A7 "RSI(2) < 10 and stock above its 200-day: buy at the close, sell next close".
+    +0.121% / +0.187% / +0.196% per trade, win 54% / 57% / 56%, p 0.028 / 0.001 / 0.025, ~$41-85/week at
+    $10k per trade. With the SPY>200d filter: +0.168% / +0.190% / +0.186%, p 0.001 / 0.001 / 0.033.
+  - Passed train+test but FAILED the exam (edge faded after 2022): A4 gap up 1%+, A5 after 3 down days
+    (both versions), B3 15-min breakout, B4 30-min breakout (both versions).
+  - Failed outright: every gap-down trade, the 5-min opening-range breakout (B1/B2), and the one-night holds
+    (A6/A8). Control (odd calendar dates) failed as it should.
+  - Caveats: 25 setups were tried, so one lucky pass is possible (the exam lowers that risk). The 12
+    symbols were picked in 2026, so NVDA/TSLA/META are known winners (survivorship). A7 holds overnight,
+    so it is a 1-day swing trade, not a pure day trade. Buying exactly at the close needs a run just before
+    4 PM ET (market-on-close order). A7 fits the current hard rules (7% stop, market filter); ORB would not.
+  - Next before adopting (after the trial): re-test A7 on ETFs only and on the full S&P 500 list (less
+    survivorship), with the bot's 7% stop and 1% risk sizing on a $100k account.
