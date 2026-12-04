@@ -1,12 +1,12 @@
 {
  "summary": [
   {
-   "updated_at": "2026-12-04T16:25+00:00",
+   "updated_at": "2026-12-04T16:55+00:00",
    "mode": "paper",
-   "wallet": 19.0049,
+   "wallet": 19.0325,
    "cash": 16.9983,
    "start": 20.0,
-   "change_pct": -4.98,
+   "change_pct": -4.84,
    "realized": -0.9817,
    "trades": 1,
    "wins": 0,
@@ -16,7 +16,7 @@
    "max_open": 3,
    "halted": "",
    "days": 2,
-   "runs_24h": 46,
+   "runs_24h": 47,
    "today_realized": -0.9817
   }
  ],
@@ -230,15 +230,21 @@
    "wallet": 19.0049,
    "cash": 16.9983,
    "holding": 1
+  },
+  {
+   "time": "2026-12-04T16:55+00:00",
+   "wallet": 19.0325,
+   "cash": 16.9983,
+   "holding": 1
   }
  ],
  "positions": [
   {
    "symbol": "VIDA",
    "cost": 2.02,
-   "value": 2.0067,
-   "pnl_pct": -0.66,
-   "best_pct": 0.0,
+   "value": 2.0343,
+   "pnl_pct": 0.71,
+   "best_pct": 0.77,
    "opened": "2026-12-04T16:00+00:00",
    "url": "https://dexscreener.com/solana/ghdzwoggfverbwbjtawbnj3n4bptxi3gafyuqz5bx3uc"
   }
@@ -485,23 +491,30 @@
    "stage": "rug_checker",
    "category": "pool too small",
    "reason": "pool too small ($18,779); too new (or unknown age)"
+  },
+  {
+   "time": "2026-12-04T16:30+00:00",
+   "symbol": "Seg",
+   "stage": "rug_checker",
+   "category": "too new",
+   "reason": "too new (or unknown age)"
   }
  ],
  "funnel": [
   {
    "step": 1,
    "stage": "Coin checks (Scout)",
-   "coins": 2012
+   "coins": 2057
   },
   {
    "step": 2,
    "stage": "Had a buy signal",
-   "coins": 33
+   "coins": 34
   },
   {
    "step": 3,
    "stage": "Blocked by Rug Checker / News",
-   "coins": 31
+   "coins": 32
   },
   {
    "step": 4,
@@ -512,15 +525,15 @@
  "skips": [
   {
    "reason": "low volume",
-   "count": 1298
+   "count": 1325
   },
   {
    "reason": "not rising",
-   "count": 1276
+   "count": 1299
   },
   {
    "reason": "sellers winning",
-   "count": 1119
+   "count": 1143
   },
   {
    "reason": "dumping now",
@@ -528,7 +541,7 @@
   },
   {
    "reason": "already pumped",
-   "count": 187
+   "count": 196
   }
  ],
  "checklist": [
