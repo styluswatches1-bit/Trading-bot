@@ -29,3 +29,4 @@
 2026-12-04T10:30+00:00 equity $20.00 cash $20.00 holding 0 | scouted 40 coins, 1 with a buy signal (skipped: low volume x28, sellers winning x27, not rising x22, already pumped x8) | REJECT Speter: pool too small ($14,946); too new (or unknown age)
 2026-12-04T11:00+00:00 equity $20.00 cash $20.00 holding 0 | scouted 41 coins, 2 with a buy signal (skipped: low volume x26, sellers winning x25, not rising x22, dumping now x5) | REJECT חתול: pool too small ($0); too new (or unknown age) | REJECT RIZZMAS3: pool too small ($12,507); too new (or unknown age)
 2026-12-04T11:29+00:00 equity $20.00 cash $20.00 holding 0 | scouted 39 coins, 1 with a buy signal (skipped: not rising x27, low volume x26, sellers winning x24, dumping now x3) | REJECT JEW: pool too small ($0); too new (or unknown age)
+2026-12-04T11:30+00:00 equity $20.00 cash $20.00 holding 0 | scouted 39 coins, 0 with a buy signal (skipped: not rising x27, low volume x26, sellers winning x24, dumping now x3)
