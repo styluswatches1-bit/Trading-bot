@@ -1,7 +1,7 @@
 {
  "summary": [
   {
-   "updated_at": "2026-12-04T14:00+00:00",
+   "updated_at": "2026-12-04T14:30+00:00",
    "mode": "paper",
    "wallet": 20.0,
    "cash": 20.0,
@@ -16,7 +16,7 @@
    "max_open": 3,
    "halted": "",
    "days": 2,
-   "runs_24h": 39,
+   "runs_24h": 40,
    "today_realized": 0.0
   }
  ],
@@ -197,6 +197,12 @@
   },
   {
    "time": "2026-12-04T13:51+00:00",
+   "wallet": 20.0,
+   "cash": 20.0,
+   "holding": 0
+  },
+  {
+   "time": "2026-12-04T14:30+00:00",
    "wallet": 20.0,
    "cash": 20.0,
    "holding": 0
@@ -386,23 +392,37 @@
    "stage": "rug_checker",
    "category": "pool too small",
    "reason": "pool too small ($12,979); too new (or unknown age)"
+  },
+  {
+   "time": "2026-12-04T14:30+00:00",
+   "symbol": "STRATA",
+   "stage": "rug_checker",
+   "category": "pool too small",
+   "reason": "pool too small ($0); too new (or unknown age)"
+  },
+  {
+   "time": "2026-12-04T14:30+00:00",
+   "symbol": "JUP",
+   "stage": "rug_checker",
+   "category": "insider wallet network detected",
+   "reason": "insider wallet network detected (2697 wallets); one wallet holds 24.8%; top 10 wallets hold 64.6%"
   }
  ],
  "funnel": [
   {
    "step": 1,
    "stage": "Coin checks (Scout)",
-   "coins": 1707
+   "coins": 1746
   },
   {
    "step": 2,
    "stage": "Had a buy signal",
-   "coins": 27
+   "coins": 29
   },
   {
    "step": 3,
    "stage": "Blocked by Rug Checker / News",
-   "coins": 27
+   "coins": 29
   },
   {
    "step": 4,
@@ -413,15 +433,15 @@
  "skips": [
   {
    "reason": "low volume",
-   "count": 1118
+   "count": 1139
   },
   {
    "reason": "not rising",
-   "count": 1081
+   "count": 1101
   },
   {
    "reason": "sellers winning",
-   "count": 970
+   "count": 985
   },
   {
    "reason": "already pumped",
@@ -429,7 +449,7 @@
   },
   {
    "reason": "dumping now",
-   "count": 143
+   "count": 151
   }
  ],
  "checklist": [
