@@ -180,6 +180,8 @@ def main():
     line = run(Clients(), state)
     save_state(state)
     append_run_log(line)
+    from crypto import dashboard_export
+    dashboard_export.write(state, dt.datetime.now(dt.timezone.utc))
     print(line)
     return 0
 

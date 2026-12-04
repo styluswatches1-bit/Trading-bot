@@ -1,0 +1,210 @@
+{
+ "summary": [
+  {
+   "updated_at": "2026-12-04T01:20+00:00",
+   "mode": "paper",
+   "wallet": 20.0,
+   "cash": 20.0,
+   "start": 20.0,
+   "change_pct": 0.0,
+   "realized": 0.0,
+   "trades": 0,
+   "wins": 0,
+   "win_rate": null,
+   "writeoffs": 0,
+   "open_count": 0,
+   "max_open": 3,
+   "halted": "",
+   "days": 1,
+   "runs_24h": 2,
+   "today_realized": 0.0
+  }
+ ],
+ "equity": [
+  {
+   "time": "2026-12-03T23:51+00:00",
+   "wallet": 20.0,
+   "cash": 20.0,
+   "holding": 0
+  },
+  {
+   "time": "2026-12-04T01:10+00:00",
+   "wallet": 20.0,
+   "cash": 20.0,
+   "holding": 0
+  }
+ ],
+ "positions": [],
+ "trades": [],
+ "rejects": [],
+ "funnel": [
+  {
+   "step": 1,
+   "stage": "Coin checks (Scout)",
+   "coins": 92
+  },
+  {
+   "step": 2,
+   "stage": "Had a buy signal",
+   "coins": 1
+  },
+  {
+   "step": 3,
+   "stage": "Blocked by Rug Checker / News",
+   "coins": 1
+  },
+  {
+   "step": 4,
+   "stage": "Bought",
+   "coins": 0
+  }
+ ],
+ "skips": [
+  {
+   "reason": "low volume",
+   "count": 25
+  },
+  {
+   "reason": "not rising",
+   "count": 24
+  },
+  {
+   "reason": "sellers winning",
+   "count": 23
+  },
+  {
+   "reason": "already pumped",
+   "count": 13
+  }
+ ],
+ "checklist": [
+  {
+   "item": "Days in simulation",
+   "current": 1,
+   "target": 28,
+   "progress": 0.036,
+   "status": "not yet"
+  },
+  {
+   "item": "Closed trades",
+   "current": 0,
+   "target": 30,
+   "progress": 0.0,
+   "status": "not yet"
+  },
+  {
+   "item": "Write-offs (coins it couldn't sell)",
+   "current": 0,
+   "target": 0,
+   "progress": 1.0,
+   "status": "on track"
+  },
+  {
+   "item": "Beat holding SOL",
+   "current": null,
+   "target": null,
+   "progress": null,
+   "status": "checked Fridays"
+  }
+ ],
+ "settings": [
+  {
+   "setting": "STOP_LOSS_PCT",
+   "label": "Stop-loss (%)",
+   "default": 15.0,
+   "current": 15.0,
+   "changed": false
+  },
+  {
+   "setting": "TRAIL_START_PCT",
+   "label": "Trailing stop starts at (+%)",
+   "default": 20.0,
+   "current": 20.0,
+   "changed": false
+  },
+  {
+   "setting": "TRAIL_PCT",
+   "label": "Trailing stop distance (%)",
+   "default": 12.0,
+   "current": 12.0,
+   "changed": false
+  },
+  {
+   "setting": "TAKE_PROFIT_PCT",
+   "label": "Take profit (+%)",
+   "default": 60.0,
+   "current": 60.0,
+   "changed": false
+  },
+  {
+   "setting": "MAX_HOLD_HOURS",
+   "label": "Max hold (hours)",
+   "default": 48.0,
+   "current": 48.0,
+   "changed": false
+  },
+  {
+   "setting": "LIQUIDITY_DROP_EXIT_PCT",
+   "label": "Sell if pool drops (%)",
+   "default": 40.0,
+   "current": 40.0,
+   "changed": false
+  },
+  {
+   "setting": "MIN_VOLUME_H1_USD",
+   "label": "Min volume per hour ($)",
+   "default": 10000.0,
+   "current": 10000.0,
+   "changed": false
+  },
+  {
+   "setting": "MIN_CHANGE_H1_PCT",
+   "label": "Min 1h rise (%)",
+   "default": 1.0,
+   "current": 1.0,
+   "changed": false
+  },
+  {
+   "setting": "MAX_CHANGE_H1_PCT",
+   "label": "Max 1h rise (%)",
+   "default": 80.0,
+   "current": 80.0,
+   "changed": false
+  },
+  {
+   "setting": "MAX_CHANGE_H24_PCT",
+   "label": "Max 24h rise (%)",
+   "default": 300.0,
+   "current": 300.0,
+   "changed": false
+  },
+  {
+   "setting": "MIN_CHANGE_M5_PCT",
+   "label": "Min 5m change (%)",
+   "default": -3.0,
+   "current": -3.0,
+   "changed": false
+  },
+  {
+   "setting": "MIN_BUY_SELL_RATIO",
+   "label": "Min buyers per seller",
+   "default": 1.2,
+   "current": 1.2,
+   "changed": false
+  },
+  {
+   "setting": "MIN_LIQUIDITY_USD",
+   "label": "Min pool size ($)",
+   "default": 25000.0,
+   "current": 25000.0,
+   "changed": false
+  },
+  {
+   "setting": "MIN_PAIR_AGE_HOURS",
+   "label": "Min coin age (hours)",
+   "default": 2.0,
+   "current": 2.0,
+   "changed": false
+  }
+ ]
+}

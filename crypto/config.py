@@ -115,4 +115,5 @@ def apply_tuning(path=TUNING_FILE):
     return applied
 
 
+DEFAULTS = {name: globals()[name] for name in TUNABLE}   # values before tuning, for the dashboard
 TUNING_APPLIED = apply_tuning()

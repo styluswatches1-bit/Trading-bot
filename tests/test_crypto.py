@@ -365,5 +365,27 @@ class LearningTests(Base):
         self.assertFalse(os.path.exists(self.weekly))  # only once per Friday
 
 
+class DashboardExportTests(Base):
+    def test_export_has_every_table(self):
+        from crypto import dashboard_export
+        self.run_bot()
+        self.c.price_mult[MINT] = 0.8
+        line = self.run_bot(NOW + dt.timedelta(minutes=30))
+        log = os.path.join(self.tmp.name, "runs.log")
+        with open(log, "w") as f:
+            f.write(line.replace("coins |", "coins (skipped: low volume x3, not rising x2) |") + "\n")
+        data = dashboard_export.write(self.state, NOW + dt.timedelta(minutes=31),
+                                      out=os.path.join(self.tmp.name, "d.json"),
+                                      equity_path=os.path.join(self.tmp.name, "eq.csv"),
+                                      trades_path=self.trades, rejects_path=self.rejects, runlog_path=log)
+        for key in ("summary", "equity", "positions", "trades", "rejects", "funnel", "skips", "checklist", "settings"):
+            self.assertIn(key, data)
+        self.assertEqual(data["summary"][0]["trades"], 1)
+        self.assertEqual([t["action"] for t in data["trades"]], ["BUY", "SELL"])
+        self.assertEqual(len(data["equity"]), 1)
+        self.assertEqual(len(data["settings"]), len(config.TUNABLE))
+        self.assertEqual(data["checklist"][1]["current"], 1)
+
+
 if __name__ == "__main__":
     unittest.main()
