@@ -1,7 +1,7 @@
 {
  "summary": [
   {
-   "updated_at": "2026-12-04T03:56+00:00",
+   "updated_at": "2026-12-04T04:00+00:00",
    "mode": "paper",
    "wallet": 20.0,
    "cash": 20.0,
@@ -16,7 +16,7 @@
    "max_open": 3,
    "halted": "",
    "days": 1,
-   "runs_24h": 10,
+   "runs_24h": 11,
    "today_realized": 0.0
   }
  ],
@@ -120,23 +120,30 @@
    "stage": "rug_checker",
    "category": "pool too small",
    "reason": "pool too small ($19,801)"
+  },
+  {
+   "time": "2026-12-04T04:00+00:00",
+   "symbol": "WUDOLPH",
+   "stage": "rug_checker",
+   "category": "pool too small",
+   "reason": "pool too small ($15,237)"
   }
  ],
  "funnel": [
   {
    "step": 1,
    "stage": "Coin checks (Scout)",
-   "coins": 453
+   "coins": 504
   },
   {
    "step": 2,
    "stage": "Had a buy signal",
-   "coins": 7
+   "coins": 8
   },
   {
    "step": 3,
    "stage": "Blocked by Rug Checker / News",
-   "coins": 7
+   "coins": 8
   },
   {
    "step": 4,
@@ -147,15 +154,15 @@
  "skips": [
   {
    "reason": "not rising",
-   "count": 240
+   "count": 275
   },
   {
    "reason": "low volume",
-   "count": 233
+   "count": 262
   },
   {
    "reason": "sellers winning",
-   "count": 203
+   "count": 234
   },
   {
    "reason": "already pumped",
@@ -163,7 +170,7 @@
   },
   {
    "reason": "dumping now",
-   "count": 24
+   "count": 35
   }
  ],
  "checklist": [
