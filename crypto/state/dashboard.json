@@ -1,12 +1,12 @@
 {
  "summary": [
   {
-   "updated_at": "2026-12-04T15:00+00:00",
+   "updated_at": "2026-12-04T15:03+00:00",
    "mode": "paper",
-   "wallet": 20.0,
+   "wallet": 19.8207,
    "cash": 17.98,
    "start": 20.0,
-   "change_pct": 0.0,
+   "change_pct": -0.9,
    "realized": 0.0,
    "trades": 0,
    "wins": 0,
@@ -16,7 +16,7 @@
    "max_open": 3,
    "halted": "",
    "days": 2,
-   "runs_24h": 41,
+   "runs_24h": 42,
    "today_realized": 0.0
   }
  ],
@@ -218,8 +218,8 @@
   {
    "symbol": "BRUH",
    "cost": 2.02,
-   "value": 2.02,
-   "pnl_pct": 0.0,
+   "value": 1.8407,
+   "pnl_pct": -8.87,
    "best_pct": 0.0,
    "opened": "2026-12-04T15:00+00:00",
    "url": "https://dexscreener.com/solana/ehpzesdxtymvwz1iy5nt3lrnjy1xbc1kgqspl1kqnyiv"
@@ -440,23 +440,30 @@
    "stage": "rug_checker",
    "category": "pool too small",
    "reason": "pool too small ($13,449)"
+  },
+  {
+   "time": "2026-12-04T15:03+00:00",
+   "symbol": "Suzy",
+   "stage": "rug_checker",
+   "category": "pool too small",
+   "reason": "pool too small ($18,779); too new (or unknown age)"
   }
  ],
  "funnel": [
   {
    "step": 1,
    "stage": "Coin checks (Scout)",
-   "coins": 1788
+   "coins": 1830
   },
   {
    "step": 2,
    "stage": "Had a buy signal",
-   "coins": 31
+   "coins": 32
   },
   {
    "step": 3,
    "stage": "Blocked by Rug Checker / News",
-   "coins": 30
+   "coins": 31
   },
   {
    "step": 4,
@@ -467,15 +474,15 @@
  "skips": [
   {
    "reason": "low volume",
-   "count": 1163
+   "count": 1189
   },
   {
    "reason": "not rising",
-   "count": 1130
+   "count": 1159
   },
   {
    "reason": "sellers winning",
-   "count": 1005
+   "count": 1024
   },
   {
    "reason": "already pumped",
@@ -483,7 +490,7 @@
   },
   {
    "reason": "dumping now",
-   "count": 162
+   "count": 175
   }
  ],
  "checklist": [
