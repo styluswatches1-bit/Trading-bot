@@ -86,3 +86,16 @@ Format:
     drops were 2-3.5x the 10% limit, and the edge per trade (+0.02% to +0.10% after 0.03%/side costs) is thin
     enough that real fills at the close could erase it. ~20 trades a week is also far more than the
     Researcher/Skeptic/Leader flow can review. Kept here as evidence only.
+
+## Does the catalyst help? (added 2026-12-04, Wyatt; research/backtest_v7_does_research_help.py)
+- Question: is the bot's edge the news reason (analyst upgrade), or just the exits + uptrend check + market filter?
+- Test: same version D rules; A = upgrades (current), R = same days, same count, random OTHER uptrend stocks
+  (20 runs), N = stocks newly passing the uptrend check, no news, strongest momentum first.
+- Evidence (2026-12-04 run):
+  - 2015-2020: A +91.3% (max drop -18.3%) | R median +32.1%, best +79.4%, A beat 20/20 | N +31.5% | SPY +104.6%
+  - 2021-now: A +116.8% (max drop -12.1%) | R median +44.3%, best +114.1%, A beat 20/20 | N +82.7% | SPY +113.7%
+  - 2013-2014 (extra, fewer upgrades on record): A +42.5% | R median +41.9%, A beat 10/20 | N +45.1% | SPY +46.4%
+- Verdict (pre-set bar): the catalyst HELPS in both main periods. Read with v4: buying the SAME upgraded
+  stocks on random nearby days did about as well, so the edge looks like WHICH stocks get upgraded, not the
+  exact day. It did not show up in 2013-2014. Returns were close to SPY's, with smaller drops than SPY's
+  2020 and 2022 crashes. No change to the bot; supports keeping the research step.
