@@ -9,6 +9,11 @@ on:
   schedule:
     - cron: "11,41 * * * *"   # backup start every 30 min (does nothing extra if a run is going)
   workflow_dispatch:
+    inputs:
+      send_test:
+        description: "Send a test message to the VOID Discord channel"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -51,6 +56,7 @@ jobs:
         env:
           VOID_MODE: paper
           VOID_DISCORD_WEBHOOK_URL: ${{ secrets.VOID_DISCORD_WEBHOOK_URL }}
+          VOID_SEND_TEST: ${{ github.event_name == 'workflow_dispatch' && inputs.send_test }}
         run: python -m void.bot
       - name: Save state
         if: steps.vis.outputs.public == 'yes'

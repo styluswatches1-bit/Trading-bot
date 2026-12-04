@@ -211,7 +211,14 @@ def main():
         sys.exit(1)
     start = dt.datetime.now(dt.timezone.utc)
     s = load_state()
-    r = Runner(Clients(), s)
+    clients = Clients()
+    if os.environ.get("VOID_SEND_TEST", "").lower() == "true":
+        if os.environ.get("VOID_DISCORD_WEBHOOK_URL", "").strip().startswith(HOOK):
+            clients.send(f"👋 VOID bot is connected and running 24/7 on GitHub. Paper equity ${s['cash'] + sum(p['cost'] for p in s['pos'].values()):.2f}, "
+                         f"holding {len(s['pos'])}. Buy, sell, learning and 8 PM summary alerts will show up here.")
+        else:
+            print("VOID_SEND_TEST: no valid VOID_DISCORD_WEBHOOK_URL secret found")
+    r = Runner(clients, s)
     r.run(run_until(start))
     line = (f"{start.isoformat(timespec='minutes')} {r.counts['ticks']} price checks, {r.counts['buys']} buys, "
             f"{r.counts['sells']} sells, {r.counts['fails']} failed updates | equity ${s['equity']:.2f} "
