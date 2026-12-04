@@ -45,3 +45,13 @@ No action. Startup: keys set, market open, equity $100,000, cash $100,000, 0 pos
 Positions to manage: none. Sector check: no losses yet. Midday buy re-looks: none approved by pre-market (IOT cancelled per Skeptic REJECT; G needs a fresh plan).
 Market filter ON (Dec 3 close 739.03 vs 200d 734.42) but regime RISK-OFF intraday: SPY 727.73 < 20d 734.13 / 200d 734.63. A close near here turns the filter OFF for Monday. Holding cash.
 
+
+### EOD 2026-12-04
+Equity: $100,000.00 | Day: +$0.00 (+0.00%) | Total: +$0.00 (+0.00%) | Green days: 0 of 2 | Trial day: 2 of 10
+Bot vs SPY since Day 0: bot +0.00% | SPY -1.45% (738.85 -> 728.16, IEX) ($100k in SPY = $98,553.16) | gap +1.45 pts
+SPY today: -1.47% (739.03 -> 728.16) | Cash: $100,000.00 | Peak equity: $100,000.00 | Drawdown: 0.00% | Emergency brake: OFF
+Green-day streak: 0 | Avg green-day gain: n/a | Avg red-day loss: n/a (2 flat days) | Market filter: **OFF** (SPY close 728.16 < 200d 734.63, -0.88%) — no new buys until ON again; no positions to sell Monday
+Positions: none
+Trades today: none (IOT plan cancelled per Skeptic REJECT; no plan for G). $ risk taken: $0 (0% of 2% max). No trades over a Skeptic objection.
+Reconcile (post-log): RECONCILE OK (0 positions, 0 stop orders, 0 fills since Day 0)
+One-line lesson: The Skeptic's filter-whipsaw warning on IOT came true the same day: SPY closed under its 200d, so any Friday buy would have been a forced sell-all on Monday.
