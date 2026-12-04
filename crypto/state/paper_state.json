@@ -13,7 +13,7 @@
     "13qp25B4TbLcFeYY1Rs27mug1fYKDmfCqkzfj9uwpump": {
       "cost_usd": 2.02,
       "entry_liq": 1680012.89,
-      "last_value": 2.168867,
+      "last_value": 2.177087,
       "opened_at": "2026-12-04T16:00:23.698505+00:00",
       "peak_value": 2.192244,
       "qty_raw": "3246283",
@@ -22,7 +22,10 @@
       "url": "https://dexscreener.com/solana/ghdzwoggfverbwbjtawbnj3n4bptxi3gafyuqz5bx3uc"
     }
   },
-  "reject_cache": {},
+  "reject_cache": {
+    "9f8hKnnu4aJ3bfaX9ecaga1ozS23xRqbCxVmY18dpump": "2026-12-04T20:55:12.752333+00:00",
+    "BsfUXVZDG8TbyZ4264q7h6HnfLR1QPYqSuBhKHjvpump": "2026-12-04T20:55:12.752333+00:00"
+  },
   "start_balance": 20.0,
   "started": "2026-12-03",
   "stats": {
