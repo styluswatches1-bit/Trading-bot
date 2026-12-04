@@ -8,7 +8,12 @@ name: crypto-bot
 on:
   schedule:
     - cron: "7,37 * * * *"   # every 30 min (GitHub may start it a few minutes late)
-  workflow_dispatch: {}       # "Run workflow" button for a manual run
+  workflow_dispatch:          # "Run workflow" button, and the hourly backup start
+    inputs:
+      send_summary:
+        description: "Also send a test summary to Discord"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -32,7 +37,7 @@ jobs:
       - name: Run one bot cycle
         env:
           CRYPTO_MODE: paper
-          CRYPTO_FORCE_SUMMARY: ${{ github.event_name == 'workflow_dispatch' }}
+          CRYPTO_FORCE_SUMMARY: ${{ github.event_name == 'workflow_dispatch' && inputs.send_summary }}
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
           PERPLEXITY_API_KEY: ${{ secrets.PERPLEXITY_API_KEY }}
           JUPITER_API_KEY: ${{ secrets.JUPITER_API_KEY }}
