@@ -1,22 +1,22 @@
 {
  "summary": [
   {
-   "updated_at": "2026-12-04T15:42+00:00",
+   "updated_at": "2026-12-04T16:25+00:00",
    "mode": "paper",
-   "wallet": 19.0183,
-   "cash": 19.0183,
+   "wallet": 19.0049,
+   "cash": 16.9983,
    "start": 20.0,
-   "change_pct": -4.91,
+   "change_pct": -4.98,
    "realized": -0.9817,
    "trades": 1,
    "wins": 0,
    "win_rate": 0.0,
    "writeoffs": 0,
-   "open_count": 0,
+   "open_count": 1,
    "max_open": 3,
    "halted": "",
    "days": 2,
-   "runs_24h": 45,
+   "runs_24h": 46,
    "today_realized": -0.9817
   }
  ],
@@ -224,9 +224,25 @@
    "wallet": 19.0183,
    "cash": 19.0183,
    "holding": 0
+  },
+  {
+   "time": "2026-12-04T16:25+00:00",
+   "wallet": 19.0049,
+   "cash": 16.9983,
+   "holding": 1
   }
  ],
- "positions": [],
+ "positions": [
+  {
+   "symbol": "VIDA",
+   "cost": 2.02,
+   "value": 2.0067,
+   "pnl_pct": -0.66,
+   "best_pct": 0.0,
+   "opened": "2026-12-04T16:00+00:00",
+   "url": "https://dexscreener.com/solana/ghdzwoggfverbwbjtawbnj3n4bptxi3gafyuqz5bx3uc"
+  }
+ ],
  "trades": [
   {
    "time": "2026-12-04T15:00+00:00",
@@ -247,6 +263,16 @@
    "pnl_pct": -48.6,
    "reason": "stop-loss (-47.6%)",
    "url": "https://dexscreener.com/solana/ehpzesdxtymvwz1iy5nt3lrnjy1xbc1kgqspl1kqnyiv"
+  },
+  {
+   "time": "2026-12-04T16:00+00:00",
+   "action": "BUY",
+   "symbol": "VIDA",
+   "usd": 2.02,
+   "pnl_usd": null,
+   "pnl_pct": null,
+   "reason": "signal 54.9 (1h +1.7%, 2868 buys / 902 sells, vol $44,483/h); sell test ok (round trip -0.6%); news check skipped",
+   "url": "https://dexscreener.com/solana/ghdzwoggfverbwbjtawbnj3n4bptxi3gafyuqz5bx3uc"
   }
  ],
  "rejects": [
@@ -465,12 +491,12 @@
   {
    "step": 1,
    "stage": "Coin checks (Scout)",
-   "coins": 1966
+   "coins": 2012
   },
   {
    "step": 2,
    "stage": "Had a buy signal",
-   "coins": 32
+   "coins": 33
   },
   {
    "step": 3,
@@ -480,21 +506,21 @@
   {
    "step": 4,
    "stage": "Bought",
-   "coins": 1
+   "coins": 2
   }
  ],
  "skips": [
   {
    "reason": "low volume",
-   "count": 1269
+   "count": 1298
   },
   {
    "reason": "not rising",
-   "count": 1247
+   "count": 1276
   },
   {
    "reason": "sellers winning",
-   "count": 1094
+   "count": 1119
   },
   {
    "reason": "dumping now",
@@ -502,7 +528,7 @@
   },
   {
    "reason": "already pumped",
-   "count": 177
+   "count": 187
   }
  ],
  "checklist": [
