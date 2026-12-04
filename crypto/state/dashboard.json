@@ -1,12 +1,12 @@
 {
  "summary": [
   {
-   "updated_at": "2026-12-04T21:27+00:00",
+   "updated_at": "2026-12-04T21:54+00:00",
    "mode": "paper",
-   "wallet": 19.3363,
+   "wallet": 19.3807,
    "cash": 16.9983,
    "start": 20.0,
-   "change_pct": -3.32,
+   "change_pct": -3.1,
    "realized": -0.9817,
    "trades": 1,
    "wins": 0,
@@ -16,7 +16,7 @@
    "max_open": 3,
    "halted": "",
    "days": 2,
-   "runs_24h": 61,
+   "runs_24h": 62,
    "today_realized": -0.9817
   }
  ],
@@ -290,15 +290,21 @@
    "wallet": 19.323,
    "cash": 16.9983,
    "holding": 1
+  },
+  {
+   "time": "2026-12-04T21:54+00:00",
+   "wallet": 19.3807,
+   "cash": 16.9983,
+   "holding": 1
   }
  ],
  "positions": [
   {
    "symbol": "VIDA",
    "cost": 2.02,
-   "value": 2.338,
-   "pnl_pct": 15.74,
-   "best_pct": 15.74,
+   "value": 2.3824,
+   "pnl_pct": 17.94,
+   "best_pct": 18.1,
    "opened": "2026-12-04T16:00+00:00",
    "url": "https://dexscreener.com/solana/ghdzwoggfverbwbjtawbnj3n4bptxi3gafyuqz5bx3uc"
   }
@@ -629,23 +635,30 @@
    "stage": "rug_checker",
    "category": "pool too small",
    "reason": "pool too small ($11,328); too new (or unknown age)"
+  },
+  {
+   "time": "2026-12-04T21:30+00:00",
+   "symbol": "zQCAT",
+   "stage": "rug_checker",
+   "category": "pool too small",
+   "reason": "pool too small ($9,710); too new (or unknown age)"
   }
  ],
  "funnel": [
   {
    "step": 1,
    "stage": "Coin checks (Scout)",
-   "coins": 2765
+   "coins": 2822
   },
   {
    "step": 2,
    "stage": "Had a buy signal",
-   "coins": 45
+   "coins": 46
   },
   {
    "step": 3,
    "stage": "Blocked by Rug Checker / News",
-   "coins": 43
+   "coins": 44
   },
   {
    "step": 4,
@@ -655,16 +668,16 @@
  ],
  "skips": [
   {
-   "reason": "low volume",
-   "count": 1746
+   "reason": "not rising",
+   "count": 1784
   },
   {
-   "reason": "not rising",
-   "count": 1746
+   "reason": "low volume",
+   "count": 1780
   },
   {
    "reason": "sellers winning",
-   "count": 1512
+   "count": 1544
   },
   {
    "reason": "already pumped",
@@ -672,7 +685,7 @@
   },
   {
    "reason": "dumping now",
-   "count": 252
+   "count": 259
   }
  ],
  "checklist": [
