@@ -44,7 +44,7 @@ All numbers are in `config.py`.
   tunes settings in `tuning.json` ONLY when the same lesson shows up 2 weeks in a row, at most 2 settings
   a week, in small steps, inside limits that are enforced in code (`TUNABLE` in `config.py`).
 - Learning can never change the money limits, the rug checks or simulation mode.
-- Its report card goes to the crypto Discord (via `state/outbox.md`). The nightly summary shows progress
+- Its report card goes to the crypto Discord (via `outbox.md`). The nightly summary shows progress
   on the real-money checklist, and the review puts "✅ ALL 4 REAL-MONEY REQUIREMENTS ARE MET" at the top
   of its report (and emails it) once 4 weeks + 30 trades + beating SOL + zero write-offs are all true.
 
