@@ -26,3 +26,4 @@
 2026-12-04T09:30+00:00 equity $20.00 cash $20.00 holding 0 | scouted 42 coins, 0 with a buy signal (skipped: low volume x36, not rising x30, sellers winning x29, dumping now x4)
 2026-12-04T10:00+00:00 equity $20.00 cash $20.00 holding 0 | scouted 41 coins, 0 with a buy signal (skipped: low volume x34, not rising x32, sellers winning x31, already pumped x5)
 2026-12-04T10:11+00:00 equity $20.00 cash $20.00 holding 0 | scouted 42 coins, 0 with a buy signal (skipped: low volume x33, sellers winning x30, not rising x29, already pumped x6)
+2026-12-04T10:30+00:00 equity $20.00 cash $20.00 holding 0 | scouted 40 coins, 1 with a buy signal (skipped: low volume x28, sellers winning x27, not rising x22, already pumped x8) | REJECT Speter: pool too small ($14,946); too new (or unknown age)

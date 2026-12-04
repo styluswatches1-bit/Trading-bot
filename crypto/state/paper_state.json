@@ -8,7 +8,9 @@
   "halted": "",
   "last_summary": "2026-12-03",
   "positions": {},
-  "reject_cache": {},
+  "reject_cache": {
+    "FirtzLWYUwoSPMZ5MQsSFfggzpH2vWD6KMwryV69pump": "2026-12-04T11:00:17.310445+00:00"
+  },
   "start_balance": 20.0,
   "started": "2026-12-03",
   "stats": {
