@@ -1,7 +1,7 @@
 {
  "summary": [
   {
-   "updated_at": "2026-12-04T06:32+00:00",
+   "updated_at": "2026-12-04T07:00+00:00",
    "mode": "paper",
    "wallet": 20.0,
    "cash": 20.0,
@@ -16,7 +16,7 @@
    "max_open": 3,
    "halted": "",
    "days": 2,
-   "runs_24h": 18,
+   "runs_24h": 19,
    "today_realized": 0.0
   }
  ],
@@ -101,6 +101,12 @@
   },
   {
    "time": "2026-12-04T06:30+00:00",
+   "wallet": 20.0,
+   "cash": 20.0,
+   "holding": 0
+  },
+  {
+   "time": "2026-12-04T07:00+00:00",
    "wallet": 20.0,
    "cash": 20.0,
    "holding": 0
@@ -199,23 +205,37 @@
    "stage": "rug_checker",
    "category": "pool too small",
    "reason": "pool too small ($0); too new (or unknown age)"
+  },
+  {
+   "time": "2026-12-04T07:00+00:00",
+   "symbol": "PQBTC",
+   "stage": "rug_checker",
+   "category": "pool too small",
+   "reason": "pool too small ($12,734); too new (or unknown age)"
+  },
+  {
+   "time": "2026-12-04T07:00+00:00",
+   "symbol": "SUZY",
+   "stage": "rug_checker",
+   "category": "pool too small",
+   "reason": "pool too small ($13,050)"
   }
  ],
  "funnel": [
   {
    "step": 1,
    "stage": "Coin checks (Scout)",
-   "coins": 836
+   "coins": 883
   },
   {
    "step": 2,
    "stage": "Had a buy signal",
-   "coins": 14
+   "coins": 16
   },
   {
    "step": 3,
    "stage": "Blocked by Rug Checker / News",
-   "coins": 14
+   "coins": 16
   },
   {
    "step": 4,
@@ -225,20 +245,20 @@
  ],
  "skips": [
   {
-   "reason": "not rising",
-   "count": 502
+   "reason": "low volume",
+   "count": 528
   },
   {
-   "reason": "low volume",
-   "count": 493
+   "reason": "not rising",
+   "count": 528
   },
   {
    "reason": "sellers winning",
-   "count": 423
+   "count": 451
   },
   {
    "reason": "already pumped",
-   "count": 134
+   "count": 140
   },
   {
    "reason": "dumping now",
