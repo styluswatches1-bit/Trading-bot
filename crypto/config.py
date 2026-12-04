@@ -1,5 +1,6 @@
 """All the bot's numbers in one place. Change a value here (or set the matching environment
 variable / GitHub secret) to change how the bot behaves. Money amounts are US dollars."""
+import json
 import os
 
 
@@ -70,3 +71,48 @@ WATCHLIST = [
 ]
 # Never trade these (stablecoins and SOL itself are not trades).
 SKIP_MINTS = {USDC_MINT, SOL_MINT, "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB"}  # + USDT
+
+# ---- Learning: settings the weekly review may tune -----------------------------------------
+# The Friday review (crypto/REVIEW.md) can change ONLY these, and only inside these limits, by
+# editing crypto/tuning.json. Any value outside the limits is pulled back inside them here, in code.
+# Money limits, the rug checks (mint/freeze/honeypot/holders/locked liquidity) and paper mode are
+# NOT on this list, so learning can never loosen them. Pool size and pool age can only get stricter.
+TUNABLE = {
+    "STOP_LOSS_PCT": (8, 25),
+    "TRAIL_START_PCT": (10, 40),
+    "TRAIL_PCT": (6, 20),
+    "TAKE_PROFIT_PCT": (25, 150),
+    "MAX_HOLD_HOURS": (6, 96),
+    "LIQUIDITY_DROP_EXIT_PCT": (20, 50),
+    "MIN_VOLUME_H1_USD": (5_000, 200_000),
+    "MIN_CHANGE_H1_PCT": (0, 10),
+    "MAX_CHANGE_H1_PCT": (20, 150),
+    "MAX_CHANGE_H24_PCT": (50, 500),
+    "MIN_CHANGE_M5_PCT": (-10, 0),
+    "MIN_BUY_SELL_RATIO": (1.0, 2.5),
+    "MIN_LIQUIDITY_USD": (25_000, 1_000_000),
+    "MIN_PAIR_AGE_HOURS": (2, 168),
+}
+TUNING_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "tuning.json")
+
+
+def apply_tuning(path=TUNING_FILE):
+    """Loads crypto/tuning.json {"values": {NAME: number}} and applies each value, clamped to its
+    limits. Unknown names are ignored. Returns what was applied."""
+    try:
+        with open(path) as f:
+            values = (json.load(f) or {}).get("values") or {}
+    except (OSError, ValueError, AttributeError):
+        return {}
+    applied = {}
+    for name, val in values.items():
+        if name not in TUNABLE or isinstance(val, bool) or not isinstance(val, (int, float)):
+            continue
+        lo, hi = TUNABLE[name]
+        val = min(max(float(val), lo), hi)
+        globals()[name] = int(val) if name == "MAX_HOLD_HOURS" else val
+        applied[name] = globals()[name]
+    return applied
+
+
+TUNING_APPLIED = apply_tuning()

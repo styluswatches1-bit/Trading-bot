@@ -11,7 +11,7 @@ import os
 from crypto import config
 
 TRADES_CSV = os.path.join(os.path.dirname(__file__), "state", "trades.csv")
-FIELDS = ["time", "action", "symbol", "mint", "usd", "pnl_usd", "pnl_pct", "reason", "url"]
+FIELDS = ["time", "action", "symbol", "mint", "usd", "price", "pnl_usd", "pnl_pct", "peak_pct", "reason", "url"]
 
 
 def log_trade(row, path=None):
@@ -40,11 +40,11 @@ def buy(clients, state, mint, pair, size_usd, quote, why, now, trades_path=None)
         "url": pair.get("url", ""), "sell_fails": 0,
     }
     log_trade({"time": now.isoformat(), "action": "BUY", "symbol": sym, "mint": mint, "usd": f"{cost:.2f}",
-               "reason": why, "url": pair.get("url", "")}, trades_path)
+               "price": pair.get("priceUsd", ""), "reason": why, "url": pair.get("url", "")}, trades_path)
     return state["positions"][mint]
 
 
-def close(state, mint, value_usd, reason, now, trades_path=None):
+def close(state, mint, value_usd, reason, now, trades_path=None, price=""):
     p = state["positions"].pop(mint)
     proceeds = max(0.0, value_usd - config.FEE_USD_PER_SWAP) if value_usd > 0 else 0.0
     pnl = proceeds - p["cost_usd"]
@@ -57,7 +57,8 @@ def close(state, mint, value_usd, reason, now, trades_path=None):
     state["cooldown"][mint] = (now + dt.timedelta(hours=config.COOLDOWN_HOURS)).isoformat()
     pct = pnl / p["cost_usd"] * 100
     log_trade({"time": now.isoformat(), "action": "SELL", "symbol": p["symbol"], "mint": mint,
-               "usd": f"{proceeds:.2f}", "pnl_usd": f"{pnl:+.2f}", "pnl_pct": f"{pct:+.1f}",
+               "usd": f"{proceeds:.2f}", "price": price, "pnl_usd": f"{pnl:+.2f}", "pnl_pct": f"{pct:+.1f}",
+               "peak_pct": f"{(max(p.get('peak_value', p['cost_usd']), value_usd) / p['cost_usd'] - 1) * 100:+.1f}",
                "reason": reason, "url": p.get("url", "")}, trades_path)
     return p, pnl, pct
 
@@ -95,16 +96,19 @@ def manage_exits(clients, state, pairs, now, notify, trades_path=None):
             if p["sell_fails"] >= config.SELL_FAIL_WRITE_OFF:
                 _, pnl, _ = close(state, mint, 0.0, f"no sell route {p['sell_fails']} runs in a row: written off",
                                   now, trades_path)
+                state["stats"]["writeoffs"] = state["stats"].get("writeoffs", 0) + 1
                 notify(f"🚨 {p['symbol']}: can't sell it anymore (honeypot or rug). Counted as lost: ${pnl:+.2f}")
             continue
         p["sell_fails"] = 0
         value = int(q["outAmount"]) / 10 ** config.USDC_DECIMALS
         p["last_value"] = round(value, 6)
         report = clients.rugcheck_report(mint)
-        why = exit_reason(p, value, pairs.get(mint), report, now)
+        pair = pairs.get(mint)
+        why = exit_reason(p, value, pair, report, now)
         p["peak_value"] = max(p.get("peak_value", p["cost_usd"]), value)
         if why:
-            _, pnl, pct = close(state, mint, value, why, now, trades_path)
+            _, pnl, pct = close(state, mint, value, why, now, trades_path,
+                                price=(pair or {}).get("priceUsd", ""))
             icon = "🟢" if pnl > 0 else "🔴"
             notify(f"{icon} SOLD {p['symbol']}: {why}. Result ${pnl:+.2f} ({pct:+.1f}%). "
                    f"Cash ${state['cash']:.2f} [paper]")

@@ -12,7 +12,7 @@ import unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
-from crypto import bot, config, executor, risk, rug_checker, signals  # noqa: E402
+from crypto import bot, config, executor, learning, risk, rug_checker, signals  # noqa: E402
 
 NOW = dt.datetime(2026, 12, 3, 18, 0, tzinfo=dt.timezone.utc)  # noon Central
 MINT = "GoodCoin1111111111111111111111111111111111"
@@ -84,6 +84,9 @@ class Base(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
         self.trades = os.path.join(self.tmp.name, "trades.csv")
+        self.rejects = os.path.join(self.tmp.name, "rejects.csv")
+        self.weekly = os.path.join(self.tmp.name, "weekly.md")
+        self.outbox = os.path.join(self.tmp.name, "outbox.md")
         self.c = FakeClients()
         self.state = bot.new_state()
 
@@ -91,7 +94,7 @@ class Base(unittest.TestCase):
         self.tmp.cleanup()
 
     def run_bot(self, now=NOW):
-        return bot.run(self.c, self.state, now, self.trades)
+        return bot.run(self.c, self.state, now, self.trades, self.rejects, self.weekly, self.outbox)
 
     def vet(self):
         return rug_checker.check(self.c, MINT, self.c.pairs[MINT], NOW.timestamp())
@@ -243,6 +246,7 @@ class BotFlowTests(Base):
         for i in range(1, config.SELL_FAIL_WRITE_OFF + 1):
             self.run_bot(NOW + dt.timedelta(minutes=30 * i))
         self.assertNotIn(MINT, self.state["positions"])
+        self.assertEqual(self.state["stats"]["writeoffs"], 1)
         with open(self.trades) as f:
             self.assertIn("written off", f.read())
 
@@ -275,12 +279,90 @@ class BotFlowTests(Base):
         self.run_bot(evening)
         self.run_bot(evening + dt.timedelta(minutes=30))
         self.assertEqual(sum("daily summary" in m for m in self.c.messages), 1)
+        self.assertTrue(any("1/28 days, 0/30 closed trades, 0 write-offs" in m for m in self.c.messages))
+
+    def test_old_state_file_still_loads(self):
+        del self.state["started"]
+        del self.state["stats"]["writeoffs"]
+        self.run_bot()
+        self.assertEqual(self.state["started"], "2026-12-03")
 
     def test_state_round_trip(self):
         self.run_bot()
         path = os.path.join(self.tmp.name, "s.json")
         bot.save_state(self.state, path)
         self.assertEqual(bot.load_state(path), self.state)
+
+
+class LearningTests(Base):
+    def test_tuning_is_clamped_and_ignores_locked_settings(self):
+        path = os.path.join(self.tmp.name, "tuning.json")
+        with open(path, "w") as f:
+            f.write('{"values": {"STOP_LOSS_PCT": 90, "MIN_LIQUIDITY_USD": 100, "MAX_TRADE_USD": 500,'
+                    ' "MAX_HOLD_HOURS": 12.7, "TRAIL_PCT": true}}')
+        saved = {k: getattr(config, k) for k in ("STOP_LOSS_PCT", "MIN_LIQUIDITY_USD", "MAX_TRADE_USD",
+                                                 "MAX_HOLD_HOURS", "TRAIL_PCT")}
+        try:
+            applied = config.apply_tuning(path)
+            self.assertEqual(config.STOP_LOSS_PCT, 25)          # pulled back to the max
+            self.assertEqual(config.MIN_LIQUIDITY_USD, 25_000)  # can't be loosened below the default
+            self.assertEqual(config.MAX_TRADE_USD, saved["MAX_TRADE_USD"])  # money limits are locked
+            self.assertEqual(config.MAX_HOLD_HOURS, 12)
+            self.assertNotIn("TRAIL_PCT", applied)
+            self.assertNotIn("MAX_TRADE_USD", applied)
+        finally:
+            for k, v in saved.items():
+                setattr(config, k, v)
+
+    def test_bad_tuning_file_is_ignored(self):
+        path = os.path.join(self.tmp.name, "tuning.json")
+        with open(path, "w") as f:
+            f.write("not json")
+        self.assertEqual(config.apply_tuning(path), {})
+
+    def test_shipped_tuning_file_only_uses_allowed_names(self):
+        import json
+        with open(config.TUNING_FILE) as f:
+            values = json.load(f).get("values") or {}
+        for name in values:
+            self.assertIn(name, config.TUNABLE)
+
+    def test_rejects_are_recorded(self):
+        self.c.no_sell.add(MINT)
+        self.run_bot()
+        rows = learning.read_csv(self.rejects)
+        self.assertEqual(rows[0]["symbol"], "GOOD")
+        self.assertIn("HONEYPOT", rows[0]["reason"])
+
+    def test_outbox_sent_once_then_cleared(self):
+        with open(self.outbox, "w") as f:
+            f.write("Weekly review: lesson one")
+        self.run_bot()
+        self.run_bot(NOW + dt.timedelta(minutes=30))
+        self.assertEqual(sum("lesson one" in m for m in self.c.messages), 1)
+
+    def test_weekly_report_shows_what_happened_after(self):
+        friday = dt.datetime(2026, 12, 4, 22, 0, tzinfo=dt.timezone.utc)  # Fri 4 PM Central
+        bad = "BadCoin" + "1" * 35
+        self.c.pairs[bad] = make_pair(mint=bad, symbol="BAD")
+        self.c.reports[bad] = good_report()
+        self.c.reports[bad]["mintAuthority"] = "Creator"
+        self.run_bot(friday - dt.timedelta(hours=5))   # buys GOOD, rejects BAD
+        self.c.price_mult[MINT] = 0.8
+        self.c.pairs[MINT]["priceUsd"] = "0.008"
+        self.run_bot(friday - dt.timedelta(hours=4))   # stop-loss sells GOOD at 0.008
+        self.c.pairs[MINT]["priceUsd"] = "0.016"       # then GOOD doubles
+        self.c.pairs.pop(bad)                          # and BAD disappears (rugged)
+        self.run_bot(friday)
+        with open(self.weekly) as f:
+            text = f.read()
+        self.assertIn("+100% since we sold", text)
+        self.assertIn("mint authority active", text)
+        self.assertIn("BAD DEAD", text)
+        self.assertEqual(self.state["last_weekly"], "2026-12-04")
+        os.remove(self.weekly)
+        self.run_bot(friday + dt.timedelta(minutes=30))
+        self.assertFalse(os.path.exists(self.weekly))  # only once per Friday
 
 
 if __name__ == "__main__":

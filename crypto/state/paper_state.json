@@ -9,9 +9,11 @@
   "last_summary": "",
   "positions": {},
   "start_balance": 20.0,
+  "started": "2026-12-03",
   "stats": {
     "realized": 0.0,
     "trades": 0,
-    "wins": 0
+    "wins": 0,
+    "writeoffs": 0
   }
 }

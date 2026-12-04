@@ -15,7 +15,7 @@ import os
 import sys
 from zoneinfo import ZoneInfo
 
-from crypto import config, executor, news, risk, rug_checker, scout, signals
+from crypto import config, executor, learning, news, risk, rug_checker, scout, signals
 
 STATE_DIR = os.path.join(os.path.dirname(__file__), "state")
 STATE_FILE = os.path.join(STATE_DIR, "paper_state.json")
@@ -26,7 +26,8 @@ CENTRAL = ZoneInfo("America/Chicago")
 def new_state():
     return {"cash": config.START_BALANCE_USD, "start_balance": config.START_BALANCE_USD, "positions": {},
             "cooldown": {}, "daily": {"date": "", "realized": 0.0}, "halted": "",
-            "stats": {"trades": 0, "wins": 0, "realized": 0.0}, "last_summary": ""}
+            "stats": {"trades": 0, "wins": 0, "realized": 0.0, "writeoffs": 0}, "last_summary": "",
+            "started": ""}
 
 
 def load_state(path=STATE_FILE):
@@ -54,11 +55,15 @@ def append_run_log(line, path=RUN_LOG, keep=300):
         f.write("\n".join(lines) + "\n")
 
 
-def run(clients, state, now=None, trades_path=None):
+def run(clients, state, now=None, trades_path=None, rejects_path=None, weekly_path=None, outbox_path=None):
     """One cycle. Returns a short text summary of what happened."""
     now = now or dt.datetime.now(dt.timezone.utc)
     local = now.astimezone(CENTRAL)
     today = local.date().isoformat()
+    state.setdefault("started", today)
+    state.setdefault("stats", {}).setdefault("writeoffs", 0)
+    if not state["started"]:
+        state["started"] = today
     if state["daily"]["date"] != today:
         state["daily"] = {"date": today, "realized": 0.0}
     state["cooldown"] = {m: t for m, t in state["cooldown"].items() if dt.datetime.fromisoformat(t) > now}
@@ -107,6 +112,7 @@ def run(clients, state, now=None, trades_path=None):
             verdict = rug_checker.check(clients, mint, pair, now.timestamp())
             if not verdict.ok:
                 log.append(f"REJECT {sym}: {'; '.join(verdict.reasons)}")
+                learning.log_reject(now, sym, mint, pair, "rug_checker", "; ".join(verdict.reasons), rejects_path)
                 continue
             news_note = "news check skipped"
             if news_checks < config.MAX_NEWS_CHECKS_PER_RUN:
@@ -114,6 +120,7 @@ def run(clients, state, now=None, trades_path=None):
                 blocked, news_note = news.check(clients, sym, mint)
                 if blocked:
                     log.append(f"REJECT {sym}: {news_note}")
+                    learning.log_reject(now, sym, mint, pair, "news", news_note, rejects_path)
                     continue
             ok, why, size = risk.approve(state, mint, now)
             if not ok:
@@ -126,7 +133,13 @@ def run(clients, state, now=None, trades_path=None):
                 clients.notify(f"🛒 BOUGHT {sym} for ${pos['cost_usd']:.2f} [paper]\n"
                                f"Why: {', '.join(reasons)}. Passed all rug checks. {news_note}\n{pair.get('url', '')}")
 
-    # 4. Daily summary (a manual "Run workflow" on GitHub always sends one, as a test)
+    # 4. Learning: Friday data report for the weekly review, and the review's Discord report
+    if learning.maybe_weekly(clients, state, now, trades_path, rejects_path, weekly_path):
+        log.append("built weekly_data.md for the Friday review")
+    if learning.send_outbox(clients, outbox_path):
+        log.append("sent the weekly review report")
+
+    # 5. Daily summary (a manual "Run workflow" on GitHub always sends one, as a test)
     if os.environ.get("CRYPTO_FORCE_SUMMARY") == "true":
         clients.notify(summary(state) + "\n(manual run)")
     elif local.hour >= config.SUMMARY_HOUR_CENTRAL and state.get("last_summary") != today:
@@ -148,9 +161,14 @@ def summary(state):
                      for p in state["positions"].values()) or "nothing"
     win = f"{st['wins']}/{st['trades']} wins" if st["trades"] else "no closed trades yet"
     halted = f"\n⚠️ Buying stopped: {state['halted']}" if state.get("halted") else ""
+    days = 0
+    if state.get("started") and state["daily"].get("date"):
+        days = (dt.date.fromisoformat(state["daily"]["date"]) - dt.date.fromisoformat(state["started"])).days + 1
+    ready = (f"\nReal-money checklist: {min(days, 28)}/28 days, {min(st['trades'], 30)}/30 closed trades, "
+             f"{st.get('writeoffs', 0)} write-offs (needs 0). Beating SOL is checked in the Friday review.")
     return (f"📊 Crypto bot daily summary [paper]\nWallet ${eq:.2f} (started ${start:.2f}, "
             f"{(eq / start - 1) * 100:+.1f}%)\nToday's closed trades: ${state['daily']['realized']:+.2f}\n"
-            f"All closed trades: ${st['realized']:+.2f}, {win}\nHolding: {held}{halted}")
+            f"All closed trades: ${st['realized']:+.2f}, {win}\nHolding: {held}{ready}{halted}")
 
 
 def main():

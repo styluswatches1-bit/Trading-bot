@@ -35,6 +35,19 @@ $20 fake wallet · $2 max per coin · 3 coins at once · $0.02 fee per swap · n
 losing $5 in a day · stop buying for good if the wallet drops under $10 · no rebuying a coin for 24h.
 All numbers are in `config.py`.
 
+## How it learns (like the stock bot)
+- The bot records every coin the Rug Checker or News agent rejected (`state/rejects.csv`) and the
+  price at every buy and sell.
+- Every Friday after 3 PM Central it builds `state/weekly_data.md`: what each sold coin did AFTER we sold,
+  and what each rejected coin did after we rejected it (died? doubled?).
+- Friday evening a scheduled Claude session follows `REVIEW.md`: writes lessons to `LESSONS.md`, and
+  tunes settings in `tuning.json` ONLY when the same lesson shows up 2 weeks in a row, at most 2 settings
+  a week, in small steps, inside limits that are enforced in code (`TUNABLE` in `config.py`).
+- Learning can never change the money limits, the rug checks or simulation mode.
+- Its report card goes to the crypto Discord (via `state/outbox.md`). The nightly summary shows progress
+  on the real-money checklist, and the review puts "✅ ALL 4 REAL-MONEY REQUIREMENTS ARE MET" at the top
+  of its report (and emails it) once 4 weeks + 30 trades + beating SOL + zero write-offs are all true.
+
 ## Setup (5 minutes, on github.com)
 1. Repo → **Settings → Secrets and variables → Actions → New repository secret**:
    - `DISCORD_WEBHOOK_URL` (same webhook as the stock bot, or a new channel's)
