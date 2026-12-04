@@ -477,6 +477,14 @@ class WatchLoopTests(unittest.TestCase):
 
     def test_watch_window_ends_before_the_next_run(self):
         t = lambda h, m, s=0: dt.datetime(2026, 12, 4, h, m, s, tzinfo=dt.timezone.utc)
+        old, config.WATCH_MAX_MIN = config.WATCH_MAX_MIN, 25      # what the workflow sets on a public repo
+        self.addCleanup(setattr, config, "WATCH_MAX_MIN", old)
         self.assertEqual(bot.watch_until(t(15, 0, 10)), t(15, 25, 10))   # 25-minute cap
         self.assertEqual(bot.watch_until(t(15, 3, 34)), t(15, 28))       # 2 min before 15:30
         self.assertLess(bot.watch_until(t(15, 29)), t(15, 29))           # too late: no watching
+
+    def test_watching_is_off_unless_the_workflow_turns_it_on(self):
+        import importlib
+        os.environ.pop("CRYPTO_WATCH_MAX_MIN", None)
+        fresh = importlib.reload(config)
+        self.assertEqual(fresh.WATCH_MAX_MIN, 0)
