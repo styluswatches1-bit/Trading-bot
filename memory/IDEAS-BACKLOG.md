@@ -99,3 +99,12 @@ Format:
   stocks on random nearby days did about as well, so the edge looks like WHICH stocks get upgraded, not the
   exact day. It did not show up in 2013-2014. Returns were close to SPY's, with smaller drops than SPY's
   2020 and 2022 crashes. No change to the bot; supports keeping the research step.
+
+## How long until paper results mean anything? (added 2026-12-04, Wyatt; research/backtest_v8_how_long.py)
+- Evidence (version D on upgrades, 2015-now, 1,114 trades, replayed 4,000 times in 2-week chunks):
+  after 2 weeks a good bot shows a loss 48% of the time and a no-edge bot looks as good 43% of the time;
+  13 weeks 29% / 30%; 52 weeks 16% / 14%; 104 weeks 8% / 7%; 156 weeks 4% / 3%. Luck fools you less
+  than 1 in 20 only at ~156 weeks (3 years). The bot was behind SPY in 51-57% of stretches at every length
+  (backtest +12.2%/yr vs SPY +13.8%/yr). A 10% drop happened in 34% of 1-year and 60% of 2-year stretches.
+- Meaning: paper results by Feb 2027 (~10-12 weeks) cannot separate skill from luck. Trial verdicts should
+  say so, and the 10% real-money approval rule will likely trigger within a year.
