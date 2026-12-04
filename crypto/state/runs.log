@@ -1,3 +1,4 @@
 2026-12-03T23:51+00:00 equity $20.00 cash $20.00 holding 0 | scouted 49 coins, 0 with a buy signal
 2026-12-04T01:10+00:00 equity $20.00 cash $20.00 holding 0 | scouted 43 coins, 1 with a buy signal (skipped: low volume x25, not rising x24, sellers winning x23, already pumped x13) | REJECT Roth: pool too small ($8,562)
 2026-12-04T01:39+00:00 equity $20.00 cash $20.00 holding 0 | scouted 41 coins, 1 with a buy signal (skipped: not rising x30, low volume x25, sellers winning x20, already pumped x8) | REJECT Roth: pool too small ($8,553)
+2026-12-04T01:56+00:00 equity $20.00 cash $20.00 holding 0 | scouted 41 coins, 1 with a buy signal (skipped: low volume x24, not rising x22, sellers winning x21, dumping now x11) | REJECT OMEGALUL: pool too small ($7,471); too new (or unknown age)

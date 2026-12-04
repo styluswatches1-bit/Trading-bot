@@ -1,7 +1,7 @@
 {
  "summary": [
   {
-   "updated_at": "2026-12-04T01:39+00:00",
+   "updated_at": "2026-12-04T01:56+00:00",
    "mode": "paper",
    "wallet": 20.0,
    "cash": 20.0,
@@ -16,7 +16,7 @@
    "max_open": 3,
    "halted": "",
    "days": 1,
-   "runs_24h": 3,
+   "runs_24h": 4,
    "today_realized": 0.0
   }
  ],
@@ -38,6 +38,12 @@
    "wallet": 20.0,
    "cash": 20.0,
    "holding": 0
+  },
+  {
+   "time": "2026-12-04T01:56+00:00",
+   "wallet": 20.0,
+   "cash": 20.0,
+   "holding": 0
   }
  ],
  "positions": [],
@@ -49,23 +55,30 @@
    "stage": "rug_checker",
    "category": "pool too small",
    "reason": "pool too small ($8,553)"
+  },
+  {
+   "time": "2026-12-04T01:56+00:00",
+   "symbol": "OMEGALUL",
+   "stage": "rug_checker",
+   "category": "pool too small",
+   "reason": "pool too small ($7,471); too new (or unknown age)"
   }
  ],
  "funnel": [
   {
    "step": 1,
    "stage": "Coin checks (Scout)",
-   "coins": 133
+   "coins": 174
   },
   {
    "step": 2,
    "stage": "Had a buy signal",
-   "coins": 2
+   "coins": 3
   },
   {
    "step": 3,
    "stage": "Blocked by Rug Checker / News",
-   "coins": 2
+   "coins": 3
   },
   {
    "step": 4,
@@ -76,19 +89,23 @@
  "skips": [
   {
    "reason": "not rising",
-   "count": 54
+   "count": 76
   },
   {
    "reason": "low volume",
-   "count": 50
+   "count": 74
   },
   {
    "reason": "sellers winning",
-   "count": 43
+   "count": 64
   },
   {
    "reason": "already pumped",
    "count": 21
+  },
+  {
+   "reason": "dumping now",
+   "count": 11
   }
  ],
  "checklist": [
