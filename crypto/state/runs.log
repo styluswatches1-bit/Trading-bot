@@ -9,3 +9,4 @@
 2026-12-04T03:30+00:00 equity $20.00 cash $20.00 holding 0 | scouted 48 coins, 1 with a buy signal (skipped: not rising x29, low volume x27, sellers winning x26, already pumped x12) | REJECT Darla: pool too small ($0); too new (or unknown age)
 2026-12-04T03:56+00:00 equity $20.00 cash $20.00 holding 0 | scouted 51 coins, 1 with a buy signal (skipped: not rising x34, low volume x29, sellers winning x28, dumping now x13) | REJECT QI: pool too small ($19,801)
 2026-12-04T04:00+00:00 equity $20.00 cash $20.00 holding 0 | scouted 51 coins, 1 with a buy signal (skipped: not rising x35, sellers winning x31, low volume x29, dumping now x11) | REJECT WUDOLPH: pool too small ($15,237)
+2026-12-04T04:30+00:00 equity $20.00 cash $20.00 holding 0 | scouted 50 coins, 1 with a buy signal (skipped: not rising x37, low volume x31, sellers winning x29, already pumped x13) | REJECT VAEL: pool too small ($14,791); too new (or unknown age)
