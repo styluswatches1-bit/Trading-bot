@@ -13,7 +13,12 @@ memory/RESEARCH-LOG.md entry (newest entries are at the TOP: read from the top),
    close fails, put its stop back"), log each as SELL with reason "market filter OFF", make NO buys
    today, skip step 4, and notify. If the command errors, make no buys and notify; do not sell on an error.
 3. If TRADE-LOG lists any "STOP PENDING", have the **trader** agent place those stops first.
-4. For each order approved in today's pre-market "Leader decision" (and ONLY those):
+4. For each order approved in today's pre-market "Leader decision" (and ONLY those), first confirm its
+   "Stop check: STOP is X% below ENTRY (hard max 7%, min 3%)" line. If it is missing, or the stop is more
+   than 7% (or less than 3%) below the planned entry, or the plan predates the newest "Change log" date in
+   memory/TRADING-STRATEGY.md, recompute it with `scripts/indicators.py --size EQUITY ENTRY STOP` under
+   the current rules or log it SKIPPED ("stale plan"); never send a stale plan to the pre-trade script
+   just to see if it passes. Then
    start the **trader** agent with the exact instruction:
    "Buy <qty> <SYM>, planned entry <price>, stop <level>, target <price>, dollar risk <$>.
    Run your checks first." (The pre-trade script needs the stop level.)

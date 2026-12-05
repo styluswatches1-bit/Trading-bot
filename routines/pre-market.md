@@ -17,6 +17,12 @@ Start from the latest "Evening prep" entry in memory/RESEARCH-LOG.md (the first 
    from `scripts/indicators.py --size EQUITY ENTRY STOP [RISK_PCT]`) or SKIP (why). You decide how many.
    Hard limits: stop at most 7% below entry, dollar risk <= 2% of equity, brake off, market filter ON. If you go
    against a Skeptic REJECT or "approve with changes", write why the Skeptic is wrong.
+5b. STOP CHECK (every approved buy, including ideas carried from evening prep or earlier days): write
+   the line "Stop check: STOP is X% below ENTRY (hard max 7%, min 3%)", computed with
+   `scripts/indicators.py --size EQUITY ENTRY STOP`. Any plan whose stop is more than 7% (or less than 3%)
+   below the reference price, or that was written before the newest date in the "Change log" of
+   memory/TRADING-STRATEGY.md, must be recomputed under the current rules or dropped. Never send a
+   stale plan to the pre-trade script just to see if it passes.
 6. Add a dated entry at the TOP of memory/RESEARCH-LOG.md (directly below the header, above older entries):
    ## YYYY-MM-DD Pre-market
    Account: ... | Regime/VIX: ... | Researcher summary: ... | Skeptic verdicts + objections: ...
