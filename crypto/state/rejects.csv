@@ -53,3 +53,10 @@ time,symbol,mint,price,liquidity,stage,reason
 2026-12-05T18:00:28.112418+00:00,$WIF,EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm,0.1157,3247179.21,rug_checker,one wallet holds 15.4%; top 10 wallets hold 42.0%
 2026-12-05T20:00:30.938708+00:00,$WIF,EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm,0.1136,3189364.55,rug_checker,one wallet holds 15.4%; top 10 wallets hold 42.0%
 2026-12-05T20:55:15.628284+00:00,$WIF,EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm,0.1154,3225731.64,rug_checker,one wallet holds 15.4%; top 10 wallets hold 42.0%
+2026-12-05T21:30:17.689927+00:00,JOB,9Pq7aLAbhDG2tTnS22cm6kuysZVcZpLFE368HWuypump,0.004707,229381.85,rug_checker,insider wallet network detected (385 wallets)
+2026-12-05T21:30:17.689927+00:00,$WIF,EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm,0.1196,3304216.27,rug_checker,one wallet holds 15.4%; top 10 wallets hold 41.6%
+2026-12-05T21:30:17.689927+00:00,QRL,7zobnBiBZmBZ3wou6s55aiVwz6HpBfRaYfTYaajZRgsG,0.0001123,181308.43,rug_checker,RugCheck danger: Large Amount of LP Unlocked; liquidity not locked/burned (best 0%)
+2026-12-05T21:30:17.689927+00:00,WETH,7vfCXTUXx5WJV5JADk17DUJ4ksgau7utNKj4b963voxs,1338.72,3037301.88,rug_checker,mint authority active (creator can print more coins); RugCheck danger: Mint Authority still enabled; RugCheck danger: Top 10 holders high ownership; RugCheck danger: Single holder ownership
+2026-12-05T21:30:17.689927+00:00,CARDS,CARDSccUMFKoPRZxt5vt3ksUbxEFEcnZ3H2pd3dKxYjp,0.1271,2569357.84,rug_checker,RugCheck danger: Top 10 holders high ownership; RugCheck danger: Single holder ownership; one wallet holds 54.5%; top 10 wallets hold 72.4%
+2026-12-05T21:30:17.689927+00:00,TRUMP,6p6xgHyF7AeE6TZkSmFsko444wqoP15icUSqi2jfGiPN,0.7581,3191663.96,rug_checker,RugCheck danger: Top 10 holders high ownership; RugCheck danger: Single holder ownership; RugCheck danger: High ownership; one wallet holds 70.6%; top 10 wallets hold 88.0%
+2026-12-05T21:30:17.689927+00:00,NIO,7SL2VnfYsChvog5oQY9Nmtqu1wceaMiQzWoqoLQpump,0.0009003,108152.48,rug_checker,insider wallet network detected (159 wallets)

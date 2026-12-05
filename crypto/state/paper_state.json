@@ -15,9 +15,9 @@
     "4jfRNGVvZCCe98hWLPtizGxMAGrCDCVgLzdBHgM2pump": {
       "cost_usd": 2.02,
       "entry_liq": 79968.03,
-      "last_value": 2.079077,
+      "last_value": 2.076679,
       "opened_at": "2026-12-05T18:00:28.112418+00:00",
-      "peak_value": 2.090022,
+      "peak_value": 2.138507,
       "qty_raw": "2440167602",
       "sell_fails": 0,
       "symbol": "XMAS",
@@ -25,7 +25,13 @@
     }
   },
   "reject_cache": {
-    "EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm": "2026-12-05T21:25:15.628284+00:00"
+    "6p6xgHyF7AeE6TZkSmFsko444wqoP15icUSqi2jfGiPN": "2026-12-05T22:00:17.689927+00:00",
+    "7SL2VnfYsChvog5oQY9Nmtqu1wceaMiQzWoqoLQpump": "2026-12-05T22:00:17.689927+00:00",
+    "7vfCXTUXx5WJV5JADk17DUJ4ksgau7utNKj4b963voxs": "2026-12-05T22:00:17.689927+00:00",
+    "7zobnBiBZmBZ3wou6s55aiVwz6HpBfRaYfTYaajZRgsG": "2026-12-05T22:00:17.689927+00:00",
+    "9Pq7aLAbhDG2tTnS22cm6kuysZVcZpLFE368HWuypump": "2026-12-05T22:00:17.689927+00:00",
+    "CARDSccUMFKoPRZxt5vt3ksUbxEFEcnZ3H2pd3dKxYjp": "2026-12-05T22:00:17.689927+00:00",
+    "EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm": "2026-12-05T22:00:17.689927+00:00"
   },
   "start_balance": 20.0,
   "started": "2026-12-03",
