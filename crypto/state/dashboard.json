@@ -1,12 +1,12 @@
 {
  "summary": [
   {
-   "updated_at": "2026-12-05T20:25+00:00",
+   "updated_at": "2026-12-05T20:54+00:00",
    "mode": "paper",
-   "wallet": 20.2344,
+   "wallet": 20.2483,
    "cash": 18.2139,
    "start": 20.0,
-   "change_pct": 1.17,
+   "change_pct": 1.24,
    "realized": 0.2339,
    "trades": 2,
    "wins": 1,
@@ -596,15 +596,21 @@
    "wallet": 20.2344,
    "cash": 18.2139,
    "holding": 1
+  },
+  {
+   "time": "2026-12-05T20:54+00:00",
+   "wallet": 20.2483,
+   "cash": 18.2139,
+   "holding": 1
   }
  ],
  "positions": [
   {
    "symbol": "XMAS",
    "cost": 2.02,
-   "value": 2.0204,
-   "pnl_pct": 0.02,
-   "best_pct": 0.11,
+   "value": 2.0344,
+   "pnl_pct": 0.71,
+   "best_pct": 0.71,
    "opened": "2026-12-05T18:00+00:00",
    "url": "https://dexscreener.com/solana/cmnhlrebrae4h5ajxqmq9uygx4nacogwiwa9gsdlpul6"
   }
@@ -1038,7 +1044,7 @@
   {
    "step": 1,
    "stage": "Coin checks (Scout)",
-   "coins": 3211
+   "coins": 3203
   },
   {
    "step": 2,
@@ -1059,19 +1065,19 @@
  "skips": [
   {
    "reason": "pool too small",
-   "count": 2101
+   "count": 2140
   },
   {
    "reason": "not rising",
-   "count": 713
+   "count": 678
   },
   {
    "reason": "low volume",
-   "count": 683
+   "count": 656
   },
   {
    "reason": "sellers winning",
-   "count": 586
+   "count": 561
   },
   {
    "reason": "dumping now",
@@ -1079,7 +1085,7 @@
   },
   {
    "reason": "already pumped",
-   "count": 48
+   "count": 33
   },
   {
    "reason": "too new",
