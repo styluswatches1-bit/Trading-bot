@@ -1,7 +1,7 @@
 {
  "summary": [
   {
-   "updated_at": "2026-12-05T07:05+00:00",
+   "updated_at": "2026-12-05T07:30+00:00",
    "mode": "paper",
    "wallet": 20.2339,
    "cash": 20.2339,
@@ -407,6 +407,12 @@
   },
   {
    "time": "2026-12-05T07:00+00:00",
+   "wallet": 20.2339,
+   "cash": 20.2339,
+   "holding": 0
+  },
+  {
+   "time": "2026-12-05T07:30+00:00",
    "wallet": 20.2339,
    "cash": 20.2339,
    "holding": 0
@@ -818,23 +824,23 @@
  "skips": [
   {
    "reason": "not rising",
-   "count": 1694
+   "count": 1671
   },
   {
    "reason": "low volume",
-   "count": 1689
+   "count": 1658
   },
   {
    "reason": "sellers winning",
-   "count": 1480
+   "count": 1454
   },
   {
    "reason": "pool too small",
-   "count": 787
+   "count": 827
   },
   {
    "reason": "dumping now",
-   "count": 281
+   "count": 276
   },
   {
    "reason": "already pumped",
