@@ -1,12 +1,12 @@
 {
  "summary": [
   {
-   "updated_at": "2026-12-05T19:24+00:00",
+   "updated_at": "2026-12-05T19:54+00:00",
    "mode": "paper",
-   "wallet": 20.203,
+   "wallet": 20.1986,
    "cash": 18.2139,
    "start": 20.0,
-   "change_pct": 1.02,
+   "change_pct": 0.99,
    "realized": 0.2339,
    "trades": 2,
    "wins": 1,
@@ -16,7 +16,7 @@
    "max_open": 3,
    "halted": "",
    "days": 3,
-   "runs_24h": 71,
+   "runs_24h": 70,
    "today_realized": 0.0
   }
  ],
@@ -584,14 +584,20 @@
    "wallet": 20.203,
    "cash": 18.2139,
    "holding": 1
+  },
+  {
+   "time": "2026-12-05T19:54+00:00",
+   "wallet": 20.1986,
+   "cash": 18.2139,
+   "holding": 1
   }
  ],
  "positions": [
   {
    "symbol": "XMAS",
    "cost": 2.02,
-   "value": 1.9891,
-   "pnl_pct": -1.53,
+   "value": 1.9847,
+   "pnl_pct": -1.75,
    "best_pct": 0.0,
    "opened": "2026-12-05T18:00+00:00",
    "url": "https://dexscreener.com/solana/cmnhlrebrae4h5ajxqmq9uygx4nacogwiwa9gsdlpul6"
@@ -1019,17 +1025,17 @@
   {
    "step": 1,
    "stage": "Coin checks (Scout)",
-   "coins": 3292
+   "coins": 3231
   },
   {
    "step": 2,
    "stage": "Had a buy signal",
-   "coins": 21
+   "coins": 20
   },
   {
    "step": 3,
    "stage": "Blocked by Rug Checker / News",
-   "coins": 20
+   "coins": 19
   },
   {
    "step": 4,
@@ -1040,19 +1046,19 @@
  "skips": [
   {
    "reason": "pool too small",
-   "count": 2005
+   "count": 2034
   },
   {
    "reason": "not rising",
-   "count": 829
+   "count": 772
   },
   {
    "reason": "low volume",
-   "count": 795
+   "count": 738
   },
   {
    "reason": "sellers winning",
-   "count": 680
+   "count": 633
   },
   {
    "reason": "dumping now",
@@ -1060,7 +1066,7 @@
   },
   {
    "reason": "already pumped",
-   "count": 88
+   "count": 63
   },
   {
    "reason": "too new",
