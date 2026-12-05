@@ -30,12 +30,14 @@ class Clients:
     def __init__(self):
         from crypto.clients import Clients as Shared      # the crypto bot's tested DexScreener client
         self.shared = Shared()
+        self.last_gecko = 0
 
     def discover(self):
-        """The app's coin list: DexScreener top boosts + latest token profiles, Solana only."""
+        """Coin list: DexScreener top + latest boosts and latest profiles, plus GeckoTerminal trending
+        pools when config.USE_GECKO_TRENDING is on. Solana only."""
         from crypto.clients import _get
         out = []
-        for path in ("token-boosts/top/v1", "token-profiles/latest/v1"):
+        for path in ("token-boosts/top/v1", "token-boosts/latest/v1", "token-profiles/latest/v1"):
             data = _get(f"https://api.dexscreener.com/{path}")
             if isinstance(data, dict):
                 data = [data]
@@ -47,6 +49,7 @@ class Clients:
         if config.USE_GECKO_TRENDING:
             extra = [a for a in self.shared.gecko_trending() if engine.ADDR.match(a) and a not in out]
             out += extra[:config.GECKO_MAX]
+            self.last_gecko = len(extra[:config.GECKO_MAX])
         return out
 
     def pairs(self, mints):
@@ -282,7 +285,8 @@ def main():
     r.run(run_until(start))
     line = (f"{start.isoformat(timespec='minutes')} {r.counts['ticks']} price checks, {r.counts['buys']} buys, "
             f"{r.counts['sells']} sells, {r.counts['fails']} failed updates | equity ${s['equity']:.2f} "
-            f"cash ${s['cash']:.2f} holding {len(s['pos'])}")
+            f"cash ${s['cash']:.2f} holding {len(s['pos'])} | watching {len(r.discovered)} coins "
+            f"({getattr(clients, 'last_gecko', 0)} from GeckoTerminal)")
     if r.skips:
         top = sorted(r.skips.items(), key=lambda kv: -kv[1])[:5]
         line += " | no buy because: " + ", ".join(f"{k} x{v}" for k, v in top)

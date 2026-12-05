@@ -59,10 +59,14 @@ class Clients:
         return out
 
     # ---------- GeckoTerminal ----------
-    def gecko_trending(self):
+    def gecko_trending(self, pages=None):
         """Solana token addresses from GeckoTerminal's trending pools (free, no key). [] on failure."""
-        data = _get("https://api.geckoterminal.com/api/v2/networks/solana/trending_pools")
-        return gecko_mints(data)
+        out = []
+        for page in range(1, (pages or config.GECKO_PAGES) + 1):
+            data = _get("https://api.geckoterminal.com/api/v2/networks/solana/trending_pools",
+                        params={"page": page})
+            out += gecko_mints(data)
+        return list(dict.fromkeys(out))
 
     def pairs_for_tokens(self, mints):
         """All trading pairs for up to 30 token addresses per call."""

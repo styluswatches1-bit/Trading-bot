@@ -533,11 +533,11 @@ class GeckoTests(unittest.TestCase):
         for bad in (None, [], {}, {"data": None}, "oops"):
             self.assertEqual(gecko_mints(bad), [])
 
-    def test_off_by_default(self):
+    def test_switched_on_for_both_bots(self):
         from crypto import config as cc
         from void import config as vc
-        self.assertFalse(cc.USE_GECKO_TRENDING)
-        self.assertFalse(vc.USE_GECKO_TRENDING)
+        self.assertTrue(cc.USE_GECKO_TRENDING)
+        self.assertTrue(vc.USE_GECKO_TRENDING)
 
     def test_scout_adds_gecko_coins_when_on(self):
         from crypto import config as cc, scout

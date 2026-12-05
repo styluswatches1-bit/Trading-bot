@@ -77,9 +77,9 @@ USDC_MINT = "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
 USDC_DECIMALS = 6
 SOL_MINT = "So11111111111111111111111111111111111111112"
 # Second coin source: GeckoTerminal's trending Solana pools (ranked by real trading activity, not paid
-# boosts). Free, no key. OFF until the Dec 21 crypto-vs-VOID comparison is done, so that comparison isn't
-# muddied by a new coin list. Turn on by setting this to True (VOID has its own switch in void/config.py).
-USE_GECKO_TRENDING = False
+# boosts). Free, no key. Turned on 2026-12-05 for both bots (VOID has its own switch in void/config.py).
+GECKO_PAGES = 2                         # 20 pools per page
+USE_GECKO_TRENDING = True
 # Bigger coins the Scout always looks at, alongside whatever is trending.
 WATCHLIST = [
     "DezXAZ8z7PeRBVQDeSLQs1GPWAHZqTKoPSnZq7hp9oM1",  # BONK
