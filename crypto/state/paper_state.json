@@ -12,10 +12,7 @@
   "last_weekly": "2026-12-04",
   "outbox_sent": "84ed5b7eb3f7dc29",
   "positions": {},
-  "reject_cache": {
-    "4p8HC2BvjEzdo1BpBL35Vn1CA9jpuf9nQq1BVFc2pump": "2026-12-05T17:30:20.162537+00:00",
-    "EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm": "2026-12-05T17:30:20.162537+00:00"
-  },
+  "reject_cache": {},
   "start_balance": 20.0,
   "started": "2026-12-03",
   "stats": {
