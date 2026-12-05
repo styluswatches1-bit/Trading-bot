@@ -1,12 +1,12 @@
 {
  "summary": [
   {
-   "updated_at": "2026-12-05T22:45+00:00",
+   "updated_at": "2026-12-05T23:09+00:00",
    "mode": "paper",
-   "wallet": 21.1056,
+   "wallet": 21.0776,
    "cash": 14.1739,
    "start": 20.0,
-   "change_pct": 5.53,
+   "change_pct": 5.39,
    "realized": 0.2339,
    "trades": 2,
    "wins": 1,
@@ -626,14 +626,20 @@
    "wallet": 21.1056,
    "cash": 14.1739,
    "holding": 3
+  },
+  {
+   "time": "2026-12-05T23:09+00:00",
+   "wallet": 21.0776,
+   "cash": 14.1739,
+   "holding": 3
   }
  ],
  "positions": [
   {
    "symbol": "XMAS",
    "cost": 2.02,
-   "value": 2.9099,
-   "pnl_pct": 44.05,
+   "value": 2.9193,
+   "pnl_pct": 44.52,
    "best_pct": 45.96,
    "opened": "2026-12-05T18:00+00:00",
    "url": "https://dexscreener.com/solana/cmnhlrebrae4h5ajxqmq9uygx4nacogwiwa9gsdlpul6"
@@ -641,8 +647,8 @@
   {
    "symbol": "TROLL",
    "cost": 2.02,
-   "value": 1.9918,
-   "pnl_pct": -1.4,
+   "value": 1.9718,
+   "pnl_pct": -2.39,
    "best_pct": 0.0,
    "opened": "2026-12-05T21:55+00:00",
    "url": "https://dexscreener.com/solana/4w2cysotx6czaugmmwg13hdpy4qemg2czekyeqyk9ama"
@@ -650,9 +656,9 @@
   {
    "symbol": "QI",
    "cost": 2.02,
-   "value": 2.0301,
-   "pnl_pct": 0.5,
-   "best_pct": 4.02,
+   "value": 2.0126,
+   "pnl_pct": -0.37,
+   "best_pct": 6.76,
    "opened": "2026-12-05T21:59+00:00",
    "url": "https://dexscreener.com/solana/bw6qdjtjvoaz54nifh7wr7fckbwcx6vhpmesxj8fguup"
   }
@@ -1176,17 +1182,17 @@
   {
    "step": 1,
    "stage": "Coin checks (Scout)",
-   "coins": 2956
+   "coins": 2900
   },
   {
    "step": 2,
    "stage": "Had a buy signal",
-   "coins": 10
+   "coins": 8
   },
   {
    "step": 3,
    "stage": "Blocked by Rug Checker / News",
-   "coins": 18
+   "coins": 16
   },
   {
    "step": 4,
@@ -1201,19 +1207,19 @@
   },
   {
    "reason": "not rising",
-   "count": 495
+   "count": 453
   },
   {
    "reason": "low volume",
-   "count": 468
+   "count": 429
   },
   {
    "reason": "sellers winning",
-   "count": 417
+   "count": 380
   },
   {
    "reason": "dumping now",
-   "count": 51
+   "count": 39
   },
   {
    "reason": "too new",
