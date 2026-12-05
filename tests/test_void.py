@@ -16,7 +16,7 @@ T0 = dt.datetime(2026, 12, 4, 18, 0, 5, tzinfo=dt.timezone.utc)
 HOUR_MS = 3600 * 1000
 
 
-def pair(mint=MINT, price=1.0, m5=10.0, liq=250_000, mcap=500_000, buys=60, sells=30, age_h=5, now=T0):
+def pair(mint=MINT, price=1.0, m5=-15.0, liq=250_000, mcap=500_000, buys=60, sells=30, age_h=5, now=T0):
     return {"baseToken": {"address": mint, "symbol": mint[:4]}, "priceUsd": str(price),
             "priceChange": {"m5": m5, "h1": 20, "h24": 50}, "liquidity": {"usd": liq}, "marketCap": mcap,
             "txns": {"h1": {"buys": buys, "sells": sells}},
@@ -83,11 +83,29 @@ class Base(unittest.TestCase):
 
 
 class BuyingTests(Base):
-    def test_buys_a_safe_rising_coin(self):
+    def test_buys_a_safe_coin_on_a_dip(self):
         self.run_for(1)
         self.assertIn(MINT, self.s["pos"])
         self.assertAlmostEqual(self.s["cash"], 950.0)
         self.assertTrue(any("VOID bot: Bought $50.00" in m for m in self.c.sent))
+        buy = next(x for x in self.s["log"] if x["side"] == "BUY")
+        self.assertIn("Dip: 5m -15.0%", buy["why"])
+        self.assertEqual(self.s["pos"][MINT]["rule"], config.STRATEGY)
+
+    def test_dip_window_edges(self):
+        for m5, bought in ((-10, True), (-25, True), (-9.9, False), (-25.1, False)):
+            with self.subTest(m5=m5):
+                self.setUp()
+                self.c.p[MINT] = pair(m5=m5)
+                self.run_for(1)
+                self.assertEqual(MINT in self.s["pos"], bought, m5)
+
+    def test_buys_a_dip_even_with_more_sellers(self):
+        # The "more buyers than sellers" rule is gone. A 2-day-old pair with more sellers still scores
+        # 50 +15 (pool 200k+) +10 (over 24h old) +10 (no danger risks) = 85, so it is bought.
+        self.c.p[MINT] = pair(buys=30, sells=40, age_h=48)
+        self.run_for(1)
+        self.assertIn(MINT, self.s["pos"])
 
     def test_no_buy_without_a_rugcheck_answer(self):
         self.c.rug = {}
@@ -100,7 +118,9 @@ class BuyingTests(Base):
         self.assertEqual(self.s["pos"], {})
 
     def test_entry_rules(self):
-        for kw in ({"m5": 3}, {"m5": 40}, {"liq": 10_000}, {"age_h": 0.5}, {"buys": 10, "sells": 30}):
+        # dip too small, dip too big, a rise (the old rule's buy), pool too small, pair too new, low score
+        for kw in ({"m5": -3}, {"m5": -40}, {"m5": 10}, {"liq": 10_000}, {"age_h": 0.5},
+                   {"buys": 10, "sells": 30}):
             with self.subTest(kw=kw):
                 self.setUp()
                 self.c.p[MINT] = pair(**kw)
@@ -181,7 +201,8 @@ class SkipReasonTests(Base):
         self.c.p[MINT] = pair(m5=2)
         r = self.run_for(1)
         self.assertEqual(self.s["pos"], {})
-        self.assertGreater(r.skips.get("5m rise too small", 0), 0)
+        self.assertGreater(r.skips.get("5m dip too small", 0), 0)
+        self.assertNotIn("sellers winning", r.skips)
 
 
 class ScoreTests(Base):
@@ -199,24 +220,78 @@ class ScoreTests(Base):
 
 
 class LearningTests(Base):
-    def fake_trades(self, n, m5_low_bad=True):
+    def fake_trades(self, n, low_score_bad=True):
         for i in range(n):
-            m5 = 6.5 if i % 2 else 9
-            pnl = -10 if (m5 < 7 and m5_low_bad) else 5
+            score = 79 if i % 2 else 90
+            pnl = -10 if (score < 83 and low_score_bad) else 5
             self.s["log"].insert(0, {"t": T0.timestamp() * 1000 - (n - i) * 60000, "side": "SELL", "bot": True,
-                                     "pnl": pnl, "cost": 50, "f": {"score": 80, "liq": 100000, "age": 300, "m5": m5}})
+                                     "pnl": pnl, "cost": 50, "f": {"score": score, "liq": 100000, "age": 300, "m5": -15}})
 
-    def test_raises_the_rule_that_lost_money(self):
+    def learn(self):
+        engine.learn(self.s, {}, T0.timestamp() * 1000, lambda k, t: self.c.sent.append(t))
+
+    def test_learning_is_off_during_the_dip_test(self):
+        self.assertFalse(config.LEARNING)
+        self.assertFalse(self.s["learn"]["on"])
+        self.s["learn"]["on"] = True                       # even a state that says "on" does not learn
         self.fake_trades(20)
-        engine.learn(self.s, {}, T0.timestamp() * 1000, lambda k, t: self.c.sent.append(t))
-        self.assertEqual(self.s["rules"]["minM5"], 7)
-        self.assertTrue(any("Raised Min 5m change" in m for m in self.c.sent))
-
-    def test_no_change_when_nothing_clearly_helps(self):
-        self.fake_trades(20, m5_low_bad=False)
-        engine.learn(self.s, {}, T0.timestamp() * 1000, lambda k, t: self.c.sent.append(t))
+        self.learn()
         self.assertEqual(self.s["rules"], config.RULES)
-        self.assertTrue(any("nothing changed" in m for m in self.c.sent))
+        self.assertEqual(self.s["learn"]["hist"], [])
+        self.assertEqual(self.c.sent, [])
+
+    def test_learning_still_works_when_turned_back_on(self):
+        old = config.LEARNING
+        config.LEARNING, self.s["learn"]["on"] = True, True
+        try:
+            self.fake_trades(20)
+            self.learn()
+            self.assertEqual(self.s["rules"]["minScore"], 83)
+            self.assertTrue(any("Raised Min safety score" in m for m in self.c.sent))
+        finally:
+            config.LEARNING = old
+
+
+class StrategySwitchTests(Base):
+    def old_state(self):
+        s = engine.new_state()
+        s.pop("strategy")
+        s["rules"] = {"size": 50, "maxPos": 4, "minScore": 78, "minLiq": 30000, "minAge": 60, "minM5": 7,
+                      "maxM5": 25, "tp": 40, "sl": 20, "maxHold": 120, "cool": 60}
+        s["learn"]["on"] = True
+        s["cash"] = 949.31
+        s["pos"] = {MINT: {"sym": "OLD", "tokens": 10.0, "cost": 50.0, "opened": 0, "bot": True, "f": {}}}
+        return s
+
+    def test_old_state_moves_to_the_dip_rule_once(self):
+        path = os.path.join(self.tmp.name, "old.json")
+        bot.save_state(self.old_state(), path)
+        s = bot.load_state(path)
+        self.assertEqual(s["strategy"], "momentum")
+        sent = []
+        self.assertTrue(engine.switch_strategy(s, 1000, lambda k, t: sent.append(t)))
+        self.assertEqual(s["rules"], config.RULES)
+        self.assertNotIn("minM5", s["rules"])
+        self.assertFalse(s["learn"]["on"])
+        self.assertEqual(s["strategyStart"]["from"], "momentum")
+        self.assertEqual(s["strategyStart"]["cash"], 949.31)
+        self.assertIn(MINT, s["pos"])                       # open coins and cash are kept
+        self.assertEqual(s["cash"], 949.31)
+        self.assertEqual(len(sent), 1)
+        self.assertIn("buy the dip", sent[0])
+        self.assertFalse(engine.switch_strategy(s, 2000, lambda k, t: sent.append(t)))
+        self.assertEqual(len(sent), 1)
+
+    def test_new_state_needs_no_switch(self):
+        self.assertFalse(engine.switch_strategy(self.s, 1000, lambda k, t: None))
+
+    def test_old_position_sells_as_momentum_trade(self):
+        self.s["pos"][MINT] = {"sym": "OLD", "tokens": 50.0, "cost": 50.0, "opened": 0, "bot": True, "f": {}}
+        self.s["cash"] = 950.0
+        self.set_price(2.0)                                 # take profit
+        self.run_for(1)
+        sell = next(x for x in self.s["log"] if x["side"] == "SELL")
+        self.assertEqual(sell["rule"], "momentum")
 
 
 class LoopTests(Base):
@@ -239,6 +314,9 @@ class LoopTests(Base):
         self.run_for(3)
         self.run_for(3)
         self.assertEqual(sum("VOID daily summary" in m for m in self.c.sent), 1)
+        daily = next(m for m in self.c.sent if "VOID daily summary" in m)
+        self.assertIn("buy the dip", daily)
+        self.assertIn("Learning off", daily)
 
     def test_state_round_trip(self):
         self.run_for(1)
@@ -281,15 +359,15 @@ class ReviewHookTests(unittest.TestCase):
         import json
         p = os.path.join(self.d, "rule_changes.json")
         with open(p, "w") as f:
-            json.dump({"id": "2026-12-11-void-1", "rules": {"minM5": 4, "bogus": 9, "sl": "x"}}, f)
+            json.dump({"id": "2026-12-11-void-1", "rules": {"minDip": 12, "bogus": 9, "sl": "x"}}, f)
         sent = []
         self.assertTrue(bot.apply_rule_changes(self.s, lambda k, t: sent.append(t), p))
-        self.assertEqual(self.s["rules"]["minM5"], 4)
+        self.assertEqual(self.s["rules"]["minDip"], 12)
         self.assertEqual(self.s["rules"]["sl"], config.RULES["sl"])
         self.assertNotIn("bogus", self.s["rules"])
-        self.s["rules"]["minM5"] = 5                                      # learning moves it later
+        self.s["rules"]["minDip"] = 11                                    # changed again later
         self.assertFalse(bot.apply_rule_changes(self.s, lambda k, t: sent.append(t), p))
-        self.assertEqual(self.s["rules"]["minM5"], 5)
+        self.assertEqual(self.s["rules"]["minDip"], 11)
         self.assertEqual(len(sent), 1)
 
     def test_no_rule_change_file(self):

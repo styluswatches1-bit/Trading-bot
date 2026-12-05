@@ -23,26 +23,32 @@ SAVE_EVERY_SEC = 300
 DAILY_HOUR = 20
 TIMEZONE = "America/Chicago"
 
-# The app's bot rules and their starting values. Learning can only raise the four entry rules in TUNE.
+# Entry rule: "buy the dip" (switched 2026-12-05 after the backtest in void/BACKTEST.md). A coin qualifies
+# when its 5-minute price change is between -minDip% and -maxDip% (a 10% to 25% drop), plus the same
+# safety checks as before. The old rule (5m rise +6% to +25%, more buyers than sellers) is retired.
+STRATEGY = "dip-v1"
 RULES = {
-    "size": 50, "maxPos": 4, "minScore": 78, "minLiq": 30000, "minAge": 60, "minM5": 6, "maxM5": 25,
+    "size": 50, "maxPos": 4, "minScore": 78, "minLiq": 30000, "minAge": 60, "minDip": 10, "maxDip": 25,
     "tp": 40, "sl": 20, "maxHold": 120, "cool": 60,
 }
+DIP_TEXT = "buy the dip: 5m change between -10% and -25%"
 LABELS = {
     "size": "Buy size ($)", "maxPos": "Max open positions", "minScore": "Min safety score",
-    "minLiq": "Min liquidity ($)", "minAge": "Min pair age (min)", "minM5": "Min 5m change (%)",
-    "maxM5": "Max 5m change (%)", "tp": "Take profit (%)", "sl": "Stop loss (%)",
+    "minLiq": "Min liquidity ($)", "minAge": "Min pair age (min)", "minDip": "Min 5m dip (%)",
+    "maxDip": "Max 5m dip (%)", "tp": "Take profit (%)", "sl": "Stop loss (%)",
     "maxHold": "Max hold (min)", "cool": "Re-buy cooldown (min)",
 }
 
 # Learning (same as the app): every 20 closed bot trades, test making one entry rule a step stricter.
+# LEARNING = False: OFF during the dip-rule test, so the rules stay fixed until the recheck backtest
+# (~2027-01-05) and the results mean something. Turning it back on is Wyatt's call.
+LEARNING = False
 REVIEW = 20
 MIN_SKIPPED = 5
 TUNE = [
     ("minScore", "safety score", lambda v: min(95, v + 5), "score"),
     ("minLiq", "liquidity", lambda v: round(v * 1.5), "liq"),
     ("minAge", "pair age (min)", lambda v: v + 30, "age"),
-    ("minM5", "5m momentum (%)", lambda v: v + 1, "m5"),
 ]
 
 LOG_KEEP = 400                   # trade log entries kept in the state file

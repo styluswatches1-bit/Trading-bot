@@ -110,3 +110,10 @@ Format:
   (backtest +12.2%/yr vs SPY +13.8%/yr). A 10% drop happened in 34% of 1-year and 60% of 2-year stretches.
 - Meaning: paper results by Feb 2027 (~10-12 weeks) cannot separate skill from luck. Trial verdicts should
   say so, and the 10% real-money approval rule will likely trigger within a year.
+
+## Re-check the VOID dip rule (added 2026-12-05, Wyatt's VOID backtest)
+- Idea: Re-run the VOID dip backtest on fresh prices around 2027-01-05; keep the dip rule only if it is
+  still positive after costs on data it never saw.
+- Context: `void/BACKTEST.md` (+3.5% per trade on Nov 14 - Dec 5 prices). This is the VOID memecoin
+  paper bot, not the stock team: the stock routines never act on it.
+- Evidence: (filled in by weekly reviews)

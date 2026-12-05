@@ -13,13 +13,15 @@ ADDR = re.compile(r"^[1-9A-HJ-NP-Za-km-z]{32,44}$")
 
 def new_state():
     return {"cash": config.START_CASH, "pos": {}, "log": [], "rules": dict(config.RULES), "last": {},
-            "bot": True, "learn": {"on": True, "since": 0, "hist": []}, "rug": {}, "dailyDay": "",
+            "bot": True, "learn": {"on": config.LEARNING, "since": 0, "hist": []}, "rug": {}, "dailyDay": "",
+            "strategy": config.STRATEGY,
             "stats": {"runs": 0, "priceFails": 0, "staleSkips": 0}, "updated": 0}
 
 
 def fix_state(s):
     """Fills in anything missing (older file, new setting)."""
     base = new_state()
+    s.setdefault("strategy", "momentum")       # a state file from before the dip rule
     for k, v in base.items():
         s.setdefault(k, v)
     for k, v in config.RULES.items():
@@ -29,6 +31,26 @@ def fix_state(s):
     for k, v in base["stats"].items():
         s["stats"].setdefault(k, v)
     return s
+
+
+def switch_strategy(s, now_ms, notify):
+    """Moves an older state file to the current entry rule once: rules back to config.RULES (the old
+    minM5/maxM5 go away), learning off, and a dated marker so reviews can count only dip-rule trades.
+    Cash and open positions are kept; open coins still sell by the unchanged exit rules."""
+    if s.get("strategy") == config.STRATEGY:
+        return False
+    old = s.get("strategy")
+    s["rules"] = dict(config.RULES)
+    s["learn"]["on"] = config.LEARNING
+    s["strategy"] = config.STRATEGY
+    s["strategyStart"] = {"t": now_ms, "id": config.STRATEGY, "from": old, "cash": round(s["cash"], 2),
+                          "open": len(s["pos"])}
+    msg = (f"🔄 VOID switched its entry rule to {config.DIP_TEXT} (was: 5m rise +6% to +25% with more "
+           f"buyers than sellers). Same safety checks, same exits (+40% / -20% / 120 min / unsafe), "
+           f"learning OFF until the recheck. Paper only.")
+    _log(s, {"t": now_ms, "side": "LEARN", "sym": "-", "why": msg})
+    notify("learn", msg)
+    return True
 
 
 def usd(v):
@@ -195,6 +217,7 @@ def buy(s, coins, a, amount, why, now_ms):
     tokens = amount * (1 - config.FEE) / eff
     k = c.get("k") or {}
     p = s["pos"].get(a) or {"sym": c["sym"], "tokens": 0.0, "cost": 0.0, "opened": now_ms, "bot": True,
+                            "rule": s.get("strategy"),
                             "f": {"score": c.get("score"), "liq": c["liq"], "age": k.get("age"),
                                   "m5": float((c.get("ch") or {}).get("m5") or 0)}}
     p["tokens"] += tokens
@@ -220,6 +243,7 @@ def sell(s, coins, a, why, now_ms):
     del s["pos"][a]
     _log(s, {"t": now_ms, "side": "SELL", "sym": p["sym"], "usd": out, "price": c["price"] * (1 - imp),
              "pnl": pnl, "why": why, "cost": p["cost"], "f": p["f"], "bot": p.get("bot", True), "a": a,
+             "rule": p.get("rule", "momentum"),
              "held_min": round((now_ms - p["opened"]) / 60000)})
     return f"Sold {p['sym']} for {usd(out)} ({'+' if pnl >= 0 else ''}{usd(pnl)})."
 
@@ -237,18 +261,16 @@ def skip_reason(s, c, now_ms):
         return "no RugCheck answer"
     if c.get("tag") == "dnb":
         return "do not buy"
-    if m5 is None or m5 < R["minM5"]:
-        return "5m rise too small"
-    if m5 > R["maxM5"]:
-        return "5m rise too big"
+    if m5 is None or m5 > -R["minDip"]:
+        return "5m dip too small"
+    if m5 < -R["maxDip"]:
+        return "5m dip too big"
     if c.get("score", 0) < R["minScore"]:
         return "safety score too low"
     if c["liq"] < R["minLiq"]:
         return "pool too small"
     if k.get("age") is None or k["age"] < R["minAge"]:
         return "too new"
-    if not k["b"] > k["s"]:
-        return "sellers winning"
     if s["last"].get(c["a"]) and now_ms - s["last"][c["a"]] < R["cool"] * 60000:
         return "cooldown"
     return None
@@ -286,7 +308,7 @@ def step(s, coins, rug, now_ms, notify, skips=None):
         if len(s["pos"]) >= R["maxPos"] or s["cash"] < R["size"]:
             break
         age_s = round((now_ms - c["at"]) / 1000)
-        m = buy(s, coins, c["a"], R["size"], f"Score {c['score']}, 5m {float(c['ch']['m5']):.1f}%, price {age_s}s old", now_ms)
+        m = buy(s, coins, c["a"], R["size"], f"Dip: 5m {float(c['ch']['m5']):.1f}%, score {c['score']}, price {age_s}s old", now_ms)
         notify("trades", "🟢 VOID bot: " + m)
 
 
@@ -338,7 +360,7 @@ def _grade(s, now_ms, notify):
 
 def learn(s, coins, now_ms, notify):
     L = s["learn"]
-    if not L["on"]:
+    if not (config.LEARNING and L["on"]):
         return
     _grade(s, now_ms, notify)
     allt = _bot_trades(s)
@@ -394,5 +416,6 @@ def daily(s, coins, now_ms, notify):
     msg = (f"**VOID daily summary · {day}**\nEquity {usd(eq)} ({'+' if eq >= config.START_CASH else ''}"
            f"{usd(eq - config.START_CASH)} all-time)\nToday: {len(sells)} closed trade{'' if len(sells) == 1 else 's'}, "
            f"{'+' if pl >= 0 else ''}{usd(pl)}" + (f", {round(wins / len(sells) * 100)}% wins" if sells else "") +
-           f"\nOpen positions: {len(s['pos'])} · runs 24/7 on GitHub · Learning {'on' if s['learn']['on'] else 'off'}")
+           f"\nOpen positions: {len(s['pos'])} · runs 24/7 on GitHub · Rule: {config.DIP_TEXT} · "
+           f"Learning {'on' if config.LEARNING and s['learn']['on'] else 'off (dip-rule test)'}")
     notify("daily", msg)

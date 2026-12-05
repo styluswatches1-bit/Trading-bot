@@ -255,10 +255,11 @@ def main():
     if os.environ.get("VOID_SEND_TEST", "").lower() == "true":
         if os.environ.get("VOID_DISCORD_WEBHOOK_URL", "").strip().startswith(HOOK):
             clients.send(f"👋 VOID bot is connected and running 24/7 on GitHub. Paper equity ${s['cash'] + sum(p['cost'] for p in s['pos'].values()):.2f}, "
-                         f"holding {len(s['pos'])}. Buy, sell, learning and 8 PM summary alerts will show up here.")
+                         f"holding {len(s['pos'])}. Rule: {config.DIP_TEXT}. Buy, sell and 8 PM summary alerts will show up here.")
         else:
             print("VOID_SEND_TEST: no valid VOID_DISCORD_WEBHOOK_URL secret found")
     hook_ok = os.environ.get("VOID_DISCORD_WEBHOOK_URL", "").strip().startswith(HOOK)
+    engine.switch_strategy(s, start.timestamp() * 1000, lambda kind, text: clients.send(text))
     apply_rule_changes(s, lambda kind, text: clients.send(text))
     r = Runner(clients, s)
     send_outbox(clients, can_send=hook_ok)

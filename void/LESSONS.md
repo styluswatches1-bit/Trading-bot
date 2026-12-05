@@ -20,6 +20,9 @@ Written by the weekly review (`void/REVIEW.md`). Newest first in each section.
 - 2026-12-04: none. One trade in under a day is not enough evidence for any change.
 
 ## Rule changes
+- 2026-12-05: Wyatt switched the entry rule to "buy the dip" (5m change -10% to -25%; dropped "more
+  buyers than sellers"); same safety checks and exits; self-learning OFF until the ~2027-01-05 recheck.
+  Why: `void/BACKTEST.md`. Trades before this are the old "momentum" rule (`rule` field in the log).
 - 2026-12-04: no learning changes yet (`learn.hist` empty; learning needs 20 closed trades, 1 so far).
   No approved change applied (`ruleChangeApplied` not set).
 - 2026-12-04: rules started fresh at the app's defaults (see `void/config.py` RULES).
