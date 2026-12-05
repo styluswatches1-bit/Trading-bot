@@ -15,7 +15,7 @@
     "4jfRNGVvZCCe98hWLPtizGxMAGrCDCVgLzdBHgM2pump": {
       "cost_usd": 2.02,
       "entry_liq": 79968.03,
-      "last_value": 1.965055,
+      "last_value": 1.968088,
       "opened_at": "2026-12-05T18:00:28.112418+00:00",
       "peak_value": 2.02,
       "qty_raw": "2440167602",
@@ -24,9 +24,7 @@
       "url": "https://dexscreener.com/solana/cmnhlrebrae4h5ajxqmq9uygx4nacogwiwa9gsdlpul6"
     }
   },
-  "reject_cache": {
-    "EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm": "2026-12-05T18:30:28.112418+00:00"
-  },
+  "reject_cache": {},
   "start_balance": 20.0,
   "started": "2026-12-03",
   "stats": {
