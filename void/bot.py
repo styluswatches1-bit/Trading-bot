@@ -19,6 +19,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 STATE_FILE = os.path.join(HERE, "state", "state.json")
 RUN_LOG = os.path.join(HERE, "state", "runs.log")
 OUTBOX = os.path.join(HERE, "state", "outbox.md")          # weekly review report, sent once then deleted
+CRYPTO_STATE = os.path.join(os.path.dirname(HERE), "crypto", "state", "paper_state.json")
 OVERRIDES = os.path.join(HERE, "rule_changes.json")       # rule changes Wyatt approved, applied once each
 HOOK = "https://discord.com/api/webhooks/"
 
@@ -46,6 +47,14 @@ class Clients:
 
     def pairs(self, mints):
         return self.shared.pairs_for_tokens(mints)
+
+    def crypto_held(self):
+        """Coins the crypto bot holds right now (from its saved state), so VOID won't buy them too."""
+        try:
+            with open(CRYPTO_STATE) as f:
+                return set((json.load(f).get("positions") or {}).keys())
+        except (OSError, ValueError, AttributeError):
+            return set()
 
     def rugcheck(self, mint):
         from crypto.clients import _get
@@ -92,6 +101,7 @@ class Runner:
         self.clock = clock or (lambda: dt.datetime.now(dt.timezone.utc))
         self.sleep, self.state_path = sleep, state_path
         self.coins, self.discovered = {}, []
+        self.avoid = set()
         self.fails, self.down = 0, False
         self.counts = {"ticks": 0, "buys": 0, "sells": 0, "fails": 0}
         self.skips = {}          # why coins were not bought: rule -> coin checks that failed it first
@@ -132,6 +142,8 @@ class Runner:
             found = self.c.discover()
             if found:
                 self.discovered = found
+            held = getattr(self.c, "crypto_held", None)
+            self.avoid = held() if held else set()
             last_discover = now_ms
         addrs = list(dict.fromkeys(self.discovered + list(self.s["pos"])))
         ok = True
@@ -157,7 +169,7 @@ class Runner:
         for c in self.coins.values():
             engine.score_coin(c, self.s["rug"], now_ms)
         if ok:
-            engine.step(self.s, self.coins, self.s["rug"], now_ms, self.notify, self.skips)
+            engine.step(self.s, self.coins, self.s["rug"], now_ms, self.notify, self.skips, self.avoid)
         self.stale_alerts(now_ms)
         engine.daily(self.s, self.coins, now_ms, self.notify)
         self.counts["ticks"] += 1

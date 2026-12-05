@@ -249,13 +249,16 @@ def sell(s, coins, a, why, now_ms):
     return f"Sold {p['sym']} for {usd(out)} ({'+' if pnl >= 0 else ''}{usd(pnl)})."
 
 
-def skip_reason(s, c, now_ms):
-    """The first entry rule a coin fails (same rules as the app), or None if it qualifies."""
+def skip_reason(s, c, now_ms, avoid=()):
+    """The first entry rule a coin fails (same rules as the app), or None if it qualifies.
+    avoid: coins the crypto bot already holds, so the two bots never double up on one coin."""
     R, k = s["rules"], c.get("k") or {}
     m5 = (c.get("ch") or {}).get("m5")
     m5 = None if m5 is None else float(m5)
     if c["a"] in s["pos"]:
         return "held"
+    if c["a"] in avoid:
+        return "crypto bot holds it"
     if not fresh(c, now_ms):
         return "old price"
     if not k.get("known"):
@@ -277,7 +280,7 @@ def skip_reason(s, c, now_ms):
     return None
 
 
-def step(s, coins, rug, now_ms, notify, skips=None):
+def step(s, coins, rug, now_ms, notify, skips=None, avoid=()):
     """The app's bot(): sells first, then buys the safest candidates. Only called on fresh data."""
     learn(s, coins, now_ms, notify)
     R = s["rules"]
@@ -299,7 +302,7 @@ def step(s, coins, rug, now_ms, notify, skips=None):
             learn(s, coins, now_ms, notify)
     cands = []
     for c in coins.values():
-        why = skip_reason(s, c, now_ms)
+        why = skip_reason(s, c, now_ms, avoid)
         if why:
             if skips is not None and why != "held":
                 skips[why] = skips.get(why, 0) + 1

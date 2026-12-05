@@ -32,6 +32,10 @@ class FakeClients:
         self.rug = {MINT: copy.deepcopy(GOOD)}
         self.sent = []
         self.fail_prices = False
+        self.held_by_crypto = set()
+
+    def crypto_held(self):
+        return set(self.held_by_crypto)
 
     def discover(self):
         return list(self.p)
@@ -91,6 +95,11 @@ class BuyingTests(Base):
         buy = next(x for x in self.s["log"] if x["side"] == "BUY")
         self.assertIn("Dip: 5m -15.0%", buy["why"])
         self.assertEqual(self.s["pos"][MINT]["rule"], config.STRATEGY)
+
+    def test_skips_a_coin_the_crypto_bot_holds(self):
+        self.c.held_by_crypto = {MINT}
+        self.run_for(1)
+        self.assertNotIn(MINT, self.s["pos"])
 
     def test_dip_window_edges(self):
         for m5, bought in ((-10, True), (-25, True), (-9.9, False), (-25.1, False)):
