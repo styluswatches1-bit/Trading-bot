@@ -145,6 +145,26 @@ class BuyingTests(Base):
         self.assertNotIn(MINT, self.s["pos"])
 
 
+class CooldownAfterLongHoldTests(Base):
+    def test_no_instant_rebuy_after_a_late_sell(self):
+        # Bought at T0, still dipping 130 minutes later: sold at max hold, and must NOT be bought again
+        # in the same check (the buy was over 60 minutes ago, but the sell was just now).
+        self.run_for(1)
+        self.assertIn(MINT, self.s["pos"])
+        self.clock.t += dt.timedelta(minutes=130)
+        self.set_price(0.9)                                  # -10%: no stop loss, still a dip signal
+        self.run_for(1)
+        self.assertNotIn(MINT, self.s["pos"])
+        self.assertEqual(sum(x["side"] == "BUY" for x in self.s["log"]), 1)
+        self.set_price(0.9)
+        self.run_for(30)                                     # still inside 60 minutes of the sell
+        self.assertNotIn(MINT, self.s["pos"])
+        self.clock.t += dt.timedelta(minutes=31)
+        self.set_price(0.9)
+        self.run_for(1)                                      # cooldown over: may buy again
+        self.assertIn(MINT, self.s["pos"])
+
+
 class SellingTests(Base):
     def setUp(self):
         super().setUp()

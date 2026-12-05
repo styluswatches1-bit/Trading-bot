@@ -241,6 +241,7 @@ def sell(s, coins, a, why, now_ms):
     pnl = out - p["cost"]
     s["cash"] += out
     del s["pos"][a]
+    s["last"][a] = now_ms              # the re-buy cooldown counts from the sell, not only the buy
     _log(s, {"t": now_ms, "side": "SELL", "sym": p["sym"], "usd": out, "price": c["price"] * (1 - imp),
              "pnl": pnl, "why": why, "cost": p["cost"], "f": p["f"], "bot": p.get("bot", True), "a": a,
              "rule": p.get("rule", "momentum"),

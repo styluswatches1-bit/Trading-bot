@@ -6,7 +6,7 @@ is open. **Paper only:** a fake $1,000, no wallet, no real trades.
 - **Entry rule: buy the dip** (since 2026-12-05, `void/config.py`; why: `void/BACKTEST.md`): buys a coin
   when its 5-minute price change is between -10% and -25%, with the same safety checks as before:
   safety score 78+, not "do not buy", $30K+ pool, pair 60+ minutes old, fresh price. $50 buys, up to 4
-  coins, 60-minute re-buy cooldown. (Old rule, retired: 5m rise +6% to +25% and more buyers than sellers.)
+  coins, 60-minute re-buy cooldown counted from the last buy or sell. (Old rule, retired: 5m rise +6% to +25% and more buyers than sellers.)
   Note: the safety score itself still gives +5 for more buyers and -10 when sellers outnumber buyers
   1.5 to 1, so a heavy sell-off can still fail the 78 score.
 - **Exits, unchanged:** +40% take profit, -20% stop loss (on value after fees), after 120 minutes, or if
