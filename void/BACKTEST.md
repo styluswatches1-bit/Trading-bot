@@ -4,17 +4,32 @@
 
 - **Data:** 21 days of 5-minute GeckoTerminal prices, Nov 14 - Dec 5 2026, 61 Solana coins with $30k+ pools.
 - **Costs:** 1% fee each way plus the app's price-impact charge.
-- **Rule tested:** buy when the 5-minute price change is between -10% and -25%. (The live bot keeps its
-  exits: +40% take profit, -20% stop loss on value after fees, sell after 120 minutes or if unsafe.)
-- **Result:** about **+3.5% per trade** after costs. This is the number the weekly review compares the
-  live paper results against.
-- **Full results table:** not included in the change request; add the other numbers (trade count, win
-  rate, the old momentum rule's result on the same data, etc.) here from the Colab notebook.
+- **Pass bar:** profit in both halves of the period AND beat random entries.
+
+| Rule | Trades | Avg/trade after costs | Before costs | Win rate | Verdict |
+|---|---|---|---|---|---|
+| Old jump rule (5m rise +6% to +25%, the bot's rule until now) | 902 | **-2.31%** | -0.09% | 30% | FAIL: worse than random (p=0.983); $1,000 -> $217 |
+| 1h trend | | | | | FAIL |
+| 12h breakout | | | | | FAIL |
+| Jump with a longer hold | | | | | FAIL |
+| Dip 6% to 25% | | +0.01% | +2.27% | | Beat random (p=0.010), but costs eat it all |
+| **Dip 10% to 25% (adopted)** | **226** | **+3.52%** | +5.93% | 47% | Positive after costs |
+
+(Blank cells: not reported.) The weekly review compares live dip trades with the +3.52% (written there as +3.5%). The live bot keeps its exits: +40% take profit, -20% stop loss on value
+after fees, sell after 120 minutes or if the coin turns unsafe.
+
+**Warnings about the dip 10-25% result:**
+- Concentrated: only 21 of 47 traded coins made money. Without the top 3 coins (OPCAT, SI, JOB) it
+  lost **-0.73% per trade**.
+- The 10% threshold was picked AFTER seeing the results (6-25% only broke even after costs), so expect
+  worse results live.
 
 Limits to keep in mind:
 - The backtest data has no RugCheck history, so it could not apply the safety score the bot uses; the
   live bot will skip some dips the backtest bought (and the safety score gives -10 when sellers
   outnumber buyers 1.5 to 1).
+- The live bot started with the old rule's cash ($949.31 + one open coin), not a fresh $1,000 (Wyatt
+  chose to skip the reset): dip trades are tagged `rule: dip-v1` in the log, so they are judged on their own.
 - 21 days and 61 coins is a small sample, and the rule was picked after seeing this data. That is why
   learning is off and why it gets a recheck on prices it has never seen (see below).
 
