@@ -43,7 +43,11 @@ class Clients:
                 a = t.get("tokenAddress") or ""
                 if t.get("chainId") == "solana" and engine.ADDR.match(a):
                     out.append(a)
-        return list(dict.fromkeys(out))[:config.MAX_DISCOVERED]
+        out = list(dict.fromkeys(out))[:config.MAX_DISCOVERED]
+        if config.USE_GECKO_TRENDING:
+            extra = [a for a in self.shared.gecko_trending() if engine.ADDR.match(a) and a not in out]
+            out += extra[:config.GECKO_MAX]
+        return out
 
     def pairs(self, mints):
         return self.shared.pairs_for_tokens(mints)

@@ -22,5 +22,7 @@ def best_pairs(pairs):
 
 def scout(clients):
     mints = list(config.WATCHLIST) + list(clients.trending_tokens() or [])
+    if config.USE_GECKO_TRENDING and hasattr(clients, "gecko_trending"):
+        mints += list(clients.gecko_trending() or [])
     mints = [m for m in dict.fromkeys(mints) if m not in config.SKIP_MINTS]
     return best_pairs(clients.pairs_for_tokens(mints) or [])

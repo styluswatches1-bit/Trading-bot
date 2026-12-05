@@ -32,6 +32,16 @@ def _get(url, params=None, headers=None, tries=2):
     return None
 
 
+def gecko_mints(data):
+    """Pulls each pool's base-token address out of a GeckoTerminal pools answer ("solana_<mint>")."""
+    out = []
+    for pool in (data or {}).get("data") or [] if isinstance(data, dict) else []:
+        tid = ((((pool or {}).get("relationships") or {}).get("base_token") or {}).get("data") or {}).get("id") or ""
+        if tid.startswith("solana_") and len(tid) > 7:
+            out.append(tid[7:])
+    return list(dict.fromkeys(out))
+
+
 class Clients:
     """Real network clients. Tests swap this for a fake with the same methods."""
 
@@ -47,6 +57,12 @@ class Clients:
                 if item.get("chainId") == "solana" and item.get("tokenAddress"):
                     out.append(item["tokenAddress"])
         return out
+
+    # ---------- GeckoTerminal ----------
+    def gecko_trending(self):
+        """Solana token addresses from GeckoTerminal's trending pools (free, no key). [] on failure."""
+        data = _get("https://api.geckoterminal.com/api/v2/networks/solana/trending_pools")
+        return gecko_mints(data)
 
     def pairs_for_tokens(self, mints):
         """All trading pairs for up to 30 token addresses per call."""

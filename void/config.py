@@ -11,6 +11,10 @@ RUG_RECHECK_SEC = 30 * 60       # re-ask RugCheck about a coin every 30 minutes
 RUG_RETRY_SEC = 5 * 60          # after a failed RugCheck answer, retry after 5 minutes
 RUG_SPACING_SEC = 1.3           # pause between RugCheck calls
 MAX_DISCOVERED = 45
+# Second coin source: GeckoTerminal's trending Solana pools (real trading activity, not paid boosts).
+# OFF until the Dec 21 crypto-vs-VOID comparison is done. When on, up to GECKO_MAX extra coins are added.
+USE_GECKO_TRENDING = False
+GECKO_MAX = 20
 
 # The run loop: prices every 15 s, new coins every 2 minutes (same as the app). Each GitHub run loops
 # for MAX_RUN_MIN minutes, then the workflow starts the next run right away.

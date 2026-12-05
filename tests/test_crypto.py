@@ -515,3 +515,46 @@ class WatchLoopTests(unittest.TestCase):
         os.environ.pop("CRYPTO_WATCH_MAX_MIN", None)
         fresh = importlib.reload(config)
         self.assertEqual(fresh.WATCH_MAX_MIN, 0)
+
+
+class GeckoTests(unittest.TestCase):
+    def test_reads_mints_from_trending_pools(self):
+        from crypto.clients import gecko_mints
+        data = {"data": [
+            {"relationships": {"base_token": {"data": {"id": "solana_AAA111"}}}},
+            {"relationships": {"base_token": {"data": {"id": "solana_AAA111"}}}},
+            {"relationships": {"base_token": {"data": {"id": "eth_0xabc"}}}},
+            {"relationships": {}},
+        ]}
+        self.assertEqual(gecko_mints(data), ["AAA111"])
+
+    def test_bad_answers_give_nothing(self):
+        from crypto.clients import gecko_mints
+        for bad in (None, [], {}, {"data": None}, "oops"):
+            self.assertEqual(gecko_mints(bad), [])
+
+    def test_off_by_default(self):
+        from crypto import config as cc
+        from void import config as vc
+        self.assertFalse(cc.USE_GECKO_TRENDING)
+        self.assertFalse(vc.USE_GECKO_TRENDING)
+
+    def test_scout_adds_gecko_coins_when_on(self):
+        from crypto import config as cc, scout
+        class C:
+            def trending_tokens(self): return []
+            def gecko_trending(self): return ["GECKO1"]
+            def pairs_for_tokens(self, mints):
+                self.asked = mints
+                return []
+        c = C()
+        old = cc.USE_GECKO_TRENDING
+        try:
+            cc.USE_GECKO_TRENDING = True
+            scout.scout(c)
+            self.assertIn("GECKO1", c.asked)
+            cc.USE_GECKO_TRENDING = False
+            scout.scout(c)
+            self.assertNotIn("GECKO1", c.asked)
+        finally:
+            cc.USE_GECKO_TRENDING = old
