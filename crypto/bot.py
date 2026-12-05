@@ -232,6 +232,10 @@ def cycle(clients):
             line += f" | watched {looks}x every {config.WATCH_EVERY_SEC:.0f}s, sold {sold}, " \
                     f"equity now ${eq:.2f} holding {len(state['positions'])}"
     save_state(state)
+    from crypto import trend
+    tline = trend.daily(clients.notify)               # separate $30 trend wallet; acts once a day
+    if tline:
+        line += " | " + tline
     append_run_log(line)
     dashboard_export.write(state, dt.datetime.now(dt.timezone.utc))
     return line

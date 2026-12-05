@@ -77,3 +77,11 @@ All numbers are in `config.py`.
   compared with just holding SOL before any real money.
 - Going live needs a new Solana wallet, its private key stored as a secret, and live swap code.
   That is a separate step that only the owner decides on.
+
+## Trend wallet (second paper strategy, added 2026-12-04)
+A separate $30 paper wallet runs next to the memecoin rules: once a day after the 00:00 UTC daily
+close, it holds each of BTC, ETH and SOL ($10 slot each) while the coin closes above its 200-day
+average, and sits in cash otherwise (0.3% cost per buy/sell, Kraken daily prices). Why: the memecoin
+rules showed no edge in backtest c1, while slow trend-following looked promising but not proven in
+c2 (see `BACKTEST.md`). Running both shows live which does better. Code `crypto/trend.py`, state
+`crypto/state/trend_state.json`, tests `tests/test_trend.py`. Trades are posted to the crypto Discord.

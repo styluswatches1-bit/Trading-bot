@@ -35,7 +35,7 @@ jobs:
           python-version: "3.12"
       - run: pip install requests
       - name: Tests (the bot won't run if a safety test fails)
-        run: python -m unittest tests.test_crypto
+        run: python -m unittest tests.test_crypto tests.test_trend
       - name: Watch held coins only if the repo is public (free run-time)
         id: vis
         env:

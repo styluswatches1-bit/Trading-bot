@@ -78,7 +78,12 @@ What went wrong / right: <1-3 lines>
 Lessons: <name> (week N of 2 needed) ...
 Changes made: <setting old -> new, why> | none
 Real money checklist: <met>/<4> — <what's missing>
+Trend wallet (BTC/ETH/SOL 200-day rule, separate $30): $X (±Y% since start), holding <coins | cash>
 ```
+The trend wallet (`crypto/trend.py`, state in `crypto/state/trend_state.json`) is a separate paper
+experiment comparing a slow strategy with the memecoin rules (see `crypto/BACKTEST.md`). Report its
+value and trades next to the main wallet every week. Never tune or change its rules, and never count
+it toward the real-money checklist.
 If `crypto/state/runs.log`'s last line is more than 3 hours old, the bot may not be running: put
 "⚠️ The bot hasn't run since <time>" at the top, and if the Gmail connector is available, also email the
 report to wyattboening@gmail.com (subject "Crypto bot weekly review <date>").
