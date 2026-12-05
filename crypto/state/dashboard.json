@@ -1,7 +1,7 @@
 {
  "summary": [
   {
-   "updated_at": "2026-12-05T16:47+00:00",
+   "updated_at": "2026-12-05T17:00+00:00",
    "mode": "paper",
    "wallet": 20.2339,
    "cash": 20.2339,
@@ -16,7 +16,7 @@
    "max_open": 3,
    "halted": "",
    "days": 3,
-   "runs_24h": 71,
+   "runs_24h": 70,
    "today_realized": 0.0
   }
  ],
@@ -548,6 +548,12 @@
    "wallet": 20.2339,
    "cash": 20.2339,
    "holding": 0
+  },
+  {
+   "time": "2026-12-05T17:00+00:00",
+   "wallet": 20.2339,
+   "cash": 20.2339,
+   "holding": 0
   }
  ],
  "positions": [],
@@ -936,23 +942,37 @@
    "stage": "rug_checker",
    "category": "insider wallet network detected",
    "reason": "insider wallet network detected (3006 wallets); one wallet holds 24.8%; top 10 wallets hold 64.7%"
+  },
+  {
+   "time": "2026-12-05T17:00+00:00",
+   "symbol": "Satoshi",
+   "stage": "rug_checker",
+   "category": "insider wallet network detected",
+   "reason": "insider wallet network detected (69 wallets)"
+  },
+  {
+   "time": "2026-12-05T17:00+00:00",
+   "symbol": "$WIF",
+   "stage": "rug_checker",
+   "category": "one wallet holds 15.4%",
+   "reason": "one wallet holds 15.4%; top 10 wallets hold 42.0%"
   }
  ],
  "funnel": [
   {
    "step": 1,
    "stage": "Coin checks (Scout)",
-   "coins": 3357
+   "coins": 3300
   },
   {
    "step": 2,
    "stage": "Had a buy signal",
-   "coins": 18
+   "coins": 20
   },
   {
    "step": 3,
    "stage": "Blocked by Rug Checker / News",
-   "coins": 18
+   "coins": 20
   },
   {
    "step": 4,
@@ -963,27 +983,27 @@
  "skips": [
   {
    "reason": "pool too small",
-   "count": 1794
+   "count": 1822
   },
   {
    "reason": "not rising",
-   "count": 1019
+   "count": 962
   },
   {
    "reason": "low volume",
-   "count": 973
+   "count": 918
   },
   {
    "reason": "sellers winning",
-   "count": 842
+   "count": 786
   },
   {
    "reason": "already pumped",
-   "count": 136
+   "count": 128
   },
   {
    "reason": "dumping now",
-   "count": 132
+   "count": 125
   },
   {
    "reason": "too new",

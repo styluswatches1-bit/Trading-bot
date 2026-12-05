@@ -116,3 +116,4 @@
 2026-12-05T16:00+00:00 equity $20.23 cash $20.23 holding 0 | scouted 35 coins, 0 with a buy signal (skipped: pool too small x30, not rising x4, low volume x3, sellers winning x2)
 2026-12-05T16:30+00:00 equity $20.23 cash $20.23 holding 0 | scouted 36 coins, 0 with a buy signal (skipped: pool too small x31, not rising x4, low volume x3, sellers winning x1)
 2026-12-05T16:47+00:00 equity $20.23 cash $20.23 holding 0 | scouted 36 coins, 1 with a buy signal (skipped: pool too small x30, not rising x3, low volume x3, too new x1) | REJECT JUP: insider wallet network detected (3006 wallets); one wallet holds 24.8%; top 10 wallets hold 64.7%
+2026-12-05T17:00+00:00 equity $20.23 cash $20.23 holding 0 | scouted 35 coins, 2 with a buy signal (skipped: pool too small x28, low volume x3, not rising x2, dumping now x1) | REJECT Satoshi: insider wallet network detected (69 wallets) | REJECT $WIF: one wallet holds 15.4%; top 10 wallets hold 42.0%

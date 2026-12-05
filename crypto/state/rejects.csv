@@ -48,3 +48,5 @@ time,symbol,mint,price,liquidity,stage,reason
 2026-12-04T23:00:18.712690+00:00,MICEFIGHT,4JkrvS6heDQvXMQE43NSEoquVimHaf2QQdfrUHPtFMNp,0.000003929,,rug_checker,pool too small ($0); too new (or unknown age)
 2026-12-04T23:27:35.606888+00:00,LTCE,F9P2ZBWDrqprDdijQMWkY87FuEdLeDH1Eg2iBcFypump,0.00001394,,rug_checker,pool too small ($0); too new (or unknown age)
 2026-12-05T16:47:38.157444+00:00,JUP,JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN,0.1764,364746.48,rug_checker,insider wallet network detected (3006 wallets); one wallet holds 24.8%; top 10 wallets hold 64.7%
+2026-12-05T17:00:20.162537+00:00,Satoshi,4p8HC2BvjEzdo1BpBL35Vn1CA9jpuf9nQq1BVFc2pump,0.00009843,25061.25,rug_checker,insider wallet network detected (69 wallets)
+2026-12-05T17:00:20.162537+00:00,$WIF,EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm,0.1115,3155253.34,rug_checker,one wallet holds 15.4%; top 10 wallets hold 42.0%
