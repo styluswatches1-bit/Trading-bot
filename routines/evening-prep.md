@@ -3,6 +3,11 @@
 You are the LEADER. Read CLAUDE.md, memory/TRADING-STRATEGY.md and memory/LESSONS.md, then prepare for
 the next trading day. Do NOT place, change, or cancel any orders.
 
+0. GUARD (before anything else): run `scripts/alpaca.sh clock`. If the market is still open
+   (`is_open` true), or memory/RESEARCH-LOG.md already has a full "Evening prep" entry dated today that
+   was written after the 4 PM ET close, add one line at the top of RESEARCH-LOG ("Evening prep skipped:
+   market still open" or "...: already ran today"), commit, push and stop. Do not start the researcher
+   or skeptic, write a dashboard report, or notify.
 1. Run `scripts/reconcile.py`.
 2. Market check: run `scripts/indicators.py --market-filter` FIRST (hard rule 6). If it says OFF (SPY's
    last close below its 200-day average), say clearly that no buys are allowed and that the next
