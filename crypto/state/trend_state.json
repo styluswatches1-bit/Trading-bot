@@ -1,0 +1,31 @@
+{
+ "slots": {
+  "BTC": {
+   "cash": 10.0,
+   "qty": 0.0,
+   "entry": null,
+   "since": null
+  },
+  "ETH": {
+   "cash": 10.0,
+   "qty": 0.0,
+   "entry": null,
+   "since": null
+  },
+  "SOL": {
+   "cash": 10.0,
+   "qty": 0.0,
+   "entry": null,
+   "since": null
+  }
+ },
+ "last_day": "2026-12-04",
+ "log": [],
+ "history": [
+  {
+   "day": "2026-12-04",
+   "equity": 30.0,
+   "held": []
+  }
+ ]
+}
