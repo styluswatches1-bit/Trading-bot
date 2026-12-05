@@ -1,7 +1,7 @@
 {
  "summary": [
   {
-   "updated_at": "2026-12-05T05:57+00:00",
+   "updated_at": "2026-12-05T06:00+00:00",
    "mode": "paper",
    "wallet": 20.2339,
    "cash": 20.2339,
@@ -15,9 +15,9 @@
    "open_count": 0,
    "max_open": 3,
    "halted": "",
-   "days": 2,
+   "days": 3,
    "runs_24h": 71,
-   "today_realized": 0.2339
+   "today_realized": 0.0
   }
  ],
  "equity": [
@@ -785,17 +785,17 @@
   {
    "step": 1,
    "stage": "Coin checks (Scout)",
-   "coins": 3395
+   "coins": 3392
   },
   {
    "step": 2,
    "stage": "Had a buy signal",
-   "coins": 39
+   "coins": 37
   },
   {
    "step": 3,
    "stage": "Blocked by Rug Checker / News",
-   "coins": 37
+   "coins": 35
   },
   {
    "step": 4,
@@ -806,23 +806,23 @@
  "skips": [
   {
    "reason": "low volume",
-   "count": 1817
+   "count": 1787
   },
   {
    "reason": "not rising",
-   "count": 1798
+   "count": 1769
   },
   {
    "reason": "sellers winning",
-   "count": 1575
+   "count": 1548
   },
   {
    "reason": "pool too small",
-   "count": 627
+   "count": 667
   },
   {
    "reason": "dumping now",
-   "count": 302
+   "count": 291
   },
   {
    "reason": "already pumped",
@@ -836,9 +836,9 @@
  "checklist": [
   {
    "item": "Days in simulation",
-   "current": 2,
+   "current": 3,
    "target": 28,
-   "progress": 0.071,
+   "progress": 0.107,
    "status": "not yet"
   },
   {
