@@ -76,10 +76,14 @@ SUMMARY_HOUR_CENTRAL = 20    # daily Discord summary on the first run after 8 PM
 USDC_MINT = "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
 USDC_DECIMALS = 6
 SOL_MINT = "So11111111111111111111111111111111111111112"
-# Second coin source: GeckoTerminal's trending Solana pools (ranked by real trading activity, not paid
-# boosts). Free, no key. Turned on 2026-12-05 for both bots (VOID has its own switch in void/config.py).
+# Extra coin lists beyond DexScreener's boosts (turned on 2026-12-05 for both bots; VOID has its own switch
+# in void/config.py). Each is free; a list that fails just adds nothing:
+#   GeckoTerminal trending pools (2 pages) and top Solana pools by 24h volume - real trading activity
+#   RugCheck trending - coins people are checking on RugCheck right now
+#   Jupiter top organic score (1h) - Jupiter's "real, not bot-faked" trading ranking. Needs the free
+#     JUPITER_API_KEY secret (portal.jup.ag); without it this list is skipped.
+USE_EXTRA_SOURCES = True
 GECKO_PAGES = 2                         # 20 pools per page
-USE_GECKO_TRENDING = True
 # Bigger coins the Scout always looks at, alongside whatever is trending.
 WATCHLIST = [
     "DezXAZ8z7PeRBVQDeSLQs1GPWAHZqTKoPSnZq7hp9oM1",  # BONK

@@ -7,7 +7,7 @@ live-trading code yet: it refuses to run in any mode except `paper`.
 ## The agents
 | Agent | File | Job |
 |-------|------|-----|
-| Scout | `scout.py` | Trending Solana coins from DexScreener + a watchlist of bigger coins (BONK, JUP, WIF). Plus GeckoTerminal's trending Solana pools (2 pages, on since 2026-12-05; `USE_GECKO_TRENDING` in `config.py`) |
+| Scout | `scout.py` | Trending Solana coins from DexScreener + a watchlist of bigger coins (BONK, JUP, WIF). Plus extra lists (on since 2026-12-05, `USE_EXTRA_SOURCES` in `config.py`): GeckoTerminal trending + top 24h volume, RugCheck trending, Jupiter top organic score (needs `JUPITER_API_KEY`) |
 | Signal | `signals.py` | Buys only rising coins with more buyers than sellers and real volume; skips coins that already pumped. Coins whose pool is under $25k or younger than 2 hours are skipped here first (added 2026-12-04), so they can't use up the Rug Checker's 10 checks per run |
 | Rug Checker | `rug_checker.py` | Every coin must pass ALL checks below. Missing data = no buy |
 | News | `news.py` | Optional (needs `PERPLEXITY_API_KEY`). Blocks coins with scam/rug/hack reports |

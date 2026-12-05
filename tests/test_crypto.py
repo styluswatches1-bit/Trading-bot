@@ -536,25 +536,34 @@ class GeckoTests(unittest.TestCase):
     def test_switched_on_for_both_bots(self):
         from crypto import config as cc
         from void import config as vc
-        self.assertTrue(cc.USE_GECKO_TRENDING)
-        self.assertTrue(vc.USE_GECKO_TRENDING)
+        self.assertTrue(cc.USE_EXTRA_SOURCES)
+        self.assertTrue(vc.USE_EXTRA_SOURCES)
 
-    def test_scout_adds_gecko_coins_when_on(self):
+    def test_reads_plain_token_lists(self):
+        from crypto.clients import any_mints
+        good = "7xKXtg2CW87d97TXJSDpbD5jBkheTqA83TZRuJosgAsU"
+        self.assertEqual(any_mints([{"mint": good}, {"mint": "bad!"}, {"id": good}, 5]), [good])
+        self.assertEqual(any_mints({"data": [{"address": good}]}), [good])
+        for bad in (None, {}, "oops", [None]):
+            self.assertEqual(any_mints(bad), [])
+
+    def test_scout_adds_extra_coins_when_on(self):
         from crypto import config as cc, scout
         class C:
-            def trending_tokens(self): return []
-            def gecko_trending(self): return ["GECKO1"]
+            def trending_tokens(self): return ["DEX1"]
+            def more_coins(self): return {"A": ["X1", "DEX1"], "B": ["X1", "X2"]}
             def pairs_for_tokens(self, mints):
                 self.asked = mints
                 return []
         c = C()
-        old = cc.USE_GECKO_TRENDING
+        old = cc.USE_EXTRA_SOURCES
         try:
-            cc.USE_GECKO_TRENDING = True
+            cc.USE_EXTRA_SOURCES = True
             scout.scout(c)
-            self.assertIn("GECKO1", c.asked)
-            cc.USE_GECKO_TRENDING = False
+            self.assertTrue({"X1", "X2", "DEX1"} <= set(c.asked))
+            self.assertEqual(scout.last_sources, {"A": 1, "B": 1})
+            cc.USE_EXTRA_SOURCES = False
             scout.scout(c)
-            self.assertNotIn("GECKO1", c.asked)
+            self.assertNotIn("X1", c.asked)
         finally:
-            cc.USE_GECKO_TRENDING = old
+            cc.USE_EXTRA_SOURCES = old

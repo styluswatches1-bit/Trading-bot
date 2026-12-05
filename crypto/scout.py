@@ -20,16 +20,17 @@ def best_pairs(pairs):
     return best
 
 
-last_gecko = 0          # how many coins GeckoTerminal added last time (for the run log)
+last_sources = {}       # how many NEW coins each extra list added last time (for the run log)
 
 
 def scout(clients):
-    global last_gecko
+    global last_sources
     mints = list(config.WATCHLIST) + list(clients.trending_tokens() or [])
-    last_gecko = 0
-    if config.USE_GECKO_TRENDING and hasattr(clients, "gecko_trending"):
-        extra = [m for m in (clients.gecko_trending() or []) if m not in mints]
-        last_gecko = len(extra)
-        mints += extra
+    last_sources = {}
+    if config.USE_EXTRA_SOURCES and hasattr(clients, "more_coins"):
+        for name, found in (clients.more_coins() or {}).items():
+            extra = [m for m in dict.fromkeys(found or []) if m not in mints]
+            last_sources[name] = len(extra)
+            mints += extra
     mints = [m for m in dict.fromkeys(mints) if m not in config.SKIP_MINTS]
     return best_pairs(clients.pairs_for_tokens(mints) or [])

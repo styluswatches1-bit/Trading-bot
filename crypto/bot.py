@@ -109,7 +109,8 @@ def run(clients, state, now=None, trades_path=None, rejects_path=None, weekly_pa
         ranked.sort(key=lambda r: r[0], reverse=True)
         top_skips = ", ".join(f"{k} x{n}" for k, n in sorted(skipped.items(), key=lambda kv: -kv[1])[:4])
         from crypto import scout as _scout
-        log.append(f"scouted {len(pairs)} coins ({_scout.last_gecko} new from GeckoTerminal), {len(ranked)} with a buy signal"
+        src = ", ".join(f"{k} +{n}" for k, n in _scout.last_sources.items())
+        log.append(f"scouted {len(pairs)} coins" + (f" (extra lists: {src})" if src else "") + f", {len(ranked)} with a buy signal"
                    + (f" (skipped: {top_skips})" if top_skips else ""))
 
         checks = news_checks = 0

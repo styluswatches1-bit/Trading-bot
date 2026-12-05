@@ -30,7 +30,8 @@ class Clients:
     def __init__(self):
         from crypto.clients import Clients as Shared      # the crypto bot's tested DexScreener client
         self.shared = Shared()
-        self.last_gecko = 0
+        self.last_sources = {}
+        self.extra, self.extra_at = [], -1e18
 
     def discover(self):
         """Coin list: DexScreener top + latest boosts and latest profiles, plus GeckoTerminal trending
@@ -46,10 +47,21 @@ class Clients:
                 if t.get("chainId") == "solana" and engine.ADDR.match(a):
                     out.append(a)
         out = list(dict.fromkeys(out))[:config.MAX_DISCOVERED]
-        if config.USE_GECKO_TRENDING:
-            extra = [a for a in self.shared.gecko_trending() if engine.ADDR.match(a) and a not in out]
-            out += extra[:config.GECKO_MAX]
-            self.last_gecko = len(extra[:config.GECKO_MAX])
+        if config.USE_EXTRA_SOURCES:
+            if time.time() - self.extra_at >= config.EXTRA_SEC:
+                lists = self.shared.more_coins() or {}
+                # take turns between the lists so one long list can't crowd out the others
+                merged, seen = [], set(out)
+                for i in range(max((len(v) for v in lists.values()), default=0)):
+                    for name, found in lists.items():
+                        if i < len(found) and found[i] not in seen and engine.ADDR.match(found[i]):
+                            seen.add(found[i])
+                            merged.append((name, found[i]))
+                merged = merged[:config.EXTRA_MAX]
+                self.extra = [a for _, a in merged]
+                self.last_sources = {n: sum(1 for k, _ in merged if k == n) for n in lists}
+                self.extra_at = time.time()
+            out += [a for a in self.extra if a not in out]
         return out
 
     def pairs(self, mints):
@@ -285,8 +297,10 @@ def main():
     r.run(run_until(start))
     line = (f"{start.isoformat(timespec='minutes')} {r.counts['ticks']} price checks, {r.counts['buys']} buys, "
             f"{r.counts['sells']} sells, {r.counts['fails']} failed updates | equity ${s['equity']:.2f} "
-            f"cash ${s['cash']:.2f} holding {len(s['pos'])} | watching {len(r.discovered)} coins "
-            f"({getattr(clients, 'last_gecko', 0)} from GeckoTerminal)")
+            f"cash ${s['cash']:.2f} holding {len(s['pos'])} | watching {len(r.discovered)} coins")
+    src = getattr(clients, "last_sources", {})
+    if src:
+        line += " (extra lists: " + ", ".join(f"{k} +{n}" for k, n in src.items()) + ")"
     if r.skips:
         top = sorted(r.skips.items(), key=lambda kv: -kv[1])[:5]
         line += " | no buy because: " + ", ".join(f"{k} x{v}" for k, v in top)

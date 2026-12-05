@@ -2,7 +2,7 @@
 # Secrets (repo Settings -> Secrets and variables -> Actions), all optional:
 #   DISCORD_WEBHOOK_URL  - trade alerts and the daily summary
 #   PERPLEXITY_API_KEY   - turns on the News agent
-#   JUPITER_API_KEY      - higher rate limits for swap quotes
+#   JUPITER_API_KEY      - higher rate limits for swap quotes; also turns on the Jupiter organic-score coin list
 name: crypto-bot
 
 on:

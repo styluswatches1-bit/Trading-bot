@@ -32,6 +32,28 @@ def _get(url, params=None, headers=None, tries=2):
     return None
 
 
+import re
+
+MINT_RE = re.compile(r"^[1-9A-HJ-NP-Za-km-z]{32,44}$")
+
+
+def any_mints(data, keys=("mint", "tokenAddress", "address", "id")):
+    """Token addresses from a plain list of token objects (RugCheck, Jupiter), or a {"data": [...]} wrapper."""
+    if isinstance(data, dict):
+        data = data.get("data") or data.get("tokens") or []
+    out = []
+    for item in data if isinstance(data, list) else []:
+        if isinstance(item, str):
+            m = item
+        elif isinstance(item, dict):
+            m = next((item[k] for k in keys if isinstance(item.get(k), str) and MINT_RE.match(item[k])), "")
+        else:
+            m = ""
+        if MINT_RE.match(m or ""):
+            out.append(m)
+    return list(dict.fromkeys(out))
+
+
 def gecko_mints(data):
     """Pulls each pool's base-token address out of a GeckoTerminal pools answer ("solana_<mint>")."""
     out = []
@@ -67,6 +89,19 @@ class Clients:
                         params={"page": page})
             out += gecko_mints(data)
         return list(dict.fromkeys(out))
+
+    def more_coins(self):
+        """All the extra coin lists: {list name: [token addresses]}. A list that fails is []."""
+        gt = "https://api.geckoterminal.com/api/v2/networks/solana"
+        lists = {
+            "GeckoTerminal trending": self.gecko_trending(),
+            "GeckoTerminal top volume": gecko_mints(_get(f"{gt}/pools", params={"sort": "h24_volume_usd_desc"})),
+            "RugCheck trending": any_mints(_get("https://api.rugcheck.xyz/v1/stats/trending")),
+        }
+        key = os.environ.get("JUPITER_API_KEY", "").strip()
+        lists["Jupiter organic"] = any_mints(_get("https://api.jup.ag/tokens/v2/toporganicscore/1h",
+                                                  params={"limit": 50}, headers={"x-api-key": key})) if key else []
+        return {name: [m for m in mints if m not in config.SKIP_MINTS] for name, mints in lists.items()}
 
     def pairs_for_tokens(self, mints):
         """All trading pairs for up to 30 token addresses per call."""
