@@ -90,6 +90,15 @@ def run(clients, state, now=None, trades_path=None, rejects_path=None, weekly_pa
         for mint, pair in pairs.items():
             if mint in state["positions"] or mint in state["cooldown"] or mint in cache:
                 continue
+            # A coin the Rug Checker would reject on pool size or age alone is not a buy signal, so it
+            # can't use up the MAX_RUG_CHECKS_PER_RUN slots ahead of coins that could pass. Same limits
+            # as the Rug Checker (config.MIN_LIQUIDITY_USD / MIN_PAIR_AGE_HOURS), which still checks them.
+            liq = ((pair.get("liquidity") or {}).get("usd")) or 0
+            age = rug_checker.pair_age_hours(pair, now.timestamp())
+            if liq < config.MIN_LIQUIDITY_USD or age is None or age < config.MIN_PAIR_AGE_HOURS:
+                key = "pool too small" if liq < config.MIN_LIQUIDITY_USD else "too new"
+                skipped[key] = skipped.get(key, 0) + 1
+                continue
             score, reasons = signals.evaluate(pair)
             if score is not None:
                 ranked.append((score, mint, pair, reasons))

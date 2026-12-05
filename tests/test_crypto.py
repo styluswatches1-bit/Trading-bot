@@ -327,6 +327,25 @@ class LearningTests(Base):
         for name in values:
             self.assertIn(name, config.TUNABLE)
 
+    def test_small_pool_and_new_coins_skipped_before_rug_check_slots(self):
+        # 10 small-pool and 5 brand-new coins with stronger signals than the good coin: they must not
+        # use up the Rug Checker's slots, and the good coin (weaker signal) still gets bought.
+        for i in range(config.MAX_RUG_CHECKS_PER_RUN):
+            m = f"Small{i:037d}"
+            self.c.pairs[m] = make_pair(mint=m, symbol=f"S{i}", liq=config.MIN_LIQUIDITY_USD - 1, h1=40.0)
+        for i in range(5):
+            m = f"New{i:039d}"
+            self.c.pairs[m] = make_pair(mint=m, symbol=f"N{i}", age_h=config.MIN_PAIR_AGE_HOURS / 2, h1=40.0)
+        line = self.run_bot()
+        self.assertIn(MINT, self.state["positions"])
+        self.assertEqual(learning.read_csv(self.rejects), [])   # never reached the Rug Checker
+        self.assertIn("1 with a buy signal", line)
+        self.assertIn(f"pool too small x{config.MAX_RUG_CHECKS_PER_RUN}", line)
+        self.assertIn("too new x5", line)
+        # The Rug Checker itself still rejects them (its rule is unchanged).
+        v = rug_checker.check(self.c, "Small" + "0" * 37, self.c.pairs["Small" + "0" * 37], NOW.timestamp())
+        self.assertIn("pool too small", " ".join(v.reasons))
+
     def test_rejects_are_recorded(self):
         self.c.no_sell.add(MINT)
         self.run_bot()

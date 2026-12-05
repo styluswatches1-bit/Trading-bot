@@ -8,7 +8,7 @@ live-trading code yet: it refuses to run in any mode except `paper`.
 | Agent | File | Job |
 |-------|------|-----|
 | Scout | `scout.py` | Trending Solana coins from DexScreener + a watchlist of bigger coins (BONK, JUP, WIF) |
-| Signal | `signals.py` | Buys only rising coins with more buyers than sellers and real volume; skips coins that already pumped |
+| Signal | `signals.py` | Buys only rising coins with more buyers than sellers and real volume; skips coins that already pumped. Coins whose pool is under $25k or younger than 2 hours are skipped here first (added 2026-12-04), so they can't use up the Rug Checker's 10 checks per run |
 | Rug Checker | `rug_checker.py` | Every coin must pass ALL checks below. Missing data = no buy |
 | News | `news.py` | Optional (needs `PERPLEXITY_API_KEY`). Blocks coins with scam/rug/hack reports |
 | Risk | `risk.py` | Can only say no: trade size, max coins, daily loss limit, kill switch, cooldown |

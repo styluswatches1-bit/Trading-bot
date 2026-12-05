@@ -26,6 +26,7 @@ Week of 2026-12-04 (first review; the bot started 2026-12-03, so this is ~1 day 
 | Date | Setting | Before -> After | Lesson and evidence | Check again on |
 |------|---------|-----------------|---------------------|----------------|
 | 2026-12-04 | none | - | First review: no lesson has 2 weeks of evidence yet | - |
+| 2026-12-04 | Code (bot.py), by Wyatt's request, not a tuning change | Small-pool / too-new coins were buy signals that filled the Rug Checker's 10 checks per run -> now skipped before ranking (same $25k / 2h limits; Rug Checker unchanged) | "Pool-size rule blocks almost every buy signal": 43 of 49 rug rejects were pool too small, and those coins mostly collapsed, so the rule stays and the waste goes | 2026-12-18 |
 
 ## Suggestions for Wyatt (things the review is not allowed to change)
 - 2026-12-04: Keep the $25k pool-size rule. It blocked 43 of 49 rug-checker rejects this week, but those
