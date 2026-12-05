@@ -34,8 +34,8 @@ class Clients:
         self.extra, self.extra_at = [], -1e18
 
     def discover(self):
-        """Coin list: DexScreener top + latest boosts and latest profiles, plus GeckoTerminal trending
-        pools when config.USE_GECKO_TRENDING is on. Solana only."""
+        """Coin list: DexScreener top + latest boosts and latest profiles, plus the extra
+        lists when config.USE_EXTRA_SOURCES is on (see more_coins). Solana only."""
         from crypto.clients import _get
         out = []
         for path in ("token-boosts/top/v1", "token-boosts/latest/v1", "token-profiles/latest/v1"):
