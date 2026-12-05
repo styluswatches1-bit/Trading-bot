@@ -24,3 +24,21 @@ What it says:
   falling market for big coins (median -43%).
 Verdict: no evidence of an edge. Do not consider real money on these rules. Tuning settings to fit
 this one test would be curve-fitting; a different strategy would need its own test first.
+
+## c2, run 2026-12-04 (research/backtest_c2_crypto_trend.py)
+Slow trend-following on BTC/ETH/SOL, daily closes 2017-2026, costs 0.3% per side. Pass bar (set in
+advance): in 2022-2023 AND 2024-now, profit, coin flip p < 0.05, smaller worst drop than holding.
+Coin flip = the same in/out pattern slid to random start dates (1,000 runs).
+
+Result: NOTHING passed the bar. Every strategy failed on the coin-flip check in at least one period
+(p mostly 0.05-0.2: about 2 years and 20-40 trades per period is too little to rule out luck).
+But the pattern is much better than the memecoin rules:
+- Holding lost in both periods (BTC -11% / +0%, ETH -39% / -41%, SOL -43% / -48%), while most trend
+  strategies made money with far smaller drops. All four BTC versions made money in both periods:
+  T50 +13% / +83%, T100 +39% / +60%, T200 +93% / +46%, BRK +15% / +71%.
+- T200 (the 200-day rule the stock bot already uses): BTC +93% / +46% (drops -19% / -33% vs holding
+  -67% / -64%), ETH +23% / +27%, SOL +148% / -18%.
+- Weak spots: T100 SOL and BRK ETH lost in both periods; ROT made +289% then lost 32%.
+Verdict: promising, not proven. Better than the current rules on every count, but not shown to be
+more than luck. Choosing the best-looking version after seeing results would be curve-fitting, so
+any paper test should use a rule picked for an outside reason (e.g. T200, already backtested on stocks).
