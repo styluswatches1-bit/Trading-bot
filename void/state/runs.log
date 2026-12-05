@@ -61,3 +61,4 @@
 2026-12-05T18:54+00:00 99 price checks, 0 buys, 0 sells, 0 failed updates | equity $999.95 cash $949.31 holding 1 | no buy because: 5m dip too small x1853, do not buy x1659, safety score too low x129, 5m dip too big x65
 2026-12-05T19:19+00:00 99 price checks, 0 buys, 0 sells, 0 failed updates | equity $999.73 cash $949.31 holding 1 | no buy because: 5m dip too small x1965, do not buy x1727, old price x213, safety score too low x103, 5m dip too big x74
 2026-12-05T19:44+00:00 99 price checks, 0 buys, 1 sells, 0 failed updates | equity $999.74 cash $999.74 holding 0 | no buy because: 5m dip too small x1932, do not buy x1908, safety score too low x183, old price x122, 5m dip too big x91
+2026-12-05T20:09+00:00 99 price checks, 0 buys, 0 sells, 0 failed updates | equity $999.74 cash $999.74 holding 0 | no buy because: do not buy x2091, 5m dip too small x1881, old price x172, 5m dip too big x140, safety score too low x121
