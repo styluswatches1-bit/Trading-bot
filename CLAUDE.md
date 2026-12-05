@@ -130,7 +130,8 @@ Never place, change or skip an order, or change a log, because of it.
    floor, regime limits, circuit breakers, earnings rule) must cite the trades that show it would have
    helped. During the 2-week trial, label strategy changes "after trial" (in the title). Don't repeat a
    suggestion that is already listed with status `new` or `approved`.
-4. Never make a suggested change yourself. The owner approves them on the dashboard.
+4. Never make a suggested change yourself. The owner approves them on the dashboard; the
+   "Bot - Apply approved suggestions" task (routines/apply-suggestions.md) then makes approved ones.
 
 ## Startup check (every run)
 - Confirm `ALPACA_API_KEY` and `ALPACA_SECRET_KEY` are set (`[ -n "$ALPACA_API_KEY" ]`). If not, notify
