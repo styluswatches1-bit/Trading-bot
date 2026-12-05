@@ -1,22 +1,22 @@
 {
  "summary": [
   {
-   "updated_at": "2026-12-05T17:45+00:00",
+   "updated_at": "2026-12-05T18:25+00:00",
    "mode": "paper",
-   "wallet": 20.2339,
-   "cash": 20.2339,
+   "wallet": 20.1576,
+   "cash": 18.2139,
    "start": 20.0,
-   "change_pct": 1.17,
+   "change_pct": 0.79,
    "realized": 0.2339,
    "trades": 2,
    "wins": 1,
    "win_rate": 50.0,
    "writeoffs": 0,
-   "open_count": 0,
+   "open_count": 1,
    "max_open": 3,
    "halted": "",
    "days": 3,
-   "runs_24h": 71,
+   "runs_24h": 70,
    "today_realized": 0.0
   }
  ],
@@ -566,9 +566,25 @@
    "wallet": 20.2339,
    "cash": 20.2339,
    "holding": 0
+  },
+  {
+   "time": "2026-12-05T18:25+00:00",
+   "wallet": 20.1576,
+   "cash": 18.2139,
+   "holding": 1
   }
  ],
- "positions": [],
+ "positions": [
+  {
+   "symbol": "XMAS",
+   "cost": 2.02,
+   "value": 1.9437,
+   "pnl_pct": -3.78,
+   "best_pct": 0.0,
+   "opened": "2026-12-05T18:00+00:00",
+   "url": "https://dexscreener.com/solana/cmnhlrebrae4h5ajxqmq9uygx4nacogwiwa9gsdlpul6"
+  }
+ ],
  "trades": [
   {
    "time": "2026-12-04T15:00+00:00",
@@ -609,6 +625,16 @@
    "pnl_pct": 60.2,
    "reason": "take profit (+61.2%)",
    "url": "https://dexscreener.com/solana/ghdzwoggfverbwbjtawbnj3n4bptxi3gafyuqz5bx3uc"
+  },
+  {
+   "time": "2026-12-05T18:00+00:00",
+   "action": "BUY",
+   "symbol": "XMAS",
+   "usd": 2.02,
+   "pnl_usd": null,
+   "pnl_pct": null,
+   "reason": "signal 42.6 (1h +6.3%, 35 buys / 22 sells, vol $11,873/h); sell test ok (round trip -2.6%); news check skipped",
+   "url": "https://dexscreener.com/solana/cmnhlrebrae4h5ajxqmq9uygx4nacogwiwa9gsdlpul6"
   }
  ],
  "rejects": [
@@ -968,46 +994,53 @@
    "stage": "rug_checker",
    "category": "one wallet holds 15.4%",
    "reason": "one wallet holds 15.4%; top 10 wallets hold 42.0%"
+  },
+  {
+   "time": "2026-12-05T18:00+00:00",
+   "symbol": "$WIF",
+   "stage": "rug_checker",
+   "category": "one wallet holds 15.4%",
+   "reason": "one wallet holds 15.4%; top 10 wallets hold 42.0%"
   }
  ],
  "funnel": [
   {
    "step": 1,
    "stage": "Coin checks (Scout)",
-   "coins": 3328
+   "coins": 3274
   },
   {
    "step": 2,
    "stage": "Had a buy signal",
-   "coins": 20
+   "coins": 22
   },
   {
    "step": 3,
    "stage": "Blocked by Rug Checker / News",
-   "coins": 20
+   "coins": 21
   },
   {
    "step": 4,
    "stage": "Bought",
-   "coins": 0
+   "coins": 1
   }
  ],
  "skips": [
   {
    "reason": "pool too small",
-   "count": 1885
+   "count": 1915
   },
   {
    "reason": "not rising",
-   "count": 930
+   "count": 879
   },
   {
    "reason": "low volume",
-   "count": 892
+   "count": 842
   },
   {
    "reason": "sellers winning",
-   "count": 765
+   "count": 727
   },
   {
    "reason": "dumping now",
@@ -1015,11 +1048,11 @@
   },
   {
    "reason": "already pumped",
-   "count": 120
+   "count": 97
   },
   {
    "reason": "too new",
-   "count": 29
+   "count": 30
   }
  ],
  "checklist": [
