@@ -47,3 +47,4 @@ time,symbol,mint,price,liquidity,stage,reason
 2026-12-04T23:00:18.712690+00:00,QUANTUMGUY,4NTZdkXVUV2b2hoVW7gBhtGfUAieTZYYiWrdZnk6pump,0.00002920,9899.74,rug_checker,"pool too small ($9,900); too new (or unknown age)"
 2026-12-04T23:00:18.712690+00:00,MICEFIGHT,4JkrvS6heDQvXMQE43NSEoquVimHaf2QQdfrUHPtFMNp,0.000003929,,rug_checker,pool too small ($0); too new (or unknown age)
 2026-12-04T23:27:35.606888+00:00,LTCE,F9P2ZBWDrqprDdijQMWkY87FuEdLeDH1Eg2iBcFypump,0.00001394,,rug_checker,pool too small ($0); too new (or unknown age)
+2026-12-05T16:47:38.157444+00:00,JUP,JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN,0.1764,364746.48,rug_checker,insider wallet network detected (3006 wallets); one wallet holds 24.8%; top 10 wallets hold 64.7%
