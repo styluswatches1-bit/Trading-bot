@@ -1,7 +1,7 @@
 {
  "summary": [
   {
-   "updated_at": "2026-12-05T02:55+00:00",
+   "updated_at": "2026-12-05T03:00+00:00",
    "mode": "paper",
    "wallet": 20.2339,
    "cash": 20.2339,
@@ -749,17 +749,17 @@
   {
    "step": 1,
    "stage": "Coin checks (Scout)",
-   "coins": 3340
+   "coins": 3345
   },
   {
    "step": 2,
    "stage": "Had a buy signal",
-   "coins": 47
+   "coins": 46
   },
   {
    "step": 3,
    "stage": "Blocked by Rug Checker / News",
-   "coins": 45
+   "coins": 44
   },
   {
    "step": 4,
@@ -770,31 +770,31 @@
  "skips": [
   {
    "reason": "not rising",
-   "count": 2055
+   "count": 2029
   },
   {
    "reason": "low volume",
-   "count": 2050
+   "count": 2023
   },
   {
    "reason": "sellers winning",
-   "count": 1773
+   "count": 1755
   },
   {
    "reason": "dumping now",
    "count": 323
   },
   {
-   "reason": "already pumped",
-   "count": 261
+   "reason": "pool too small",
+   "count": 288
   },
   {
-   "reason": "pool too small",
-   "count": 242
+   "reason": "already pumped",
+   "count": 248
   },
   {
    "reason": "too new",
-   "count": 10
+   "count": 13
   }
  ],
  "checklist": [
