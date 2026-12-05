@@ -1,5 +1,5 @@
 {
-  "cash": 18.213911,
+  "cash": 14.173911,
   "cooldown": {
     "13qp25B4TbLcFeYY1Rs27mug1fYKDmfCqkzfj9uwpump": "2026-12-05T23:48:24.539704+00:00"
   },
@@ -15,23 +15,40 @@
     "4jfRNGVvZCCe98hWLPtizGxMAGrCDCVgLzdBHgM2pump": {
       "cost_usd": 2.02,
       "entry_liq": 79968.03,
-      "last_value": 2.076679,
+      "last_value": 2.065439,
       "opened_at": "2026-12-05T18:00:28.112418+00:00",
       "peak_value": 2.138507,
       "qty_raw": "2440167602",
       "sell_fails": 0,
       "symbol": "XMAS",
       "url": "https://dexscreener.com/solana/cmnhlrebrae4h5ajxqmq9uygx4nacogwiwa9gsdlpul6"
+    },
+    "5UUH9RTDiSpq6HKS6bp4NdU9PNJpXRXuiw6ShBTBhgH2": {
+      "cost_usd": 2.02,
+      "entry_liq": 1549190.86,
+      "last_value": 1.980744,
+      "opened_at": "2026-12-05T21:55:14.528175+00:00",
+      "peak_value": 2.02,
+      "qty_raw": "104868396",
+      "sell_fails": 0,
+      "symbol": "TROLL",
+      "url": "https://dexscreener.com/solana/4w2cysotx6czaugmmwg13hdpy4qemg2czekyeqyk9ama"
+    },
+    "9xtn8md2dUVnbweTHaVGAD2TyNUayHDKHugv6H9npump": {
+      "cost_usd": 2.02,
+      "entry_liq": 98530.85,
+      "last_value": 2.089496,
+      "opened_at": "2026-12-05T21:59:22.611516+00:00",
+      "peak_value": 2.089496,
+      "qty_raw": "965150426",
+      "sell_fails": 0,
+      "symbol": "QI",
+      "url": "https://dexscreener.com/solana/bw6qdjtjvoaz54nifh7wr7fckbwcx6vhpmesxj8fguup"
     }
   },
   "reject_cache": {
-    "6p6xgHyF7AeE6TZkSmFsko444wqoP15icUSqi2jfGiPN": "2026-12-05T22:00:17.689927+00:00",
-    "7SL2VnfYsChvog5oQY9Nmtqu1wceaMiQzWoqoLQpump": "2026-12-05T22:00:17.689927+00:00",
-    "7vfCXTUXx5WJV5JADk17DUJ4ksgau7utNKj4b963voxs": "2026-12-05T22:00:17.689927+00:00",
-    "7zobnBiBZmBZ3wou6s55aiVwz6HpBfRaYfTYaajZRgsG": "2026-12-05T22:00:17.689927+00:00",
-    "9Pq7aLAbhDG2tTnS22cm6kuysZVcZpLFE368HWuypump": "2026-12-05T22:00:17.689927+00:00",
-    "CARDSccUMFKoPRZxt5vt3ksUbxEFEcnZ3H2pd3dKxYjp": "2026-12-05T22:00:17.689927+00:00",
-    "EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm": "2026-12-05T22:00:17.689927+00:00"
+    "A7bdiYdS5GjqGFtxf17ppRHtDKPkkRqbKtR27dxvQXaS": "2026-12-05T22:25:14.528175+00:00",
+    "Dz9mQ9NzkBcCsuGPFJ3r1bS4wgqKMHBPiVuniW8Mbonk": "2026-12-05T22:25:14.528175+00:00"
   },
   "start_balance": 20.0,
   "started": "2026-12-03",

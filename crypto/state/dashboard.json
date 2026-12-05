@@ -1,18 +1,18 @@
 {
  "summary": [
   {
-   "updated_at": "2026-12-05T21:54+00:00",
+   "updated_at": "2026-12-05T22:19+00:00",
    "mode": "paper",
-   "wallet": 20.2906,
-   "cash": 18.2139,
+   "wallet": 20.3096,
+   "cash": 14.1739,
    "start": 20.0,
-   "change_pct": 1.45,
+   "change_pct": 1.55,
    "realized": 0.2339,
    "trades": 2,
    "wins": 1,
    "win_rate": 50.0,
    "writeoffs": 0,
-   "open_count": 1,
+   "open_count": 3,
    "max_open": 3,
    "halted": "",
    "days": 3,
@@ -614,17 +614,41 @@
    "wallet": 20.2906,
    "cash": 18.2139,
    "holding": 1
+  },
+  {
+   "time": "2026-12-05T22:19+00:00",
+   "wallet": 20.3096,
+   "cash": 14.1739,
+   "holding": 3
   }
  ],
  "positions": [
   {
    "symbol": "XMAS",
    "cost": 2.02,
-   "value": 2.0767,
-   "pnl_pct": 2.81,
+   "value": 2.0654,
+   "pnl_pct": 2.25,
    "best_pct": 5.87,
    "opened": "2026-12-05T18:00+00:00",
    "url": "https://dexscreener.com/solana/cmnhlrebrae4h5ajxqmq9uygx4nacogwiwa9gsdlpul6"
+  },
+  {
+   "symbol": "TROLL",
+   "cost": 2.02,
+   "value": 1.9807,
+   "pnl_pct": -1.94,
+   "best_pct": 0.0,
+   "opened": "2026-12-05T21:55+00:00",
+   "url": "https://dexscreener.com/solana/4w2cysotx6czaugmmwg13hdpy4qemg2czekyeqyk9ama"
+  },
+  {
+   "symbol": "QI",
+   "cost": 2.02,
+   "value": 2.0895,
+   "pnl_pct": 3.44,
+   "best_pct": 3.44,
+   "opened": "2026-12-05T21:59+00:00",
+   "url": "https://dexscreener.com/solana/bw6qdjtjvoaz54nifh7wr7fckbwcx6vhpmesxj8fguup"
   }
  ],
  "trades": [
@@ -677,6 +701,26 @@
    "pnl_pct": null,
    "reason": "signal 42.6 (1h +6.3%, 35 buys / 22 sells, vol $11,873/h); sell test ok (round trip -2.6%); news check skipped",
    "url": "https://dexscreener.com/solana/cmnhlrebrae4h5ajxqmq9uygx4nacogwiwa9gsdlpul6"
+  },
+  {
+   "time": "2026-12-05T21:55+00:00",
+   "action": "BUY",
+   "symbol": "TROLL",
+   "usd": 2.02,
+   "pnl_usd": null,
+   "pnl_pct": null,
+   "reason": "signal 37.8 (1h +1.4%, 27 buys / 18 sells, vol $19,045/h); sell test ok (round trip -0.4%); news check skipped",
+   "url": "https://dexscreener.com/solana/4w2cysotx6czaugmmwg13hdpy4qemg2czekyeqyk9ama"
+  },
+  {
+   "time": "2026-12-05T21:59+00:00",
+   "action": "BUY",
+   "symbol": "QI",
+   "usd": 2.02,
+   "pnl_usd": null,
+   "pnl_pct": null,
+   "reason": "signal 52.4 (1h +5.7%, 7336 buys / 3042 sells, vol $32,593/h); sell test ok (round trip -1.4%); news check skipped",
+   "url": "https://dexscreener.com/solana/bw6qdjtjvoaz54nifh7wr7fckbwcx6vhpmesxj8fguup"
   }
  ],
  "rejects": [
@@ -1106,50 +1150,64 @@
    "stage": "rug_checker",
    "category": "insider wallet network detected",
    "reason": "insider wallet network detected (159 wallets)"
+  },
+  {
+   "time": "2026-12-05T21:55+00:00",
+   "symbol": "ZEC",
+   "stage": "rug_checker",
+   "category": "mint authority active",
+   "reason": "mint authority active (creator can print more coins); RugCheck danger: Mint Authority still enabled"
+  },
+  {
+   "time": "2026-12-05T21:55+00:00",
+   "symbol": "USELESS",
+   "stage": "rug_checker",
+   "category": "top 10 wallets hold 39.2%",
+   "reason": "top 10 wallets hold 39.2%"
   }
  ],
  "funnel": [
   {
    "step": 1,
    "stage": "Coin checks (Scout)",
-   "coins": 3127
+   "coins": 3070
   },
   {
    "step": 2,
    "stage": "Had a buy signal",
-   "coins": 12
+   "coins": 11
   },
   {
    "step": 3,
    "stage": "Blocked by Rug Checker / News",
-   "coins": 18
+   "coins": 19
   },
   {
    "step": 4,
    "stage": "Bought",
-   "coins": 1
+   "coins": 3
   }
  ],
  "skips": [
   {
    "reason": "pool too small",
-   "count": 2263
+   "count": 2313
   },
   {
    "reason": "not rising",
-   "count": 595
+   "count": 571
   },
   {
    "reason": "low volume",
-   "count": 580
+   "count": 553
   },
   {
    "reason": "sellers winning",
-   "count": 497
+   "count": 484
   },
   {
    "reason": "dumping now",
-   "count": 80
+   "count": 73
   },
   {
    "reason": "too new",
