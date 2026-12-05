@@ -12,10 +12,11 @@ RUG_RETRY_SEC = 5 * 60          # after a failed RugCheck answer, retry after 5 
 RUG_SPACING_SEC = 1.3           # pause between RugCheck calls
 MAX_DISCOVERED = 45
 # Extra coin lists (GeckoTerminal trending + top volume, RugCheck trending, Jupiter organic score; see
-# crypto/config.py). Turned on 2026-12-05. Fetched every EXTRA_SEC (not every 2 minutes, to stay well
-# under the free limits); up to EXTRA_MAX extra coins are added to the DexScreener list.
+# crypto/config.py). Turned on 2026-12-05. Re-fetched on every 2-minute coin scan since 2026-12-05
+# (owner's choice; was every 10 min). Both bots together ask GeckoTerminal about 2 times a minute,
+# well under its free limit of ~30. Up to EXTRA_MAX extra coins are added to the DexScreener list.
 USE_EXTRA_SOURCES = True
-EXTRA_SEC = 600
+EXTRA_SEC = 110                 # just under DISCOVER_SEC, so every scan gets fresh lists
 EXTRA_MAX = 45
 
 # The run loop: prices every 15 s, new coins every 2 minutes (same as the app). Each GitHub run loops

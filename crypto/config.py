@@ -66,7 +66,7 @@ RUN_EVERY_MIN = 15                                  # runs start every 15 min (:
 # the workflow starts the next run right away (like the VOID bot). 0 = off (one scout per run).
 LOOP_MAX_MIN = _num("CRYPTO_LOOP_MIN", 0)          # the workflow sets 25 only when the repo is public
 SCOUT_EVERY_SEC = _num("CRYPTO_SCOUT_EVERY", 120)  # new coins every 2 minutes
-EXTRA_LISTS_EVERY_SEC = 600                         # the extra free coin lists at most every 10 minutes
+EXTRA_LISTS_EVERY_SEC = 110                         # extra free coin lists re-fetched on every 2-minute scout (was 10 min)
 WATCH_END_BEFORE_SLOT_SEC = 120                     # stop this long before the next run slot
 WATCH_RUG_EVERY = 10                                # RugCheck + pool size re-checked every 10th look
 
