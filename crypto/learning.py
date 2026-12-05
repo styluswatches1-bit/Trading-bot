@@ -1,7 +1,8 @@
 """Learning helpers. The bot itself never changes its own rules. It only:
   1. records every coin the Rug Checker / News agent turned down (crypto/state/rejects.csv),
   2. every Friday afternoon, checks what happened AFTER each sell and each rejection and writes
-     crypto/state/weekly_data.md for the Friday Claude review (crypto/REVIEW.md) to learn from,
+     crypto/state/weekly_data.md for the Friday Claude review (crypto/REVIEW.md) to learn from
+     (the review rebuilds it first with `python3 -m crypto.learning weekly`),
   3. sends the Friday review's report (crypto/outbox.md) to the crypto Discord once.
 """
 import csv
@@ -173,8 +174,33 @@ def build_weekly_data(clients, state, now, trades_path=None, rejects_path=None):
 def maybe_weekly(clients, state, now, trades_path=None, rejects_path=None, out_path=None):
     if not weekly_due(state, now):
         return False
+    rebuild_weekly(clients, state, now, trades_path, rejects_path, out_path)
+    state["last_weekly"] = now.astimezone(CENTRAL).date().isoformat()
+    return True
+
+
+def rebuild_weekly(clients, state, now, trades_path=None, rejects_path=None, out_path=None):
+    """(Re)write weekly_data.md now, whatever the day. Read-only for the bot's state: the Friday
+    review runs it first so the file covers every trade up to the review."""
     text = build_weekly_data(clients, state, now, trades_path, rejects_path)
     with open(out_path or WEEKLY_FILE, "w") as f:
         f.write(text)
-    state["last_weekly"] = now.astimezone(CENTRAL).date().isoformat()
-    return True
+    return out_path or WEEKLY_FILE
+
+
+def main(argv=None):
+    """python3 -m crypto.learning weekly  -> rebuild crypto/state/weekly_data.md (used by REVIEW.md)."""
+    import sys
+    argv = sys.argv[1:] if argv is None else argv
+    if argv != ["weekly"]:
+        print("usage: python3 -m crypto.learning weekly")
+        return 2
+    from crypto import bot
+    from crypto.clients import Clients
+    path = rebuild_weekly(Clients(), bot.load_state(), dt.datetime.now(dt.timezone.utc))
+    print(f"rebuilt {path}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

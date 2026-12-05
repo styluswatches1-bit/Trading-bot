@@ -10,9 +10,11 @@ for the stock team do not apply to you, and you must not edit any of those files
 1. `crypto/README.md` (how the bot works) and `crypto/LESSONS.md` (past lessons and changes).
 2. `crypto/config.py`: the `TUNABLE` list at the bottom is the ONLY set of settings you may change, and
    only inside its limits. `crypto/tuning.json` holds the current changes.
-3. `crypto/state/weekly_data.md`: built by the bot on Friday afternoon. It shows every trade, what each
+3. `crypto/state/weekly_data.md`: FIRST rebuild it so it covers every trade up to now (the bot's own
+   Friday-afternoon copy can miss later sells): run `python3 -m crypto.learning weekly`. It only rewrites
+   that file; it does not trade or change the bot's state. Then read it. It shows every trade, what each
    sold coin did AFTER we sold, and what each rejected coin did after we rejected it. Check the date in
-   its title. If it is missing or not from today, say so in the report and work from
+   its title. If the rebuild failed, or the file is missing or not from today, say so in the report and work from
    `crypto/state/trades.csv`, `crypto/state/rejects.csv` and `crypto/state/runs.log` instead.
 4. The last ~100 lines of `crypto/state/runs.log` (skip reasons, rejects, halts, gaps in runs).
 

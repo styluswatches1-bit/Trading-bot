@@ -410,6 +410,14 @@ class LearningTests(Base):
         os.remove(self.weekly)
         self.run_bot(friday + dt.timedelta(minutes=30))
         self.assertFalse(os.path.exists(self.weekly))  # only once per Friday
+        # the review's rebuild writes it again on demand, without touching the bot's state
+        before = copy.deepcopy(self.state)
+        learning.rebuild_weekly(self.c, self.state, friday + dt.timedelta(hours=3), self.trades, self.rejects,
+                                self.weekly)
+        with open(self.weekly) as f:
+            self.assertIn("+100% since we sold", f.read())
+        self.assertEqual(self.state, before)
+        self.assertEqual(learning.main(["nope"]), 2)
 
 
 class DashboardExportTests(Base):
