@@ -1,12 +1,12 @@
 {
  "summary": [
   {
-   "updated_at": "2026-12-05T19:57+00:00",
+   "updated_at": "2026-12-05T20:25+00:00",
    "mode": "paper",
-   "wallet": 20.1992,
+   "wallet": 20.2344,
    "cash": 18.2139,
    "start": 20.0,
-   "change_pct": 1.0,
+   "change_pct": 1.17,
    "realized": 0.2339,
    "trades": 2,
    "wins": 1,
@@ -16,7 +16,7 @@
    "max_open": 3,
    "halted": "",
    "days": 3,
-   "runs_24h": 71,
+   "runs_24h": 70,
    "today_realized": 0.0
   }
  ],
@@ -590,15 +590,21 @@
    "wallet": 20.1986,
    "cash": 18.2139,
    "holding": 1
+  },
+  {
+   "time": "2026-12-05T20:25+00:00",
+   "wallet": 20.2344,
+   "cash": 18.2139,
+   "holding": 1
   }
  ],
  "positions": [
   {
    "symbol": "XMAS",
    "cost": 2.02,
-   "value": 1.9853,
-   "pnl_pct": -1.72,
-   "best_pct": 0.0,
+   "value": 2.0204,
+   "pnl_pct": 0.02,
+   "best_pct": 0.11,
    "opened": "2026-12-05T18:00+00:00",
    "url": "https://dexscreener.com/solana/cmnhlrebrae4h5ajxqmq9uygx4nacogwiwa9gsdlpul6"
   }
@@ -1019,23 +1025,30 @@
    "stage": "rug_checker",
    "category": "one wallet holds 15.4%",
    "reason": "one wallet holds 15.4%; top 10 wallets hold 42.0%"
+  },
+  {
+   "time": "2026-12-05T20:00+00:00",
+   "symbol": "$WIF",
+   "stage": "rug_checker",
+   "category": "one wallet holds 15.4%",
+   "reason": "one wallet holds 15.4%; top 10 wallets hold 42.0%"
   }
  ],
  "funnel": [
   {
    "step": 1,
    "stage": "Coin checks (Scout)",
-   "coins": 3275
+   "coins": 3211
   },
   {
    "step": 2,
    "stage": "Had a buy signal",
-   "coins": 20
+   "coins": 19
   },
   {
    "step": 3,
    "stage": "Blocked by Rug Checker / News",
-   "coins": 19
+   "coins": 18
   },
   {
    "step": 4,
@@ -1046,27 +1059,27 @@
  "skips": [
   {
    "reason": "pool too small",
-   "count": 2068
+   "count": 2101
   },
   {
    "reason": "not rising",
-   "count": 777
+   "count": 713
   },
   {
    "reason": "low volume",
-   "count": 742
+   "count": 683
   },
   {
    "reason": "sellers winning",
-   "count": 636
+   "count": 586
   },
   {
    "reason": "dumping now",
-   "count": 112
+   "count": 99
   },
   {
    "reason": "already pumped",
-   "count": 63
+   "count": 48
   },
   {
    "reason": "too new",

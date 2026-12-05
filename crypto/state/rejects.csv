@@ -51,3 +51,4 @@ time,symbol,mint,price,liquidity,stage,reason
 2026-12-05T17:00:20.162537+00:00,Satoshi,4p8HC2BvjEzdo1BpBL35Vn1CA9jpuf9nQq1BVFc2pump,0.00009843,25061.25,rug_checker,insider wallet network detected (69 wallets)
 2026-12-05T17:00:20.162537+00:00,$WIF,EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm,0.1115,3155253.34,rug_checker,one wallet holds 15.4%; top 10 wallets hold 42.0%
 2026-12-05T18:00:28.112418+00:00,$WIF,EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm,0.1157,3247179.21,rug_checker,one wallet holds 15.4%; top 10 wallets hold 42.0%
+2026-12-05T20:00:30.938708+00:00,$WIF,EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm,0.1136,3189364.55,rug_checker,one wallet holds 15.4%; top 10 wallets hold 42.0%

@@ -15,16 +15,18 @@
     "4jfRNGVvZCCe98hWLPtizGxMAGrCDCVgLzdBHgM2pump": {
       "cost_usd": 2.02,
       "entry_liq": 79968.03,
-      "last_value": 1.985292,
+      "last_value": 2.020447,
       "opened_at": "2026-12-05T18:00:28.112418+00:00",
-      "peak_value": 2.02,
+      "peak_value": 2.022225,
       "qty_raw": "2440167602",
       "sell_fails": 0,
       "symbol": "XMAS",
       "url": "https://dexscreener.com/solana/cmnhlrebrae4h5ajxqmq9uygx4nacogwiwa9gsdlpul6"
     }
   },
-  "reject_cache": {},
+  "reject_cache": {
+    "EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm": "2026-12-05T20:30:30.938708+00:00"
+  },
   "start_balance": 20.0,
   "started": "2026-12-03",
   "stats": {
