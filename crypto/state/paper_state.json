@@ -11,6 +11,7 @@
   "halted": "",
   "last_summary": "2026-12-03",
   "last_weekly": "2026-12-04",
+  "outbox_sent": "84ed5b7eb3f7dc29",
   "positions": {},
   "reject_cache": {},
   "start_balance": 20.0,
