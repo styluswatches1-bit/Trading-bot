@@ -20,7 +20,8 @@ after fees, sell after 120 minutes or if the coin turns unsafe.
 
 **Warnings about the dip 10-25% result:**
 - Concentrated: only 21 of 47 traded coins made money. Without the top 3 coins (OPCAT, SI, JOB) it
-  lost **-0.73% per trade**.
+  lost **-0.73% per trade**. Note: these two numbers were measured on the **6-25% dip version**, not
+  10-25%; no coin breakdown was reported for 10-25%, but expect the same reliance on a few big winners.
 - The 10% threshold was picked AFTER seeing the results (6-25% only broke even after costs), so expect
   worse results live.
 

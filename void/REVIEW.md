@@ -59,10 +59,18 @@ From SELL entries with `rule` == `dip-v1` (ignore `momentum` ones), this week an
   price impact). Say plainly: ahead, about the same (within ~1 point), or behind. Under 20 dip trades,
   say the sample is too small to judge.
 - Never count this toward real money, and never suggest real money from it.
+- **Too few dip buys:** if the bot made fewer than about 5 dip buys in a full week, say so and check the
+  "no buy because" counts for "safety score too low". The likely cause: the safety score gives +5 when
+  buyers outnumber sellers and -10 when sellers outnumber buyers 1.5 to 1, and in a dip sellers usually
+  win. Then write a CODE suggestion (`high` only if it is clearly the main blocker, else `medium`):
+  make the score ignore the buyers/sellers part for dip buys (it measures momentum, not safety). The rug
+  checks (mint, freeze, holder concentration, LP, danger risks) and the 78 minimum stay the same. This
+  is allowed during the dip-rule test.
 
 ## 3. Suggestions for Wyatt (he approves them on the monitor app)
 During the dip-rule test (until the ~2027-01-05 recheck), do NOT suggest entry-rule number changes or
-turning learning back on: the rules must stay fixed. Safety fixes and code fixes (bugs) are still fine.
+turning learning back on: the rules must stay fixed. Safety fixes, code fixes (bugs) and the "too few
+dip buys" score change from section 2b are still fine.
 Write 0 to 3 suggestions, only for lessons with evidence (a "watching" lesson is not enough, unless the
 problem is that the bot barely traded). Skip "keep it as is" notes. Mark safety fixes `high`.
 Kinds of change a suggestion may ask for:
