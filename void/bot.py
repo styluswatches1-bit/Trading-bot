@@ -18,6 +18,8 @@ from void import config, engine
 HERE = os.path.dirname(os.path.abspath(__file__))
 STATE_FILE = os.path.join(HERE, "state", "state.json")
 RUN_LOG = os.path.join(HERE, "state", "runs.log")
+OUTBOX = os.path.join(HERE, "state", "outbox.md")          # weekly review report, sent once then deleted
+OVERRIDES = os.path.join(HERE, "rule_changes.json")       # rule changes Wyatt approved, applied once each
 HOOK = "https://discord.com/api/webhooks/"
 
 
@@ -206,6 +208,43 @@ class Runner:
         save_state(self.s, self.state_path)
 
 
+def send_outbox(clients, path=OUTBOX, can_send=True):
+    """Sends the weekly review's report (written by the reviewer) to Discord once, then deletes it."""
+    try:
+        with open(path) as f:
+            text = f.read().strip()
+    except OSError:
+        return False
+    if not text or not can_send:
+        return False
+    for i in range(0, len(text), 1900):                    # Discord's limit is 2000 characters per message
+        clients.send(text[i:i + 1900])
+    os.remove(path)
+    return True
+
+
+def apply_rule_changes(s, notify, path=OVERRIDES):
+    """Applies an approved rule change from rule_changes.json once: {"id": "...", "rules": {"minM5": 4}}.
+    Only known rule names with numbers are used. The bot's own learning keeps working afterwards."""
+    try:
+        with open(path) as f:
+            ch = json.load(f)
+    except (OSError, ValueError):
+        return False
+    cid, rules = ch.get("id"), ch.get("rules") or {}
+    if not cid or cid == s.get("ruleChangeApplied") or not isinstance(rules, dict):
+        return False
+    done = []
+    for k, v in rules.items():
+        if k in config.RULES and isinstance(v, (int, float)) and not isinstance(v, bool) and v > 0:
+            done.append(f"{config.LABELS[k]} {s['rules'][k]} -> {v}")
+            s["rules"][k] = v
+    s["ruleChangeApplied"] = cid
+    if done:
+        notify("learn", f"🛠️ VOID rule change you approved ({cid}): " + ", ".join(done) + ".")
+    return bool(done)
+
+
 def main():
     if config.MODE != "paper":
         print(f"VOID_MODE={config.MODE!r}: only 'paper' exists. Live trading is not built. Exiting.")
@@ -219,7 +258,10 @@ def main():
                          f"holding {len(s['pos'])}. Buy, sell, learning and 8 PM summary alerts will show up here.")
         else:
             print("VOID_SEND_TEST: no valid VOID_DISCORD_WEBHOOK_URL secret found")
+    hook_ok = os.environ.get("VOID_DISCORD_WEBHOOK_URL", "").strip().startswith(HOOK)
+    apply_rule_changes(s, lambda kind, text: clients.send(text))
     r = Runner(clients, s)
+    send_outbox(clients, can_send=hook_ok)
     r.run(run_until(start))
     line = (f"{start.isoformat(timespec='minutes')} {r.counts['ticks']} price checks, {r.counts['buys']} buys, "
             f"{r.counts['sells']} sells, {r.counts['fails']} failed updates | equity ${s['equity']:.2f} "

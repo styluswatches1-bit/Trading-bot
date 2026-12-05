@@ -259,5 +259,42 @@ class LoopTests(Base):
             importlib.reload(config)
 
 
+class ReviewHookTests(unittest.TestCase):
+    def setUp(self):
+        self.d = tempfile.mkdtemp()
+        self.c = FakeClients()
+        self.s = engine.new_state()
+
+    def test_outbox_sent_once_then_deleted(self):
+        p = os.path.join(self.d, "outbox.md")
+        with open(p, "w") as f:
+            f.write("📘 VOID weekly review\n" + "x" * 2500)
+        self.assertFalse(bot.send_outbox(self.c, p, can_send=False))     # no webhook: keep it for later
+        self.assertTrue(os.path.exists(p))
+        self.assertTrue(bot.send_outbox(self.c, p))
+        self.assertEqual(len(self.c.sent), 2)                             # split under Discord's limit
+        self.assertTrue(all(len(m) <= 1900 for m in self.c.sent))
+        self.assertFalse(os.path.exists(p))
+        self.assertFalse(bot.send_outbox(self.c, p))
+
+    def test_rule_change_applied_once(self):
+        import json
+        p = os.path.join(self.d, "rule_changes.json")
+        with open(p, "w") as f:
+            json.dump({"id": "2026-12-11-void-1", "rules": {"minM5": 4, "bogus": 9, "sl": "x"}}, f)
+        sent = []
+        self.assertTrue(bot.apply_rule_changes(self.s, lambda k, t: sent.append(t), p))
+        self.assertEqual(self.s["rules"]["minM5"], 4)
+        self.assertEqual(self.s["rules"]["sl"], config.RULES["sl"])
+        self.assertNotIn("bogus", self.s["rules"])
+        self.s["rules"]["minM5"] = 5                                      # learning moves it later
+        self.assertFalse(bot.apply_rule_changes(self.s, lambda k, t: sent.append(t), p))
+        self.assertEqual(self.s["rules"]["minM5"], 5)
+        self.assertEqual(len(sent), 1)
+
+    def test_no_rule_change_file(self):
+        self.assertFalse(bot.apply_rule_changes(self.s, print, os.path.join(self.d, "missing.json")))
+
+
 if __name__ == "__main__":
     unittest.main()

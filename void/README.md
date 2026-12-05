@@ -15,6 +15,11 @@ is open. **Paper only:** a fake $1,000, no wallet, no real trades.
 - **Discord:** add the secret `VOID_DISCORD_WEBHOOK_URL` (repo Settings -> Secrets and variables ->
   Actions) for buy/sell, learning, problem and 8 PM daily-summary messages.
 - **Viewer:** the VOID Trader app reads `void/state/state.json` from this repo and shows it.
+- **Weekly review (Friday evening):** a Claude scheduled task follows `void/REVIEW.md`. It writes the
+  lessons to `void/LESSONS.md`, puts suggestions on the monitor app for Wyatt to approve, and leaves a
+  report in `void/state/outbox.md`, which the bot posts in Discord at its next run and then deletes.
+- **Approved rule changes:** `void/rule_changes.json` = `{"id": "...", "rules": {"minM5": 4}}`. The bot
+  applies each id once at the start of a run and posts it in Discord; its own learning keeps working after.
 - Tests: `python -m unittest tests.test_void`.
 
 The rules started fresh on 2026-12-04 at the app's defaults; anything the app learned on the
