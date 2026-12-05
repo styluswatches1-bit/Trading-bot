@@ -518,6 +518,55 @@ class WatchLoopTests(unittest.TestCase):
         self.assertEqual(fresh.WATCH_MAX_MIN, 0)
 
 
+class NonstopLoopTests(unittest.TestCase):
+    """Nonstop mode: one GitHub run keeps scouting every 2 minutes for LOOP_MAX_MIN minutes."""
+
+    def setUp(self):
+        from unittest import mock
+        for name, val in (("LOOP_MAX_MIN", 25), ("SCOUT_EVERY_SEC", 120), ("WATCH_MAX_MIN", 12)):
+            old = getattr(config, name)
+            setattr(config, name, val)
+            self.addCleanup(setattr, config, name, old)
+        self.state = bot.new_state()
+        self.state["started"] = "2026-12-03"
+        self.calls = []
+        def fake_run(clients, state, now=None, budget=None, **kw):
+            self.calls.append((now, dict(budget)))
+            budget["news"] -= 1                     # pretend every scout used a news check
+            return f"{now.isoformat(timespec='minutes')} equity $20.00 | scouted 5 coins, 0 with a buy signal"
+        from crypto import dashboard_export, trend
+        for target, attr, new in ((bot, "run", fake_run), (bot, "load_state", lambda *a: self.state),
+                                  (bot, "save_state", lambda *a, **k: None), (bot, "append_run_log", lambda *a, **k: None),
+                                  (trend, "daily", lambda *a, **k: ""), (dashboard_export, "write", lambda *a, **k: None)):
+            p = mock.patch.object(target, attr, new)
+            p.start()
+            self.addCleanup(p.stop)
+
+    def test_scouts_every_two_minutes_for_the_whole_run(self):
+        t = {"now": NOW}
+        def sleep(sec):
+            t["now"] += dt.timedelta(seconds=sec)
+        line = bot.cycle(FakeClients(), clock=lambda: t["now"], sleep=sleep)
+        self.assertEqual(len(self.calls), 13)                         # 0, 2, 4 ... 24 minutes
+        self.assertEqual(self.calls[1][0] - self.calls[0][0], dt.timedelta(minutes=2))
+        self.assertLessEqual(t["now"], NOW + dt.timedelta(minutes=25))
+        self.assertIn("nonstop: 13 scouts every 2 min", line)
+
+    def test_news_checks_are_shared_by_the_whole_run(self):
+        t = {"now": NOW}
+        def sleep(sec):
+            t["now"] += dt.timedelta(seconds=sec)
+        bot.cycle(FakeClients(), clock=lambda: t["now"], sleep=sleep)
+        self.assertEqual(self.calls[0][1]["news"], config.MAX_NEWS_CHECKS_PER_RUN)
+        self.assertEqual(self.calls[1][1]["news"], config.MAX_NEWS_CHECKS_PER_RUN - 1)   # not reset per scout
+
+    def test_nonstop_is_off_unless_the_workflow_turns_it_on(self):
+        import importlib
+        os.environ.pop("CRYPTO_LOOP_MIN", None)
+        fresh = importlib.reload(config)
+        self.assertEqual(fresh.LOOP_MAX_MIN, 0)
+
+
 class GeckoTests(unittest.TestCase):
     def test_reads_mints_from_trending_pools(self):
         from crypto.clients import gecko_mints

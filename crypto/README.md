@@ -1,6 +1,6 @@
 # Crypto bot (Solana, simulation mode)
 
-A separate bot from the stock bot. It's a Python program that GitHub runs every 15 minutes. It
+A separate bot from the stock bot. It's a Python program that GitHub runs nonstop: each run looks for new coins every 2 minutes for about 25 minutes, then starts the next run. It
 trades any Solana coin, big or small, with **fake money and real live prices**. There is no
 live-trading code yet: it refuses to run in any mode except `paper`.
 
@@ -61,7 +61,7 @@ All numbers are in `config.py`.
    - `DISCORD_WEBHOOK_URL` (same webhook as the stock bot, or a new channel's)
    - optional: `PERPLEXITY_API_KEY`, `JUPITER_API_KEY`
 2. Repo → **Actions** tab → enable workflows if asked → **crypto-bot** → **Run workflow** for a first run.
-3. After that it runs by itself every 15 minutes.
+3. After that it runs by itself, back to back (the 30-minute schedule is only a backup that restarts it if it stops).
 
 ## Where to look
 - `crypto/state/trades.csv` — every buy and sell, with the reason
@@ -70,7 +70,7 @@ All numbers are in `config.py`.
 - Discord — buys, sells, and a daily summary after 8 PM Central
 
 ## Honest limits
-- Scouting for new coins every 15 minutes can still miss a fast move between runs (held coins are watched every 30 seconds).
+- Scouting for new coins every 2 minutes can still miss a very fast move (held coins are watched every 30 seconds).
   The simulation shows that honestly. Faster checks would need a small always-on server.
 - GitHub gives private repos 2,000 free Action minutes a month; this uses roughly 1,500.
 - The rug checks cut down scams a lot, but can't catch everything. Judge it on weeks of results

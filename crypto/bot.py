@@ -56,8 +56,11 @@ def append_run_log(line, path=RUN_LOG, keep=3000):
         f.write("\n".join(lines) + "\n")
 
 
-def run(clients, state, now=None, trades_path=None, rejects_path=None, weekly_path=None, outbox_path=None):
-    """One cycle. Returns a short text summary of what happened."""
+def run(clients, state, now=None, trades_path=None, rejects_path=None, weekly_path=None, outbox_path=None,
+        budget=None):
+    """One cycle. Returns a short text summary of what happened. `budget` ({"news": n}) lets the scouts
+    of one nonstop run share MAX_NEWS_CHECKS_PER_RUN."""
+    budget = budget if budget is not None else {"news": config.MAX_NEWS_CHECKS_PER_RUN}
     now = now or dt.datetime.now(dt.timezone.utc)
     local = now.astimezone(CENTRAL)
     today = local.date().isoformat()
@@ -113,7 +116,7 @@ def run(clients, state, now=None, trades_path=None, rejects_path=None, weekly_pa
         log.append(f"scouted {len(pairs)} coins" + (f" (extra lists: {src})" if src else "") + f", {len(ranked)} with a buy signal"
                    + (f" (skipped: {top_skips})" if top_skips else ""))
 
-        checks = news_checks = 0
+        checks = 0
         for score, mint, pair, reasons in ranked:
             if checks >= config.MAX_RUG_CHECKS_PER_RUN:
                 break
@@ -131,8 +134,8 @@ def run(clients, state, now=None, trades_path=None, rejects_path=None, weekly_pa
                     cache[mint] = (now + dt.timedelta(minutes=config.REJECT_CACHE_MIN)).isoformat()
                 continue
             news_note = "news check skipped"
-            if news_checks < config.MAX_NEWS_CHECKS_PER_RUN:
-                news_checks += 1
+            if budget["news"] > 0:
+                budget["news"] -= 1
                 blocked, news_note = news.check(clients, sym, mint)
                 if blocked:
                     log.append(f"REJECT {sym}: {news_note}")
@@ -221,14 +224,45 @@ def watch(clients, state, until, trades_path=None, sleep=time.sleep,
     return looks, sold
 
 
-def cycle(clients):
-    """One full run: load state, run, watch held coins, save state, log, refresh the dashboard."""
+EVENTS = ("BUY ", "REJECT ", "SKIP ", "stopped:", "no buys:")
+
+
+def cycle(clients, clock=lambda: dt.datetime.now(dt.timezone.utc), sleep=time.sleep):
+    """One full GitHub run: load state, scout, watch held coins, save, log, refresh the dashboard.
+    In nonstop mode (LOOP_MAX_MIN > 0) it keeps scouting every SCOUT_EVERY_SEC and watching held
+    coins every WATCH_EVERY_SEC in between, for LOOP_MAX_MIN minutes."""
     from crypto import dashboard_export
-    start = dt.datetime.now(dt.timezone.utc)
+    start = clock()
     state = load_state()
-    line = run(clients, state, now=start)
+    budget = {"news": config.MAX_NEWS_CHECKS_PER_RUN}
+    line = run(clients, state, now=start, budget=budget)
     save_state(state)
-    if state["positions"] and config.WATCH_MAX_MIN > 0:
+    if config.LOOP_MAX_MIN > 0:
+        os.environ.pop("CRYPTO_FORCE_SUMMARY", None)           # a manual test summary goes out once
+        end = start + dt.timedelta(minutes=config.LOOP_MAX_MIN)
+        scouts, looks, sold, events = 1, 0, 0, []
+        while True:
+            next_scout = clock() + dt.timedelta(seconds=max(30.0, config.SCOUT_EVERY_SEC))
+            if next_scout > end:
+                break
+            if state["positions"] and config.WATCH_MAX_MIN > 0:
+                lk, sd = watch(clients, state, next_scout, sleep=sleep, clock=clock, on_sale=save_state)
+                looks, sold = looks + lk, sold + sd
+            wait = (next_scout - clock()).total_seconds()
+            if wait > 0:
+                sleep(wait)
+            sub = run(clients, state, now=clock(), budget=budget)
+            save_state(state)
+            scouts += 1
+            for part in sub.split(" | ")[1:]:
+                if part.startswith(EVENTS) and part not in events and part not in line:
+                    events.append(part)
+        eq = risk.equity(state)
+        line += f" | nonstop: {scouts} scouts every {config.SCOUT_EVERY_SEC / 60:.0f} min" \
+                + (f", watched {looks}x every {config.WATCH_EVERY_SEC:.0f}s, sold {sold}" if looks else "") \
+                + "".join(f" | {e}" for e in events) \
+                + f" | equity now ${eq:.2f} holding {len(state['positions'])}"
+    elif state["positions"] and config.WATCH_MAX_MIN > 0:
         looks, sold = watch(clients, state, watch_until(start), on_sale=save_state)
         if looks:
             eq = risk.equity(state)

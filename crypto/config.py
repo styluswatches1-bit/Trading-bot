@@ -61,6 +61,12 @@ SELL_FAIL_WRITE_OFF = 3      # can't get a sell quote this many runs in a row = 
 WATCH_EVERY_SEC = _num("CRYPTO_WATCH_EVERY", 30)
 WATCH_MAX_MIN = _num("CRYPTO_WATCH_MAX_MIN", 0)    # minutes; 0 = off. The workflow sets 12 only when the repo is public
 RUN_EVERY_MIN = 15                                  # runs start every 15 min (:00/:15/:30/:45 slots); was 30 until 2026-12-05
+# Nonstop mode (2026-12-05, owner's choice): each GitHub run loops for LOOP_MAX_MIN minutes, scouting
+# for new coins every SCOUT_EVERY_SEC and watching held coins every WATCH_EVERY_SEC in between, then
+# the workflow starts the next run right away (like the VOID bot). 0 = off (one scout per run).
+LOOP_MAX_MIN = _num("CRYPTO_LOOP_MIN", 0)          # the workflow sets 25 only when the repo is public
+SCOUT_EVERY_SEC = _num("CRYPTO_SCOUT_EVERY", 120)  # new coins every 2 minutes
+EXTRA_LISTS_EVERY_SEC = 600                         # the extra free coin lists at most every 10 minutes
 WATCH_END_BEFORE_SLOT_SEC = 120                     # stop this long before the next run slot
 WATCH_RUG_EVERY = 10                                # RugCheck + pool size re-checked every 10th look
 
@@ -70,7 +76,7 @@ EQUITY_EVERY_MIN = 10        # wallet history point at most this often
 
 # ---- How much work per run ----------------------------------------------------------------
 MAX_RUG_CHECKS_PER_RUN = 10
-MAX_NEWS_CHECKS_PER_RUN = 3
+MAX_NEWS_CHECKS_PER_RUN = 3   # per GitHub run (shared by all scouts in a nonstop loop), so a paid key costs the same
 SUMMARY_HOUR_CENTRAL = 20    # daily Discord summary on the first run after 8 PM Central
 
 # ---- Coins ----------------------------------------------------------------------------------

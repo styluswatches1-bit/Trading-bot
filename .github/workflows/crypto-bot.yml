@@ -1,4 +1,6 @@
-# Runs the crypto bot (PAPER / simulation mode) every 15 minutes and saves its state back to the repo.
+# Runs the crypto bot (PAPER / simulation mode) nonstop: each run loops for about 25 minutes (new coins
+# every 2 min, held coins every 30 s), saves its state back to the repo, then starts the next run.
+# The schedule below is only a backup that restarts the chain if it ever stops.
 # Secrets (repo Settings -> Secrets and variables -> Actions), all optional:
 #   DISCORD_WEBHOOK_URL  - trade alerts and the daily summary
 #   PERPLEXITY_API_KEY   - turns on the News agent
@@ -7,7 +9,7 @@ name: crypto-bot
 
 on:
   schedule:
-    - cron: "7,22,37,52 * * * *"   # every 15 min (GitHub may start it a few minutes late)
+    - cron: "7,37 * * * *"   # backup start every 30 min (waits its turn if a run is going)
   workflow_dispatch:          # "Run workflow" button, and the hourly backup start
     inputs:
       send_summary:
@@ -17,6 +19,7 @@ on:
 
 permissions:
   contents: write
+  actions: write              # lets a run start the next one
 
 concurrency:
   group: crypto-bot
@@ -25,7 +28,7 @@ concurrency:
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 20         # long enough for the watch loop (repo must be public for free minutes)
+    timeout-minutes: 35         # long enough for the 25-minute loop (repo must be public for free minutes)
     steps:
       - uses: actions/checkout@v4
         with:
@@ -36,20 +39,23 @@ jobs:
       - run: pip install requests
       - name: Tests (the bot won't run if a safety test fails)
         run: python -m unittest tests.test_crypto tests.test_trend
-      - name: Watch held coins only if the repo is public (free run-time)
+      - name: Run nonstop only if the repo is public (free run-time)
         id: vis
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           if [ "$(gh api repos/${{ github.repository }} --jq .private 2>/dev/null)" = "false" ]; then
             echo "watch=12" >> "$GITHUB_OUTPUT"
+            echo "loop=25" >> "$GITHUB_OUTPUT"
           else
             echo "watch=0" >> "$GITHUB_OUTPUT"
+            echo "loop=0" >> "$GITHUB_OUTPUT"
           fi
       - name: Run one bot cycle
         env:
           CRYPTO_MODE: paper
           CRYPTO_WATCH_MAX_MIN: ${{ steps.vis.outputs.watch }}
+          CRYPTO_LOOP_MIN: ${{ steps.vis.outputs.loop }}
           CRYPTO_FORCE_SUMMARY: ${{ github.event_name == 'workflow_dispatch' && inputs.send_summary }}
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
           PERPLEXITY_API_KEY: ${{ secrets.PERPLEXITY_API_KEY }}
@@ -64,3 +70,8 @@ jobs:
           git commit -m "crypto bot run $(date -u +%Y-%m-%dT%H:%MZ)"
           for i in 1 2 3; do git pull --rebase origin main && git push origin HEAD:main && exit 0; sleep 5; done
           exit 1
+      - name: Start the next run (nonstop mode, public repo only)
+        if: steps.vis.outputs.loop != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run crypto-bot.yml --ref main --repo ${{ github.repository }}
