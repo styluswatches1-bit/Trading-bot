@@ -1,4 +1,4 @@
-# Runs the crypto bot (PAPER / simulation mode) every 30 minutes and saves its state back to the repo.
+# Runs the crypto bot (PAPER / simulation mode) every 15 minutes and saves its state back to the repo.
 # Secrets (repo Settings -> Secrets and variables -> Actions), all optional:
 #   DISCORD_WEBHOOK_URL  - trade alerts and the daily summary
 #   PERPLEXITY_API_KEY   - turns on the News agent
@@ -7,7 +7,7 @@ name: crypto-bot
 
 on:
   schedule:
-    - cron: "7,37 * * * *"   # every 30 min (GitHub may start it a few minutes late)
+    - cron: "7,22,37,52 * * * *"   # every 15 min (GitHub may start it a few minutes late)
   workflow_dispatch:          # "Run workflow" button, and the hourly backup start
     inputs:
       send_summary:
@@ -25,7 +25,7 @@ concurrency:
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 30         # long enough for the watch loop (repo must be public for free minutes)
+    timeout-minutes: 20         # long enough for the watch loop (repo must be public for free minutes)
     steps:
       - uses: actions/checkout@v4
         with:
@@ -42,7 +42,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           if [ "$(gh api repos/${{ github.repository }} --jq .private 2>/dev/null)" = "false" ]; then
-            echo "watch=25" >> "$GITHUB_OUTPUT"
+            echo "watch=12" >> "$GITHUB_OUTPUT"
           else
             echo "watch=0" >> "$GITHUB_OUTPUT"
           fi

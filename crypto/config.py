@@ -59,8 +59,9 @@ SELL_FAIL_WRITE_OFF = 3      # can't get a sell quote this many runs in a row = 
 # seconds (instead of only every 30 minutes), until just before the next run is due. Needs a PUBLIC
 # repo (free GitHub run-time): the workflow turns it on by itself once the repo is public.
 WATCH_EVERY_SEC = _num("CRYPTO_WATCH_EVERY", 30)
-WATCH_MAX_MIN = _num("CRYPTO_WATCH_MAX_MIN", 0)    # minutes; 0 = off. The workflow sets 25 only when the repo is public
-WATCH_END_BEFORE_SLOT_SEC = 120                     # stop this long before the next :00 / :30 run
+WATCH_MAX_MIN = _num("CRYPTO_WATCH_MAX_MIN", 0)    # minutes; 0 = off. The workflow sets 12 only when the repo is public
+RUN_EVERY_MIN = 15                                  # runs start every 15 min (:00/:15/:30/:45 slots); was 30 until 2026-12-05
+WATCH_END_BEFORE_SLOT_SEC = 120                     # stop this long before the next run slot
 WATCH_RUG_EVERY = 10                                # RugCheck + pool size re-checked every 10th look
 
 # ---- Server mode ------------------------------------------------------------------------

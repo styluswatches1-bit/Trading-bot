@@ -1,6 +1,6 @@
 # Crypto bot (Solana, simulation mode)
 
-A separate bot from the stock bot. It's a Python program that GitHub runs every 30 minutes. It
+A separate bot from the stock bot. It's a Python program that GitHub runs every 15 minutes. It
 trades any Solana coin, big or small, with **fake money and real live prices**. There is no
 live-trading code yet: it refuses to run in any mode except `paper`.
 
@@ -31,7 +31,7 @@ sell at once if the pool loses 40% of its money or RugCheck marks it rugged · a
 can't be sold 3 runs in a row is counted as a total loss.
 
 **Watching between runs:** while the bot holds a coin, the run stays open and re-checks the price
-every 30 seconds until just before the next :00 / :30 run, so a crash is caught in seconds instead of
+every 30 seconds until just before the next run (every 15 minutes), so a crash is caught in seconds instead of
 up to 30 minutes later (on Dec 4 a coin fell 48% between two runs, past the -15% stop). It only sells,
 never buys. RugCheck and the pool size are re-checked every 5 minutes. This needs the repo to be
 **public** (GitHub run-time is free for public repos): the workflow checks and turns it on by itself
@@ -61,7 +61,7 @@ All numbers are in `config.py`.
    - `DISCORD_WEBHOOK_URL` (same webhook as the stock bot, or a new channel's)
    - optional: `PERPLEXITY_API_KEY`, `JUPITER_API_KEY`
 2. Repo → **Actions** tab → enable workflows if asked → **crypto-bot** → **Run workflow** for a first run.
-3. After that it runs by itself every 30 minutes.
+3. After that it runs by itself every 15 minutes.
 
 ## Where to look
 - `crypto/state/trades.csv` — every buy and sell, with the reason
@@ -70,7 +70,7 @@ All numbers are in `config.py`.
 - Discord — buys, sells, and a daily summary after 8 PM Central
 
 ## Honest limits
-- Checking every 30 minutes is slow for small coins; a coin can drop more than 15% between checks.
+- Scouting for new coins every 15 minutes can still miss a fast move between runs (held coins are watched every 30 seconds).
   The simulation shows that honestly. Faster checks would need a small always-on server.
 - GitHub gives private repos 2,000 free Action minutes a month; this uses roughly 1,500.
 - The rug checks cut down scams a lot, but can't catch everything. Judge it on weeks of results

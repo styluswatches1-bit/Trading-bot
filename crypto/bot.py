@@ -189,9 +189,10 @@ def summary(state):
 
 
 def watch_until(start):
-    """When the watch loop must stop: just before the next :00 or :30 run, and at most
-    WATCH_MAX_MIN after this run started."""
-    slot = start.replace(second=0, microsecond=0) + dt.timedelta(minutes=30 - start.minute % 30)
+    """When the watch loop must stop: just before the next run slot (every RUN_EVERY_MIN
+    minutes), and at most WATCH_MAX_MIN after this run started."""
+    every = config.RUN_EVERY_MIN
+    slot = start.replace(second=0, microsecond=0) + dt.timedelta(minutes=every - start.minute % every)
     end_slot = slot - dt.timedelta(seconds=config.WATCH_END_BEFORE_SLOT_SEC)
     return min(end_slot, start + dt.timedelta(minutes=config.WATCH_MAX_MIN))
 
