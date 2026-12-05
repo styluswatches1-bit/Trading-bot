@@ -15,9 +15,9 @@
     "4jfRNGVvZCCe98hWLPtizGxMAGrCDCVgLzdBHgM2pump": {
       "cost_usd": 2.02,
       "entry_liq": 79968.03,
-      "last_value": 2.03442,
+      "last_value": 2.037833,
       "opened_at": "2026-12-05T18:00:28.112418+00:00",
-      "peak_value": 2.03442,
+      "peak_value": 2.038096,
       "qty_raw": "2440167602",
       "sell_fails": 0,
       "symbol": "XMAS",
@@ -25,7 +25,7 @@
     }
   },
   "reject_cache": {
-    "EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm": "2026-12-05T20:30:30.938708+00:00"
+    "EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm": "2026-12-05T21:25:15.628284+00:00"
   },
   "start_balance": 20.0,
   "started": "2026-12-03",
