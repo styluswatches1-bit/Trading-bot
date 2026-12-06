@@ -1,23 +1,23 @@
 {
  "summary": [
   {
-   "updated_at": "2026-12-06T00:25+00:00",
+   "updated_at": "2026-12-06T00:49+00:00",
    "mode": "paper",
-   "wallet": 21.2559,
-   "cash": 14.1739,
+   "wallet": 21.2264,
+   "cash": 14.3345,
    "start": 20.0,
-   "change_pct": 6.28,
-   "realized": 0.2339,
-   "trades": 2,
-   "wins": 1,
-   "win_rate": 50.0,
+   "change_pct": 6.13,
+   "realized": 0.3945,
+   "trades": 3,
+   "wins": 2,
+   "win_rate": 66.7,
    "writeoffs": 0,
    "open_count": 3,
    "max_open": 3,
    "halted": "",
    "days": 3,
-   "runs_24h": 69,
-   "today_realized": 0.0
+   "runs_24h": 68,
+   "today_realized": 0.1605
   }
  ],
  "equity": [
@@ -650,14 +650,20 @@
    "wallet": 21.2559,
    "cash": 14.1739,
    "holding": 3
+  },
+  {
+   "time": "2026-12-06T00:49+00:00",
+   "wallet": 21.2264,
+   "cash": 14.3345,
+   "holding": 3
   }
  ],
  "positions": [
   {
    "symbol": "XMAS",
    "cost": 2.02,
-   "value": 2.6546,
-   "pnl_pct": 31.42,
+   "value": 2.9148,
+   "pnl_pct": 44.3,
    "best_pct": 45.96,
    "opened": "2026-12-05T18:00+00:00",
    "url": "https://dexscreener.com/solana/cmnhlrebrae4h5ajxqmq9uygx4nacogwiwa9gsdlpul6"
@@ -665,20 +671,20 @@
   {
    "symbol": "TROLL",
    "cost": 2.02,
-   "value": 2.0038,
-   "pnl_pct": -0.8,
+   "value": 2.0016,
+   "pnl_pct": -0.91,
    "best_pct": 0.0,
    "opened": "2026-12-05T21:55+00:00",
    "url": "https://dexscreener.com/solana/4w2cysotx6czaugmmwg13hdpy4qemg2czekyeqyk9ama"
   },
   {
-   "symbol": "QI",
+   "symbol": "VINE",
    "cost": 2.02,
-   "value": 2.4235,
-   "pnl_pct": 19.97,
-   "best_pct": 24.49,
-   "opened": "2026-12-05T21:59+00:00",
-   "url": "https://dexscreener.com/solana/bw6qdjtjvoaz54nifh7wr7fckbwcx6vhpmesxj8fguup"
+   "value": 1.9755,
+   "pnl_pct": -2.2,
+   "best_pct": 0.0,
+   "opened": "2026-12-06T00:37+00:00",
+   "url": "https://dexscreener.com/solana/58fzjmbx5patnfjpqwwsqkvfprkptkbb5r2vcw4qq3z9"
   }
  ],
  "trades": [
@@ -751,6 +757,26 @@
    "pnl_pct": null,
    "reason": "signal 52.4 (1h +5.7%, 7336 buys / 3042 sells, vol $32,593/h); sell test ok (round trip -1.4%); news check skipped",
    "url": "https://dexscreener.com/solana/bw6qdjtjvoaz54nifh7wr7fckbwcx6vhpmesxj8fguup"
+  },
+  {
+   "time": "2026-12-06T00:36+00:00",
+   "action": "SELL",
+   "symbol": "QI",
+   "usd": 2.18,
+   "pnl_usd": 0.16,
+   "pnl_pct": 7.9,
+   "reason": "trailing stop (fell 12% from best, now +8.9%)",
+   "url": "https://dexscreener.com/solana/bw6qdjtjvoaz54nifh7wr7fckbwcx6vhpmesxj8fguup"
+  },
+  {
+   "time": "2026-12-06T00:37+00:00",
+   "action": "BUY",
+   "symbol": "VINE",
+   "usd": 2.02,
+   "pnl_usd": null,
+   "pnl_pct": null,
+   "reason": "signal 35.8 (1h +2.2%, 159 buys / 123 sells, vol $13,789/h); sell test ok (round trip -0.5%); news check skipped",
+   "url": "https://dexscreener.com/solana/58fzjmbx5patnfjpqwwsqkvfprkptkbb5r2vcw4qq3z9"
   }
  ],
  "rejects": [
@@ -1194,13 +1220,27 @@
    "stage": "rug_checker",
    "category": "top 10 wallets hold 39.2%",
    "reason": "top 10 wallets hold 39.2%"
+  },
+  {
+   "time": "2026-12-06T00:37+00:00",
+   "symbol": "CARDS",
+   "stage": "rug_checker",
+   "category": "RugCheck danger: Top 10 holders high ownership",
+   "reason": "RugCheck danger: Top 10 holders high ownership; RugCheck danger: Single holder ownership; one wallet holds 54.5%; top 10 wallets hold 72.4%"
+  },
+  {
+   "time": "2026-12-06T00:37+00:00",
+   "symbol": "cbBTC",
+   "stage": "rug_checker",
+   "category": "mint authority active",
+   "reason": "mint authority active (creator can print more coins); freeze authority active (creator can freeze your coins); RugCheck danger: Mint Authority still enabled; RugCheck danger: Freeze Authority still en"
   }
  ],
  "funnel": [
   {
    "step": 1,
    "stage": "Coin checks (Scout)",
-   "coins": 2731
+   "coins": 2623
   },
   {
    "step": 2,
@@ -1210,12 +1250,12 @@
   {
    "step": 3,
    "stage": "Blocked by Rug Checker / News",
-   "coins": 15
+   "coins": 17
   },
   {
    "step": 4,
    "stage": "Bought",
-   "coins": 3
+   "coins": 4
   }
  ],
  "skips": [
@@ -1225,15 +1265,15 @@
   },
   {
    "reason": "not rising",
-   "count": 315
+   "count": 244
   },
   {
    "reason": "low volume",
-   "count": 301
+   "count": 219
   },
   {
    "reason": "sellers winning",
-   "count": 268
+   "count": 200
   },
   {
    "reason": "too new",
@@ -1241,11 +1281,11 @@
   },
   {
    "reason": "already pumped",
-   "count": 26
+   "count": 20
   },
   {
    "reason": "dumping now",
-   "count": 11
+   "count": 5
   }
  ],
  "checklist": [
@@ -1258,9 +1298,9 @@
   },
   {
    "item": "Closed trades",
-   "current": 2,
+   "current": 3,
    "target": 30,
-   "progress": 0.067,
+   "progress": 0.1,
    "status": "not yet"
   },
   {

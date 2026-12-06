@@ -1,9 +1,11 @@
 {
-  "cash": 14.173911,
-  "cooldown": {},
+  "cash": 14.334455,
+  "cooldown": {
+    "9xtn8md2dUVnbweTHaVGAD2TyNUayHDKHugv6H9npump": "2026-12-07T00:36:31.689222+00:00"
+  },
   "daily": {
     "date": "2026-12-05",
-    "realized": 0.0
+    "realized": 0.160544
   },
   "halted": "",
   "last_summary": "2026-12-04",
@@ -13,7 +15,7 @@
     "4jfRNGVvZCCe98hWLPtizGxMAGrCDCVgLzdBHgM2pump": {
       "cost_usd": 2.02,
       "entry_liq": 79968.03,
-      "last_value": 2.654611,
+      "last_value": 2.914815,
       "opened_at": "2026-12-05T18:00:28.112418+00:00",
       "peak_value": 2.948294,
       "qty_raw": "2440167602",
@@ -24,7 +26,7 @@
     "5UUH9RTDiSpq6HKS6bp4NdU9PNJpXRXuiw6ShBTBhgH2": {
       "cost_usd": 2.02,
       "entry_liq": 1549190.86,
-      "last_value": 2.003839,
+      "last_value": 2.001601,
       "opened_at": "2026-12-05T21:55:14.528175+00:00",
       "peak_value": 2.02,
       "qty_raw": "104868396",
@@ -32,25 +34,28 @@
       "symbol": "TROLL",
       "url": "https://dexscreener.com/solana/4w2cysotx6czaugmmwg13hdpy4qemg2czekyeqyk9ama"
     },
-    "9xtn8md2dUVnbweTHaVGAD2TyNUayHDKHugv6H9npump": {
+    "6AJcP7wuLwmRYLBNbi825wgguaPsWzPBEHcHndpRpump": {
       "cost_usd": 2.02,
-      "entry_liq": 98530.85,
-      "last_value": 2.423494,
-      "opened_at": "2026-12-05T21:59:22.611516+00:00",
-      "peak_value": 2.514681,
-      "qty_raw": "965150426",
+      "entry_liq": 1160257.91,
+      "last_value": 1.975528,
+      "opened_at": "2026-12-06T00:37:31.600232+00:00",
+      "peak_value": 2.02,
+      "qty_raw": "281341522",
       "sell_fails": 0,
-      "symbol": "QI",
-      "url": "https://dexscreener.com/solana/bw6qdjtjvoaz54nifh7wr7fckbwcx6vhpmesxj8fguup"
+      "symbol": "VINE",
+      "url": "https://dexscreener.com/solana/58fzjmbx5patnfjpqwwsqkvfprkptkbb5r2vcw4qq3z9"
     }
   },
-  "reject_cache": {},
+  "reject_cache": {
+    "CARDSccUMFKoPRZxt5vt3ksUbxEFEcnZ3H2pd3dKxYjp": "2026-12-06T01:07:31.600232+00:00",
+    "cbbtcf3aa214zXHbiAZQwf4122FBYbraNdFqgw4iMij": "2026-12-06T01:07:31.600232+00:00"
+  },
   "start_balance": 20.0,
   "started": "2026-12-03",
   "stats": {
-    "realized": 0.233911,
-    "trades": 2,
-    "wins": 1,
+    "realized": 0.394455,
+    "trades": 3,
+    "wins": 2,
     "writeoffs": 0
   }
 }
