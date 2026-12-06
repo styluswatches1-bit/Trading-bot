@@ -1,12 +1,12 @@
 {
  "summary": [
   {
-   "updated_at": "2026-12-06T04:10+00:00",
+   "updated_at": "2026-12-06T04:35+00:00",
    "mode": "paper",
-   "wallet": 21.4071,
+   "wallet": 21.4374,
    "cash": 14.3345,
    "start": 20.0,
-   "change_pct": 7.04,
+   "change_pct": 7.19,
    "realized": 0.3945,
    "trades": 3,
    "wins": 2,
@@ -704,23 +704,29 @@
    "wallet": 21.4071,
    "cash": 14.3345,
    "holding": 3
+  },
+  {
+   "time": "2026-12-06T04:35+00:00",
+   "wallet": 21.4374,
+   "cash": 14.3345,
+   "holding": 3
   }
  ],
  "positions": [
   {
    "symbol": "XMAS",
    "cost": 2.02,
-   "value": 2.9621,
-   "pnl_pct": 46.64,
-   "best_pct": 47.04,
+   "value": 3.0131,
+   "pnl_pct": 49.16,
+   "best_pct": 49.77,
    "opened": "2026-12-05T18:00+00:00",
    "url": "https://dexscreener.com/solana/cmnhlrebrae4h5ajxqmq9uygx4nacogwiwa9gsdlpul6"
   },
   {
    "symbol": "TROLL",
    "cost": 2.02,
-   "value": 2.0807,
-   "pnl_pct": 3.0,
+   "value": 2.0641,
+   "pnl_pct": 2.18,
    "best_pct": 4.54,
    "opened": "2026-12-05T21:55+00:00",
    "url": "https://dexscreener.com/solana/4w2cysotx6czaugmmwg13hdpy4qemg2czekyeqyk9ama"
@@ -728,8 +734,8 @@
   {
    "symbol": "VINE",
    "cost": 2.02,
-   "value": 2.0299,
-   "pnl_pct": 0.49,
+   "value": 2.0258,
+   "pnl_pct": 0.29,
    "best_pct": 1.72,
    "opened": "2026-12-06T00:37+00:00",
    "url": "https://dexscreener.com/solana/58fzjmbx5patnfjpqwwsqkvfprkptkbb5r2vcw4qq3z9"
@@ -1288,7 +1294,7 @@
   {
    "step": 1,
    "stage": "Coin checks (Scout)",
-   "coins": 2096
+   "coins": 2046
   },
   {
    "step": 2,
@@ -1309,7 +1315,7 @@
  "skips": [
   {
    "reason": "pool too small",
-   "count": 1892
+   "count": 1851
   },
   {
    "reason": "not rising",
@@ -1321,19 +1327,19 @@
   },
   {
    "reason": "sellers winning",
-   "count": 152
+   "count": 149
   },
   {
    "reason": "already pumped",
-   "count": 14
-  },
-  {
-   "reason": "too new",
-   "count": 7
+   "count": 11
   },
   {
    "reason": "dumping now",
    "count": 5
+  },
+  {
+   "reason": "too new",
+   "count": 4
   }
  ],
  "checklist": [
