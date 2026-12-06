@@ -1,12 +1,12 @@
 {
  "summary": [
   {
-   "updated_at": "2026-12-06T04:35+00:00",
+   "updated_at": "2026-12-06T05:00+00:00",
    "mode": "paper",
-   "wallet": 21.4374,
+   "wallet": 21.4828,
    "cash": 14.3345,
    "start": 20.0,
-   "change_pct": 7.19,
+   "change_pct": 7.41,
    "realized": 0.3945,
    "trades": 3,
    "wins": 2,
@@ -16,7 +16,7 @@
    "max_open": 3,
    "halted": "",
    "days": 3,
-   "runs_24h": 66,
+   "runs_24h": 65,
    "today_realized": 0.1605
   }
  ],
@@ -710,23 +710,29 @@
    "wallet": 21.4374,
    "cash": 14.3345,
    "holding": 3
+  },
+  {
+   "time": "2026-12-06T05:00+00:00",
+   "wallet": 21.4828,
+   "cash": 14.3345,
+   "holding": 3
   }
  ],
  "positions": [
   {
    "symbol": "XMAS",
    "cost": 2.02,
-   "value": 3.0131,
-   "pnl_pct": 49.16,
-   "best_pct": 49.77,
+   "value": 3.0838,
+   "pnl_pct": 52.66,
+   "best_pct": 53.75,
    "opened": "2026-12-05T18:00+00:00",
    "url": "https://dexscreener.com/solana/cmnhlrebrae4h5ajxqmq9uygx4nacogwiwa9gsdlpul6"
   },
   {
    "symbol": "TROLL",
    "cost": 2.02,
-   "value": 2.0641,
-   "pnl_pct": 2.18,
+   "value": 2.0433,
+   "pnl_pct": 1.15,
    "best_pct": 4.54,
    "opened": "2026-12-05T21:55+00:00",
    "url": "https://dexscreener.com/solana/4w2cysotx6czaugmmwg13hdpy4qemg2czekyeqyk9ama"
@@ -734,8 +740,8 @@
   {
    "symbol": "VINE",
    "cost": 2.02,
-   "value": 2.0258,
-   "pnl_pct": 0.29,
+   "value": 2.0212,
+   "pnl_pct": 0.06,
    "best_pct": 1.72,
    "opened": "2026-12-06T00:37+00:00",
    "url": "https://dexscreener.com/solana/58fzjmbx5patnfjpqwwsqkvfprkptkbb5r2vcw4qq3z9"
@@ -1294,7 +1300,7 @@
   {
    "step": 1,
    "stage": "Coin checks (Scout)",
-   "coins": 2046
+   "coins": 1949
   },
   {
    "step": 2,
@@ -1315,11 +1321,11 @@
  "skips": [
   {
    "reason": "pool too small",
-   "count": 1851
+   "count": 1768
   },
   {
    "reason": "not rising",
-   "count": 190
+   "count": 186
   },
   {
    "reason": "low volume",
@@ -1327,19 +1333,19 @@
   },
   {
    "reason": "sellers winning",
-   "count": 149
+   "count": 147
   },
   {
    "reason": "already pumped",
-   "count": 11
-  },
-  {
-   "reason": "dumping now",
    "count": 5
   },
   {
    "reason": "too new",
    "count": 4
+  },
+  {
+   "reason": "dumping now",
+   "count": 2
   }
  ],
  "checklist": [
