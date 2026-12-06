@@ -1,12 +1,12 @@
 {
  "summary": [
   {
-   "updated_at": "2026-12-06T05:51+00:00",
+   "updated_at": "2026-12-06T06:16+00:00",
    "mode": "paper",
-   "wallet": 21.2746,
+   "wallet": 21.264,
    "cash": 14.3345,
    "start": 20.0,
-   "change_pct": 6.37,
+   "change_pct": 6.32,
    "realized": 0.3945,
    "trades": 3,
    "wins": 2,
@@ -15,9 +15,9 @@
    "open_count": 3,
    "max_open": 3,
    "halted": "",
-   "days": 3,
-   "runs_24h": 66,
-   "today_realized": 0.1605
+   "days": 4,
+   "runs_24h": 65,
+   "today_realized": 0.0
   }
  ],
  "equity": [
@@ -728,14 +728,20 @@
    "wallet": 21.2746,
    "cash": 14.3345,
    "holding": 3
+  },
+  {
+   "time": "2026-12-06T06:16+00:00",
+   "wallet": 21.264,
+   "cash": 14.3345,
+   "holding": 3
   }
  ],
  "positions": [
   {
    "symbol": "XMAS",
    "cost": 2.02,
-   "value": 2.8408,
-   "pnl_pct": 40.63,
+   "value": 2.8365,
+   "pnl_pct": 40.42,
    "best_pct": 53.75,
    "opened": "2026-12-05T18:00+00:00",
    "url": "https://dexscreener.com/solana/cmnhlrebrae4h5ajxqmq9uygx4nacogwiwa9gsdlpul6"
@@ -743,8 +749,8 @@
   {
    "symbol": "TROLL",
    "cost": 2.02,
-   "value": 2.0557,
-   "pnl_pct": 1.77,
+   "value": 2.0546,
+   "pnl_pct": 1.71,
    "best_pct": 4.54,
    "opened": "2026-12-05T21:55+00:00",
    "url": "https://dexscreener.com/solana/4w2cysotx6czaugmmwg13hdpy4qemg2czekyeqyk9ama"
@@ -752,8 +758,8 @@
   {
    "symbol": "VINE",
    "cost": 2.02,
-   "value": 2.0437,
-   "pnl_pct": 1.17,
+   "value": 2.0385,
+   "pnl_pct": 0.92,
    "best_pct": 1.72,
    "opened": "2026-12-06T00:37+00:00",
    "url": "https://dexscreener.com/solana/58fzjmbx5patnfjpqwwsqkvfprkptkbb5r2vcw4qq3z9"
@@ -1312,7 +1318,7 @@
   {
    "step": 1,
    "stage": "Coin checks (Scout)",
-   "coins": 1903
+   "coins": 1813
   },
   {
    "step": 2,
@@ -1333,27 +1339,27 @@
  "skips": [
   {
    "reason": "pool too small",
-   "count": 1727
+   "count": 1646
   },
   {
    "reason": "not rising",
-   "count": 183
+   "count": 182
   },
   {
    "reason": "low volume",
-   "count": 166
+   "count": 162
   },
   {
    "reason": "sellers winning",
-   "count": 144
-  },
-  {
-   "reason": "already pumped",
-   "count": 5
+   "count": 139
   },
   {
    "reason": "too new",
    "count": 4
+  },
+  {
+   "reason": "already pumped",
+   "count": 3
   },
   {
    "reason": "dumping now",
@@ -1363,9 +1369,9 @@
  "checklist": [
   {
    "item": "Days in simulation",
-   "current": 3,
+   "current": 4,
    "target": 28,
-   "progress": 0.107,
+   "progress": 0.143,
    "status": "not yet"
   },
   {
