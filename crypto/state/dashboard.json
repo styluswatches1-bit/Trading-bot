@@ -1,12 +1,12 @@
 {
  "summary": [
   {
-   "updated_at": "2026-12-06T16:25+00:00",
+   "updated_at": "2026-12-06T16:50+00:00",
    "mode": "paper",
-   "wallet": 21.42,
+   "wallet": 21.3893,
    "cash": 15.0134,
    "start": 20.0,
-   "change_pct": 7.1,
+   "change_pct": 6.95,
    "realized": 1.0734,
    "trades": 4,
    "wins": 3,
@@ -16,7 +16,7 @@
    "max_open": 3,
    "halted": "",
    "days": 4,
-   "runs_24h": 61,
+   "runs_24h": 60,
    "today_realized": 0.6789
   }
  ],
@@ -884,23 +884,29 @@
    "wallet": 21.42,
    "cash": 15.0134,
    "holding": 3
+  },
+  {
+   "time": "2026-12-06T16:50+00:00",
+   "wallet": 21.3893,
+   "cash": 15.0134,
+   "holding": 3
   }
  ],
  "positions": [
   {
    "symbol": "TROLL",
    "cost": 2.02,
-   "value": 2.235,
-   "pnl_pct": 10.64,
-   "best_pct": 11.0,
+   "value": 2.1932,
+   "pnl_pct": 8.57,
+   "best_pct": 11.1,
    "opened": "2026-12-05T21:55+00:00",
    "url": "https://dexscreener.com/solana/4w2cysotx6czaugmmwg13hdpy4qemg2czekyeqyk9ama"
   },
   {
    "symbol": "VINE",
    "cost": 2.02,
-   "value": 2.0453,
-   "pnl_pct": 1.25,
+   "value": 2.0731,
+   "pnl_pct": 2.63,
    "best_pct": 3.24,
    "opened": "2026-12-06T00:37+00:00",
    "url": "https://dexscreener.com/solana/58fzjmbx5patnfjpqwwsqkvfprkptkbb5r2vcw4qq3z9"
@@ -908,8 +914,8 @@
   {
    "symbol": "Fartcoin ",
    "cost": 2.02,
-   "value": 2.1264,
-   "pnl_pct": 5.26,
+   "value": 2.1097,
+   "pnl_pct": 4.44,
    "best_pct": 5.77,
    "opened": "2026-12-06T06:58+00:00",
    "url": "https://dexscreener.com/solana/bzc9nzfmqkxr6fz1dbph7bdf9broyef6pnzesp7v5iiw"
@@ -1544,17 +1550,17 @@
   {
    "step": 1,
    "stage": "Coin checks (Scout)",
-   "coins": 607
+   "coins": 535
   },
   {
    "step": 2,
    "stage": "Had a buy signal",
-   "coins": 7
+   "coins": 6
   },
   {
    "step": 3,
    "stage": "Blocked by Rug Checker / News",
-   "coins": 25
+   "coins": 24
   },
   {
    "step": 4,
@@ -1565,23 +1571,23 @@
  "skips": [
   {
    "reason": "pool too small",
-   "count": 639
+   "count": 578
   },
   {
    "reason": "not rising",
-   "count": 131
+   "count": 124
   },
   {
    "reason": "sellers winning",
-   "count": 115
+   "count": 114
   },
   {
    "reason": "low volume",
-   "count": 107
+   "count": 101
   },
   {
    "reason": "too new",
-   "count": 4
+   "count": 3
   },
   {
    "reason": "already pumped",
