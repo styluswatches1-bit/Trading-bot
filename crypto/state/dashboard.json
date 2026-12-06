@@ -1,12 +1,12 @@
 {
  "summary": [
   {
-   "updated_at": "2026-12-06T08:16+00:00",
+   "updated_at": "2026-12-06T08:41+00:00",
    "mode": "paper",
-   "wallet": 21.145,
+   "wallet": 21.1263,
    "cash": 15.0134,
    "start": 20.0,
-   "change_pct": 5.72,
+   "change_pct": 5.63,
    "realized": 1.0734,
    "trades": 4,
    "wins": 3,
@@ -16,7 +16,7 @@
    "max_open": 3,
    "halted": "",
    "days": 4,
-   "runs_24h": 65,
+   "runs_24h": 64,
    "today_realized": 0.6789
   }
  ],
@@ -764,14 +764,20 @@
    "wallet": 21.145,
    "cash": 15.0134,
    "holding": 3
+  },
+  {
+   "time": "2026-12-06T08:41+00:00",
+   "wallet": 21.1263,
+   "cash": 15.0134,
+   "holding": 3
   }
  ],
  "positions": [
   {
    "symbol": "TROLL",
    "cost": 2.02,
-   "value": 2.0903,
-   "pnl_pct": 3.48,
+   "value": 2.081,
+   "pnl_pct": 3.02,
    "best_pct": 4.54,
    "opened": "2026-12-05T21:55+00:00",
    "url": "https://dexscreener.com/solana/4w2cysotx6czaugmmwg13hdpy4qemg2czekyeqyk9ama"
@@ -779,8 +785,8 @@
   {
    "symbol": "VINE",
    "cost": 2.02,
-   "value": 2.0179,
-   "pnl_pct": -0.11,
+   "value": 2.0118,
+   "pnl_pct": -0.4,
    "best_pct": 1.72,
    "opened": "2026-12-06T00:37+00:00",
    "url": "https://dexscreener.com/solana/58fzjmbx5patnfjpqwwsqkvfprkptkbb5r2vcw4qq3z9"
@@ -788,8 +794,8 @@
   {
    "symbol": "Fartcoin ",
    "cost": 2.02,
-   "value": 2.0234,
-   "pnl_pct": 0.17,
+   "value": 2.0201,
+   "pnl_pct": 0.0,
    "best_pct": 0.72,
    "opened": "2026-12-06T06:58+00:00",
    "url": "https://dexscreener.com/solana/bzc9nzfmqkxr6fz1dbph7bdf9broyef6pnzesp7v5iiw"
@@ -1424,7 +1430,7 @@
   {
    "step": 1,
    "stage": "Coin checks (Scout)",
-   "coins": 1589
+   "coins": 1499
   },
   {
    "step": 2,
@@ -1445,19 +1451,19 @@
  "skips": [
   {
    "reason": "pool too small",
-   "count": 1505
+   "count": 1425
   },
   {
    "reason": "not rising",
-   "count": 215
+   "count": 210
   },
   {
    "reason": "low volume",
-   "count": 178
+   "count": 172
   },
   {
    "reason": "sellers winning",
-   "count": 166
+   "count": 164
   },
   {
    "reason": "too new",
