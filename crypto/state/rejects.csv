@@ -115,3 +115,4 @@ time,symbol,mint,price,liquidity,stage,reason
 2026-12-06T22:25:05.924685+00:00,jellyjelly,FeR8VBqNRSUD5NtXAj2n3j1dAHkZHfyDktKuLXD4pump,0.04359,3431010.4,rug_checker,RugCheck danger: Top 10 holders high ownership; one wallet holds 37.3%; top 10 wallets hold 73.4%
 2026-12-06T22:25:05.924685+00:00,QBTC,6XEE4YaxNArfMdh9KMqen9UgpwuMSCydY2mB5o31pump,0.0001823,27322.28,rug_checker,insider wallet network detected (8 wallets)
 2026-12-06T22:31:48.005463+00:00,ZEC,A7bdiYdS5GjqGFtxf17ppRHtDKPkkRqbKtR27dxvQXaS,831.14,2757332.14,rug_checker,mint authority active (creator can print more coins); RugCheck danger: Mint Authority still enabled
+2026-12-06T22:55:26.003963+00:00,QBTC,6XEE4YaxNArfMdh9KMqen9UgpwuMSCydY2mB5o31pump,0.0001676,26010.95,rug_checker,insider wallet network detected (8 wallets)

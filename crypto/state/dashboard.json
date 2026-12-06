@@ -1,12 +1,12 @@
 {
  "summary": [
   {
-   "updated_at": "2026-12-06T22:50+00:00",
+   "updated_at": "2026-12-06T23:14+00:00",
    "mode": "paper",
-   "wallet": 20.4025,
+   "wallet": 20.4576,
    "cash": 12.2689,
    "start": 20.0,
-   "change_pct": 2.01,
+   "change_pct": 2.29,
    "realized": 0.3489,
    "trades": 5,
    "wins": 3,
@@ -980,14 +980,20 @@
    "wallet": 20.4025,
    "cash": 12.2689,
    "holding": 4
+  },
+  {
+   "time": "2026-12-06T23:14+00:00",
+   "wallet": 20.4576,
+   "cash": 12.2689,
+   "holding": 4
   }
  ],
  "positions": [
   {
    "symbol": "TROLL",
    "cost": 2.02,
-   "value": 2.1488,
-   "pnl_pct": 6.38,
+   "value": 2.1571,
+   "pnl_pct": 6.79,
    "best_pct": 11.1,
    "opened": "2026-12-05T21:55+00:00",
    "url": "https://dexscreener.com/solana/4w2cysotx6czaugmmwg13hdpy4qemg2czekyeqyk9ama"
@@ -995,8 +1001,8 @@
   {
    "symbol": "VINE",
    "cost": 2.02,
-   "value": 1.9751,
-   "pnl_pct": -2.22,
+   "value": 1.981,
+   "pnl_pct": -1.93,
    "best_pct": 3.24,
    "opened": "2026-12-06T00:37+00:00",
    "url": "https://dexscreener.com/solana/58fzjmbx5patnfjpqwwsqkvfprkptkbb5r2vcw4qq3z9"
@@ -1004,8 +1010,8 @@
   {
    "symbol": "Fartcoin ",
    "cost": 2.02,
-   "value": 2.0789,
-   "pnl_pct": 2.92,
+   "value": 2.0982,
+   "pnl_pct": 3.87,
    "best_pct": 5.77,
    "opened": "2026-12-06T06:58+00:00",
    "url": "https://dexscreener.com/solana/bzc9nzfmqkxr6fz1dbph7bdf9broyef6pnzesp7v5iiw"
@@ -1013,8 +1019,8 @@
   {
    "symbol": "CATE",
    "cost": 2.02,
-   "value": 1.9308,
-   "pnl_pct": -4.42,
+   "value": 1.9525,
+   "pnl_pct": -3.34,
    "best_pct": 0.0,
    "opened": "2026-12-06T19:31+00:00",
    "url": "https://dexscreener.com/solana/hmzvseemtzhhvznw9uwbag85hctmfnkbhzux16cy7ca3"
@@ -1974,6 +1980,13 @@
    "stage": "rug_checker",
    "category": "mint authority active",
    "reason": "mint authority active (creator can print more coins); RugCheck danger: Mint Authority still enabled"
+  },
+  {
+   "time": "2026-12-06T22:55+00:00",
+   "symbol": "QBTC",
+   "stage": "rug_checker",
+   "category": "insider wallet network detected",
+   "reason": "insider wallet network detected (8 wallets)"
   }
  ],
  "funnel": [
@@ -1990,7 +2003,7 @@
   {
    "step": 3,
    "stage": "Blocked by Rug Checker / News",
-   "coins": 53
+   "coins": 54
   },
   {
    "step": 4,
@@ -2001,19 +2014,19 @@
  "skips": [
   {
    "reason": "pool too small",
-   "count": 703
+   "count": 765
   },
   {
    "reason": "not rising",
-   "count": 481
+   "count": 526
   },
   {
    "reason": "sellers winning",
-   "count": 365
+   "count": 400
   },
   {
    "reason": "low volume",
-   "count": 228
+   "count": 247
   }
  ],
  "checklist": [
