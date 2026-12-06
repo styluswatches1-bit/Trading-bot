@@ -1,12 +1,12 @@
 {
  "summary": [
   {
-   "updated_at": "2026-12-06T20:02+00:00",
+   "updated_at": "2026-12-06T20:26+00:00",
    "mode": "paper",
-   "wallet": 21.3066,
+   "wallet": 21.3103,
    "cash": 12.9934,
    "start": 20.0,
-   "change_pct": 6.53,
+   "change_pct": 6.55,
    "realized": 1.0734,
    "trades": 4,
    "wins": 3,
@@ -16,7 +16,7 @@
    "max_open": 5,
    "halted": "",
    "days": 4,
-   "runs_24h": 58,
+   "runs_24h": 59,
    "today_realized": 0.6789
   }
  ],
@@ -938,14 +938,20 @@
    "wallet": 21.3066,
    "cash": 12.9934,
    "holding": 4
+  },
+  {
+   "time": "2026-12-06T20:26+00:00",
+   "wallet": 21.3103,
+   "cash": 12.9934,
+   "holding": 4
   }
  ],
  "positions": [
   {
    "symbol": "TROLL",
    "cost": 2.02,
-   "value": 2.2047,
-   "pnl_pct": 9.14,
+   "value": 2.2086,
+   "pnl_pct": 9.34,
    "best_pct": 11.1,
    "opened": "2026-12-05T21:55+00:00",
    "url": "https://dexscreener.com/solana/4w2cysotx6czaugmmwg13hdpy4qemg2czekyeqyk9ama"
@@ -953,8 +959,8 @@
   {
    "symbol": "VINE",
    "cost": 2.02,
-   "value": 2.0074,
-   "pnl_pct": -0.62,
+   "value": 2.0094,
+   "pnl_pct": -0.53,
    "best_pct": 3.24,
    "opened": "2026-12-06T00:37+00:00",
    "url": "https://dexscreener.com/solana/58fzjmbx5patnfjpqwwsqkvfprkptkbb5r2vcw4qq3z9"
@@ -962,8 +968,8 @@
   {
    "symbol": "Fartcoin ",
    "cost": 2.02,
-   "value": 2.0997,
-   "pnl_pct": 3.95,
+   "value": 2.1081,
+   "pnl_pct": 4.36,
    "best_pct": 5.77,
    "opened": "2026-12-06T06:58+00:00",
    "url": "https://dexscreener.com/solana/bzc9nzfmqkxr6fz1dbph7bdf9broyef6pnzesp7v5iiw"
@@ -971,8 +977,8 @@
   {
    "symbol": "CATE",
    "cost": 2.02,
-   "value": 2.0013,
-   "pnl_pct": -0.92,
+   "value": 1.9909,
+   "pnl_pct": -1.44,
    "best_pct": 0.0,
    "opened": "2026-12-06T19:31+00:00",
    "url": "https://dexscreener.com/solana/hmzvseemtzhhvznw9uwbag85hctmfnkbhzux16cy7ca3"
@@ -1723,6 +1729,83 @@
    "stage": "rug_checker",
    "category": "insider wallet network detected",
    "reason": "insider wallet network detected (3091 wallets); one wallet holds 24.8%; top 10 wallets hold 64.7%"
+  },
+  {
+   "time": "2026-12-06T20:09+00:00",
+   "symbol": "USELESS",
+   "stage": "rug_checker",
+   "category": "top 10 wallets hold 39.3%",
+   "reason": "top 10 wallets hold 39.3%"
+  },
+  {
+   "time": "2026-12-06T20:09+00:00",
+   "symbol": "SPCX",
+   "stage": "rug_checker",
+   "category": "mint authority active",
+   "reason": "mint authority active (creator can print more coins); freeze authority active (creator can freeze your coins); RugCheck danger: Mint Authority still enabled; RugCheck danger: Permanent Control Enabled"
+  },
+  {
+   "time": "2026-12-06T20:11+00:00",
+   "symbol": "QBTC",
+   "stage": "rug_checker",
+   "category": "insider wallet network detected",
+   "reason": "insider wallet network detected (8 wallets)"
+  },
+  {
+   "time": "2026-12-06T20:11+00:00",
+   "symbol": "WBTC",
+   "stage": "rug_checker",
+   "category": "mint authority active",
+   "reason": "mint authority active (creator can print more coins); RugCheck danger: Mint Authority still enabled; RugCheck danger: Single holder ownership"
+  },
+  {
+   "time": "2026-12-06T20:11+00:00",
+   "symbol": "ACT",
+   "stage": "rug_checker",
+   "category": "RugCheck danger: Top 10 holders high ownership",
+   "reason": "RugCheck danger: Top 10 holders high ownership; RugCheck danger: Single holder ownership; one wallet holds 41.1%; top 10 wallets hold 75.5%"
+  },
+  {
+   "time": "2026-12-06T20:17+00:00",
+   "symbol": "QRL",
+   "stage": "rug_checker",
+   "category": "RugCheck danger: Large Amount of LP Unlocked",
+   "reason": "RugCheck danger: Large Amount of LP Unlocked; liquidity not locked/burned (best 0%)"
+  },
+  {
+   "time": "2026-12-06T20:19+00:00",
+   "symbol": "QI",
+   "stage": "rug_checker",
+   "category": "insider wallet network detected",
+   "reason": "insider wallet network detected (998 wallets)"
+  },
+  {
+   "time": "2026-12-06T20:19+00:00",
+   "symbol": "ZEC",
+   "stage": "rug_checker",
+   "category": "mint authority active",
+   "reason": "mint authority active (creator can print more coins); RugCheck danger: Mint Authority still enabled"
+  },
+  {
+   "time": "2026-12-06T20:22+00:00",
+   "symbol": "ZEREBRO",
+   "stage": "rug_checker",
+   "category": "RugCheck danger: Top 10 holders high ownership",
+   "reason": "RugCheck danger: Top 10 holders high ownership; RugCheck danger: Single holder ownership; one wallet holds 46.0%; top 10 wallets hold 71.7%"
+  },
+  {
+   "time": "2026-12-06T20:24+00:00",
+   "symbol": "JOB",
+   "stage": "rug_checker",
+   "category": "insider wallet network detected",
+   "reason": "insider wallet network detected (385 wallets)"
+  },
+  {
+   "time": "2026-12-06T20:26+00:00",
+   "symbol": "PUMP",
+   "stage": "rug_checker",
+   "category": "one wallet holds 28.0%",
+   "reason": "one wallet holds 28.0%; top 10 wallets hold 59.7%"
   }
  ],
  "funnel": [
@@ -1739,7 +1822,7 @@
   {
    "step": 3,
    "stage": "Blocked by Rug Checker / News",
-   "coins": 36
+   "coins": 47
   },
   {
    "step": 4,
@@ -1750,19 +1833,19 @@
  "skips": [
   {
    "reason": "pool too small",
-   "count": 471
+   "count": 536
   },
   {
    "reason": "not rising",
-   "count": 216
+   "count": 256
   },
   {
    "reason": "sellers winning",
-   "count": 181
+   "count": 209
   },
   {
    "reason": "low volume",
-   "count": 121
+   "count": 145
   }
  ],
  "checklist": [
