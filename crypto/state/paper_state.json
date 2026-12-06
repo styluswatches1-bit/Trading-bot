@@ -16,7 +16,7 @@
     "5UUH9RTDiSpq6HKS6bp4NdU9PNJpXRXuiw6ShBTBhgH2": {
       "cost_usd": 2.02,
       "entry_liq": 1549190.86,
-      "last_value": 2.03389,
+      "last_value": 2.047012,
       "opened_at": "2026-12-05T21:55:14.528175+00:00",
       "peak_value": 2.111648,
       "qty_raw": "104868396",
@@ -27,7 +27,7 @@
     "6AJcP7wuLwmRYLBNbi825wgguaPsWzPBEHcHndpRpump": {
       "cost_usd": 2.02,
       "entry_liq": 1160257.91,
-      "last_value": 1.998819,
+      "last_value": 2.006571,
       "opened_at": "2026-12-06T00:37:31.600232+00:00",
       "peak_value": 2.054817,
       "qty_raw": "281341522",
@@ -38,19 +38,16 @@
     "9BB6NFEcjBCtnNLFko2FqVQBq8HHM13kCyYcdQbgpump": {
       "cost_usd": 2.02,
       "entry_liq": 3568991.58,
-      "last_value": 1.99882,
+      "last_value": 2.007616,
       "opened_at": "2026-12-06T06:58:31.978412+00:00",
-      "peak_value": 2.02,
+      "peak_value": 2.024728,
       "qty_raw": "35012306",
       "sell_fails": 0,
       "symbol": "Fartcoin ",
       "url": "https://dexscreener.com/solana/bzc9nzfmqkxr6fz1dbph7bdf9broyef6pnzesp7v5iiw"
     }
   },
-  "reject_cache": {
-    "8x5VqbHA8D7NkD52uNuS5nnt3PwA8pLD34ymskeSo2Wn": "2026-12-06T07:26:27.192682+00:00",
-    "pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn": "2026-12-06T07:20:15.356075+00:00"
-  },
+  "reject_cache": {},
   "start_balance": 20.0,
   "started": "2026-12-03",
   "stats": {
