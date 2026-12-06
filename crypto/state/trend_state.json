@@ -19,11 +19,16 @@
    "since": null
   }
  },
- "last_day": "2026-12-04",
+ "last_day": "2026-12-05",
  "log": [],
  "history": [
   {
    "day": "2026-12-04",
+   "equity": 30.0,
+   "held": []
+  },
+  {
+   "day": "2026-12-05",
    "equity": 30.0,
    "held": []
   }

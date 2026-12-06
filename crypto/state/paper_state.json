@@ -1,8 +1,6 @@
 {
   "cash": 14.173911,
-  "cooldown": {
-    "13qp25B4TbLcFeYY1Rs27mug1fYKDmfCqkzfj9uwpump": "2026-12-05T23:48:24.539704+00:00"
-  },
+  "cooldown": {},
   "daily": {
     "date": "2026-12-05",
     "realized": 0.0
@@ -15,7 +13,7 @@
     "4jfRNGVvZCCe98hWLPtizGxMAGrCDCVgLzdBHgM2pump": {
       "cost_usd": 2.02,
       "entry_liq": 79968.03,
-      "last_value": 2.900297,
+      "last_value": 2.864287,
       "opened_at": "2026-12-05T18:00:28.112418+00:00",
       "peak_value": 2.948294,
       "qty_raw": "2440167602",
@@ -26,7 +24,7 @@
     "5UUH9RTDiSpq6HKS6bp4NdU9PNJpXRXuiw6ShBTBhgH2": {
       "cost_usd": 2.02,
       "entry_liq": 1549190.86,
-      "last_value": 1.9546,
+      "last_value": 1.97443,
       "opened_at": "2026-12-05T21:55:14.528175+00:00",
       "peak_value": 2.02,
       "qty_raw": "104868396",
@@ -37,9 +35,9 @@
     "9xtn8md2dUVnbweTHaVGAD2TyNUayHDKHugv6H9npump": {
       "cost_usd": 2.02,
       "entry_liq": 98530.85,
-      "last_value": 2.1876,
+      "last_value": 2.251984,
       "opened_at": "2026-12-05T21:59:22.611516+00:00",
-      "peak_value": 2.280515,
+      "peak_value": 2.434881,
       "qty_raw": "965150426",
       "sell_fails": 0,
       "symbol": "QI",
