@@ -104,3 +104,5 @@ time,symbol,mint,price,liquidity,stage,reason
 2026-12-06T20:49:37.056323+00:00,QRL,BA5ojS3LpcVsM2EBNJk2bdGtbcuD88pKbyT6kypQgJUC,0.0001105,182246.57,rug_checker,RugCheck danger: Large Amount of LP Unlocked; liquidity not locked/burned (best 0%)
 2026-12-06T20:49:37.056323+00:00,ACT,GJAFwWjJ3vnTsrQVabjBVK2TYB1YtRCQXRDfDgUnpump,0.01054,1168025.45,rug_checker,RugCheck danger: Top 10 holders high ownership; RugCheck danger: Single holder ownership; one wallet holds 41.1%; top 10 wallets hold 75.5%
 2026-12-06T20:51:43.142036+00:00,OPCAT,BJL6UgRceGFc5JVtX7EPrVQdCbertqNtyVdAFWyHETCH,0.0004164,56851.72,rug_checker,insider wallet network detected (23 wallets)
+2026-12-06T21:00:24.202615+00:00,QBTC,6XEE4YaxNArfMdh9KMqen9UgpwuMSCydY2mB5o31pump,0.0001558,25306.36,rug_checker,insider wallet network detected (8 wallets)
+2026-12-06T21:06:43.059322+00:00,PUMP,pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn,0.002390,17628646.91,rug_checker,one wallet holds 28.0%; top 10 wallets hold 59.7%
