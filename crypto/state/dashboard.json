@@ -1,12 +1,12 @@
 {
  "summary": [
   {
-   "updated_at": "2026-12-06T08:41+00:00",
+   "updated_at": "2026-12-06T09:06+00:00",
    "mode": "paper",
-   "wallet": 21.1263,
+   "wallet": 21.1075,
    "cash": 15.0134,
    "start": 20.0,
-   "change_pct": 5.63,
+   "change_pct": 5.54,
    "realized": 1.0734,
    "trades": 4,
    "wins": 3,
@@ -770,6 +770,12 @@
    "wallet": 21.1263,
    "cash": 15.0134,
    "holding": 3
+  },
+  {
+   "time": "2026-12-06T09:06+00:00",
+   "wallet": 21.1075,
+   "cash": 15.0134,
+   "holding": 3
   }
  ],
  "positions": [
@@ -785,8 +791,8 @@
   {
    "symbol": "VINE",
    "cost": 2.02,
-   "value": 2.0118,
-   "pnl_pct": -0.4,
+   "value": 2.0007,
+   "pnl_pct": -0.96,
    "best_pct": 1.72,
    "opened": "2026-12-06T00:37+00:00",
    "url": "https://dexscreener.com/solana/58fzjmbx5patnfjpqwwsqkvfprkptkbb5r2vcw4qq3z9"
@@ -794,8 +800,8 @@
   {
    "symbol": "Fartcoin ",
    "cost": 2.02,
-   "value": 2.0201,
-   "pnl_pct": 0.0,
+   "value": 2.0124,
+   "pnl_pct": -0.38,
    "best_pct": 0.72,
    "opened": "2026-12-06T06:58+00:00",
    "url": "https://dexscreener.com/solana/bzc9nzfmqkxr6fz1dbph7bdf9broyef6pnzesp7v5iiw"
@@ -1430,7 +1436,7 @@
   {
    "step": 1,
    "stage": "Coin checks (Scout)",
-   "coins": 1499
+   "coins": 1455
   },
   {
    "step": 2,
@@ -1451,19 +1457,19 @@
  "skips": [
   {
    "reason": "pool too small",
-   "count": 1425
+   "count": 1385
   },
   {
    "reason": "not rising",
-   "count": 210
+   "count": 207
   },
   {
    "reason": "low volume",
-   "count": 172
+   "count": 169
   },
   {
    "reason": "sellers winning",
-   "count": 164
+   "count": 162
   },
   {
    "reason": "too new",
