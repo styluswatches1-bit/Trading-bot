@@ -201,7 +201,8 @@ class BotFlowTests(Base):
         self.assertIn("dev dumped", line)
 
     def test_max_open_positions(self):
-        for i in range(6):
+        self.assertEqual(config.MAX_OPEN_POSITIONS, 5)
+        for i in range(config.MAX_OPEN_POSITIONS + 3):
             m = f"Coin{i}" + "1" * 38
             self.c.pairs[m] = make_pair(mint=m, symbol=f"C{i}")
             self.c.reports[m] = good_report()

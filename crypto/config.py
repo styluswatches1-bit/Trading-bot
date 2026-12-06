@@ -17,7 +17,7 @@ MODE = os.environ.get("CRYPTO_MODE", "paper").strip().lower()
 # ---- Money limits (Risk agent) ----------------------------------------------------------
 START_BALANCE_USD = _num("CRYPTO_START_BALANCE", 20.0)   # fake wallet size
 MAX_TRADE_USD = _num("CRYPTO_MAX_TRADE_USD", 2.0)        # most money in any one coin
-MAX_OPEN_POSITIONS = int(_num("CRYPTO_MAX_OPEN", 3))     # most coins held at once
+MAX_OPEN_POSITIONS = int(_num("CRYPTO_MAX_OPEN", 5))     # most coins held at once
 DAILY_LOSS_LIMIT_USD = _num("CRYPTO_DAILY_LOSS", 5.0)    # no new buys for the rest of the day after this
 KILL_SWITCH_EQUITY_USD = _num("CRYPTO_KILL_SWITCH", 10.0)  # wallet worth less than this = stop buying for good
 COOLDOWN_HOURS = 24                                      # don't rebuy a coin within this long of selling it

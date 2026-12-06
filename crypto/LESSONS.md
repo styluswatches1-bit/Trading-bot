@@ -28,6 +28,7 @@ Week of 2026-12-04 (first review; the bot started 2026-12-03, so this is ~1 day 
 | 2026-12-04 | none | - | First review: no lesson has 2 weeks of evidence yet | - |
 | 2026-12-04 | Code (bot.py), by Wyatt's request, not a tuning change | Small-pool / too-new coins were buy signals that filled the Rug Checker's 10 checks per run -> now skipped before ranking (same $25k / 2h limits; Rug Checker unchanged) | "Pool-size rule blocks almost every buy signal": 43 of 49 rug rejects were pool too small, and those coins mostly collapsed, so the rule stays and the waste goes | 2026-12-18 |
 | 2026-12-05 | Code (learning.py, REVIEW.md), Wyatt-approved suggestion 2026-12-04-crypto-2, not a tuning change | weekly_data.md built only by the bot Friday afternoon -> the review rebuilds it first with `python3 -m crypto.learning weekly` (read-only for state; no trading, rug-check, money-limit or mode change) | weekly_data.md still showed VIDA open after it had sold before the review | 2026-12-11 |
+| 2026-12-06 | MAX_OPEN_POSITIONS (config.py), by Wyatt's request, not a tuning change | 3 -> 5 coins at once ($2 per coin, $5 daily loss limit and $10 kill switch unchanged; paper mode) | Bot sat at the 3-coin max from 06:58 UTC Dec 6 with $15 of $21 idle in cash, skipping every buy | 2026-12-11 (Friday review: keep 5, or go higher?) |
 
 ## Suggestions for Wyatt (things the review is not allowed to change)
 - 2026-12-04: Keep the $25k pool-size rule. It blocked 43 of 49 rug-checker rejects this week, but those

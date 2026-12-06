@@ -39,7 +39,7 @@ only when the repo is public, so a private repo never burns its free minutes on 
 A stop can still fill below -15% if a coin drops a lot within 30 seconds.
 
 ### Money limits
-$20 fake wallet · $2 max per coin · 3 coins at once · $0.02 fee per swap · no new buys after
+$20 fake wallet · $2 max per coin · 5 coins at once · $0.02 fee per swap · no new buys after
 losing $5 in a day · stop buying for good if the wallet drops under $10 · no rebuying a coin for 24h.
 All numbers are in `config.py`.
 
