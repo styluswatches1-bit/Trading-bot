@@ -16,7 +16,7 @@
     "5UUH9RTDiSpq6HKS6bp4NdU9PNJpXRXuiw6ShBTBhgH2": {
       "cost_usd": 2.02,
       "entry_liq": 1549190.86,
-      "last_value": 2.075595,
+      "last_value": 2.090336,
       "opened_at": "2026-12-05T21:55:14.528175+00:00",
       "peak_value": 2.111648,
       "qty_raw": "104868396",
@@ -27,7 +27,7 @@
     "6AJcP7wuLwmRYLBNbi825wgguaPsWzPBEHcHndpRpump": {
       "cost_usd": 2.02,
       "entry_liq": 1160257.91,
-      "last_value": 2.025379,
+      "last_value": 2.017851,
       "opened_at": "2026-12-06T00:37:31.600232+00:00",
       "peak_value": 2.054817,
       "qty_raw": "281341522",
@@ -38,9 +38,9 @@
     "9BB6NFEcjBCtnNLFko2FqVQBq8HHM13kCyYcdQbgpump": {
       "cost_usd": 2.02,
       "entry_liq": 3568991.58,
-      "last_value": 2.011992,
+      "last_value": 2.0234,
       "opened_at": "2026-12-06T06:58:31.978412+00:00",
-      "peak_value": 2.024728,
+      "peak_value": 2.03452,
       "qty_raw": "35012306",
       "sell_fails": 0,
       "symbol": "Fartcoin ",
