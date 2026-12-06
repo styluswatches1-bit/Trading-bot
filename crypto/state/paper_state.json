@@ -1,32 +1,22 @@
 {
-  "cash": 14.334455,
+  "cash": 17.033388,
   "cooldown": {
+    "4jfRNGVvZCCe98hWLPtizGxMAGrCDCVgLzdBHgM2pump": "2026-12-07T06:21:56.703615+00:00",
     "9xtn8md2dUVnbweTHaVGAD2TyNUayHDKHugv6H9npump": "2026-12-07T00:36:31.689222+00:00"
   },
   "daily": {
     "date": "2026-12-06",
-    "realized": 0.0
+    "realized": 0.678933
   },
   "halted": "",
   "last_summary": "2026-12-05",
   "last_weekly": "2026-12-04",
   "outbox_sent": "84ed5b7eb3f7dc29",
   "positions": {
-    "4jfRNGVvZCCe98hWLPtizGxMAGrCDCVgLzdBHgM2pump": {
-      "cost_usd": 2.02,
-      "entry_liq": 79968.03,
-      "last_value": 2.83648,
-      "opened_at": "2026-12-05T18:00:28.112418+00:00",
-      "peak_value": 3.105717,
-      "qty_raw": "2440167602",
-      "sell_fails": 0,
-      "symbol": "XMAS",
-      "url": "https://dexscreener.com/solana/cmnhlrebrae4h5ajxqmq9uygx4nacogwiwa9gsdlpul6"
-    },
     "5UUH9RTDiSpq6HKS6bp4NdU9PNJpXRXuiw6ShBTBhgH2": {
       "cost_usd": 2.02,
       "entry_liq": 1549190.86,
-      "last_value": 2.05463,
+      "last_value": 2.04014,
       "opened_at": "2026-12-05T21:55:14.528175+00:00",
       "peak_value": 2.111648,
       "qty_raw": "104868396",
@@ -37,7 +27,7 @@
     "6AJcP7wuLwmRYLBNbi825wgguaPsWzPBEHcHndpRpump": {
       "cost_usd": 2.02,
       "entry_liq": 1160257.91,
-      "last_value": 2.038484,
+      "last_value": 2.003374,
       "opened_at": "2026-12-06T00:37:31.600232+00:00",
       "peak_value": 2.054817,
       "qty_raw": "281341522",
@@ -46,13 +36,20 @@
       "url": "https://dexscreener.com/solana/58fzjmbx5patnfjpqwwsqkvfprkptkbb5r2vcw4qq3z9"
     }
   },
-  "reject_cache": {},
+  "reject_cache": {
+    "3nQXLMi89qMiJSwFWfQiBpLAAEnuQHvdzQceLNyEc5an": "2026-12-06T06:52:56.336753+00:00",
+    "8x5VqbHA8D7NkD52uNuS5nnt3PwA8pLD34ymskeSo2Wn": "2026-12-06T06:55:02.856130+00:00",
+    "EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm": "2026-12-06T07:01:19.324611+00:00",
+    "GJAFwWjJ3vnTsrQVabjBVK2TYB1YtRCQXRDfDgUnpump": "2026-12-06T07:03:25.550705+00:00",
+    "HsRpHQn6VbyMs5b5j5SV6xQ2VvpvvCCzu19GjytVSCoz": "2026-12-06T06:52:56.336753+00:00",
+    "RBLXDGRD64AtRamHMFVcjqne3Ar7NLWtFtYNtsrf1cE": "2026-12-06T06:59:13.647909+00:00"
+  },
   "start_balance": 20.0,
   "started": "2026-12-03",
   "stats": {
-    "realized": 0.394455,
-    "trades": 3,
-    "wins": 2,
+    "realized": 1.073388,
+    "trades": 4,
+    "wins": 3,
     "writeoffs": 0
   }
 }

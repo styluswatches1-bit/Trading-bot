@@ -1,23 +1,23 @@
 {
  "summary": [
   {
-   "updated_at": "2026-12-06T06:16+00:00",
+   "updated_at": "2026-12-06T06:39+00:00",
    "mode": "paper",
-   "wallet": 21.264,
-   "cash": 14.3345,
+   "wallet": 21.0769,
+   "cash": 17.0334,
    "start": 20.0,
-   "change_pct": 6.32,
-   "realized": 0.3945,
-   "trades": 3,
-   "wins": 2,
-   "win_rate": 66.7,
+   "change_pct": 5.38,
+   "realized": 1.0734,
+   "trades": 4,
+   "wins": 3,
+   "win_rate": 75.0,
    "writeoffs": 0,
-   "open_count": 3,
+   "open_count": 2,
    "max_open": 3,
    "halted": "",
    "days": 4,
    "runs_24h": 65,
-   "today_realized": 0.0
+   "today_realized": 0.6789
   }
  ],
  "equity": [
@@ -734,23 +734,20 @@
    "wallet": 21.264,
    "cash": 14.3345,
    "holding": 3
+  },
+  {
+   "time": "2026-12-06T06:39+00:00",
+   "wallet": 21.0769,
+   "cash": 17.0334,
+   "holding": 2
   }
  ],
  "positions": [
   {
-   "symbol": "XMAS",
-   "cost": 2.02,
-   "value": 2.8365,
-   "pnl_pct": 40.42,
-   "best_pct": 53.75,
-   "opened": "2026-12-05T18:00+00:00",
-   "url": "https://dexscreener.com/solana/cmnhlrebrae4h5ajxqmq9uygx4nacogwiwa9gsdlpul6"
-  },
-  {
    "symbol": "TROLL",
    "cost": 2.02,
-   "value": 2.0546,
-   "pnl_pct": 1.71,
+   "value": 2.0401,
+   "pnl_pct": 1.0,
    "best_pct": 4.54,
    "opened": "2026-12-05T21:55+00:00",
    "url": "https://dexscreener.com/solana/4w2cysotx6czaugmmwg13hdpy4qemg2czekyeqyk9ama"
@@ -758,8 +755,8 @@
   {
    "symbol": "VINE",
    "cost": 2.02,
-   "value": 2.0385,
-   "pnl_pct": 0.92,
+   "value": 2.0034,
+   "pnl_pct": -0.82,
    "best_pct": 1.72,
    "opened": "2026-12-06T00:37+00:00",
    "url": "https://dexscreener.com/solana/58fzjmbx5patnfjpqwwsqkvfprkptkbb5r2vcw4qq3z9"
@@ -855,6 +852,16 @@
    "pnl_pct": null,
    "reason": "signal 35.8 (1h +2.2%, 159 buys / 123 sells, vol $13,789/h); sell test ok (round trip -0.5%); news check skipped",
    "url": "https://dexscreener.com/solana/58fzjmbx5patnfjpqwwsqkvfprkptkbb5r2vcw4qq3z9"
+  },
+  {
+   "time": "2026-12-06T06:21+00:00",
+   "action": "SELL",
+   "symbol": "XMAS",
+   "usd": 2.7,
+   "pnl_usd": 0.68,
+   "pnl_pct": 33.6,
+   "reason": "trailing stop (fell 12% from best, now +34.6%)",
+   "url": "https://dexscreener.com/solana/cmnhlrebrae4h5ajxqmq9uygx4nacogwiwa9gsdlpul6"
   }
  ],
  "rejects": [
@@ -1312,13 +1319,55 @@
    "stage": "rug_checker",
    "category": "mint authority active",
    "reason": "mint authority active (creator can print more coins); freeze authority active (creator can freeze your coins); RugCheck danger: Mint Authority still enabled; RugCheck danger: Freeze Authority still en"
+  },
+  {
+   "time": "2026-12-06T06:22+00:00",
+   "symbol": "QRL",
+   "stage": "rug_checker",
+   "category": "RugCheck danger: Large Amount of LP Unlocked",
+   "reason": "RugCheck danger: Large Amount of LP Unlocked; liquidity not locked/burned (best 0%)"
+  },
+  {
+   "time": "2026-12-06T06:22+00:00",
+   "symbol": "STRK",
+   "stage": "rug_checker",
+   "category": "mint authority active",
+   "reason": "mint authority active (creator can print more coins); RugCheck danger: Mint Authority still enabled; RugCheck danger: Large Amount of LP Unlocked; liquidity not locked/burned (best 0%); insider wallet"
+  },
+  {
+   "time": "2026-12-06T06:25+00:00",
+   "symbol": "ZEREBRO",
+   "stage": "rug_checker",
+   "category": "RugCheck danger: Top 10 holders high ownership",
+   "reason": "RugCheck danger: Top 10 holders high ownership; RugCheck danger: Single holder ownership; one wallet holds 46.0%; top 10 wallets hold 71.8%"
+  },
+  {
+   "time": "2026-12-06T06:29+00:00",
+   "symbol": "RBLX",
+   "stage": "rug_checker",
+   "category": "mint authority active",
+   "reason": "mint authority active (creator can print more coins); freeze authority active (creator can freeze your coins); RugCheck danger: Mint Authority still enabled; RugCheck danger: Permanent Control Enabled"
+  },
+  {
+   "time": "2026-12-06T06:31+00:00",
+   "symbol": "$WIF",
+   "stage": "rug_checker",
+   "category": "one wallet holds 15.4%",
+   "reason": "one wallet holds 15.4%; top 10 wallets hold 41.8%"
+  },
+  {
+   "time": "2026-12-06T06:33+00:00",
+   "symbol": "ACT",
+   "stage": "rug_checker",
+   "category": "RugCheck danger: Top 10 holders high ownership",
+   "reason": "RugCheck danger: Top 10 holders high ownership; RugCheck danger: Single holder ownership; one wallet holds 41.1%; top 10 wallets hold 75.7%"
   }
  ],
  "funnel": [
   {
    "step": 1,
    "stage": "Coin checks (Scout)",
-   "coins": 1813
+   "coins": 1769
   },
   {
    "step": 2,
@@ -1328,7 +1377,7 @@
   {
    "step": 3,
    "stage": "Blocked by Rug Checker / News",
-   "coins": 17
+   "coins": 23
   },
   {
    "step": 4,
@@ -1339,19 +1388,19 @@
  "skips": [
   {
    "reason": "pool too small",
-   "count": 1646
+   "count": 1606
   },
   {
    "reason": "not rising",
-   "count": 182
+   "count": 180
   },
   {
    "reason": "low volume",
-   "count": 162
+   "count": 160
   },
   {
    "reason": "sellers winning",
-   "count": 139
+   "count": 137
   },
   {
    "reason": "too new",
@@ -1376,9 +1425,9 @@
   },
   {
    "item": "Closed trades",
-   "current": 3,
+   "current": 4,
    "target": 30,
-   "progress": 0.1,
+   "progress": 0.133,
    "status": "not yet"
   },
   {
