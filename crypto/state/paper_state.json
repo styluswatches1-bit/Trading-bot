@@ -15,7 +15,7 @@
     "4jfRNGVvZCCe98hWLPtizGxMAGrCDCVgLzdBHgM2pump": {
       "cost_usd": 2.02,
       "entry_liq": 79968.03,
-      "last_value": 3.083759,
+      "last_value": 3.01724,
       "opened_at": "2026-12-05T18:00:28.112418+00:00",
       "peak_value": 3.105717,
       "qty_raw": "2440167602",
@@ -26,7 +26,7 @@
     "5UUH9RTDiSpq6HKS6bp4NdU9PNJpXRXuiw6ShBTBhgH2": {
       "cost_usd": 2.02,
       "entry_liq": 1549190.86,
-      "last_value": 2.0433,
+      "last_value": 2.054591,
       "opened_at": "2026-12-05T21:55:14.528175+00:00",
       "peak_value": 2.111648,
       "qty_raw": "104868396",
@@ -37,7 +37,7 @@
     "6AJcP7wuLwmRYLBNbi825wgguaPsWzPBEHcHndpRpump": {
       "cost_usd": 2.02,
       "entry_liq": 1160257.91,
-      "last_value": 2.021242,
+      "last_value": 2.038822,
       "opened_at": "2026-12-06T00:37:31.600232+00:00",
       "peak_value": 2.054817,
       "qty_raw": "281341522",
