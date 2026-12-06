@@ -308,24 +308,31 @@ class LearningTests(Base):
     def learn(self):
         engine.learn(self.s, {}, T0.timestamp() * 1000, lambda k, t: self.c.sent.append(t))
 
-    def test_learning_is_off_during_the_dip_test(self):
-        self.assertFalse(config.LEARNING)
-        self.assertFalse(self.s["learn"]["on"])
-        self.s["learn"]["on"] = True                       # even a state that says "on" does not learn
+    def test_learning_is_on(self):
+        self.assertTrue(config.LEARNING)
+        self.assertTrue(engine.fix_state(engine.new_state())["learn"]["on"])
+
+    def test_old_state_file_that_says_off_is_turned_on(self):
+        s = engine.new_state()
+        s["learn"]["on"] = False                           # the live state file said off before 2026-12-05
+        self.assertTrue(engine.fix_state(s)["learn"]["on"])
+
+    def test_learning_raises_a_rule_after_20_trades(self):
+        self.s["learn"]["on"] = True
         self.fake_trades(20)
         self.learn()
-        self.assertEqual(self.s["rules"], {**config.RULES, "bounce": 0})   # unchanged (Base sets bounce 0)
-        self.assertEqual(self.s["learn"]["hist"], [])
-        self.assertEqual(self.c.sent, [])
+        self.assertEqual(self.s["rules"]["minScore"], 83)
+        self.assertTrue(any("Raised Min safety score" in m for m in self.c.sent))
 
-    def test_learning_still_works_when_turned_back_on(self):
+    def test_switching_learning_off_still_stops_it(self):
         old = config.LEARNING
-        config.LEARNING, self.s["learn"]["on"] = True, True
+        config.LEARNING = False
         try:
+            self.assertFalse(engine.fix_state(self.s)["learn"]["on"])
             self.fake_trades(20)
             self.learn()
-            self.assertEqual(self.s["rules"]["minScore"], 83)
-            self.assertTrue(any("Raised Min safety score" in m for m in self.c.sent))
+            self.assertEqual(self.s["learn"]["hist"], [])
+            self.assertEqual(self.c.sent, [])
         finally:
             config.LEARNING = old
 
@@ -350,7 +357,7 @@ class StrategySwitchTests(Base):
         self.assertTrue(engine.switch_strategy(s, 1000, lambda k, t: sent.append(t)))
         self.assertEqual(s["rules"], config.RULES)
         self.assertNotIn("minM5", s["rules"])
-        self.assertFalse(s["learn"]["on"])
+        self.assertEqual(s["learn"]["on"], config.LEARNING)
         self.assertEqual(s["strategyStart"]["from"], "momentum")
         self.assertEqual(s["strategyStart"]["cash"], 949.31)
         self.assertIn(MINT, s["pos"])                       # open coins and cash are kept
@@ -394,7 +401,7 @@ class LoopTests(Base):
         self.assertEqual(sum("VOID daily summary" in m for m in self.c.sent), 1)
         daily = next(m for m in self.c.sent if "VOID daily summary" in m)
         self.assertIn("buy the dip", daily)
-        self.assertIn("Learning off", daily)
+        self.assertIn("Learning on", daily)
 
     def test_state_round_trip(self):
         self.run_for(1)

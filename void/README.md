@@ -16,9 +16,10 @@ is open. **Paper only:** a fake $1,000, no wallet, no real trades.
   dip-v1 trades stay in the log (tagged `dip-v1`) for comparison.
 - **Exits, unchanged:** +40% take profit, -20% stop loss (on value after fees), after 120 minutes, or if
   the coin turns unsafe. 1% fee each way plus a price-impact charge for small pools, like the app.
-- **Learning is OFF** (`LEARNING = False` in `void/config.py`) during the dip-rule test, so the rules stay
-  fixed and the results mean something. Recheck: re-run the backtest on fresh prices around 2027-01-05.
-  The learning code is kept (every 20 closed trades it tests making one entry rule stricter).
+- **Learning is ON** (`LEARNING = True` in `void/config.py`; Wyatt turned it back on 2026-12-05). Every 20
+  closed bot trades it tests making one entry rule a step stricter, then grades that change after 20 more.
+  `LEARNING` is the one switch: each run sets `learn.on` in `state.json` to match it.
+  Recheck: re-run the backtest on fresh prices around 2027-01-05 (rules may have moved by then).
 - **Switch-over:** the first run on the new code resets `rules` in `state.json` to the dip rules, turns
   learning off, and saves `strategyStart` (time, cash, open coins). Cash and open coins are kept. Every
   buy and sell carries `rule` (`dip-v1`, or `momentum` for coins bought under the old rule).

@@ -7,7 +7,8 @@ report in his VOID Discord. You never trade and you never change the bot's rules
 Wyatt's call.
 
 **Dip-rule test (since 2026-12-05):** the bot buys dips (5m change -10% to -25%, see `void/BACKTEST.md`)
-and its self-learning is OFF so the rules stay fixed until the recheck backtest (~2027-01-05). Every
+and its self-learning is ON (Wyatt turned it back on 2026-12-05), so check `learn.hist` for rule changes the
+bot made itself when comparing against the backtest; recheck backtest ~2027-01-05. Every
 review grades this test against the backtest (section 2b). It is fake money: never count it toward,
 or use it to argue for, real money.
 You never touch the stock bot or the crypto bot (memory/, scripts/, routines/, .claude/, crypto/, and
@@ -68,8 +69,8 @@ From SELL entries with `rule` == `dip-v1` (ignore `momentum` ones), this week an
   is allowed during the dip-rule test.
 
 ## 3. Suggestions for Wyatt (he approves them on the monitor app)
-During the dip-rule test (until the ~2027-01-05 recheck), do NOT suggest entry-rule number changes or
-turning learning back on: the rules must stay fixed. Safety fixes, code fixes (bugs) and the "too few
+Learning is ON (Wyatt's call, 2026-12-05): let the bot's own learning move the entry rules and grade
+its changes; don't suggest turning it off unless `learn.hist` shows its changes made results worse. Safety fixes, code fixes (bugs) and the "too few
 dip buys" score change from section 2b are still fine.
 Write 0 to 3 suggestions, only for lessons with evidence (a "watching" lesson is not enough, unless the
 problem is that the bot barely traded). Skip "keep it as is" notes. Mark safety fixes `high`.

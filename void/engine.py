@@ -28,6 +28,7 @@ def fix_state(s):
         s["rules"].setdefault(k, v)
     for k, v in base["learn"].items():
         s["learn"].setdefault(k, v)
+    s["learn"]["on"] = config.LEARNING         # config.LEARNING is the one on/off switch
     for k, v in base["stats"].items():
         s["stats"].setdefault(k, v)
     return s
@@ -48,7 +49,7 @@ def switch_strategy(s, now_ms, notify):
     was = {"momentum": "5m rise +6% to +25% with more buyers than sellers",
            "dip-v1": "buy the dip with no falling-knife check"}.get(old, old)
     msg = (f"🔄 VOID switched its entry rule to {config.DIP_TEXT} (was: {was}). Same safety checks, "
-           f"same exits (+40% / -20% / 120 min / unsafe), learning OFF until the recheck. Paper only.")
+           f"same exits (+40% / -20% / 120 min / unsafe), learning {'ON' if config.LEARNING else 'OFF'}. Paper only.")
     _log(s, {"t": now_ms, "side": "LEARN", "sym": "-", "why": msg})
     notify("learn", msg)
     return True
@@ -448,5 +449,5 @@ def daily(s, coins, now_ms, notify):
            f"{usd(eq - config.START_CASH)} all-time)\nToday: {len(sells)} closed trade{'' if len(sells) == 1 else 's'}, "
            f"{'+' if pl >= 0 else ''}{usd(pl)}" + (f", {round(wins / len(sells) * 100)}% wins" if sells else "") +
            f"\nOpen positions: {len(s['pos'])} · runs 24/7 on GitHub · Rule: {config.DIP_TEXT} · "
-           f"Learning {'on' if config.LEARNING and s['learn']['on'] else 'off (dip-rule test)'}")
+           f"Learning {'on' if config.LEARNING and s['learn']['on'] else 'off'}")
     notify("daily", msg)

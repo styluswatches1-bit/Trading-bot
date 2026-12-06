@@ -54,9 +54,9 @@ LABELS = {
 }
 
 # Learning (same as the app): every 20 closed bot trades, test making one entry rule a step stricter.
-# LEARNING = False: OFF during the dip-rule test, so the rules stay fixed until the recheck backtest
-# (~2027-01-05) and the results mean something. Turning it back on is Wyatt's call.
-LEARNING = False
+# LEARNING = True: turned back ON by Wyatt on 2026-12-05 (it was OFF at the start of the dip-rule test).
+# This is the one switch: on every run the state file's learn.on is set to match it.
+LEARNING = True
 REVIEW = 20
 MIN_SKIPPED = 5
 TUNE = [

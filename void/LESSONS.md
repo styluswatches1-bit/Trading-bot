@@ -26,6 +26,7 @@ Written by the weekly review (`void/REVIEW.md`). Newest first in each section.
 - 2026-12-04: no learning changes yet (`learn.hist` empty; learning needs 20 closed trades, 1 so far).
   No approved change applied (`ruleChangeApplied` not set).
 - 2026-12-04: rules started fresh at the app's defaults (see `void/config.py` RULES).
+- 2026-12-05: Wyatt turned self-learning back ON (`LEARNING = True`); first review after 20 closed bot trades.
 
 ## Weekly grades
 - 2026-12-04: Grade C (incomplete week: ~7 hours of running) | equity $996.15 | week -$3.85 | 1 trade | 0 wins
