@@ -232,11 +232,17 @@ def cycle(clients, clock=lambda: dt.datetime.now(dt.timezone.utc), sleep=time.sl
     In nonstop mode (LOOP_MAX_MIN > 0) it keeps scouting every SCOUT_EVERY_SEC and watching held
     coins every WATCH_EVERY_SEC in between, for LOOP_MAX_MIN minutes."""
     from crypto import dashboard_export
+    from warroom.feed import CryptoLive
     start = clock()
     state = load_state()
+    live = CryptoLive(STATE_DIR)       # War Room page feed (reporting only; off without GITHUB_TOKEN)
+
+    def saved(st):
+        save_state(st)
+        live.sync()
     budget = {"news": config.MAX_NEWS_CHECKS_PER_RUN}
     line = run(clients, state, now=start, budget=budget)
-    save_state(state)
+    saved(state)
     if config.LOOP_MAX_MIN > 0:
         os.environ.pop("CRYPTO_FORCE_SUMMARY", None)           # a manual test summary goes out once
         end = start + dt.timedelta(minutes=config.LOOP_MAX_MIN)
@@ -246,13 +252,13 @@ def cycle(clients, clock=lambda: dt.datetime.now(dt.timezone.utc), sleep=time.sl
             if next_scout > end:
                 break
             if state["positions"] and config.WATCH_MAX_MIN > 0:
-                lk, sd = watch(clients, state, next_scout, sleep=sleep, clock=clock, on_sale=save_state)
+                lk, sd = watch(clients, state, next_scout, sleep=sleep, clock=clock, on_sale=saved)
                 looks, sold = looks + lk, sold + sd
             wait = (next_scout - clock()).total_seconds()
             if wait > 0:
                 sleep(wait)
             sub = run(clients, state, now=clock(), budget=budget)
-            save_state(state)
+            saved(state)
             scouts += 1
             for part in sub.split(" | ")[1:]:
                 if part.startswith(EVENTS) and part not in events and part not in line:
@@ -263,7 +269,7 @@ def cycle(clients, clock=lambda: dt.datetime.now(dt.timezone.utc), sleep=time.sl
                 + "".join(f" | {e}" for e in events) \
                 + f" | equity now ${eq:.2f} holding {len(state['positions'])}"
     elif state["positions"] and config.WATCH_MAX_MIN > 0:
-        looks, sold = watch(clients, state, watch_until(start), on_sale=save_state)
+        looks, sold = watch(clients, state, watch_until(start), on_sale=saved)
         if looks:
             eq = risk.equity(state)
             line += f" | watched {looks}x every {config.WATCH_EVERY_SEC:.0f}s, sold {sold}, " \
@@ -275,6 +281,7 @@ def cycle(clients, clock=lambda: dt.datetime.now(dt.timezone.utc), sleep=time.sl
         line += " | " + tline
     append_run_log(line)
     dashboard_export.write(state, dt.datetime.now(dt.timezone.utc))
+    live.finish(dashboard_export.OUT_FILE)
     return line
 
 

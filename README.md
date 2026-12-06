@@ -103,3 +103,13 @@ notes on every idea.
   It also blocks short sells and stops within 3% of the price. Tests: `python3 -m unittest discover -s tests -v`.
 - **Log check every run:** `scripts/reconcile.py` compares Alpaca's real positions, fills and stop
   orders with `memory/TRADE-LOG.md` and puts any mismatch in your notification.
+
+## Bot War Room (live page)
+`docs/index.html`, published by GitHub Pages at https://styluswatches1-bit.github.io/trading-bot/.
+It plays every decision as an animated "fight" within about a minute of it happening:
+- Crypto and meme coin bots: `warroom/feed.py` saves each buy, sell and Rug Checker kill (plus a
+  "cull" summary and stats at the end of each meme coin run) to `warroom/live/crypto.json` and
+  `warroom/live/void.json` through the GitHub API, using the workflow's `GITHUB_TOKEN`. Reporting
+  only: it never changes a trade, and errors are ignored.
+- Stock bot: the page reads the trade table in `memory/TRADE-LOG.md` (updated by every routine).
+- The page checks GitHub about every 30 seconds (public repo, no login, no keys).

@@ -58,6 +58,7 @@ jobs:
           VOID_DISCORD_WEBHOOK_URL: ${{ secrets.VOID_DISCORD_WEBHOOK_URL }}
           JUPITER_API_KEY: ${{ secrets.JUPITER_API_KEY }}
           VOID_SEND_TEST: ${{ github.event_name == 'workflow_dispatch' && inputs.send_test }}
+          GITHUB_TOKEN: ${{ github.token }}   # War Room feed: saves each fight to warroom/live/
         run: python -m void.bot
       - name: Save state
         if: steps.vis.outputs.public == 'yes'

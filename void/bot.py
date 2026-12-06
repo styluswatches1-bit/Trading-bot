@@ -13,6 +13,8 @@ import time
 
 import requests
 
+from warroom.feed import VoidLive
+
 from void import config, engine
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -125,6 +127,7 @@ class Runner:
         self.counts = {"ticks": 0, "buys": 0, "sells": 0, "fails": 0}
         self.skips = {}          # why coins were not bought: rule -> coin checks that failed it first
         self.s.setdefault("staleWarned", {})
+        self.live = VoidLive(self.s)   # War Room page feed (reporting only; off without GITHUB_TOKEN)
 
     def ms(self):
         return self.clock().timestamp() * 1000
@@ -189,6 +192,7 @@ class Runner:
             engine.score_coin(c, self.s["rug"], now_ms)
         if ok:
             engine.step(self.s, self.coins, self.s["rug"], now_ms, self.notify, self.skips, self.avoid)
+            self.live.sync(self.s)
         self.stale_alerts(now_ms)
         engine.daily(self.s, self.coins, now_ms, self.notify)
         self.counts["ticks"] += 1
@@ -237,6 +241,7 @@ class Runner:
         self.s["prices"] = {a: {"price": c["price"], "at": c["at"], "sym": c["sym"]}
                             for a, c in self.coins.items() if a in self.s["pos"]}
         save_state(self.s, self.state_path)
+        self.live.finish(self.s, self.skips, now_ms)
 
 
 def send_outbox(clients, path=OUTBOX, can_send=True):

@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bot War Room</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: hype, arcade, TikTok-trading-edit energy — but every word is a real log line.
+   IDEA: each bot is a fighting game "house"; the trade is the prize in the middle.
+   PICTURE: the arena — agents ringed round a glowing trade core, beams firing, a tug meter deciding ENACT or DIE.
+   COLOUR/TYPE: night black, one accent per house (gold Council, cyan Gauntlet, magenta Pit); Chakra Petch + Inter.
+   LAYOUT: tabs, arena (hero), speech panel, stats, kill feed, graveyard. Stacks on phones. */
+:root{color-scheme:dark;--bg:#07060c;--panel:#100e19;--line:#262238;--ink:#f1eefb;--dim:#9a94b4;--go:#2ee59d;--die:#ff3b5c;--acc:#ffc83d;--acc2:#4da3ff}
+body[data-room=crypto]{--acc:#38e1ff;--acc2:#a78bfa}
+body[data-room=void]{--acc:#ff3df0;--acc2:#ff8a3d}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;transition:background .6s}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(900px 500px at 50% -10%,color-mix(in srgb,var(--acc) 22%,transparent),transparent 70%),radial-gradient(600px 400px at 100% 100%,color-mix(in srgb,var(--acc2) 14%,transparent),transparent 70%),repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 4px)}
+h1,h2,.disp{font-family:"Chakra Petch",sans-serif;line-height:1.05;margin:0}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(4vw,14px)}
+button{font:inherit;color:inherit;cursor:pointer;min-height:44px}
+button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.up{color:var(--go)}.down{color:var(--die)}.muted{color:var(--dim)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body data-room="stock">
+
+<style>
+.tape{border-bottom:1px solid var(--line);overflow:hidden;white-space:nowrap;background:#0b0914;font:600 13px "Chakra Petch",sans-serif}
+.tape div{display:inline-block;padding:8px 0;animation:tape 60s linear infinite}
+.tape span{margin-right:34px}
+@keyframes tape{to{transform:translateX(-50%)}}
+header{padding:22px 0 10px}
+.top{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:14px}
+h1{font-size:clamp(34px,7vw,52px);font-weight:700;letter-spacing:.01em}
+h1 b{color:var(--acc);text-shadow:0 0 24px color-mix(in srgb,var(--acc) 70%,transparent);transition:color .6s}
+.note{font-size:13px;color:var(--dim);margin:6px 0 0}
+.live{display:flex;align-items:center;gap:8px;font:600 14px "Chakra Petch",sans-serif;margin:8px 0 0;color:var(--dim)}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--dim);flex:none}
+.dot.on{background:var(--go);box-shadow:0 0 10px var(--go);animation:pulse 1.6s infinite}.dot.err{background:var(--die)}
+.tabs button .badge[hidden]{display:none}
+.tabs button .badge{display:inline-block;margin-left:6px;min-width:20px;padding:0 6px;border-radius:99px;background:var(--die);color:#fff;font:700 13px Inter,sans-serif;text-align:center;box-shadow:0 0 12px var(--die)}
+.tabs{display:flex;gap:8px;margin:16px 0 14px;overflow-x:auto;scrollbar-width:none}
+.tabs button{flex:1 0 auto;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 16px;text-align:left;transition:.25s}
+.tabs button b{display:block;font:700 17px "Chakra Petch",sans-serif}
+.tabs button small{font-size:13px;color:var(--dim)}
+.tabs button[aria-selected=true]{border-color:var(--c);box-shadow:0 0 0 1px var(--c),0 0 26px -6px var(--c);background:color-mix(in srgb,var(--c) 12%,var(--panel))}
+</style>
+<div class="tape" aria-hidden="true"><div id="tape"><span>◆ CONNECTING TO YOUR BOTS…</span></div></div>
+<header class="wrap">
+  <div class="top">
+    <div>
+      <h1>BOT <b>WAR ROOM</b></h1>
+      <p class="note">Live from your bots. When a bot buys, sells or kills a coin, the fight plays here within about a minute. Paper money only.</p>
+      <p class="live" id="status"><i class="dot"></i><span id="stxt">Connecting to your bots…</span></p>
+    </div>
+  </div>
+  <div class="tabs" role="tablist" id="tabs"></div>
+</header>
+
+<style>
+.stage{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;align-items:stretch}
+@media(max-width:860px){.stage{grid-template-columns:minmax(0,1fr)}}
+.arena{position:relative;height:clamp(400px,62vw,540px);border:1px solid var(--line);border-radius:18px;overflow:hidden;background:radial-gradient(closest-side at 50% 47%,color-mix(in srgb,var(--core,var(--acc)) 20%,transparent),transparent 75%),linear-gradient(#0d0b17,#07060c)}
+.arena::before{content:"";position:absolute;inset:0;background:linear-gradient(transparent 0 calc(100% - 1px),rgba(255,255,255,.05) 0) 0 0/100% 34px,linear-gradient(90deg,transparent 0 calc(100% - 1px),rgba(255,255,255,.05) 0) 0 0/34px 100%;mask:radial-gradient(closest-side at 50% 55%,#000,transparent);transform:perspective(500px) rotateX(55deg) translateY(30%) scale(1.6);transform-origin:50% 100%}
+.house{position:absolute;left:14px;top:12px;font:700 13px "Chakra Petch",sans-serif;color:var(--acc);letter-spacing:.04em;z-index:3}
+.casetag{position:absolute;right:14px;top:12px;font:600 13px "Chakra Petch",sans-serif;color:var(--dim);z-index:3}
+.casetag.live{color:#fff;background:var(--die);padding:2px 10px;border-radius:6px;box-shadow:0 0 16px var(--die);animation:pulse 1.2s infinite}
+svg.beams{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+.beam{stroke-width:3;stroke-linecap:round;filter:drop-shadow(0 0 6px currentColor);stroke-dasharray:10 8;animation:flow .5s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-18}}
+.core{position:absolute;left:50%;top:47%;width:clamp(110px,24vw,150px);aspect-ratio:1;transform:translate(-50%,-50%);z-index:2;display:grid;place-items:center}
+.core i{position:absolute;inset:0;border-radius:50%;border:2px dashed var(--core,var(--acc));opacity:.7;animation:spin 9s linear infinite}
+.core i+i{inset:12%;border-style:solid;border-width:1px;animation-duration:5s;animation-direction:reverse;opacity:.45}
+.coin{position:relative;width:72%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;text-align:center;background:radial-gradient(circle at 35% 30%,#2a2440,#0c0a15 70%);box-shadow:0 0 0 2px var(--core,var(--acc)),0 0 40px -4px var(--core,var(--acc)),inset 0 0 20px color-mix(in srgb,var(--core,var(--acc)) 40%,transparent);transition:box-shadow .5s;animation:pulse 2.2s ease-in-out infinite}
+.coin>div{width:88%}
+.coin b{font:700 clamp(15px,4.2vw,24px) "Chakra Petch",sans-serif;display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.coin small{font-size:13px;color:var(--dim)}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulse{50%{transform:scale(1.04)}}
+.agent{position:absolute;width:88px;transform:translate(-50%,-50%);text-align:center;z-index:2;transition:transform .35s,opacity .35s,filter .35s;opacity:.5;filter:saturate(.6)}
+.agent.on{opacity:1;filter:none;transform:translate(-50%,-50%) scale(1.15)}
+.agent svg{width:58px;height:60px;display:block;margin:0 auto;animation:bob 3s ease-in-out infinite;animation-delay:var(--d)}
+.agent.on svg{filter:drop-shadow(0 0 14px var(--c))}
+.agent .nm{font:700 13px "Chakra Petch",sans-serif;color:var(--c);white-space:nowrap;margin-top:2px}
+.agent.on .mouth{animation:talk .16s steps(2) infinite}
+.eye{animation:blink 4s infinite}
+@keyframes bob{50%{transform:translateY(-5px)}}
+@keyframes talk{50%{transform:scaleY(3.2)}}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+.mouth,.eye{transform-box:fill-box;transform-origin:center}
+.pop{position:absolute;z-index:4;font:700 22px "Chakra Petch",sans-serif;pointer-events:none;text-shadow:0 0 12px currentColor}
+.meterbox{position:absolute;left:14px;right:14px;bottom:12px;z-index:3}
+.mlab{display:flex;justify-content:space-between;font:700 13px "Chakra Petch",sans-serif;margin-bottom:5px}
+.meter{position:relative;height:12px;border-radius:99px;background:#1a1628;border:1px solid var(--line);overflow:visible}
+.meter .fill{position:absolute;top:0;bottom:0;left:50%;width:0;border-radius:99px;transition:left .6s cubic-bezier(.2,.9,.3,1.2),width .6s cubic-bezier(.2,.9,.3,1.2),background .4s}
+.meter .knob{position:absolute;top:50%;left:50%;width:20px;height:20px;border-radius:50%;background:#fff;transform:translate(-50%,-50%);box-shadow:0 0 14px #fff;transition:left .6s cubic-bezier(.2,.9,.3,1.2)}
+.meter::after{content:"";position:absolute;left:50%;top:-4px;bottom:-4px;width:2px;background:var(--dim);opacity:.5}
+.stamp{position:absolute;left:50%;top:44%;z-index:6;font:700 clamp(40px,11vw,74px) "Chakra Petch",sans-serif;padding:4px 18px;border:5px solid;border-radius:10px;transform:translate(-50%,-50%) rotate(-10deg);opacity:0;pointer-events:none;letter-spacing:.04em;background:rgba(7,6,12,.6);text-shadow:0 0 22px currentColor;box-shadow:0 0 40px -6px currentColor}
+.intro{position:absolute;inset:0;z-index:5;display:grid;place-items:center;text-align:center;background:rgba(7,6,12,.82);opacity:0;pointer-events:none}
+.intro div{font:700 13px "Chakra Petch",sans-serif;color:var(--acc);letter-spacing:.08em}
+.intro b{display:block;font:700 clamp(40px,10vw,68px) "Chakra Petch",sans-serif;color:var(--ink);text-shadow:0 0 30px var(--acc)}
+.spark{position:absolute;width:8px;height:8px;border-radius:2px;z-index:5;pointer-events:none}
+</style>
+<main class="wrap">
+<section class="stage">
+  <div class="arena" id="arena">
+    <div class="house" id="house"></div>
+    <div class="casetag" id="casetag"></div>
+    <svg class="beams" id="beams"></svg>
+    <div class="core" id="core"><i></i><i></i><div class="coin"><div><b id="sym"></b><small id="symsub"></small></div></div></div>
+    <div id="agents"></div>
+    <div class="meterbox"><div class="mlab"><span class="down">DIE</span><span class="muted" id="mval">0</span><span class="up">ENACT</span></div>
+      <div class="meter"><div class="fill" id="fill"></div><div class="knob" id="knob"></div></div></div>
+    <div class="stamp" id="stamp"></div>
+    <div class="intro" id="intro"><div><div id="introK">NEW TRADE ON THE FLOOR</div><b id="introS"></b></div></div>
+  </div>
+
+<style>
+.side{display:flex;flex-direction:column;gap:12px}
+.say{flex:1;min-height:210px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px 18px;display:flex;flex-direction:column;position:relative;overflow:hidden}
+.say::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--sc,var(--acc));box-shadow:0 0 18px var(--sc,var(--acc))}
+.who{display:flex;align-items:center;gap:10px}
+.who svg{width:40px;height:42px;flex:none}
+.who b{font:700 19px "Chakra Petch",sans-serif;color:var(--sc,var(--acc))}
+.who small{display:block;font-size:13px;color:var(--dim);line-height:1.3}
+.who .push{margin-left:auto;font:700 17px "Chakra Petch",sans-serif;white-space:nowrap}
+.line{font-size:clamp(17px,2.2vw,20px);font-weight:600;line-height:1.4;margin:12px 0 0;min-height:3em}
+.line::after{content:"▍";color:var(--sc,var(--acc));animation:blink 1s steps(1) infinite}
+.result{margin-top:auto;padding-top:12px;font:700 17px "Chakra Petch",sans-serif;min-height:1.6em}
+.ctrl{display:flex;gap:8px}
+.ctrl button{flex:1;background:var(--panel);border:1px solid var(--line);border-radius:12px;font:700 15px "Chakra Petch",sans-serif}
+.ctrl button:hover{border-color:var(--acc)}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.stat small{font-size:13px;color:var(--dim);display:block}
+.stat b{font:700 clamp(20px,3vw,24px) "Chakra Petch",sans-serif;white-space:nowrap}
+</style>
+  <div class="side">
+    <div class="say" id="say">
+      <div class="who" id="who"></div>
+      <p class="line" id="line"></p>
+      <div class="result" id="result"></div>
+    </div>
+    <div class="ctrl">
+      <button id="prev" aria-label="Previous trade">◀ Prev</button>
+      <button id="pause">❚❚ Pause</button>
+      <button id="speed">1×</button>
+      <button id="next" aria-label="Next trade">Next ▶</button>
+    </div>
+    <div class="stats" id="stats"></div>
+  </div>
+</section>
+
+<style>
+.lower{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:16px;margin:22px 0 40px}
+@media(max-width:860px){.lower{grid-template-columns:minmax(0,1fr)}}
+h2{font-size:24px;margin-bottom:10px}
+h2 small{font:400 14px Inter,sans-serif;color:var(--dim);margin-left:6px}
+.feed{display:flex;flex-direction:column;gap:6px}
+.feed button{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:12px;align-items:center;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px 12px;transition:.2s}
+.feed button.on{border-color:var(--acc);box-shadow:0 0 22px -8px var(--acc)}
+.feed .s{font:700 17px "Chakra Petch",sans-serif;min-width:4.5em}
+.feed .o{font-size:14px;color:var(--dim);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chip{font:700 13px "Chakra Petch",sans-serif;padding:3px 9px;border-radius:6px;border:1px solid;white-space:nowrap}
+.chip.go,.chip.win{color:var(--go)}.chip.kill,.chip.loss{color:var(--die)}.chip.stop{color:var(--acc)}
+.feed .tm{font-size:13px;color:var(--dim);white-space:nowrap}
+.empty{color:var(--dim);font-size:15px;padding:12px 0}
+.grave{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.gr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;font-size:14px;margin-bottom:9px}
+.gr .bar{grid-column:1/-1;height:6px;border-radius:9px;background:#1a1628;overflow:hidden}
+.gr .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--die),color-mix(in srgb,var(--die) 40%,var(--acc)));box-shadow:0 0 10px var(--die)}
+.gr b{font-family:"Chakra Petch",sans-serif;text-align:right}
+.gnote{font-size:13px;color:var(--dim);margin:8px 0 0}
+</style>
+<section class="lower">
+  <div><h2>Kill feed <small>newest first · tap to replay</small></h2><div class="feed" id="feed"></div></div>
+  <div><h2 id="gtitle">Graveyard</h2><div class="grave" id="grave"></div></div>
+</section>
+</main>
+
+<script>
+{
+const OWNER='styluswatches1-bit',REPO='trading-bot';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const cap=(t,n=180)=>{t=String(t||'').replace(/\s+/g,' ').trim();return t.length<=n?t:t.slice(0,n-1).replace(/\s\S*$/,'')+'…'};
+
+const ROOMS={
+stock:{tab:'The Council',sub:'Stock bot',house:'HOUSE OF THE COUNCIL',color:'#ffc83d',
+ cast:{res:['Researcher','Digs up the trade idea','#4da3ff','circle'],skp:['Skeptic','Hunts for a reason to say no','#ff3b5c','triangle'],
+       ldr:['Leader','Makes the final call','#ffc83d','hex'],trd:['Trader','Only one allowed to place orders','#2ee59d','square']},
+ order:['res','skp','trd','ldr'],gtitle:'Ideas killed'},
+crypto:{tab:'The Gauntlet',sub:'Crypto bot',house:'HOUSE OF THE GAUNTLET',color:'#38e1ff',
+ cast:{sct:['Scout','Finds new Solana coins nonstop','#38e1ff','circle'],sig:['Signal','Scores the buy signal','#a78bfa','diamond'],
+       rug:['Rug Checker','Kills scams and rugs','#ff3b5c','triangle'],rsk:['Risk Boss','Sizes the bet, sets the stops','#ffc83d','hex'],exe:['Executor','Places the paper trade','#2ee59d','square']},
+ order:['sct','sig','rug','rsk','exe'],gtitle:'Graveyard · last 24 hours'},
+void:{tab:'The Pit',sub:'Meme coin bot (VOID)',house:'HOUSE OF THE PIT',color:'#ff3df0',
+ cast:{dip:['Dip Hunter','Hunts 10–25% drops in 5 min','#ff3df0','circle'],saf:['Safety Scanner','Needs a safety score of 78+','#ff8a3d','triangle'],
+       pool:['Pool Guard','$30K+ pool, 60+ min old','#38e1ff','diamond'],gate:['Gatekeeper','Max 4 coins, 60 min cooldown','#ffc83d','hex'],exe:['Executor','Fires the $50 paper buy','#2ee59d','square']},
+ order:['dip','saf','pool','gate','exe'],gtitle:'Graveyard · last run'}
+};
+const STAMP={go:['ENACTED','var(--go)'],kill:['KILLED','var(--die)'],win:['CASHED OUT','var(--go)'],loss:['STOPPED OUT','var(--die)'],stop:['STOP SET','var(--acc)']};
+
+// Stock ideas the council killed before trades were logged as table rows (from RESEARCH-LOG, Dec 3-4).
+const STOCK_EARLY=[
+ {id:'s-early-PD',t:'2026-12-03T20:00:00-06:00',sym:'PD',v:'kill',out:['Dropped. Not chasing a gap.','flat'],lines:[
+  ['res','PD up 9–13% after hours. EPS $0.42 vs $0.36, full-year guide raised.',35],
+  ['skp','Revenue only grew 1.2%, and it\'s under its 20- and 50-day averages. An 11% gap into supply. REJECT.',-45],
+  ['ldr','Skeptic stands. PD is dropped.',-30]]},
+ {id:'s-early-IOT',t:'2026-12-04T07:15:00-06:00',sym:'IOT',v:'kill',out:['Held cash. SPY fell 1.47% that day.','flat'],lines:[
+  ['res','IOT beat and raised: revenue $541.2M, up 30%. EPS $0.24 vs $0.19 expected.',35],
+  ['skp','Pre-market it\'s down about 2.2%. The gap already failed.',-25],
+  ['skp','Their own Q4 guide means growth slows to 23–24%. $455M of insider selling, zero buys. REJECT.',-30],
+  ['ldr','The company\'s own guide undercuts the thesis. Plan cancelled.',-35],
+  ['trd','Standing down. No order sent.',0]]}];
+
+function parseStock(md){
+  const rows=md.split('\n').filter(l=>/^\|\s*\d{4}-\d\d-\d\d\s*\|/.test(l)).map(l=>l.split('|').slice(1,-1).map(s=>s.trim()));
+  const ev=rows.map((c,i)=>{const [date,act,sym0,,qty,price,stop,,,reason,skep,,result]=c;const A=(act||'').toUpperCase();
+    const sym=sym0&&sym0!=='—'&&sym0!=='-'?sym0:'NO TRADE';
+    const sp=/REJECT/i.test(skep)?-35:/WITH CHANGES/i.test(skep)?-10:/APPROVE/i.test(skep)?15:-10;
+    const lines=[];
+    if(reason)lines.push(['res',cap(reason,190),A==='BUY'?35:20]);
+    if(skep)lines.push(['skp',cap(skep,170),sp]);
+    let v='kill';
+    if(A==='BUY'){v='go';lines.push(['ldr',`Approved: ${qty} shares at $${price}, stop ${stop}. Trader, go.`,30]);lines.push(['trd',cap(result||'Order sent.',150),15])}
+    else if(/SELL|CLOSE|TRIM|STOP-HIT/.test(A)){v=/\+|profit|gain/i.test(result)&&!/-\$|loss/i.test(result)?'win':'loss';lines.push(['ldr',`${A==='STOP-HIT'?'Stop fired on':'Closing'} ${sym}.`,v==='win'?20:-20]);lines.push(['trd',cap(result,150),0])}
+    else if(A==='STOP'){v='stop';lines.push(['trd',`Stop set: ${stop}.`,10])}
+    else{lines.push(['ldr','No trade.',-30]);if(result)lines.push(['trd',cap(result,150),0])}
+    return {id:`s-${date}-${A}-${sym}-${i}`,t:date+'T12:00:00-06:00',sym,v,lines,out:[cap(result||(v==='kill'?'No order sent.':''),90),v==='win'?'up':v==='loss'?'down':'flat']}});
+  const eods=[...md.matchAll(/^Equity: \$([\d,.]+)/gm)],day=[...md.matchAll(/Trial day: (\d+) of 10/g)],gap=[...md.matchAll(/gap ([+-][\d.]+) pts/g)];
+  const buys=ev.filter(e=>e.v==='go').length;
+  const stats=[['Equity',eods.length?'$'+eods.at(-1)[1].replace(/\.00$/,''):'?',''],['Trial day',day.length?day.at(-1)[1]+' of 10':'?',''],
+    ['vs SPY since start',gap.length?gap.at(-1)[1]+' pts':'?',gap.length?(+gap.at(-1)[1]>=0?'up':'down'):''],['Trades passed',String(buys),'']];
+  const all=[...STOCK_EARLY,...ev].sort((a,b)=>a.t<b.t?-1:1);
+  const grave=all.filter(e=>e.v==='kill'&&e.sym!=='NO TRADE').map(e=>[e.sym+' · '+cap(e.out[0],40),1]);
+  grave.push(['Days with no trade',ev.filter(e=>e.sym==='NO TRADE').length]);
+  return {events:all,stats,grave,updated:''};
+}
+
+function av(shape,c){
+  const body={circle:'<circle cx="40" cy="44" r="28"/>',square:'<rect x="13" y="17" width="54" height="54" rx="11"/>',
+    triangle:'<path d="M40 12 L74 72 L6 72Z" stroke-linejoin="round"/>',hex:'<path d="M40 12 L68 28 L68 60 L40 76 L12 60 L12 28Z"/>',
+    diamond:'<path d="M40 10 L72 44 L40 78 L8 44Z"/>'}[shape];
+  const vy=shape==='triangle'?46:36,my=shape==='triangle'?60:56;
+  return `<svg viewBox="0 0 80 84" aria-hidden="true"><line x1="40" y1="12" x2="40" y2="3" stroke="${c}" stroke-width="2"/><circle cx="40" cy="3" r="3" fill="${c}"/>
+  <g fill="${c}" stroke="${c}" stroke-width="2">${body}</g><g fill="#fff" opacity=".18">${body}</g>
+  <rect x="20" y="${vy}" width="40" height="13" rx="6.5" fill="#0a0812"/>
+  <circle class="eye" cx="31" cy="${vy+6.5}" r="3.4" fill="${c}"/><circle class="eye" cx="49" cy="${vy+6.5}" r="3.4" fill="${c}"/>
+  <rect class="mouth" x="33" y="${my}" width="14" height="3" rx="1.5" fill="#0a0812"/></svg>`}
+
+const DATA={stock:null,crypto:null,void:null};
+const seen=new Set(),liveQ={stock:[],crypto:[],void:[]};
+let curLive=false,firstLoad=true,room='stock',R=ROOMS.stock,RID=0,paused=false,speed=1,meter=0,cur=null,histI=-1;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function ago(t){const ms=Date.now()-new Date(t).getTime();if(!(ms>=0))return '';const m=Math.round(ms/60000);
+  return m<1?'just now':m<60?m+' min ago':m<1440?Math.round(m/60)+' h ago':Math.round(m/1440)+' d ago'}
+function hist(){return (DATA[room]?.events||[]).slice(-10)}
+
+$('tabs').innerHTML=Object.entries(ROOMS).map(([k,r])=>`<button role="tab" data-r="${k}" style="--c:${r.color}"><b>${esc(r.tab)}<span class="badge" id="b-${k}" hidden></span></b><small>${esc(r.sub)}</small></button>`).join('');
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)location.hash=b.dataset.r});
+
+function place(){const ids=R.order,n=ids.length;const ang=n===4?[-135,-45,45,135]:ids.map((_,i)=>-90+i*360/n);
+  $('agents').innerHTML=ids.map((id,i)=>{const [nm,,c,sh]=R.cast[id],a=ang[i]*Math.PI/180;
+    const x=50+Math.cos(a)*38,y=45+Math.sin(a)*(n===4?33:35);
+    return `<div class="agent" id="ag-${id}" style="left:${x}%;top:${y}%;--c:${c};--d:${-i*.6}s">${av(sh,c)}<div class="nm">${esc(nm)}</div></div>`}).join('')}
+
+function setMeter(v){meter=Math.max(-100,Math.min(100,v));const f=$('fill');
+  f.style.left=(meter>=0?50:50+meter/2)+'%';f.style.width=Math.abs(meter)/2+'%';
+  f.style.background=meter>=0?'linear-gradient(90deg,transparent,var(--go))':'linear-gradient(90deg,var(--die),transparent)';
+  f.style.boxShadow=meter?`0 0 14px ${meter>0?'var(--go)':'var(--die)'}`:'none';
+  $('knob').style.left=50+meter/2+'%';$('mval').textContent=(meter>0?'+':'')+meter;
+  $('arena').style.setProperty('--core',meter>15?'var(--go)':meter<-15?'var(--die)':'var(--acc)')}
+
+function wait(ms,id){return new Promise((res,rej)=>{let left=ms;const t=setInterval(()=>{
+  if(id!==RID){clearInterval(t);rej('stop');return}if(!paused)left-=50*speed;if(left<=0){clearInterval(t);res()}},50)})}
+
+function beam(id){const svg=$('beams');svg.innerHTML='';const ag=id&&$('ag-'+id);if(!ag)return;
+  const a=$('arena').getBoundingClientRect(),g=ag.querySelector('svg').getBoundingClientRect(),k=$('core').getBoundingClientRect();
+  const c=R.cast[id][2];
+  svg.innerHTML=`<line class="beam" x1="${g.left+g.width/2-a.left}" y1="${g.top+g.height/2-a.top}" x2="${k.left+k.width/2-a.left}" y2="${k.top+k.height/2-a.top}" stroke="${c}" style="color:${c}"/>`}
+
+function pop(txt,color){if(reduce)return;const a=$('arena'),k=$('core');const s=document.createElement('div');s.className='pop';
+  s.textContent=txt;s.style.color=color;s.style.left=(k.offsetLeft+(Math.random()*60-30))+'px';s.style.top=(k.offsetTop-70)+'px';a.appendChild(s);
+  s.animate([{transform:'translate(-50%,0) scale(.6)',opacity:0},{transform:'translate(-50%,-12px) scale(1.2)',opacity:1,offset:.25},{transform:'translate(-50%,-60px) scale(1)',opacity:0}],{duration:1300,easing:'ease-out'}).onfinish=()=>s.remove()}
+
+function burst(color){if(reduce)return;const a=$('arena'),cx=a.clientWidth/2,cy=a.clientHeight*.44;
+  for(let i=0;i<34;i++){const s=document.createElement('div');s.className='spark';s.style.background=color;s.style.left=cx+'px';s.style.top=cy+'px';
+    s.style.boxShadow=`0 0 10px ${color}`;a.appendChild(s);const g=Math.random()*6.283,d=80+Math.random()*190;
+    s.animate([{transform:'translate(0,0) rotate(0)',opacity:1},{transform:`translate(${Math.cos(g)*d}px,${Math.sin(g)*d}px) rotate(${Math.random()*720}deg)`,opacity:0}],{duration:900+Math.random()*600,easing:'cubic-bezier(.1,.8,.3,1)'}).onfinish=()=>s.remove()}}
+
+function who(id,push){const c0=R.cast[id]||['Bot','',getComputedStyle(document.body).getPropertyValue('--acc'),'circle'];const [nm,role,c,sh]=c0;$('say').style.setProperty('--sc',c);
+  $('who').innerHTML=`${av(sh,c)}<div><b>${esc(nm)}</b><small>${esc(role)}</small></div>${push?`<span class="push ${push>0?'up':'down'}">${push>0?'+':''}${push}</span>`:''}`}
+
+async function type(text,id){const el=$('line');el.textContent='';if(reduce){el.textContent=text;return}
+  for(let i=1;i<=text.length;i++){el.textContent=text.slice(0,i);await wait(16,id)}}
+
+function markFeed(){document.querySelectorAll('.feed button').forEach(b=>b.classList.toggle('on',cur&&b.dataset.id===cur.id))}
+
+async function fight(C,live){const id=++RID;cur=C;curLive=!!live;markFeed();
+  document.querySelectorAll('.agent').forEach(a=>a.classList.remove('on'));
+  $('stamp').style.opacity=0;$('result').textContent='';$('line').textContent='';$('who').innerHTML='';beam(null);setMeter(0);
+  $('sym').textContent=C.sym;$('sym').style.fontSize=C.sym.length>7?'14px':C.sym.length>5?'17px':'';$('symsub').textContent=live?'LIVE':ago(C.t);
+  const tag=$('casetag');tag.className='casetag'+(live?' live':'');tag.textContent=live?'● LIVE':'REPLAY · '+ago(C.t);
+  try{
+    $('introS').textContent=C.sym;$('introK').textContent=live?'● LIVE · JUST HAPPENED':(C.sym==='THE CULL'?'REPLAY · ROUND OF ELIMINATIONS':'REPLAY · '+ago(C.t).toUpperCase());
+    if(!reduce)$('intro').animate([{opacity:0},{opacity:1,offset:.15},{opacity:1,offset:.8},{opacity:0}],{duration:(live?2200:1500)/speed,fill:'forwards'});
+    await wait(live?2200:1500,id);
+    for(const [w,text,push] of C.lines){
+      document.querySelectorAll('.agent').forEach(a=>a.classList.toggle('on',a.id==='ag-'+w));
+      beam(w);who(w,push);
+      if(push){setMeter(meter+push);pop((push>0?'+':'')+push,push>0?'var(--go)':'var(--die)');
+        const ag=$('ag-'+w);if(push<0&&ag&&!reduce)ag.animate([{marginLeft:'0'},{marginLeft:'-6px'},{marginLeft:'6px'},{marginLeft:'0'}],{duration:260})}
+      await type(text,id);await wait(Math.max(1300,text.length*32),id)}
+    document.querySelectorAll('.agent').forEach(a=>a.classList.remove('on'));beam(null);
+    const [word,col]=STAMP[C.v]||STAMP.go,good=C.v==='go'||C.v==='win',st=$('stamp');
+    st.textContent=word;st.style.color=col;setMeter(good?Math.max(meter,60):C.v==='stop'?meter:Math.min(meter,-60));
+    if(reduce)st.style.opacity=1;
+    else{st.animate([{transform:'translate(-50%,-50%) rotate(-10deg) scale(3)',opacity:0},{transform:'translate(-50%,-50%) rotate(-10deg) scale(1)',opacity:1}],{duration:280,easing:'cubic-bezier(.3,1.6,.6,1)',fill:'forwards'});
+      setTimeout(()=>{$('arena').animate([{transform:'translate(0,0)'},{transform:'translate(-8px,5px)'},{transform:'translate(7px,-6px)'},{transform:'translate(-4px,3px)'},{transform:'translate(0,0)'}],{duration:320});burst(good?'#2ee59d':C.v==='stop'?'#ffc83d':'#ff3b5c')},240)}
+    const o=C.out||['',''];
+    $('result').innerHTML=`<span class="muted">RESULT ▸</span> <span class="${o[1]==='up'?'up':o[1]==='down'?'down':''}">${esc(o[0])}</span>`;
+    await wait(live?6000:4200,id);
+    curLive=false;next()
+  }catch(e){}}
+
+function next(){const q=liveQ[room];
+  if(q.length){const C=q.shift();badge(room);return fight(C,true)}
+  const h=hist();if(!h.length){idle();return}
+  histI=(histI+1)%h.length;fight(h[histI],false)}
+function jump(d){const h=hist();if(!h.length)return;histI=((histI<0?0:histI)+d+h.length)%h.length;fight(h[histI],false)}
+function idle(){RID++;cur=null;curLive=false;$('sym').textContent='…';$('symsub').textContent='waiting';$('casetag').className='casetag';$('casetag').textContent='';
+  $('who').innerHTML='';$('line').textContent=DATA[room]?'No fights yet. The next trade will play here live.':'Loading your bots…';$('result').textContent=''}
+
+function badge(k){const n=liveQ[k].length,b=$('b-'+k);if(!b)return;b.hidden=!n;b.textContent=n}
+
+function renderSide(){const D=DATA[room];
+  $('stats').innerHTML=(D?.stats||[]).map(([l,v,t])=>`<div class="stat"><small>${esc(l)}</small><b class="${t==='up'?'up':t==='down'?'down':''}">${esc(v)}</b></div>`).join('');
+  const evs=(D?.events||[]).slice().reverse();
+  $('feed').innerHTML=evs.length?evs.slice(0,20).map(c=>`<button data-id="${esc(c.id)}"><span class="s">${esc(c.sym)}</span><span class="o">${esc(c.out?.[0]||'')}</span><span class="tm">${esc(ago(c.t))}</span><span class="chip ${esc(c.v)}">${esc((STAMP[c.v]||STAMP.go)[0])}</span></button>`).join(''):'<p class="empty">No fights yet.</p>';
+  markFeed();
+  const g=(D?.grave||[]).filter(x=>x&&x[0]),mx=Math.max(1,...g.map(x=>+x[1]||0));
+  $('gtitle').textContent=R.gtitle;
+  $('grave').innerHTML=g.length?g.map(([l,n])=>`<div class="gr"><span>☠ ${esc(l)}</span><b>${(+n||0).toLocaleString()}</b><div class="bar"><i style="width:${Math.max(3,(+n||0)/mx*100)}%"></i></div></div>`).join(''):'<p class="empty">Nothing killed yet.</p>'}
+
+function render(){R=ROOMS[room];document.body.dataset.room=room;
+  document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.r===room));
+  $('house').textContent=R.house;place();renderSide();histI=-1;next()}
+
+function tape(){const out=[];
+  for(const [k,r] of Object.entries(ROOMS)){const D=DATA[k];if(!D)continue;
+    if(D.stats?.[0])out.push(`${r.sub.toUpperCase()} ${D.stats[0][1]}`);
+    for(const e of (D.events||[]).slice(-4).reverse())out.push(`${e.sym} ${(STAMP[e.v]||STAMP.go)[0]}${e.out?.[1]!=='flat'&&e.out?.[0]?' · '+e.out[0]:''}`)}
+  if(out.length)$('tape').innerHTML=[...out,...out].map(t=>`<span class="${/STOPPED|KILLED|-\$|−/.test(t)?'down':/CASHED|\+/.test(t)?'up':''}">◆ ${esc(cap(t,60))}</span>`).join('')}
+
+function ingest(k,D){if(!D)return;const prev=DATA[k];DATA[k]=D;
+  for(const e of D.events||[]){if(seen.has(e.id))continue;seen.add(e.id);if(!firstLoad&&prev)liveQ[k].push(e)}
+  badge(k)}
+
+// ------------- polling GitHub (public repo, no login): one tiny request per check, files only when something changed
+let sha='',lastOk=0,errMsg='',limitLeft=60,timer=0;
+async function getJSON(u){const r=await fetch(u);if(!r.ok)throw new Error(r.status);return r.json()}
+async function load(s){const base=`https://raw.githubusercontent.com/${OWNER}/${REPO}/${s}/`;
+  const [c,v,st]=await Promise.allSettled([getJSON(base+'warroom/live/crypto.json'),getJSON(base+'warroom/live/void.json'),fetch(base+'memory/TRADE-LOG.md').then(r=>{if(!r.ok)throw 0;return r.text()})]);
+  if(c.status==='fulfilled')ingest('crypto',c.value);if(v.status==='fulfilled')ingest('void',v.value);
+  if(st.status==='fulfilled')ingest('stock',parseStock(st.value));
+  const wasFirst=firstLoad;firstLoad=false;tape();
+  if(wasFirst){render();return}
+  renderSide();
+  if(liveQ[room].length&&!curLive)next();        // a new trade cuts into any replay right away
+}
+async function poll(){clearTimeout(timer);
+  try{const r=await fetch(`https://api.github.com/repos/${OWNER}/${REPO}/commits/main`,{cache:'no-cache',headers:{Accept:'application/vnd.github.sha'}});
+    limitLeft=+(r.headers.get('x-ratelimit-remaining')??limitLeft);
+    if(r.status===403||r.status===429){errMsg='GitHub says slow down. Checking again soon.';const reset=+(r.headers.get('x-ratelimit-reset')||0)*1000;
+      timer=setTimeout(poll,Math.max(60000,reset-Date.now()+2000));paint();return}
+    if(!r.ok)throw new Error(r.status);
+    const s=(await r.text()).trim();errMsg='';lastOk=Date.now();
+    if(s&&s!==sha){sha=s;await load(s)}
+  }catch(e){errMsg="Can't reach GitHub. Retrying…";if(firstLoad)idle()}
+  paint();
+  const every=document.hidden?180000:limitLeft>40?30000:limitLeft>15?60000:120000;
+  timer=setTimeout(poll,every)}
+function paint(){const a=lastOk?Math.round((Date.now()-lastOk)/1000):null;
+  $('status').querySelector('.dot').className='dot '+(errMsg&&(!lastOk||a>150)?'err':lastOk?'on':'');
+  const ups=['crypto','void'].map(k=>DATA[k]?.updated?`${ROOMS[k].sub.split(' ')[0].replace('Meme','Meme coin')} bot ${ago(DATA[k].updated)}`:'').filter(Boolean).join(' · ');
+  $('stxt').textContent=errMsg&&(!lastOk||a>150)?errMsg:lastOk?`LIVE · checked ${a<5?'just now':a+'s ago'}${ups?' · last update: '+ups:''}`:'Connecting to your bots…'}
+setInterval(paint,1000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)poll()});
+
+$('feed').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const h=DATA[room]?.events||[];const C=h.find(x=>x.id===b.dataset.id);if(C){histI=hist().indexOf(C);fight(C,false)}});
+$('next').addEventListener('click',()=>{liveQ[room].length?next():jump(1)});$('prev').addEventListener('click',()=>jump(-1));
+$('pause').addEventListener('click',()=>{paused=!paused;$('pause').textContent=paused?'▶ Play':'❚❚ Pause'});
+$('speed').addEventListener('click',()=>{speed=speed===1?2:speed===2?0.5:1;$('speed').textContent=(speed===0.5?'½':speed)+'×'});
+addEventListener('resize',()=>{const on=document.querySelector('.agent.on');beam(on?on.id.slice(3):null)});
+function route(){const h=location.hash.slice(1);room=ROOMS[h]?h:'stock';if(!firstLoad)render();else{R=ROOMS[room];document.body.dataset.room=room;
+  document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.r===room));$('house').textContent=R.house;place();idle()}}
+addEventListener('hashchange',route);route();poll();
+}
+</script>
+</body>
+</html>

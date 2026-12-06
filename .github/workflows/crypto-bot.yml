@@ -60,6 +60,7 @@ jobs:
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
           PERPLEXITY_API_KEY: ${{ secrets.PERPLEXITY_API_KEY }}
           JUPITER_API_KEY: ${{ secrets.JUPITER_API_KEY }}
+          GITHUB_TOKEN: ${{ github.token }}   # War Room feed: saves each fight to warroom/live/
         run: python -m crypto.bot
       - name: Save state
         run: |
