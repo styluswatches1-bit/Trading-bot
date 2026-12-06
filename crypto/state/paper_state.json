@@ -17,7 +17,7 @@
     "5UUH9RTDiSpq6HKS6bp4NdU9PNJpXRXuiw6ShBTBhgH2": {
       "cost_usd": 2.02,
       "entry_liq": 1549190.86,
-      "last_value": 2.184915,
+      "last_value": 2.172969,
       "opened_at": "2026-12-05T21:55:14.528175+00:00",
       "peak_value": 2.244189,
       "qty_raw": "104868396",
@@ -28,7 +28,7 @@
     "6AJcP7wuLwmRYLBNbi825wgguaPsWzPBEHcHndpRpump": {
       "cost_usd": 2.02,
       "entry_liq": 1160257.91,
-      "last_value": 1.99574,
+      "last_value": 1.989222,
       "opened_at": "2026-12-06T00:37:31.600232+00:00",
       "peak_value": 2.085485,
       "qty_raw": "281341522",
@@ -39,7 +39,7 @@
     "9BB6NFEcjBCtnNLFko2FqVQBq8HHM13kCyYcdQbgpump": {
       "cost_usd": 2.02,
       "entry_liq": 3568991.58,
-      "last_value": 2.0988,
+      "last_value": 2.1058,
       "opened_at": "2026-12-06T06:58:31.978412+00:00",
       "peak_value": 2.136584,
       "qty_raw": "35012306",
@@ -50,7 +50,7 @@
     "Ai66LHZG9MCzg1WKdawwqduVAXpNDUuV8M3uyq5ppump": {
       "cost_usd": 2.02,
       "entry_liq": 1237482.33,
-      "last_value": 1.988186,
+      "last_value": 1.973707,
       "opened_at": "2026-12-06T19:31:01.265696+00:00",
       "peak_value": 2.02,
       "qty_raw": "109498838",
@@ -60,9 +60,11 @@
     }
   },
   "reject_cache": {
-    "4CxjZyMNoF1p6eXHXHv1TWpS2X47CuUmLwtGe18spump": "2026-12-06T22:08:41.791983+00:00",
-    "6XEE4YaxNArfMdh9KMqen9UgpwuMSCydY2mB5o31pump": "2026-12-06T22:04:26.572926+00:00",
-    "FeR8VBqNRSUD5NtXAj2n3j1dAHkZHfyDktKuLXD4pump": "2026-12-06T22:23:31.667303+00:00"
+    "6XEE4YaxNArfMdh9KMqen9UgpwuMSCydY2mB5o31pump": "2026-12-06T22:55:05.924685+00:00",
+    "ANvsL4A6tJKAXJsPg7XVSHQA7KYmFcpW42jPuhVtpump": "2026-12-06T22:44:35.151454+00:00",
+    "B34nXKzCgsJb9ChLuSHPRpXLE3WFSWyeT8Cqkzzmpump": "2026-12-06T22:48:47.442658+00:00",
+    "FeR8VBqNRSUD5NtXAj2n3j1dAHkZHfyDktKuLXD4pump": "2026-12-06T22:55:05.924685+00:00",
+    "HsRpHQn6VbyMs5b5j5SV6xQ2VvpvvCCzu19GjytVSCoz": "2026-12-06T22:52:59.053400+00:00"
   },
   "start_balance": 20.0,
   "started": "2026-12-03",
