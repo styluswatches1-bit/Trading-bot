@@ -15,7 +15,7 @@
     "4jfRNGVvZCCe98hWLPtizGxMAGrCDCVgLzdBHgM2pump": {
       "cost_usd": 2.02,
       "entry_liq": 79968.03,
-      "last_value": 2.801879,
+      "last_value": 2.930247,
       "opened_at": "2026-12-05T18:00:28.112418+00:00",
       "peak_value": 2.948294,
       "qty_raw": "2440167602",
@@ -26,9 +26,9 @@
     "5UUH9RTDiSpq6HKS6bp4NdU9PNJpXRXuiw6ShBTBhgH2": {
       "cost_usd": 2.02,
       "entry_liq": 1549190.86,
-      "last_value": 2.076106,
+      "last_value": 2.074606,
       "opened_at": "2026-12-05T21:55:14.528175+00:00",
-      "peak_value": 2.077671,
+      "peak_value": 2.088054,
       "qty_raw": "104868396",
       "sell_fails": 0,
       "symbol": "TROLL",
@@ -37,9 +37,9 @@
     "6AJcP7wuLwmRYLBNbi825wgguaPsWzPBEHcHndpRpump": {
       "cost_usd": 2.02,
       "entry_liq": 1160257.91,
-      "last_value": 2.031922,
+      "last_value": 2.030818,
       "opened_at": "2026-12-06T00:37:31.600232+00:00",
-      "peak_value": 2.034377,
+      "peak_value": 2.037497,
       "qty_raw": "281341522",
       "sell_fails": 0,
       "symbol": "VINE",
