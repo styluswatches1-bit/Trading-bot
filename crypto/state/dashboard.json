@@ -1,12 +1,12 @@
 {
  "summary": [
   {
-   "updated_at": "2026-12-06T18:02+00:00",
+   "updated_at": "2026-12-06T18:27+00:00",
    "mode": "paper",
-   "wallet": 21.3252,
+   "wallet": 21.3506,
    "cash": 15.0134,
    "start": 20.0,
-   "change_pct": 6.63,
+   "change_pct": 6.75,
    "realized": 1.0734,
    "trades": 4,
    "wins": 3,
@@ -16,7 +16,7 @@
    "max_open": 3,
    "halted": "",
    "days": 4,
-   "runs_24h": 59,
+   "runs_24h": 60,
    "today_realized": 0.6789
   }
  ],
@@ -908,14 +908,20 @@
    "wallet": 21.3252,
    "cash": 15.0134,
    "holding": 3
+  },
+  {
+   "time": "2026-12-06T18:27+00:00",
+   "wallet": 21.3506,
+   "cash": 15.0134,
+   "holding": 3
   }
  ],
  "positions": [
   {
    "symbol": "TROLL",
    "cost": 2.02,
-   "value": 2.1859,
-   "pnl_pct": 8.21,
+   "value": 2.2188,
+   "pnl_pct": 9.84,
    "best_pct": 11.1,
    "opened": "2026-12-05T21:55+00:00",
    "url": "https://dexscreener.com/solana/4w2cysotx6czaugmmwg13hdpy4qemg2czekyeqyk9ama"
@@ -923,8 +929,8 @@
   {
    "symbol": "VINE",
    "cost": 2.02,
-   "value": 2.0105,
-   "pnl_pct": -0.47,
+   "value": 2.0113,
+   "pnl_pct": -0.43,
    "best_pct": 3.24,
    "opened": "2026-12-06T00:37+00:00",
    "url": "https://dexscreener.com/solana/58fzjmbx5patnfjpqwwsqkvfprkptkbb5r2vcw4qq3z9"
@@ -932,8 +938,8 @@
   {
    "symbol": "Fartcoin ",
    "cost": 2.02,
-   "value": 2.1154,
-   "pnl_pct": 4.72,
+   "value": 2.1071,
+   "pnl_pct": 4.31,
    "best_pct": 5.77,
    "opened": "2026-12-06T06:58+00:00",
    "url": "https://dexscreener.com/solana/bzc9nzfmqkxr6fz1dbph7bdf9broyef6pnzesp7v5iiw"
