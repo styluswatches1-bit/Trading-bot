@@ -105,7 +105,7 @@ notes on every idea.
   orders with `memory/TRADE-LOG.md` and puts any mismatch in your notification.
 
 ## Bot War Room (live page)
-`docs/index.html`, published by GitHub Pages at https://styluswatches1-bit.github.io/trading-bot/.
+`docs/index.html`, published by GitHub Pages at https://styluswatches1-bit.github.io/Trading-bot/.
 It plays every decision as an animated "fight" within about a minute of it happening:
 - Crypto and meme coin bots: `warroom/feed.py` saves each buy, sell and Rug Checker kill (plus a
   "cull" summary and stats at the end of each meme coin run) to `warroom/live/crypto.json` and
