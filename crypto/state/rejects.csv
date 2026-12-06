@@ -106,3 +106,5 @@ time,symbol,mint,price,liquidity,stage,reason
 2026-12-06T20:51:43.142036+00:00,OPCAT,BJL6UgRceGFc5JVtX7EPrVQdCbertqNtyVdAFWyHETCH,0.0004164,56851.72,rug_checker,insider wallet network detected (23 wallets)
 2026-12-06T21:00:24.202615+00:00,QBTC,6XEE4YaxNArfMdh9KMqen9UgpwuMSCydY2mB5o31pump,0.0001558,25306.36,rug_checker,insider wallet network detected (8 wallets)
 2026-12-06T21:06:43.059322+00:00,PUMP,pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn,0.002390,17628646.91,rug_checker,one wallet holds 28.0%; top 10 wallets hold 59.7%
+2026-12-06T21:34:26.572926+00:00,QBTC,6XEE4YaxNArfMdh9KMqen9UgpwuMSCydY2mB5o31pump,0.0001715,26632.24,rug_checker,insider wallet network detected (8 wallets)
+2026-12-06T21:38:41.791983+00:00,mihao,4CxjZyMNoF1p6eXHXHv1TWpS2X47CuUmLwtGe18spump,0.002961,209294.29,rug_checker,insider wallet network detected (37 wallets)
