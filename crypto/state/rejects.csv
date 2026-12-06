@@ -84,3 +84,7 @@ time,symbol,mint,price,liquidity,stage,reason
 2026-12-06T19:35:13.792648+00:00,QBTC,6XEE4YaxNArfMdh9KMqen9UgpwuMSCydY2mB5o31pump,0.0001704,26337.58,rug_checker,insider wallet network detected (8 wallets)
 2026-12-06T19:35:13.792648+00:00,jellyjelly,FeR8VBqNRSUD5NtXAj2n3j1dAHkZHfyDktKuLXD4pump,0.04418,3466979.38,rug_checker,RugCheck danger: Top 10 holders high ownership; one wallet holds 37.3%; top 10 wallets hold 73.4%
 2026-12-06T19:35:13.792648+00:00,NIO,7SL2VnfYsChvog5oQY9Nmtqu1wceaMiQzWoqoLQpump,0.0008751,111072.73,rug_checker,insider wallet network detected (159 wallets)
+2026-12-06T19:48:10.088934+00:00,QI,8TiMkgvsrat9tM2esko8zVTt99LZLpefUM4SnZaziXaQ,0.0009812,109584.61,rug_checker,insider wallet network detected (996 wallets)
+2026-12-06T19:52:21.070701+00:00,JOB,9Pq7aLAbhDG2tTnS22cm6kuysZVcZpLFE368HWuypump,0.005140,251800.66,rug_checker,insider wallet network detected (385 wallets)
+2026-12-06T19:56:31.675229+00:00,STRK,HsRpHQn6VbyMs5b5j5SV6xQ2VvpvvCCzu19GjytVSCoz,0.06512,89148.23,rug_checker,mint authority active (creator can print more coins); RugCheck danger: Mint Authority still enabled; RugCheck danger: Large Amount of LP Unlocked; liquidity not locked/burned (best 0%); insider wallet network detected (1175 wallets); one wallet holds 16.9%; top 10 wallets hold 44.7%
+2026-12-06T20:02:47.622724+00:00,JUP,JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN,0.2133,430912.64,rug_checker,insider wallet network detected (3091 wallets); one wallet holds 24.8%; top 10 wallets hold 64.7%
