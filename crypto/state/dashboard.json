@@ -1,12 +1,12 @@
 {
  "summary": [
   {
-   "updated_at": "2026-12-06T16:50+00:00",
+   "updated_at": "2026-12-06T17:15+00:00",
    "mode": "paper",
-   "wallet": 21.3893,
+   "wallet": 21.327,
    "cash": 15.0134,
    "start": 20.0,
-   "change_pct": 6.95,
+   "change_pct": 6.64,
    "realized": 1.0734,
    "trades": 4,
    "wins": 3,
@@ -890,14 +890,20 @@
    "wallet": 21.3893,
    "cash": 15.0134,
    "holding": 3
+  },
+  {
+   "time": "2026-12-06T17:15+00:00",
+   "wallet": 21.327,
+   "cash": 15.0134,
+   "holding": 3
   }
  ],
  "positions": [
   {
    "symbol": "TROLL",
    "cost": 2.02,
-   "value": 2.1932,
-   "pnl_pct": 8.57,
+   "value": 2.1954,
+   "pnl_pct": 8.68,
    "best_pct": 11.1,
    "opened": "2026-12-05T21:55+00:00",
    "url": "https://dexscreener.com/solana/4w2cysotx6czaugmmwg13hdpy4qemg2czekyeqyk9ama"
@@ -905,8 +911,8 @@
   {
    "symbol": "VINE",
    "cost": 2.02,
-   "value": 2.0731,
-   "pnl_pct": 2.63,
+   "value": 2.0307,
+   "pnl_pct": 0.53,
    "best_pct": 3.24,
    "opened": "2026-12-06T00:37+00:00",
    "url": "https://dexscreener.com/solana/58fzjmbx5patnfjpqwwsqkvfprkptkbb5r2vcw4qq3z9"
@@ -914,8 +920,8 @@
   {
    "symbol": "Fartcoin ",
    "cost": 2.02,
-   "value": 2.1097,
-   "pnl_pct": 4.44,
+   "value": 2.0876,
+   "pnl_pct": 3.35,
    "best_pct": 5.77,
    "opened": "2026-12-06T06:58+00:00",
    "url": "https://dexscreener.com/solana/bzc9nzfmqkxr6fz1dbph7bdf9broyef6pnzesp7v5iiw"
@@ -1550,17 +1556,17 @@
   {
    "step": 1,
    "stage": "Coin checks (Scout)",
-   "coins": 535
+   "coins": 500
   },
   {
    "step": 2,
    "stage": "Had a buy signal",
-   "coins": 6
+   "coins": 4
   },
   {
    "step": 3,
    "stage": "Blocked by Rug Checker / News",
-   "coins": 24
+   "coins": 22
   },
   {
    "step": 4,
@@ -1571,11 +1577,11 @@
  "skips": [
   {
    "reason": "pool too small",
-   "count": 578
+   "count": 550
   },
   {
    "reason": "not rising",
-   "count": 124
+   "count": 122
   },
   {
    "reason": "sellers winning",
@@ -1583,7 +1589,7 @@
   },
   {
    "reason": "low volume",
-   "count": 101
+   "count": 98
   },
   {
    "reason": "too new",
@@ -1592,10 +1598,6 @@
   {
    "reason": "already pumped",
    "count": 3
-  },
-  {
-   "reason": "dumping now",
-   "count": 1
   }
  ],
  "checklist": [
