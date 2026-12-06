@@ -15,7 +15,7 @@
     "4jfRNGVvZCCe98hWLPtizGxMAGrCDCVgLzdBHgM2pump": {
       "cost_usd": 2.02,
       "entry_liq": 79968.03,
-      "last_value": 2.914815,
+      "last_value": 2.893368,
       "opened_at": "2026-12-05T18:00:28.112418+00:00",
       "peak_value": 2.948294,
       "qty_raw": "2440167602",
@@ -26,7 +26,7 @@
     "5UUH9RTDiSpq6HKS6bp4NdU9PNJpXRXuiw6ShBTBhgH2": {
       "cost_usd": 2.02,
       "entry_liq": 1549190.86,
-      "last_value": 2.001601,
+      "last_value": 2.013344,
       "opened_at": "2026-12-05T21:55:14.528175+00:00",
       "peak_value": 2.02,
       "qty_raw": "104868396",
@@ -37,7 +37,7 @@
     "6AJcP7wuLwmRYLBNbi825wgguaPsWzPBEHcHndpRpump": {
       "cost_usd": 2.02,
       "entry_liq": 1160257.91,
-      "last_value": 1.975528,
+      "last_value": 1.981517,
       "opened_at": "2026-12-06T00:37:31.600232+00:00",
       "peak_value": 2.02,
       "qty_raw": "281341522",
@@ -46,10 +46,7 @@
       "url": "https://dexscreener.com/solana/58fzjmbx5patnfjpqwwsqkvfprkptkbb5r2vcw4qq3z9"
     }
   },
-  "reject_cache": {
-    "CARDSccUMFKoPRZxt5vt3ksUbxEFEcnZ3H2pd3dKxYjp": "2026-12-06T01:07:31.600232+00:00",
-    "cbbtcf3aa214zXHbiAZQwf4122FBYbraNdFqgw4iMij": "2026-12-06T01:07:31.600232+00:00"
-  },
+  "reject_cache": {},
   "start_balance": 20.0,
   "started": "2026-12-03",
   "stats": {
