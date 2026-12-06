@@ -1,18 +1,18 @@
 {
  "summary": [
   {
-   "updated_at": "2026-12-06T06:39+00:00",
+   "updated_at": "2026-12-06T07:04+00:00",
    "mode": "paper",
-   "wallet": 21.0769,
-   "cash": 17.0334,
+   "wallet": 21.0449,
+   "cash": 15.0134,
    "start": 20.0,
-   "change_pct": 5.38,
+   "change_pct": 5.22,
    "realized": 1.0734,
    "trades": 4,
    "wins": 3,
    "win_rate": 75.0,
    "writeoffs": 0,
-   "open_count": 2,
+   "open_count": 3,
    "max_open": 3,
    "halted": "",
    "days": 4,
@@ -740,14 +740,20 @@
    "wallet": 21.0769,
    "cash": 17.0334,
    "holding": 2
+  },
+  {
+   "time": "2026-12-06T07:04+00:00",
+   "wallet": 21.0449,
+   "cash": 15.0134,
+   "holding": 3
   }
  ],
  "positions": [
   {
    "symbol": "TROLL",
    "cost": 2.02,
-   "value": 2.0401,
-   "pnl_pct": 1.0,
+   "value": 2.0339,
+   "pnl_pct": 0.69,
    "best_pct": 4.54,
    "opened": "2026-12-05T21:55+00:00",
    "url": "https://dexscreener.com/solana/4w2cysotx6czaugmmwg13hdpy4qemg2czekyeqyk9ama"
@@ -755,11 +761,20 @@
   {
    "symbol": "VINE",
    "cost": 2.02,
-   "value": 2.0034,
-   "pnl_pct": -0.82,
+   "value": 1.9988,
+   "pnl_pct": -1.05,
    "best_pct": 1.72,
    "opened": "2026-12-06T00:37+00:00",
    "url": "https://dexscreener.com/solana/58fzjmbx5patnfjpqwwsqkvfprkptkbb5r2vcw4qq3z9"
+  },
+  {
+   "symbol": "Fartcoin ",
+   "cost": 2.02,
+   "value": 1.9988,
+   "pnl_pct": -1.05,
+   "best_pct": 0.0,
+   "opened": "2026-12-06T06:58+00:00",
+   "url": "https://dexscreener.com/solana/bzc9nzfmqkxr6fz1dbph7bdf9broyef6pnzesp7v5iiw"
   }
  ],
  "trades": [
@@ -862,6 +877,16 @@
    "pnl_pct": 33.6,
    "reason": "trailing stop (fell 12% from best, now +34.6%)",
    "url": "https://dexscreener.com/solana/cmnhlrebrae4h5ajxqmq9uygx4nacogwiwa9gsdlpul6"
+  },
+  {
+   "time": "2026-12-06T06:58+00:00",
+   "action": "BUY",
+   "symbol": "Fartcoin ",
+   "usd": 2.02,
+   "pnl_usd": null,
+   "pnl_pct": null,
+   "reason": "signal 44.0 (1h +1.1%, 52 buys / 24 sells, vol $17,837/h); sell test ok (round trip -0.2%); GoPlus: no red flags",
+   "url": "https://dexscreener.com/solana/bzc9nzfmqkxr6fz1dbph7bdf9broyef6pnzesp7v5iiw"
   }
  ],
  "rejects": [
@@ -1361,13 +1386,27 @@
    "stage": "rug_checker",
    "category": "RugCheck danger: Top 10 holders high ownership",
    "reason": "RugCheck danger: Top 10 holders high ownership; RugCheck danger: Single holder ownership; one wallet holds 41.1%; top 10 wallets hold 75.7%"
+  },
+  {
+   "time": "2026-12-06T06:50+00:00",
+   "symbol": "PUMP",
+   "stage": "rug_checker",
+   "category": "one wallet holds 28.0%",
+   "reason": "one wallet holds 28.0%; top 10 wallets hold 59.7%"
+  },
+  {
+   "time": "2026-12-06T06:56+00:00",
+   "symbol": "ZEREBRO",
+   "stage": "rug_checker",
+   "category": "RugCheck danger: Top 10 holders high ownership",
+   "reason": "RugCheck danger: Top 10 holders high ownership; RugCheck danger: Single holder ownership; one wallet holds 46.0%; top 10 wallets hold 71.8%"
   }
  ],
  "funnel": [
   {
    "step": 1,
    "stage": "Coin checks (Scout)",
-   "coins": 1769
+   "coins": 1724
   },
   {
    "step": 2,
@@ -1377,30 +1416,30 @@
   {
    "step": 3,
    "stage": "Blocked by Rug Checker / News",
-   "coins": 23
+   "coins": 25
   },
   {
    "step": 4,
    "stage": "Bought",
-   "coins": 4
+   "coins": 5
   }
  ],
  "skips": [
   {
    "reason": "pool too small",
-   "count": 1606
+   "count": 1625
   },
   {
    "reason": "not rising",
-   "count": 180
+   "count": 223
   },
   {
    "reason": "low volume",
-   "count": 160
+   "count": 184
   },
   {
    "reason": "sellers winning",
-   "count": 137
+   "count": 171
   },
   {
    "reason": "too new",

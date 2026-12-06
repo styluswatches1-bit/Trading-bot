@@ -1,5 +1,5 @@
 {
-  "cash": 17.033388,
+  "cash": 15.013388,
   "cooldown": {
     "4jfRNGVvZCCe98hWLPtizGxMAGrCDCVgLzdBHgM2pump": "2026-12-07T06:21:56.703615+00:00",
     "9xtn8md2dUVnbweTHaVGAD2TyNUayHDKHugv6H9npump": "2026-12-07T00:36:31.689222+00:00"
@@ -16,7 +16,7 @@
     "5UUH9RTDiSpq6HKS6bp4NdU9PNJpXRXuiw6ShBTBhgH2": {
       "cost_usd": 2.02,
       "entry_liq": 1549190.86,
-      "last_value": 2.04014,
+      "last_value": 2.03389,
       "opened_at": "2026-12-05T21:55:14.528175+00:00",
       "peak_value": 2.111648,
       "qty_raw": "104868396",
@@ -27,22 +27,29 @@
     "6AJcP7wuLwmRYLBNbi825wgguaPsWzPBEHcHndpRpump": {
       "cost_usd": 2.02,
       "entry_liq": 1160257.91,
-      "last_value": 2.003374,
+      "last_value": 1.998819,
       "opened_at": "2026-12-06T00:37:31.600232+00:00",
       "peak_value": 2.054817,
       "qty_raw": "281341522",
       "sell_fails": 0,
       "symbol": "VINE",
       "url": "https://dexscreener.com/solana/58fzjmbx5patnfjpqwwsqkvfprkptkbb5r2vcw4qq3z9"
+    },
+    "9BB6NFEcjBCtnNLFko2FqVQBq8HHM13kCyYcdQbgpump": {
+      "cost_usd": 2.02,
+      "entry_liq": 3568991.58,
+      "last_value": 1.99882,
+      "opened_at": "2026-12-06T06:58:31.978412+00:00",
+      "peak_value": 2.02,
+      "qty_raw": "35012306",
+      "sell_fails": 0,
+      "symbol": "Fartcoin ",
+      "url": "https://dexscreener.com/solana/bzc9nzfmqkxr6fz1dbph7bdf9broyef6pnzesp7v5iiw"
     }
   },
   "reject_cache": {
-    "3nQXLMi89qMiJSwFWfQiBpLAAEnuQHvdzQceLNyEc5an": "2026-12-06T06:52:56.336753+00:00",
-    "8x5VqbHA8D7NkD52uNuS5nnt3PwA8pLD34ymskeSo2Wn": "2026-12-06T06:55:02.856130+00:00",
-    "EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm": "2026-12-06T07:01:19.324611+00:00",
-    "GJAFwWjJ3vnTsrQVabjBVK2TYB1YtRCQXRDfDgUnpump": "2026-12-06T07:03:25.550705+00:00",
-    "HsRpHQn6VbyMs5b5j5SV6xQ2VvpvvCCzu19GjytVSCoz": "2026-12-06T06:52:56.336753+00:00",
-    "RBLXDGRD64AtRamHMFVcjqne3Ar7NLWtFtYNtsrf1cE": "2026-12-06T06:59:13.647909+00:00"
+    "8x5VqbHA8D7NkD52uNuS5nnt3PwA8pLD34ymskeSo2Wn": "2026-12-06T07:26:27.192682+00:00",
+    "pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn": "2026-12-06T07:20:15.356075+00:00"
   },
   "start_balance": 20.0,
   "started": "2026-12-03",
