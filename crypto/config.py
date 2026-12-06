@@ -76,7 +76,8 @@ EQUITY_EVERY_MIN = 10        # wallet history point at most this often
 
 # ---- How much work per run ----------------------------------------------------------------
 MAX_RUG_CHECKS_PER_RUN = 10
-MAX_NEWS_CHECKS_PER_RUN = 3   # per GitHub run (shared by all scouts in a nonstop loop), so a paid key costs the same
+MAX_NEWS_CHECKS_PER_RUN = 30  # second-opinion checks per GitHub run (shared by all scouts in a nonstop loop).
+                              # Free GoPlus scan since 2026-12-05 (was 3 for the paid Perplexity key, which isn't set)
 SUMMARY_HOUR_CENTRAL = 20    # daily Discord summary on the first run after 8 PM Central
 
 # ---- Coins ----------------------------------------------------------------------------------

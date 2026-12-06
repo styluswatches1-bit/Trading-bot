@@ -78,7 +78,7 @@ def crypto_trade_event(row):
             rug = rug.replace("sell test ok", "Sell test passed")
             lines.append(["rug", f"{_cap(rug, 120)}. No rug flags. It lives.", 15])
             if "skipped" not in newsn:
-                lines.append(["rug", _cap(f"News check: {newsn}", 150), 5])
+                lines.append(["rug", _cap(f"Second opinion. {newsn}.", 150), 5])
         else:
             lines.append(["sig", _cap(row.get("reason")), 30])
         lines += [["rsk", f"Approved. {_money(row.get('usd'))} in, stop and trailing stop set.", 20],
@@ -109,7 +109,7 @@ def crypto_reject_event(row):
              [who, _cap(". ".join(parts[:3]) + ".", 200), -70],
              ["rsk", "Dead. Not touching it.", -20]]
     if row.get("stage") == "news":
-        lines[2][1] = _cap("News check: " + (row.get("reason") or ""), 200)
+        lines[2][1] = _cap("Second opinion says no. " + (row.get("reason") or ""), 200)
     return {"id": f"c-{t}-REJECT-{sym}", "t": t, "sym": sym, "v": "kill", "lines": lines,
             "out": [f"Killed: {_cap(parts[0] if parts else 'failed checks', 70)}", "flat"]}
 
@@ -124,6 +124,7 @@ def _read_csv(path):
 # ------------------------------------------------------------------ VOID bot scripts
 
 DIP_RE = re.compile(r"5m (-?[\d.]+)%, score (\d+)")
+BOUNCE_RE = re.compile(r"bounced \+([\d.]+)% off its (\d+)-min low")
 
 
 def void_event(entry, pos=None, rules=None, held=None):
@@ -138,6 +139,9 @@ def void_event(entry, pos=None, rules=None, held=None):
         lines = []
         if m5 is not None:
             lines.append(["dip", f"{sym} dropped {abs(float(m5)):.1f}% in 5 minutes. Dip alert!", 35 if abs(float(m5)) >= 15 else 25])
+        bm = BOUNCE_RE.search(entry.get("why") or "")
+        if bm:
+            lines.append(["dip", f"And it stopped falling: up {bm.group(1)}% off its {bm.group(2)}-minute low. Not a falling knife.", 15])
         lines.append(["saf", f"Safety score {score}. Clears the {R.get('minScore', 78)} bar.", 20])
         if f.get("liq") is not None:
             lines.append(["pool", f"{_money(f['liq'], 0)} pool, {_age(f.get('age'))}. Passes.", 15])
@@ -157,7 +161,7 @@ def void_event(entry, pos=None, rules=None, held=None):
 
 CULL_WHO = {"5m dip too small": "dip", "5m dip too big": "dip", "do not buy": "saf", "safety score too low": "saf",
             "no RugCheck answer": "saf", "old price": "pool", "pool too small": "pool", "too new": "pool",
-            "crypto bot holds it": "gate", "cooldown": "gate"}
+            "crypto bot holds it": "gate", "cooldown": "gate", "still falling": "dip", "waiting for price history": "dip"}
 
 
 def void_cull(skips, now_ms):

@@ -45,9 +45,10 @@ def switch_strategy(s, now_ms, notify):
     s["strategy"] = config.STRATEGY
     s["strategyStart"] = {"t": now_ms, "id": config.STRATEGY, "from": old, "cash": round(s["cash"], 2),
                           "open": len(s["pos"])}
-    msg = (f"🔄 VOID switched its entry rule to {config.DIP_TEXT} (was: 5m rise +6% to +25% with more "
-           f"buyers than sellers). Same safety checks, same exits (+40% / -20% / 120 min / unsafe), "
-           f"learning OFF until the recheck. Paper only.")
+    was = {"momentum": "5m rise +6% to +25% with more buyers than sellers",
+           "dip-v1": "buy the dip with no falling-knife check"}.get(old, old)
+    msg = (f"🔄 VOID switched its entry rule to {config.DIP_TEXT} (was: {was}). Same safety checks, "
+           f"same exits (+40% / -20% / 120 min / unsafe), learning OFF until the recheck. Paper only.")
     _log(s, {"t": now_ms, "side": "LEARN", "sym": "-", "why": msg})
     notify("learn", msg)
     return True
@@ -86,7 +87,10 @@ def ingest(coins, mint, pair, now_ms):
             coins[mint]["at"] = 0          # keep the coin, but its price is now "old"
         return
     base = pair.get("baseToken") or {}
-    coins[mint] = {
+    hist = [(t, q) for t, q in (coins.get(mint) or {}).get("hist", []) if now_ms - t <= 10 * 60000]
+    if not hist or hist[-1][0] != now_ms:
+        hist.append((now_ms, px))
+    coins[mint] = {"hist": hist,
         "a": mint, "at": now_ms, "sym": base.get("symbol") or "?", "price": px,
         "ch": pair.get("priceChange") or {}, "liq": float((pair.get("liquidity") or {}).get("usd") or 0),
         "mcap": float(pair.get("marketCap") or pair.get("fdv") or 0), "tx": pair.get("txns") or {},
@@ -277,6 +281,27 @@ def skip_reason(s, c, now_ms, avoid=()):
         return "too new"
     if s["last"].get(c["a"]) and now_ms - s["last"][c["a"]] < R["cool"] * 60000:
         return "cooldown"
+    return knife(c, now_ms, R)
+
+
+def bounce_pct(c, now_ms, R):
+    """How far (%) the price is above its lowest point of the last knifeMin minutes, or None."""
+    pts = [q for t, q in c.get("hist", []) if now_ms - t <= R.get("knifeMin", 3) * 60000]
+    if len(pts) < config.KNIFE_POINTS or not min(pts) > 0:
+        return None
+    return (pts[-1] / min(pts) - 1) * 100
+
+
+def knife(c, now_ms, R):
+    """FALLING KNIFE check: None if the coin has stopped falling, else why not yet."""
+    if "bounce" not in R:
+        return None                                   # rules without the check (older rule set)
+    b = bounce_pct(c, now_ms, R)
+    if b is None:
+        return "waiting for price history"
+    pts = [q for t, q in c["hist"] if now_ms - t <= R["knifeMin"] * 60000]
+    if b < R["bounce"] or pts[-1] < pts[-2]:
+        return "still falling"
     return None
 
 
@@ -312,7 +337,9 @@ def step(s, coins, rug, now_ms, notify, skips=None, avoid=()):
         if len(s["pos"]) >= R["maxPos"] or s["cash"] < R["size"]:
             break
         age_s = round((now_ms - c["at"]) / 1000)
-        m = buy(s, coins, c["a"], R["size"], f"Dip: 5m {float(c['ch']['m5']):.1f}%, score {c['score']}, price {age_s}s old", now_ms)
+        b = bounce_pct(c, now_ms, R)
+        bounced = f", bounced +{b:.1f}% off its {R.get('knifeMin', 3)}-min low" if b is not None and "bounce" in R else ""
+        m = buy(s, coins, c["a"], R["size"], f"Dip: 5m {float(c['ch']['m5']):.1f}%, score {c['score']}, price {age_s}s old{bounced}", now_ms)
         notify("trades", "🟢 VOID bot: " + m)
 
 

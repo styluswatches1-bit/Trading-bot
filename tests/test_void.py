@@ -69,6 +69,7 @@ class Base(unittest.TestCase):
         self.path = os.path.join(self.tmp.name, "state.json")
         self.c = FakeClients()
         self.s = engine.new_state()
+        self.s["rules"]["bounce"] = 0       # most tests check other rules; KnifeTests checks the bounce rule
         self.clock = Clock()
 
     def tearDown(self):
@@ -174,6 +175,54 @@ class CooldownAfterLongHoldTests(Base):
         self.assertIn(MINT, self.s["pos"])
 
 
+class KnifeTests(Base):
+    """dip-v2 falling-knife check: buy a dip only after it stops falling."""
+    def setUp(self):
+        super().setUp()
+        self.s["rules"]["bounce"] = 1.5
+
+    def test_no_buy_while_still_falling(self):
+        r = self.runner()
+        for px in (1.0, 0.97, 0.94, 0.91, 0.88):            # a new low on every check
+            self.set_price(px)
+            r.tick(-1e18)
+            self.clock.sleep(15)
+        self.assertNotIn(MINT, self.s["pos"])
+        self.assertGreater(r.skips.get("still falling", 0), 0)
+
+    def test_buys_once_it_bounces(self):
+        r = self.runner()
+        for px in (1.0, 0.95, 0.90, 0.91, 0.92):            # bottomed at 0.90, now +2.2%
+            self.set_price(px)
+            r.tick(-1e18)
+            self.clock.sleep(15)
+        self.assertIn(MINT, self.s["pos"])
+        buy = next(x for x in self.s["log"] if x["side"] == "BUY")
+        self.assertIn("bounced +2.2%", buy["why"])
+        self.assertIn("Dip: 5m -15.0%", buy["why"])
+
+    def test_needs_some_history_first(self):
+        r = self.runner()
+        r.tick(-1e18)
+        self.assertNotIn(MINT, self.s["pos"])
+        self.assertEqual(r.skips.get("waiting for price history"), 1)
+
+    def test_a_drop_on_the_last_check_blocks(self):
+        r = self.runner()
+        for px in (0.90, 0.95, 0.96, 0.94):                 # still +4% off the low, but falling again
+            self.set_price(px)
+            r.tick(-1e18)
+            self.clock.sleep(15)
+        self.assertNotIn(MINT, self.s["pos"])
+
+    def test_switch_from_dip_v1(self):
+        self.s["strategy"] = "dip-v1"
+        sent = []
+        self.assertTrue(engine.switch_strategy(self.s, 1000, lambda k, t: sent.append(t)))
+        self.assertEqual(self.s["rules"]["bounce"], 1.5)
+        self.assertIn("no falling-knife check", sent[0])
+
+
 class SellingTests(Base):
     def setUp(self):
         super().setUp()
@@ -265,7 +314,7 @@ class LearningTests(Base):
         self.s["learn"]["on"] = True                       # even a state that says "on" does not learn
         self.fake_trades(20)
         self.learn()
-        self.assertEqual(self.s["rules"], config.RULES)
+        self.assertEqual(self.s["rules"], {**config.RULES, "bounce": 0})   # unchanged (Base sets bounce 0)
         self.assertEqual(self.s["learn"]["hist"], [])
         self.assertEqual(self.c.sent, [])
 

@@ -113,3 +113,9 @@ It plays every decision as an animated "fight" within about a minute of it happe
   only: it never changes a trade, and errors are ignored.
 - Stock bot: the page reads the trade table in `memory/TRADE-LOG.md` (updated by every routine).
 - The page checks GitHub about every 30 seconds (public repo, no login, no keys).
+
+## Watchdog
+`.github/workflows/watchdog.yml` runs `scripts/watchdog.py` every 30 minutes: it alerts on Discord
+(crypto bot's webhook) if the crypto or meme coin bot stops saving, keeps failing, or the repo goes
+private, restarts a stalled bot, and alerts if a stock routine misses its deadline on a market day.
+One alert per problem, a reminder every 6 hours, an all-clear when fixed, and a daily status after 8 PM.

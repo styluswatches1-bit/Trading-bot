@@ -33,17 +33,24 @@ TIMEZONE = "America/Chicago"
 # Entry rule: "buy the dip" (switched 2026-12-05 after the backtest in void/BACKTEST.md). A coin qualifies
 # when its 5-minute price change is between -minDip% and -maxDip% (a 10% to 25% drop), plus the same
 # safety checks as before. The old rule (5m rise +6% to +25%, more buyers than sellers) is retired.
-STRATEGY = "dip-v1"
+# dip-v2 (2026-12-05, owner's request): adds a FALLING KNIFE check. The dip alone isn't enough: the coin
+# must have stopped falling, i.e. its price is at least `bounce`% above its lowest price of the last
+# `knifeMin` minutes and didn't drop on the latest 15-second check. Needs ~4 price checks (about a minute)
+# of history, so the first minute of each run only watches. Not backtested (the backtest data has no
+# 15-second prices); dip-v1 trades stay in the log for comparison.
+STRATEGY = "dip-v2"
 RULES = {
     "size": 50, "maxPos": 4, "minScore": 78, "minLiq": 30000, "minAge": 60, "minDip": 10, "maxDip": 25,
-    "tp": 40, "sl": 20, "maxHold": 120, "cool": 60,
+    "tp": 40, "sl": 20, "maxHold": 120, "cool": 60, "bounce": 1.5, "knifeMin": 3,
 }
-DIP_TEXT = "buy the dip: 5m change between -10% and -25%"
+DIP_TEXT = "buy the dip: 5m change between -10% and -25%, and only once it stops falling (+1.5% off its 3-min low)"
+KNIFE_POINTS = 4                 # price checks needed before the falling-knife check can pass
 LABELS = {
     "size": "Buy size ($)", "maxPos": "Max open positions", "minScore": "Min safety score",
     "minLiq": "Min liquidity ($)", "minAge": "Min pair age (min)", "minDip": "Min 5m dip (%)",
     "maxDip": "Max 5m dip (%)", "tp": "Take profit (%)", "sl": "Stop loss (%)",
     "maxHold": "Max hold (min)", "cool": "Re-buy cooldown (min)",
+    "bounce": "Bounce off the low needed (%)", "knifeMin": "Low lookback (min)",
 }
 
 # Learning (same as the app): every 20 closed bot trades, test making one entry rule a step stricter.

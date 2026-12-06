@@ -9,6 +9,11 @@ is open. **Paper only:** a fake $1,000, no wallet, no real trades.
   coins, 60-minute re-buy cooldown counted from the last buy or sell. (Old rule, retired: 5m rise +6% to +25% and more buyers than sellers.)
   Note: the safety score itself still gives +5 for more buyers and -10 when sellers outnumber buyers
   1.5 to 1, so a heavy sell-off can still fail the 78 score.
+- **Falling knife check (dip-v2, since 2026-12-05, owner's request):** a dip only qualifies once it has
+  stopped falling: price at least 1.5% above its lowest price of the last 3 minutes, and not lower than on
+  the previous 15-second check (`bounce` / `knifeMin` in `void/config.py`). The first minute of each run only
+  collects prices. Skips show up as "still falling" / "waiting for price history". Not backtested;
+  dip-v1 trades stay in the log (tagged `dip-v1`) for comparison.
 - **Exits, unchanged:** +40% take profit, -20% stop loss (on value after fees), after 120 minutes, or if
   the coin turns unsafe. 1% fee each way plus a price-impact charge for small pools, like the app.
 - **Learning is OFF** (`LEARNING = False` in `void/config.py`) during the dip-rule test, so the rules stay

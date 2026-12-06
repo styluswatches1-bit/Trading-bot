@@ -1,0 +1,34 @@
+# Checks all three bots every 30 minutes and posts to Discord if one has stopped (scripts/watchdog.py).
+# Restarts a stalled crypto or meme coin bot. Never touches trades.
+# Uses the crypto bot's Discord webhook secret (DISCORD_WEBHOOK_URL).
+name: watchdog
+
+on:
+  schedule:
+    - cron: "23,53 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write     # watchdog/state.json (alert memory)
+  actions: write      # restart a stalled bot
+
+concurrency:
+  group: watchdog
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - run: python -m unittest tests.test_watchdog
+      - name: Check the bots
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+        run: python scripts/watchdog.py

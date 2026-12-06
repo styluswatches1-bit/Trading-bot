@@ -1,5 +1,5 @@
 """Talking to the outside world: DexScreener (prices), RugCheck + GoPlus (scam checks),
-Jupiter (swap quotes), Perplexity (news, optional) and Discord (alerts, optional).
+Jupiter (swap quotes), GoPlus (free scam scan), Perplexity (news, optional) and Discord (alerts, optional).
 
 Every call returns None when the service fails, and the agents treat None as "can't verify",
 which means NO BUY. Nothing in here can place a real trade."""
@@ -137,6 +137,18 @@ class Clients:
         if not q or not q.get("outAmount") or int(q["outAmount"]) <= 0:
             return None
         return q
+
+    # ---------- Second opinion (free) ----------
+    def security_check(self, mint):
+        """GoPlus Security's free Solana scam scan (no key). The coin's result dict ({} if GoPlus has
+        no data on it yet), or None if GoPlus is down."""
+        j = _get("https://api.gopluslabs.io/api/v1/solana/token_security", params={"contract_addresses": mint})
+        if not isinstance(j, dict) or str(j.get("code")) != "1":
+            return None
+        res = j.get("result") or {}
+        if mint in res:
+            return res[mint] or {}
+        return next(iter(res.values()), {}) if len(res) == 1 else {}
 
     # ---------- News (optional) ----------
     def news_check(self, symbol, mint):

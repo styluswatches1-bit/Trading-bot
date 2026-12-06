@@ -85,3 +85,10 @@ average, and sits in cash otherwise (0.3% cost per buy/sell, Kraken daily prices
 rules showed no edge in backtest c1, while slow trend-following looked promising but not proven in
 c2 (see `BACKTEST.md`). Running both shows live which does better. Code `crypto/trend.py`, state
 `crypto/state/trend_state.json`, tests `tests/test_trend.py`. Trades are posted to the crypto Discord.
+
+## Second opinion (GoPlus, free)
+After the Rug Checker passes a coin, `crypto/news.py` asks GoPlus Security's free Solana scam scan
+(no key). It blocks the buy if the creator can change balances, close accounts, mint, freeze, block
+transfers or sells, or charges over 5% per transfer, or if GoPlus flags the creator wallet. If GoPlus is
+down or doesn't know the coin yet, the buy is not blocked. Up to 30 checks per run. (The old Perplexity
+news check still runs only if PERPLEXITY_API_KEY is set.)

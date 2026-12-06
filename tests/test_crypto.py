@@ -617,3 +617,42 @@ class GeckoTests(unittest.TestCase):
             self.assertNotIn("X1", c.asked)
         finally:
             cc.USE_EXTRA_SOURCES = old
+
+
+class SecondOpinionTests(unittest.TestCase):
+    """GoPlus free scam scan (crypto/news.py)."""
+
+    class C:
+        def __init__(self, item):
+            self.item = item
+
+        def security_check(self, mint):
+            return self.item
+
+        def news_check(self, symbol, mint):
+            return None
+
+    def test_clean_coin_passes(self):
+        from crypto import news
+        blocked, note = news.check(self.C({"mintable": {"status": "0"}, "freezable": {"status": "0"},
+                                           "transfer_hook": [], "trusted_token": 0}), "A", "m")
+        self.assertFalse(blocked)
+        self.assertEqual(note, "GoPlus: no red flags")
+
+    def test_trap_blocks(self):
+        from crypto import news
+        blocked, note = news.check(self.C({"balance_mutable_authority": {"status": "1"}, "transfer_hook": [{"x": 1}]}), "A", "m")
+        self.assertTrue(blocked)
+        self.assertIn("change wallet balances", note)
+        self.assertIn("transfer hook", note)
+
+    def test_fee_and_malicious_creator(self):
+        from crypto import news
+        self.assertTrue(news.goplus_verdict({"transfer_fee": {"current_fee_rate": {"fee_rate": "1000"}}})[0])
+        self.assertFalse(news.goplus_verdict({"transfer_fee": {"current_fee_rate": {"fee_rate": "100"}}})[0])
+        self.assertTrue(news.goplus_verdict({"metadata_mutable": {"status": "1", "authority": [{"malicious_address": "1"}]}})[0])
+
+    def test_down_or_unknown_does_not_block(self):
+        from crypto import news
+        self.assertEqual(news.check(self.C(None), "A", "m"), (False, "GoPlus check unavailable"))
+        self.assertEqual(news.check(self.C({}), "A", "m"), (False, "GoPlus has no data on it yet"))
