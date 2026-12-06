@@ -16,7 +16,7 @@
     "5UUH9RTDiSpq6HKS6bp4NdU9PNJpXRXuiw6ShBTBhgH2": {
       "cost_usd": 2.02,
       "entry_liq": 1549190.86,
-      "last_value": 2.20858,
+      "last_value": 2.198121,
       "opened_at": "2026-12-05T21:55:14.528175+00:00",
       "peak_value": 2.244189,
       "qty_raw": "104868396",
@@ -27,7 +27,7 @@
     "6AJcP7wuLwmRYLBNbi825wgguaPsWzPBEHcHndpRpump": {
       "cost_usd": 2.02,
       "entry_liq": 1160257.91,
-      "last_value": 2.009356,
+      "last_value": 2.007051,
       "opened_at": "2026-12-06T00:37:31.600232+00:00",
       "peak_value": 2.085485,
       "qty_raw": "281341522",
@@ -38,7 +38,7 @@
     "9BB6NFEcjBCtnNLFko2FqVQBq8HHM13kCyYcdQbgpump": {
       "cost_usd": 2.02,
       "entry_liq": 3568991.58,
-      "last_value": 2.108119,
+      "last_value": 2.10594,
       "opened_at": "2026-12-06T06:58:31.978412+00:00",
       "peak_value": 2.136584,
       "qty_raw": "35012306",
@@ -49,7 +49,7 @@
     "Ai66LHZG9MCzg1WKdawwqduVAXpNDUuV8M3uyq5ppump": {
       "cost_usd": 2.02,
       "entry_liq": 1237482.33,
-      "last_value": 1.990891,
+      "last_value": 1.988416,
       "opened_at": "2026-12-06T19:31:01.265696+00:00",
       "peak_value": 2.02,
       "qty_raw": "109498838",
@@ -59,18 +59,13 @@
     }
   },
   "reject_cache": {
-    "3NZ9JMVBmGAqocybic2c7LQCJScmgsAZ6vQqTDzcqmJh": "2026-12-06T20:41:39.026487+00:00",
-    "6XEE4YaxNArfMdh9KMqen9UgpwuMSCydY2mB5o31pump": "2026-12-06T20:41:39.026487+00:00",
-    "8TiMkgvsrat9tM2esko8zVTt99LZLpefUM4SnZaziXaQ": "2026-12-06T20:49:59.011816+00:00",
+    "3NZ9JMVBmGAqocybic2c7LQCJScmgsAZ6vQqTDzcqmJh": "2026-12-06T21:13:23.827018+00:00",
     "8x5VqbHA8D7NkD52uNuS5nnt3PwA8pLD34ymskeSo2Wn": "2026-12-06T20:52:05.289059+00:00",
     "9Pq7aLAbhDG2tTnS22cm6kuysZVcZpLFE368HWuypump": "2026-12-06T20:54:11.524016+00:00",
-    "A7bdiYdS5GjqGFtxf17ppRHtDKPkkRqbKtR27dxvQXaS": "2026-12-06T20:49:59.011816+00:00",
-    "BA5ojS3LpcVsM2EBNJk2bdGtbcuD88pKbyT6kypQgJUC": "2026-12-06T20:47:54.015554+00:00",
-    "Dz9mQ9NzkBcCsuGPFJ3r1bS4wgqKMHBPiVuniW8Mbonk": "2026-12-06T20:39:31.613046+00:00",
-    "GJAFwWjJ3vnTsrQVabjBVK2TYB1YtRCQXRDfDgUnpump": "2026-12-06T20:41:39.026487+00:00",
-    "HsRpHQn6VbyMs5b5j5SV6xQ2VvpvvCCzu19GjytVSCoz": "2026-12-06T20:26:31.675229+00:00",
-    "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN": "2026-12-06T20:32:47.622724+00:00",
-    "SPCXxcqXj6e5dJDVNovHN8744zkbhM2bYudU45BimGb": "2026-12-06T20:39:31.613046+00:00",
+    "BA5ojS3LpcVsM2EBNJk2bdGtbcuD88pKbyT6kypQgJUC": "2026-12-06T21:19:37.056323+00:00",
+    "BJL6UgRceGFc5JVtX7EPrVQdCbertqNtyVdAFWyHETCH": "2026-12-06T21:21:43.142036+00:00",
+    "Dz9mQ9NzkBcCsuGPFJ3r1bS4wgqKMHBPiVuniW8Mbonk": "2026-12-06T21:11:17.767508+00:00",
+    "GJAFwWjJ3vnTsrQVabjBVK2TYB1YtRCQXRDfDgUnpump": "2026-12-06T21:19:37.056323+00:00",
     "pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn": "2026-12-06T20:56:17.175477+00:00"
   },
   "start_balance": 20.0,
