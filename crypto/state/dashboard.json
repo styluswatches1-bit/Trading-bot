@@ -1,12 +1,12 @@
 {
  "summary": [
   {
-   "updated_at": "2026-12-06T01:39+00:00",
+   "updated_at": "2026-12-06T02:05+00:00",
    "mode": "paper",
-   "wallet": 21.0222,
+   "wallet": 21.1369,
    "cash": 14.3345,
    "start": 20.0,
-   "change_pct": 5.11,
+   "change_pct": 5.68,
    "realized": 0.3945,
    "trades": 3,
    "wins": 2,
@@ -16,7 +16,7 @@
    "max_open": 3,
    "halted": "",
    "days": 3,
-   "runs_24h": 68,
+   "runs_24h": 67,
    "today_realized": 0.1605
   }
  ],
@@ -668,14 +668,20 @@
    "wallet": 21.0222,
    "cash": 14.3345,
    "holding": 3
+  },
+  {
+   "time": "2026-12-06T02:05+00:00",
+   "wallet": 21.1369,
+   "cash": 14.3345,
+   "holding": 3
   }
  ],
  "positions": [
   {
    "symbol": "XMAS",
    "cost": 2.02,
-   "value": 2.6527,
-   "pnl_pct": 31.32,
+   "value": 2.7312,
+   "pnl_pct": 35.21,
    "best_pct": 45.96,
    "opened": "2026-12-05T18:00+00:00",
    "url": "https://dexscreener.com/solana/cmnhlrebrae4h5ajxqmq9uygx4nacogwiwa9gsdlpul6"
@@ -683,18 +689,18 @@
   {
    "symbol": "TROLL",
    "cost": 2.02,
-   "value": 2.0306,
-   "pnl_pct": 0.52,
-   "best_pct": 0.72,
+   "value": 2.0517,
+   "pnl_pct": 1.57,
+   "best_pct": 2.15,
    "opened": "2026-12-05T21:55+00:00",
    "url": "https://dexscreener.com/solana/4w2cysotx6czaugmmwg13hdpy4qemg2czekyeqyk9ama"
   },
   {
    "symbol": "VINE",
    "cost": 2.02,
-   "value": 2.0045,
-   "pnl_pct": -0.77,
-   "best_pct": 0.0,
+   "value": 2.0196,
+   "pnl_pct": -0.02,
+   "best_pct": 0.59,
    "opened": "2026-12-06T00:37+00:00",
    "url": "https://dexscreener.com/solana/58fzjmbx5patnfjpqwwsqkvfprkptkbb5r2vcw4qq3z9"
   }
@@ -1252,7 +1258,7 @@
   {
    "step": 1,
    "stage": "Coin checks (Scout)",
-   "coins": 2515
+   "coins": 2407
   },
   {
    "step": 2,
@@ -1273,15 +1279,15 @@
  "skips": [
   {
    "reason": "pool too small",
-   "count": 2263
+   "count": 2166
   },
   {
    "reason": "not rising",
-   "count": 201
+   "count": 195
   },
   {
    "reason": "low volume",
-   "count": 178
+   "count": 174
   },
   {
    "reason": "sellers winning",
@@ -1289,7 +1295,7 @@
   },
   {
    "reason": "too new",
-   "count": 30
+   "count": 25
   },
   {
    "reason": "already pumped",
