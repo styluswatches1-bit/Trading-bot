@@ -116,3 +116,8 @@ time,symbol,mint,price,liquidity,stage,reason
 2026-12-06T22:25:05.924685+00:00,QBTC,6XEE4YaxNArfMdh9KMqen9UgpwuMSCydY2mB5o31pump,0.0001823,27322.28,rug_checker,insider wallet network detected (8 wallets)
 2026-12-06T22:31:48.005463+00:00,ZEC,A7bdiYdS5GjqGFtxf17ppRHtDKPkkRqbKtR27dxvQXaS,831.14,2757332.14,rug_checker,mint authority active (creator can print more coins); RugCheck danger: Mint Authority still enabled
 2026-12-06T22:55:26.003963+00:00,QBTC,6XEE4YaxNArfMdh9KMqen9UgpwuMSCydY2mB5o31pump,0.0001676,26010.95,rug_checker,insider wallet network detected (8 wallets)
+2026-12-06T23:27:19.849167+00:00,QBTC,6XEE4YaxNArfMdh9KMqen9UgpwuMSCydY2mB5o31pump,0.0001707,26345.83,rug_checker,insider wallet network detected (8 wallets)
+2026-12-06T23:31:31.336522+00:00,QI,8TiMkgvsrat9tM2esko8zVTt99LZLpefUM4SnZaziXaQ,0.0009023,104567.99,rug_checker,insider wallet network detected (1003 wallets)
+2026-12-06T23:33:39.165582+00:00,OPCAT,BJL6UgRceGFc5JVtX7EPrVQdCbertqNtyVdAFWyHETCH,0.0004660,60228.53,rug_checker,insider wallet network detected (24 wallets)
+2026-12-06T23:33:39.165582+00:00,Pois,CM65K38bqGePYkNQBjGRRDYMhyxgh9xTQg2HPQTFpump,0.001770,118562.15,rug_checker,insider wallet network detected (702 wallets)
+2026-12-06T23:33:39.165582+00:00,JOB,9Pq7aLAbhDG2tTnS22cm6kuysZVcZpLFE368HWuypump,0.004433,232817.35,rug_checker,insider wallet network detected (385 wallets)
