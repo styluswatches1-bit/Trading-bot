@@ -1,12 +1,12 @@
 {
  "summary": [
   {
-   "updated_at": "2026-12-06T02:55+00:00",
+   "updated_at": "2026-12-06T03:20+00:00",
    "mode": "paper",
-   "wallet": 21.3701,
+   "wallet": 21.3796,
    "cash": 14.3345,
    "start": 20.0,
-   "change_pct": 6.85,
+   "change_pct": 6.9,
    "realized": 0.3945,
    "trades": 3,
    "wins": 2,
@@ -686,32 +686,38 @@
    "wallet": 21.3701,
    "cash": 14.3345,
    "holding": 3
+  },
+  {
+   "time": "2026-12-06T03:20+00:00",
+   "wallet": 21.3796,
+   "cash": 14.3345,
+   "holding": 3
   }
  ],
  "positions": [
   {
    "symbol": "XMAS",
    "cost": 2.02,
-   "value": 2.9302,
-   "pnl_pct": 45.06,
-   "best_pct": 45.96,
+   "value": 2.9393,
+   "pnl_pct": 45.51,
+   "best_pct": 46.03,
    "opened": "2026-12-05T18:00+00:00",
    "url": "https://dexscreener.com/solana/cmnhlrebrae4h5ajxqmq9uygx4nacogwiwa9gsdlpul6"
   },
   {
    "symbol": "TROLL",
    "cost": 2.02,
-   "value": 2.0746,
-   "pnl_pct": 2.7,
-   "best_pct": 3.37,
+   "value": 2.0873,
+   "pnl_pct": 3.33,
+   "best_pct": 3.81,
    "opened": "2026-12-05T21:55+00:00",
    "url": "https://dexscreener.com/solana/4w2cysotx6czaugmmwg13hdpy4qemg2czekyeqyk9ama"
   },
   {
    "symbol": "VINE",
    "cost": 2.02,
-   "value": 2.0308,
-   "pnl_pct": 0.54,
+   "value": 2.0185,
+   "pnl_pct": -0.08,
    "best_pct": 0.87,
    "opened": "2026-12-06T00:37+00:00",
    "url": "https://dexscreener.com/solana/58fzjmbx5patnfjpqwwsqkvfprkptkbb5r2vcw4qq3z9"
@@ -1270,7 +1276,7 @@
   {
    "step": 1,
    "stage": "Coin checks (Scout)",
-   "coins": 2302
+   "coins": 2250
   },
   {
    "step": 2,
@@ -1291,7 +1297,7 @@
  "skips": [
   {
    "reason": "pool too small",
-   "count": 2071
+   "count": 2025
   },
   {
    "reason": "not rising",
@@ -1299,15 +1305,15 @@
   },
   {
    "reason": "low volume",
-   "count": 174
+   "count": 173
   },
   {
    "reason": "sellers winning",
-   "count": 160
+   "count": 158
   },
   {
    "reason": "too new",
-   "count": 20
+   "count": 17
   },
   {
    "reason": "already pumped",
