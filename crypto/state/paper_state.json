@@ -15,7 +15,7 @@
     "5UUH9RTDiSpq6HKS6bp4NdU9PNJpXRXuiw6ShBTBhgH2": {
       "cost_usd": 2.02,
       "entry_liq": 1549190.86,
-      "last_value": 2.127855,
+      "last_value": 2.123275,
       "opened_at": "2026-12-05T21:55:14.528175+00:00",
       "peak_value": 2.244189,
       "qty_raw": "104868396",
@@ -26,7 +26,7 @@
     "6AJcP7wuLwmRYLBNbi825wgguaPsWzPBEHcHndpRpump": {
       "cost_usd": 2.02,
       "entry_liq": 1160257.91,
-      "last_value": 1.904631,
+      "last_value": 1.946348,
       "opened_at": "2026-12-06T00:37:31.600232+00:00",
       "peak_value": 2.085485,
       "qty_raw": "281341522",
@@ -37,7 +37,7 @@
     "9BB6NFEcjBCtnNLFko2FqVQBq8HHM13kCyYcdQbgpump": {
       "cost_usd": 2.02,
       "entry_liq": 3568991.58,
-      "last_value": 2.144742,
+      "last_value": 2.1398,
       "opened_at": "2026-12-06T06:58:31.978412+00:00",
       "peak_value": 2.252817,
       "qty_raw": "35012306",
@@ -48,7 +48,7 @@
     "Ai66LHZG9MCzg1WKdawwqduVAXpNDUuV8M3uyq5ppump": {
       "cost_usd": 2.02,
       "entry_liq": 1237482.33,
-      "last_value": 1.950146,
+      "last_value": 1.942415,
       "opened_at": "2026-12-06T19:31:01.265696+00:00",
       "peak_value": 2.076807,
       "qty_raw": "109498838",
@@ -58,9 +58,9 @@
     }
   },
   "reject_cache": {
-    "6XEE4YaxNArfMdh9KMqen9UgpwuMSCydY2mB5o31pump": "2026-12-07T13:18:03.730244+00:00",
-    "A7bdiYdS5GjqGFtxf17ppRHtDKPkkRqbKtR27dxvQXaS": "2026-12-07T13:11:21.753169+00:00",
-    "DKu9kykSfbN5LBfFXtNNDPaX35o4Fv6vJ9FKk7pZpump": "2026-12-07T13:20:16.244939+00:00"
+    "4nudep46jxo3zfFX17dtVGDSrw2PGGHuVioxXLbypump": "2026-12-07T13:48:04.544946+00:00",
+    "6XEE4YaxNArfMdh9KMqen9UgpwuMSCydY2mB5o31pump": "2026-12-07T13:48:04.544946+00:00",
+    "CASHx9KJUStyftLFWGvEVf59SGeG9sh5FfcnZMVPCASH": "2026-12-07T13:43:49.265649+00:00"
   },
   "start_balance": 20.0,
   "started": "2026-12-03",
