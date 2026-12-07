@@ -1,12 +1,12 @@
 {
  "summary": [
   {
-   "updated_at": "2026-12-06T23:37+00:00",
+   "updated_at": "2026-12-07T00:01+00:00",
    "mode": "paper",
-   "wallet": 20.4573,
+   "wallet": 20.5024,
    "cash": 12.2689,
    "start": 20.0,
-   "change_pct": 2.29,
+   "change_pct": 2.51,
    "realized": 0.3489,
    "trades": 5,
    "wins": 3,
@@ -992,14 +992,20 @@
    "wallet": 20.4573,
    "cash": 12.2689,
    "holding": 4
+  },
+  {
+   "time": "2026-12-07T00:01+00:00",
+   "wallet": 20.5024,
+   "cash": 12.2689,
+   "holding": 4
   }
  ],
  "positions": [
   {
    "symbol": "TROLL",
    "cost": 2.02,
-   "value": 2.1505,
-   "pnl_pct": 6.46,
+   "value": 2.1573,
+   "pnl_pct": 6.8,
    "best_pct": 11.1,
    "opened": "2026-12-05T21:55+00:00",
    "url": "https://dexscreener.com/solana/4w2cysotx6czaugmmwg13hdpy4qemg2czekyeqyk9ama"
@@ -1007,8 +1013,8 @@
   {
    "symbol": "VINE",
    "cost": 2.02,
-   "value": 1.9901,
-   "pnl_pct": -1.48,
+   "value": 2.0029,
+   "pnl_pct": -0.84,
    "best_pct": 3.24,
    "opened": "2026-12-06T00:37+00:00",
    "url": "https://dexscreener.com/solana/58fzjmbx5patnfjpqwwsqkvfprkptkbb5r2vcw4qq3z9"
@@ -1016,8 +1022,8 @@
   {
    "symbol": "Fartcoin ",
    "cost": 2.02,
-   "value": 2.0924,
-   "pnl_pct": 3.59,
+   "value": 2.1145,
+   "pnl_pct": 4.68,
    "best_pct": 5.77,
    "opened": "2026-12-06T06:58+00:00",
    "url": "https://dexscreener.com/solana/bzc9nzfmqkxr6fz1dbph7bdf9broyef6pnzesp7v5iiw"
@@ -1025,8 +1031,8 @@
   {
    "symbol": "CATE",
    "cost": 2.02,
-   "value": 1.9554,
-   "pnl_pct": -3.2,
+   "value": 1.9588,
+   "pnl_pct": -3.03,
    "best_pct": 0.0,
    "opened": "2026-12-06T19:31+00:00",
    "url": "https://dexscreener.com/solana/hmzvseemtzhhvznw9uwbag85hctmfnkbhzux16cy7ca3"
@@ -2028,6 +2034,27 @@
    "stage": "rug_checker",
    "category": "insider wallet network detected",
    "reason": "insider wallet network detected (385 wallets)"
+  },
+  {
+   "time": "2026-12-06T23:40+00:00",
+   "symbol": "PUMP",
+   "stage": "rug_checker",
+   "category": "one wallet holds 28.0%",
+   "reason": "one wallet holds 28.0%; top 10 wallets hold 59.7%"
+  },
+  {
+   "time": "2026-12-06T23:48+00:00",
+   "symbol": "WBTC",
+   "stage": "rug_checker",
+   "category": "mint authority active",
+   "reason": "mint authority active (creator can print more coins); RugCheck danger: Mint Authority still enabled; RugCheck danger: Single holder ownership"
+  },
+  {
+   "time": "2026-12-06T23:50+00:00",
+   "symbol": "mihao",
+   "stage": "rug_checker",
+   "category": "insider wallet network detected",
+   "reason": "insider wallet network detected (37 wallets)"
   }
  ],
  "funnel": [
@@ -2044,7 +2071,7 @@
   {
    "step": 3,
    "stage": "Blocked by Rug Checker / News",
-   "coins": 59
+   "coins": 62
   },
   {
    "step": 4,
@@ -2055,19 +2082,19 @@
  "skips": [
   {
    "reason": "pool too small",
-   "count": 828
+   "count": 888
   },
   {
    "reason": "not rising",
-   "count": 574
+   "count": 620
   },
   {
    "reason": "sellers winning",
-   "count": 440
+   "count": 472
   },
   {
    "reason": "low volume",
-   "count": 265
+   "count": 286
   }
  ],
  "checklist": [
