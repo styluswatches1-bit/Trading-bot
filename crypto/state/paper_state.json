@@ -16,7 +16,7 @@
     "5UUH9RTDiSpq6HKS6bp4NdU9PNJpXRXuiw6ShBTBhgH2": {
       "cost_usd": 2.02,
       "entry_liq": 1549190.86,
-      "last_value": 2.146428,
+      "last_value": 2.156636,
       "opened_at": "2026-12-05T21:55:14.528175+00:00",
       "peak_value": 2.244189,
       "qty_raw": "104868396",
@@ -27,7 +27,7 @@
     "6AJcP7wuLwmRYLBNbi825wgguaPsWzPBEHcHndpRpump": {
       "cost_usd": 2.02,
       "entry_liq": 1160257.91,
-      "last_value": 1.990797,
+      "last_value": 1.990885,
       "opened_at": "2026-12-06T00:37:31.600232+00:00",
       "peak_value": 2.085485,
       "qty_raw": "281341522",
@@ -38,7 +38,7 @@
     "9BB6NFEcjBCtnNLFko2FqVQBq8HHM13kCyYcdQbgpump": {
       "cost_usd": 2.02,
       "entry_liq": 3568991.58,
-      "last_value": 2.137481,
+      "last_value": 2.1384,
       "opened_at": "2026-12-06T06:58:31.978412+00:00",
       "peak_value": 2.170657,
       "qty_raw": "35012306",
@@ -49,7 +49,7 @@
     "Ai66LHZG9MCzg1WKdawwqduVAXpNDUuV8M3uyq5ppump": {
       "cost_usd": 2.02,
       "entry_liq": 1237482.33,
-      "last_value": 1.970892,
+      "last_value": 1.968532,
       "opened_at": "2026-12-06T19:31:01.265696+00:00",
       "peak_value": 2.02,
       "qty_raw": "109498838",
@@ -60,11 +60,9 @@
   },
   "reject_cache": {
     "4nudep46jxo3zfFX17dtVGDSrw2PGGHuVioxXLbypump": "2026-12-07T04:26:35.374118+00:00",
-    "BJL6UgRceGFc5JVtX7EPrVQdCbertqNtyVdAFWyHETCH": "2026-12-07T04:11:39.150296+00:00",
-    "DKu9kykSfbN5LBfFXtNNDPaX35o4Fv6vJ9FKk7pZpump": "2026-12-07T04:06:54.346530+00:00",
-    "GJAFwWjJ3vnTsrQVabjBVK2TYB1YtRCQXRDfDgUnpump": "2026-12-07T04:11:39.150296+00:00",
-    "GM8EysYT8NRSsoULdeYShbRsUdhoUoiB9EN4eW3YETCH": "2026-12-07T04:15:56.961975+00:00",
-    "HcRLc9VDgjLeK154xDawfb1dmVJ98DoSqcwTHGqiDeJR": "2026-12-07T04:22:19.506295+00:00"
+    "AMC1qwR9KhiyrQBRPrxnfo4JfMeMZqEBvt5tgTytNNoc": "2026-12-07T04:46:25.055068+00:00",
+    "CASHx9KJUStyftLFWGvEVf59SGeG9sh5FfcnZMVPCASH": "2026-12-07T04:42:11.115985+00:00",
+    "HLXa8TgMpY2Q3FCHDRHuYteAgF12H2aeSeweSr72pump": "2026-12-07T04:33:20.146556+00:00"
   },
   "start_balance": 20.0,
   "started": "2026-12-03",
