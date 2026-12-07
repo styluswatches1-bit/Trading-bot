@@ -1,23 +1,23 @@
 {
  "summary": [
   {
-   "updated_at": "2026-12-07T21:58+00:00",
+   "updated_at": "2026-12-07T22:21+00:00",
    "mode": "paper",
-   "wallet": 20.188,
-   "cash": 10.2309,
+   "wallet": 19.8434,
+   "cash": 11.8885,
    "start": 20.0,
-   "change_pct": 0.94,
-   "realized": 0.3309,
-   "trades": 6,
+   "change_pct": -0.78,
+   "realized": -0.0315,
+   "trades": 7,
    "wins": 3,
-   "win_rate": 50.0,
+   "win_rate": 42.9,
    "writeoffs": 0,
-   "open_count": 5,
+   "open_count": 4,
    "max_open": 5,
    "halted": "",
    "days": 5,
    "runs_24h": 60,
-   "today_realized": -0.018
+   "today_realized": -0.3804
   }
  ],
  "equity": [
@@ -1328,14 +1328,20 @@
    "wallet": 20.188,
    "cash": 10.2309,
    "holding": 5
+  },
+  {
+   "time": "2026-12-07T22:21+00:00",
+   "wallet": 19.8434,
+   "cash": 11.8885,
+   "holding": 4
   }
  ],
  "positions": [
   {
    "symbol": "VINE",
    "cost": 2.02,
-   "value": 1.9089,
-   "pnl_pct": -5.5,
+   "value": 1.9066,
+   "pnl_pct": -5.61,
    "best_pct": 3.24,
    "opened": "2026-12-06T00:37+00:00",
    "url": "https://dexscreener.com/solana/58fzjmbx5patnfjpqwwsqkvfprkptkbb5r2vcw4qq3z9"
@@ -1343,8 +1349,8 @@
   {
    "symbol": "Fartcoin ",
    "cost": 2.02,
-   "value": 2.1515,
-   "pnl_pct": 6.51,
+   "value": 2.1398,
+   "pnl_pct": 5.93,
    "best_pct": 11.53,
    "opened": "2026-12-06T06:58+00:00",
    "url": "https://dexscreener.com/solana/bzc9nzfmqkxr6fz1dbph7bdf9broyef6pnzesp7v5iiw"
@@ -1352,8 +1358,8 @@
   {
    "symbol": "CATE",
    "cost": 2.02,
-   "value": 1.9778,
-   "pnl_pct": -2.09,
+   "value": 1.9738,
+   "pnl_pct": -2.29,
    "best_pct": 2.81,
    "opened": "2026-12-06T19:31+00:00",
    "url": "https://dexscreener.com/solana/hmzvseemtzhhvznw9uwbag85hctmfnkbhzux16cy7ca3"
@@ -1361,20 +1367,11 @@
   {
    "symbol": "neet",
    "cost": 2.02,
-   "value": 1.9621,
-   "pnl_pct": -2.87,
+   "value": 1.9346,
+   "pnl_pct": -4.23,
    "best_pct": 0.03,
    "opened": "2026-12-07T15:41+00:00",
    "url": "https://dexscreener.com/solana/5wnu5qhdprgrl37ffcd6tmmqzugqgxwafgz477rshthy"
-  },
-  {
-   "symbol": "Chadmas",
-   "cost": 2.02,
-   "value": 1.957,
-   "pnl_pct": -3.12,
-   "best_pct": 0.0,
-   "opened": "2026-12-07T21:56+00:00",
-   "url": "https://dexscreener.com/solana/4xhlmdwlpbwpjrhrcxz2xhjgzwmtftqnzqnlpkyvrahx"
   }
  ],
  "trades": [
@@ -1546,6 +1543,16 @@
    "pnl_usd": null,
    "pnl_pct": null,
    "reason": "signal 52.2 (1h +1.7%, 425 buys / 9 sells, vol $12,676/h); sell test ok (round trip -2.1%); GoPlus: no red flags",
+   "url": "https://dexscreener.com/solana/4xhlmdwlpbwpjrhrcxz2xhjgzwmtftqnzqnlpkyvrahx"
+  },
+  {
+   "time": "2026-12-07T22:18+00:00",
+   "action": "SELL",
+   "symbol": "Chadmas",
+   "usd": 1.66,
+   "pnl_usd": -0.36,
+   "pnl_pct": -17.9,
+   "reason": "stop-loss (-16.9%)",
    "url": "https://dexscreener.com/solana/4xhlmdwlpbwpjrhrcxz2xhjgzwmtftqnzqnlpkyvrahx"
   }
  ],
@@ -3866,6 +3873,27 @@
    "stage": "rug_checker",
    "category": "top 10 wallets hold 39.7%",
    "reason": "top 10 wallets hold 39.7%"
+  },
+  {
+   "time": "2026-12-07T22:19+00:00",
+   "symbol": "SHRINCS",
+   "stage": "rug_checker",
+   "category": "price impact 2.7% too high",
+   "reason": "price impact 2.7% too high"
+  },
+  {
+   "time": "2026-12-07T22:19+00:00",
+   "symbol": "SI",
+   "stage": "rug_checker",
+   "category": "insider wallet network detected",
+   "reason": "insider wallet network detected (15 wallets)"
+  },
+  {
+   "time": "2026-12-07T22:19+00:00",
+   "symbol": "PsyopAnime",
+   "stage": "rug_checker",
+   "category": "insider wallet network detected",
+   "reason": "insider wallet network detected (22 wallets)"
   }
  ],
  "funnel": [
@@ -3882,7 +3910,7 @@
   {
    "step": 3,
    "stage": "Blocked by Rug Checker / News",
-   "coins": 221
+   "coins": 219
   },
   {
    "step": 4,
@@ -3893,19 +3921,19 @@
  "skips": [
   {
    "reason": "pool too small",
-   "count": 2592
+   "count": 2529
   },
   {
    "reason": "not rising",
-   "count": 1922
+   "count": 1872
   },
   {
    "reason": "sellers winning",
-   "count": 1574
+   "count": 1540
   },
   {
    "reason": "low volume",
-   "count": 1018
+   "count": 996
   }
  ],
  "checklist": [
@@ -3918,9 +3946,9 @@
   },
   {
    "item": "Closed trades",
-   "current": 6,
+   "current": 7,
    "target": 30,
-   "progress": 0.2,
+   "progress": 0.233,
    "status": "not yet"
   },
   {

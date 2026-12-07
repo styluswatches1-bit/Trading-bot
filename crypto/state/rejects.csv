@@ -330,3 +330,6 @@ time,symbol,mint,price,liquidity,stage,reason
 2026-12-07T21:56:06.552806+00:00,QRL,3x1ydqRnN2Ca2DNTpDNzLqNzf169N47n6BrskmvDqCBs,0.00009640,157240.51,rug_checker,RugCheck danger: Large Amount of LP Unlocked; liquidity not locked/burned (best 0%)
 2026-12-07T21:56:06.552806+00:00,Blip,2V1VcRwbu9qpdfApnZ8iMwX8dTjZJK8eRy55jR5Upump,0.0002860,49623.64,rug_checker,insider wallet network detected (42 wallets)
 2026-12-07T21:56:06.552806+00:00,USELESS,Dz9mQ9NzkBcCsuGPFJ3r1bS4wgqKMHBPiVuniW8Mbonk,0.08062,2268921.04,rug_checker,top 10 wallets hold 39.7%
+2026-12-07T22:19:32.569815+00:00,SHRINCS,BKGYsKkJ8f3CkvYWYRaP6imVg5tM2yLZHMKcDctq6x7T,0.00009430,26037.47,rug_checker,price impact 2.7% too high
+2026-12-07T22:19:32.569815+00:00,SI,DEW9dSN6QpWyNthphCpMmAbZP1Q4cEKR9xQXAri98WDP,0.01435,451738.87,rug_checker,insider wallet network detected (15 wallets)
+2026-12-07T22:19:32.569815+00:00,PsyopAnime,2nP9yKQNSGQy851iyawDvBkzkK2R2aqKArQCKc2gpump,0.0004836,112868.99,rug_checker,insider wallet network detected (22 wallets)

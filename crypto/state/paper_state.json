@@ -1,11 +1,12 @@
 {
-  "cash": 10.230884,
+  "cash": 11.888523,
   "cooldown": {
-    "5UUH9RTDiSpq6HKS6bp4NdU9PNJpXRXuiw6ShBTBhgH2": "2026-12-08T21:55:37.342289+00:00"
+    "5UUH9RTDiSpq6HKS6bp4NdU9PNJpXRXuiw6ShBTBhgH2": "2026-12-08T21:55:37.342289+00:00",
+    "ACb7gZZvc73phDQfaLxUffHcdBymyiJsGCqioFQrpump": "2026-12-08T22:18:02.569818+00:00"
   },
   "daily": {
     "date": "2026-12-07",
-    "realized": -0.01804
+    "realized": -0.380401
   },
   "halted": "",
   "last_summary": "2026-12-06",
@@ -15,7 +16,7 @@
     "6AJcP7wuLwmRYLBNbi825wgguaPsWzPBEHcHndpRpump": {
       "cost_usd": 2.02,
       "entry_liq": 1160257.91,
-      "last_value": 1.908861,
+      "last_value": 1.906593,
       "opened_at": "2026-12-06T00:37:31.600232+00:00",
       "peak_value": 2.085485,
       "qty_raw": "281341522",
@@ -26,7 +27,7 @@
     "9BB6NFEcjBCtnNLFko2FqVQBq8HHM13kCyYcdQbgpump": {
       "cost_usd": 2.02,
       "entry_liq": 3568991.58,
-      "last_value": 2.1515,
+      "last_value": 2.139842,
       "opened_at": "2026-12-06T06:58:31.978412+00:00",
       "peak_value": 2.252817,
       "qty_raw": "35012306",
@@ -34,21 +35,10 @@
       "symbol": "Fartcoin ",
       "url": "https://dexscreener.com/solana/bzc9nzfmqkxr6fz1dbph7bdf9broyef6pnzesp7v5iiw"
     },
-    "ACb7gZZvc73phDQfaLxUffHcdBymyiJsGCqioFQrpump": {
-      "cost_usd": 2.02,
-      "entry_liq": 32090.65,
-      "last_value": 1.956958,
-      "opened_at": "2026-12-07T21:56:06.552806+00:00",
-      "peak_value": 2.02,
-      "qty_raw": "7888314416",
-      "sell_fails": 0,
-      "symbol": "Chadmas",
-      "url": "https://dexscreener.com/solana/4xhlmdwlpbwpjrhrcxz2xhjgzwmtftqnzqnlpkyvrahx"
-    },
     "Ai66LHZG9MCzg1WKdawwqduVAXpNDUuV8M3uyq5ppump": {
       "cost_usd": 2.02,
       "entry_liq": 1237482.33,
-      "last_value": 1.977751,
+      "last_value": 1.973809,
       "opened_at": "2026-12-06T19:31:01.265696+00:00",
       "peak_value": 2.076807,
       "qty_raw": "109498838",
@@ -59,7 +49,7 @@
     "Ce2gx9KGXJ6C9Mp5b5x1sn9Mg87JwEbrQby4Zqo3pump": {
       "cost_usd": 2.02,
       "entry_liq": 1146014.19,
-      "last_value": 1.962075,
+      "last_value": 1.934599,
       "opened_at": "2026-12-07T15:41:26.202812+00:00",
       "peak_value": 2.020641,
       "qty_raw": "98999412",
@@ -70,14 +60,17 @@
   },
   "reject_cache": {
     "2V1VcRwbu9qpdfApnZ8iMwX8dTjZJK8eRy55jR5Upump": "2026-12-07T22:26:06.552806+00:00",
+    "2nP9yKQNSGQy851iyawDvBkzkK2R2aqKArQCKc2gpump": "2026-12-07T22:49:32.569815+00:00",
     "3x1ydqRnN2Ca2DNTpDNzLqNzf169N47n6BrskmvDqCBs": "2026-12-07T22:26:06.552806+00:00",
+    "BKGYsKkJ8f3CkvYWYRaP6imVg5tM2yLZHMKcDctq6x7T": "2026-12-07T22:49:32.569815+00:00",
+    "DEW9dSN6QpWyNthphCpMmAbZP1Q4cEKR9xQXAri98WDP": "2026-12-07T22:49:32.569815+00:00",
     "Dz9mQ9NzkBcCsuGPFJ3r1bS4wgqKMHBPiVuniW8Mbonk": "2026-12-07T22:26:06.552806+00:00"
   },
   "start_balance": 20.0,
   "started": "2026-12-03",
   "stats": {
-    "realized": 0.330884,
-    "trades": 6,
+    "realized": -0.031477,
+    "trades": 7,
     "wins": 3,
     "writeoffs": 0
   }
