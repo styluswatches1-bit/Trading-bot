@@ -1,12 +1,12 @@
 {
  "summary": [
   {
-   "updated_at": "2026-12-07T11:57+00:00",
+   "updated_at": "2026-12-07T12:21+00:00",
    "mode": "paper",
-   "wallet": 20.4863,
+   "wallet": 20.4516,
    "cash": 12.2689,
    "start": 20.0,
-   "change_pct": 2.43,
+   "change_pct": 2.26,
    "realized": 0.3489,
    "trades": 5,
    "wins": 3,
@@ -1178,14 +1178,20 @@
    "wallet": 20.4863,
    "cash": 12.2689,
    "holding": 4
+  },
+  {
+   "time": "2026-12-07T12:21+00:00",
+   "wallet": 20.4516,
+   "cash": 12.2689,
+   "holding": 4
   }
  ],
  "positions": [
   {
    "symbol": "TROLL",
    "cost": 2.02,
-   "value": 2.1582,
-   "pnl_pct": 6.84,
+   "value": 2.1569,
+   "pnl_pct": 6.78,
    "best_pct": 11.1,
    "opened": "2026-12-05T21:55+00:00",
    "url": "https://dexscreener.com/solana/4w2cysotx6czaugmmwg13hdpy4qemg2czekyeqyk9ama"
@@ -1193,8 +1199,8 @@
   {
    "symbol": "VINE",
    "cost": 2.02,
-   "value": 1.8882,
-   "pnl_pct": -6.52,
+   "value": 1.8801,
+   "pnl_pct": -6.92,
    "best_pct": 3.24,
    "opened": "2026-12-06T00:37+00:00",
    "url": "https://dexscreener.com/solana/58fzjmbx5patnfjpqwwsqkvfprkptkbb5r2vcw4qq3z9"
@@ -1202,8 +1208,8 @@
   {
    "symbol": "Fartcoin ",
    "cost": 2.02,
-   "value": 2.1926,
-   "pnl_pct": 8.55,
+   "value": 2.176,
+   "pnl_pct": 7.72,
    "best_pct": 11.53,
    "opened": "2026-12-06T06:58+00:00",
    "url": "https://dexscreener.com/solana/bzc9nzfmqkxr6fz1dbph7bdf9broyef6pnzesp7v5iiw"
@@ -1211,8 +1217,8 @@
   {
    "symbol": "CATE",
    "cost": 2.02,
-   "value": 1.9783,
-   "pnl_pct": -2.06,
+   "value": 1.9697,
+   "pnl_pct": -2.49,
    "best_pct": 2.81,
    "opened": "2026-12-06T19:31+00:00",
    "url": "https://dexscreener.com/solana/hmzvseemtzhhvznw9uwbag85hctmfnkbhzux16cy7ca3"
@@ -3397,6 +3403,48 @@
    "stage": "rug_checker",
    "category": "RugCheck danger: Large Amount of LP Unlocked",
    "reason": "RugCheck danger: Large Amount of LP Unlocked; liquidity not locked/burned (best 0%)"
+  },
+  {
+   "time": "2026-12-07T12:00+00:00",
+   "symbol": "SPCXx",
+   "stage": "rug_checker",
+   "category": "mint authority active",
+   "reason": "mint authority active (creator can print more coins); freeze authority active (creator can freeze your coins); RugCheck danger: Mint Authority still enabled; RugCheck danger: Permanent Control Enabled"
+  },
+  {
+   "time": "2026-12-07T12:04+00:00",
+   "symbol": "mihao",
+   "stage": "rug_checker",
+   "category": "insider wallet network detected",
+   "reason": "insider wallet network detected (37 wallets)"
+  },
+  {
+   "time": "2026-12-07T12:06+00:00",
+   "symbol": "USELESS",
+   "stage": "rug_checker",
+   "category": "top 10 wallets hold 39.7%",
+   "reason": "top 10 wallets hold 39.7%"
+  },
+  {
+   "time": "2026-12-07T12:13+00:00",
+   "symbol": "QRL",
+   "stage": "rug_checker",
+   "category": "RugCheck danger: Large Amount of LP Unlocked",
+   "reason": "RugCheck danger: Large Amount of LP Unlocked; liquidity not locked/burned (best 0%)"
+  },
+  {
+   "time": "2026-12-07T12:15+00:00",
+   "symbol": "QBTC",
+   "stage": "rug_checker",
+   "category": "insider wallet network detected",
+   "reason": "insider wallet network detected (8 wallets)"
+  },
+  {
+   "time": "2026-12-07T12:19+00:00",
+   "symbol": "SPCX",
+   "stage": "rug_checker",
+   "category": "mint authority active",
+   "reason": "mint authority active (creator can print more coins); freeze authority active (creator can freeze your coins); RugCheck danger: Mint Authority still enabled; RugCheck danger: Permanent Control Enabled"
   }
  ],
  "funnel": [
@@ -3413,7 +3461,7 @@
   {
    "step": 3,
    "stage": "Blocked by Rug Checker / News",
-   "coins": 218
+   "coins": 224
   },
   {
    "step": 4,
@@ -3424,19 +3472,19 @@
  "skips": [
   {
    "reason": "pool too small",
-   "count": 2572
+   "count": 2625
   },
   {
    "reason": "not rising",
-   "count": 1783
+   "count": 1834
   },
   {
    "reason": "sellers winning",
-   "count": 1471
+   "count": 1512
   },
   {
    "reason": "low volume",
-   "count": 920
+   "count": 949
   }
  ],
  "checklist": [
