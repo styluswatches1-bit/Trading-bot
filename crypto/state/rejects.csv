@@ -139,3 +139,11 @@ time,symbol,mint,price,liquidity,stage,reason
 2026-12-07T01:29:54.555471+00:00,jellyjelly,FeR8VBqNRSUD5NtXAj2n3j1dAHkZHfyDktKuLXD4pump,0.04233,3362640.78,rug_checker,RugCheck danger: Top 10 holders high ownership; one wallet holds 37.3%; top 10 wallets hold 73.4%
 2026-12-07T01:36:14.119551+00:00,USELESS,Dz9mQ9NzkBcCsuGPFJ3r1bS4wgqKMHBPiVuniW8Mbonk,0.08085,2295981.38,rug_checker,top 10 wallets hold 39.3%
 2026-12-07T01:38:22.068570+00:00,OPCAT,BJL6UgRceGFc5JVtX7EPrVQdCbertqNtyVdAFWyHETCH,0.0004623,59932.26,rug_checker,insider wallet network detected (24 wallets)
+2026-12-07T01:38:44.868181+00:00,MONA,AqdGUDWapWqs4wKAicjFBnuF71g6bDWKAN4bNh2LSqkN,0.0002025,205970.95,rug_checker,RugCheck danger: Large Amount of LP Unlocked; liquidity not locked/burned (best 0%)
+2026-12-07T01:40:52.530687+00:00,QBTC,6XEE4YaxNArfMdh9KMqen9UgpwuMSCydY2mB5o31pump,0.0001625,25770.38,rug_checker,insider wallet network detected (8 wallets)
+2026-12-07T01:43:00.436270+00:00,ZCAT,HcRLc9VDgjLeK154xDawfb1dmVJ98DoSqcwTHGqiDeJR,0.01807,541878.87,rug_checker,insider wallet network detected (959 wallets)
+2026-12-07T01:49:20.061417+00:00,ETCHY,GM8EysYT8NRSsoULdeYShbRsUdhoUoiB9EN4eW3YETCH,0.001238,90691.53,rug_checker,insider wallet network detected (46 wallets); one wallet holds 16.6%; top 10 wallets hold 44.1%
+2026-12-07T01:49:20.061417+00:00,NOS,nosXBVoaCTtYdLvKY6Csb4AC8JCdQKKAaWYtx2ZMoo7,0.2794,503136.61,rug_checker,insider wallet network detected (793 wallets); top 10 wallets hold 42.0%
+2026-12-07T01:59:53.161191+00:00,WBTC,3NZ9JMVBmGAqocybic2c7LQCJScmgsAZ6vQqTDzcqmJh,46748.81,1262839.51,rug_checker,mint authority active (creator can print more coins); RugCheck danger: Mint Authority still enabled; RugCheck danger: Single holder ownership
+2026-12-07T02:02:01.483177+00:00,PUMP,pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn,0.002400,17665196.91,rug_checker,one wallet holds 28.0%; top 10 wallets hold 59.7%
+2026-12-07T02:02:01.483177+00:00,KMNO,KMNo3nJsBXfcpJTVhZcXLW7RmTwTt4GVFE7suUBo9sS,0.01922,1219606.36,rug_checker,one wallet holds 19.9%; top 10 wallets hold 52.4%

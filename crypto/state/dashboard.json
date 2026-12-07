@@ -1,12 +1,12 @@
 {
  "summary": [
   {
-   "updated_at": "2026-12-07T01:38+00:00",
+   "updated_at": "2026-12-07T02:02+00:00",
    "mode": "paper",
-   "wallet": 20.4568,
+   "wallet": 20.5475,
    "cash": 12.2689,
    "start": 20.0,
-   "change_pct": 2.28,
+   "change_pct": 2.74,
    "realized": 0.3489,
    "trades": 5,
    "wins": 3,
@@ -1022,14 +1022,20 @@
    "wallet": 20.4568,
    "cash": 12.2689,
    "holding": 4
+  },
+  {
+   "time": "2026-12-07T02:02+00:00",
+   "wallet": 20.5475,
+   "cash": 12.2689,
+   "holding": 4
   }
  ],
  "positions": [
   {
    "symbol": "TROLL",
    "cost": 2.02,
-   "value": 2.1174,
-   "pnl_pct": 4.82,
+   "value": 2.1545,
+   "pnl_pct": 6.66,
    "best_pct": 11.1,
    "opened": "2026-12-05T21:55+00:00",
    "url": "https://dexscreener.com/solana/4w2cysotx6czaugmmwg13hdpy4qemg2czekyeqyk9ama"
@@ -1037,8 +1043,8 @@
   {
    "symbol": "VINE",
    "cost": 2.02,
-   "value": 1.9881,
-   "pnl_pct": -1.58,
+   "value": 2.005,
+   "pnl_pct": -0.74,
    "best_pct": 3.24,
    "opened": "2026-12-06T00:37+00:00",
    "url": "https://dexscreener.com/solana/58fzjmbx5patnfjpqwwsqkvfprkptkbb5r2vcw4qq3z9"
@@ -1046,17 +1052,17 @@
   {
    "symbol": "Fartcoin ",
    "cost": 2.02,
-   "value": 2.1361,
-   "pnl_pct": 5.75,
-   "best_pct": 5.88,
+   "value": 2.1461,
+   "pnl_pct": 6.24,
+   "best_pct": 6.46,
    "opened": "2026-12-06T06:58+00:00",
    "url": "https://dexscreener.com/solana/bzc9nzfmqkxr6fz1dbph7bdf9broyef6pnzesp7v5iiw"
   },
   {
    "symbol": "CATE",
    "cost": 2.02,
-   "value": 1.9463,
-   "pnl_pct": -3.65,
+   "value": 1.9729,
+   "pnl_pct": -2.33,
    "best_pct": 0.0,
    "opened": "2026-12-06T19:31+00:00",
    "url": "https://dexscreener.com/solana/hmzvseemtzhhvznw9uwbag85hctmfnkbhzux16cy7ca3"
@@ -2184,6 +2190,62 @@
    "stage": "rug_checker",
    "category": "insider wallet network detected",
    "reason": "insider wallet network detected (24 wallets)"
+  },
+  {
+   "time": "2026-12-07T01:38+00:00",
+   "symbol": "MONA",
+   "stage": "rug_checker",
+   "category": "RugCheck danger: Large Amount of LP Unlocked",
+   "reason": "RugCheck danger: Large Amount of LP Unlocked; liquidity not locked/burned (best 0%)"
+  },
+  {
+   "time": "2026-12-07T01:40+00:00",
+   "symbol": "QBTC",
+   "stage": "rug_checker",
+   "category": "insider wallet network detected",
+   "reason": "insider wallet network detected (8 wallets)"
+  },
+  {
+   "time": "2026-12-07T01:43+00:00",
+   "symbol": "ZCAT",
+   "stage": "rug_checker",
+   "category": "insider wallet network detected",
+   "reason": "insider wallet network detected (959 wallets)"
+  },
+  {
+   "time": "2026-12-07T01:49+00:00",
+   "symbol": "ETCHY",
+   "stage": "rug_checker",
+   "category": "insider wallet network detected",
+   "reason": "insider wallet network detected (46 wallets); one wallet holds 16.6%; top 10 wallets hold 44.1%"
+  },
+  {
+   "time": "2026-12-07T01:49+00:00",
+   "symbol": "NOS",
+   "stage": "rug_checker",
+   "category": "insider wallet network detected",
+   "reason": "insider wallet network detected (793 wallets); top 10 wallets hold 42.0%"
+  },
+  {
+   "time": "2026-12-07T01:59+00:00",
+   "symbol": "WBTC",
+   "stage": "rug_checker",
+   "category": "mint authority active",
+   "reason": "mint authority active (creator can print more coins); RugCheck danger: Mint Authority still enabled; RugCheck danger: Single holder ownership"
+  },
+  {
+   "time": "2026-12-07T02:02+00:00",
+   "symbol": "PUMP",
+   "stage": "rug_checker",
+   "category": "one wallet holds 28.0%",
+   "reason": "one wallet holds 28.0%; top 10 wallets hold 59.7%"
+  },
+  {
+   "time": "2026-12-07T02:02+00:00",
+   "symbol": "KMNO",
+   "stage": "rug_checker",
+   "category": "one wallet holds 19.9%",
+   "reason": "one wallet holds 19.9%; top 10 wallets hold 52.4%"
   }
  ],
  "funnel": [
@@ -2200,7 +2262,7 @@
   {
    "step": 3,
    "stage": "Blocked by Rug Checker / News",
-   "coins": 75
+   "coins": 83
   },
   {
    "step": 4,
@@ -2211,19 +2273,19 @@
  "skips": [
   {
    "reason": "pool too small",
-   "count": 1140
+   "count": 1202
   },
   {
    "reason": "not rising",
-   "count": 792
+   "count": 840
   },
   {
    "reason": "sellers winning",
-   "count": 614
+   "count": 643
   },
   {
    "reason": "low volume",
-   "count": 366
+   "count": 383
   }
  ],
  "checklist": [
