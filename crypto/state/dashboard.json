@@ -1,12 +1,12 @@
 {
  "summary": [
   {
-   "updated_at": "2026-12-07T01:14+00:00",
+   "updated_at": "2026-12-07T01:38+00:00",
    "mode": "paper",
-   "wallet": 20.3968,
+   "wallet": 20.4568,
    "cash": 12.2689,
    "start": 20.0,
-   "change_pct": 1.98,
+   "change_pct": 2.28,
    "realized": 0.3489,
    "trades": 5,
    "wins": 3,
@@ -1016,14 +1016,20 @@
    "wallet": 20.3968,
    "cash": 12.2689,
    "holding": 4
+  },
+  {
+   "time": "2026-12-07T01:38+00:00",
+   "wallet": 20.4568,
+   "cash": 12.2689,
+   "holding": 4
   }
  ],
  "positions": [
   {
    "symbol": "TROLL",
    "cost": 2.02,
-   "value": 2.1074,
-   "pnl_pct": 4.33,
+   "value": 2.1174,
+   "pnl_pct": 4.82,
    "best_pct": 11.1,
    "opened": "2026-12-05T21:55+00:00",
    "url": "https://dexscreener.com/solana/4w2cysotx6czaugmmwg13hdpy4qemg2czekyeqyk9ama"
@@ -1031,8 +1037,8 @@
   {
    "symbol": "VINE",
    "cost": 2.02,
-   "value": 1.9873,
-   "pnl_pct": -1.62,
+   "value": 1.9881,
+   "pnl_pct": -1.58,
    "best_pct": 3.24,
    "opened": "2026-12-06T00:37+00:00",
    "url": "https://dexscreener.com/solana/58fzjmbx5patnfjpqwwsqkvfprkptkbb5r2vcw4qq3z9"
@@ -1040,8 +1046,8 @@
   {
    "symbol": "Fartcoin ",
    "cost": 2.02,
-   "value": 2.1121,
-   "pnl_pct": 4.56,
+   "value": 2.1361,
+   "pnl_pct": 5.75,
    "best_pct": 5.88,
    "opened": "2026-12-06T06:58+00:00",
    "url": "https://dexscreener.com/solana/bzc9nzfmqkxr6fz1dbph7bdf9broyef6pnzesp7v5iiw"
@@ -1049,8 +1055,8 @@
   {
    "symbol": "CATE",
    "cost": 2.02,
-   "value": 1.9211,
-   "pnl_pct": -4.9,
+   "value": 1.9463,
+   "pnl_pct": -3.65,
    "best_pct": 0.0,
    "opened": "2026-12-06T19:31+00:00",
    "url": "https://dexscreener.com/solana/hmzvseemtzhhvznw9uwbag85hctmfnkbhzux16cy7ca3"
@@ -2157,6 +2163,27 @@
    "stage": "rug_checker",
    "category": "RugCheck danger: Large Amount of LP Unlocked",
    "reason": "RugCheck danger: Large Amount of LP Unlocked; liquidity not locked/burned (best 0%)"
+  },
+  {
+   "time": "2026-12-07T01:29+00:00",
+   "symbol": "jellyjelly",
+   "stage": "rug_checker",
+   "category": "RugCheck danger: Top 10 holders high ownership",
+   "reason": "RugCheck danger: Top 10 holders high ownership; one wallet holds 37.3%; top 10 wallets hold 73.4%"
+  },
+  {
+   "time": "2026-12-07T01:36+00:00",
+   "symbol": "USELESS",
+   "stage": "rug_checker",
+   "category": "top 10 wallets hold 39.3%",
+   "reason": "top 10 wallets hold 39.3%"
+  },
+  {
+   "time": "2026-12-07T01:38+00:00",
+   "symbol": "OPCAT",
+   "stage": "rug_checker",
+   "category": "insider wallet network detected",
+   "reason": "insider wallet network detected (24 wallets)"
   }
  ],
  "funnel": [
@@ -2173,7 +2200,7 @@
   {
    "step": 3,
    "stage": "Blocked by Rug Checker / News",
-   "coins": 72
+   "coins": 75
   },
   {
    "step": 4,
@@ -2184,19 +2211,19 @@
  "skips": [
   {
    "reason": "pool too small",
-   "count": 1075
+   "count": 1140
   },
   {
    "reason": "not rising",
-   "count": 742
+   "count": 792
   },
   {
    "reason": "sellers winning",
-   "count": 581
+   "count": 614
   },
   {
    "reason": "low volume",
-   "count": 352
+   "count": 366
   }
  ],
  "checklist": [
