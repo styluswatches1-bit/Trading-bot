@@ -15,7 +15,7 @@
     "5UUH9RTDiSpq6HKS6bp4NdU9PNJpXRXuiw6ShBTBhgH2": {
       "cost_usd": 2.02,
       "entry_liq": 1549190.86,
-      "last_value": 2.197901,
+      "last_value": 2.186355,
       "opened_at": "2026-12-05T21:55:14.528175+00:00",
       "peak_value": 2.244189,
       "qty_raw": "104868396",
@@ -26,7 +26,7 @@
     "6AJcP7wuLwmRYLBNbi825wgguaPsWzPBEHcHndpRpump": {
       "cost_usd": 2.02,
       "entry_liq": 1160257.91,
-      "last_value": 2.036806,
+      "last_value": 2.033647,
       "opened_at": "2026-12-06T00:37:31.600232+00:00",
       "peak_value": 2.085485,
       "qty_raw": "281341522",
@@ -37,9 +37,9 @@
     "9BB6NFEcjBCtnNLFko2FqVQBq8HHM13kCyYcdQbgpump": {
       "cost_usd": 2.02,
       "entry_liq": 3568991.58,
-      "last_value": 2.2306,
+      "last_value": 2.227496,
       "opened_at": "2026-12-06T06:58:31.978412+00:00",
-      "peak_value": 2.2361,
+      "peak_value": 2.252817,
       "qty_raw": "35012306",
       "sell_fails": 0,
       "symbol": "Fartcoin ",
@@ -48,7 +48,7 @@
     "Ai66LHZG9MCzg1WKdawwqduVAXpNDUuV8M3uyq5ppump": {
       "cost_usd": 2.02,
       "entry_liq": 1237482.33,
-      "last_value": 2.053032,
+      "last_value": 2.056335,
       "opened_at": "2026-12-06T19:31:01.265696+00:00",
       "peak_value": 2.076807,
       "qty_raw": "109498838",
@@ -58,13 +58,10 @@
     }
   },
   "reject_cache": {
-    "4nudep46jxo3zfFX17dtVGDSrw2PGGHuVioxXLbypump": "2026-12-07T10:05:09.059325+00:00",
-    "6XEE4YaxNArfMdh9KMqen9UgpwuMSCydY2mB5o31pump": "2026-12-07T10:09:44.498569+00:00",
-    "9Pq7aLAbhDG2tTnS22cm6kuysZVcZpLFE368HWuypump": "2026-12-07T10:17:03.034926+00:00",
-    "A7bdiYdS5GjqGFtxf17ppRHtDKPkkRqbKtR27dxvQXaS": "2026-12-07T10:05:09.059325+00:00",
-    "Dfh5DzRgSvvCFDoYc2ciTkMrbDfRKybA4SoFbPmApump": "2026-12-07T10:07:39.161888+00:00",
-    "XsP7xzNPvEHS1m6qfanPUGjNmdnmsLKEoNAnHjdxxyZ": "2026-12-07T10:09:44.498569+00:00",
-    "nosXBVoaCTtYdLvKY6Csb4AC8JCdQKKAaWYtx2ZMoo7": "2026-12-07T10:09:44.498569+00:00"
+    "4nudep46jxo3zfFX17dtVGDSrw2PGGHuVioxXLbypump": "2026-12-07T10:53:10.416381+00:00",
+    "6XEE4YaxNArfMdh9KMqen9UgpwuMSCydY2mB5o31pump": "2026-12-07T10:40:32.558262+00:00",
+    "A7bdiYdS5GjqGFtxf17ppRHtDKPkkRqbKtR27dxvQXaS": "2026-12-07T10:36:15.564752+00:00",
+    "BwNHaRayn2cQ5L3bb8okcjkFUoNnuKdbSdS4noox1CsR": "2026-12-07T10:40:32.558262+00:00"
   },
   "start_balance": 20.0,
   "started": "2026-12-03",
