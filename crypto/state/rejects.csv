@@ -333,3 +333,5 @@ time,symbol,mint,price,liquidity,stage,reason
 2026-12-07T22:19:32.569815+00:00,SHRINCS,BKGYsKkJ8f3CkvYWYRaP6imVg5tM2yLZHMKcDctq6x7T,0.00009430,26037.47,rug_checker,price impact 2.7% too high
 2026-12-07T22:19:32.569815+00:00,SI,DEW9dSN6QpWyNthphCpMmAbZP1Q4cEKR9xQXAri98WDP,0.01435,451738.87,rug_checker,insider wallet network detected (15 wallets)
 2026-12-07T22:19:32.569815+00:00,PsyopAnime,2nP9yKQNSGQy851iyawDvBkzkK2R2aqKArQCKc2gpump,0.0004836,112868.99,rug_checker,insider wallet network detected (22 wallets)
+2026-12-07T22:26:15.453453+00:00,QRL,3x1ydqRnN2Ca2DNTpDNzLqNzf169N47n6BrskmvDqCBs,0.0001023,167527.94,rug_checker,RugCheck danger: Large Amount of LP Unlocked; liquidity not locked/burned (best 0%)
+2026-12-07T22:26:15.453453+00:00,WBTC,3NZ9JMVBmGAqocybic2c7LQCJScmgsAZ6vQqTDzcqmJh,48089.43,1287738.9,rug_checker,mint authority active (creator can print more coins); RugCheck danger: Mint Authority still enabled; RugCheck danger: Single holder ownership
