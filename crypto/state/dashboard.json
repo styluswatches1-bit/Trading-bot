@@ -1,12 +1,12 @@
 {
  "summary": [
   {
-   "updated_at": "2026-12-07T22:45+00:00",
+   "updated_at": "2026-12-07T23:11+00:00",
    "mode": "paper",
-   "wallet": 19.9667,
+   "wallet": 19.8725,
    "cash": 9.8685,
    "start": 20.0,
-   "change_pct": -0.17,
+   "change_pct": -0.64,
    "realized": -0.0315,
    "trades": 7,
    "wins": 3,
@@ -1340,14 +1340,20 @@
    "wallet": 19.9667,
    "cash": 9.8685,
    "holding": 5
+  },
+  {
+   "time": "2026-12-07T23:11+00:00",
+   "wallet": 19.8725,
+   "cash": 9.8685,
+   "holding": 5
   }
  ],
  "positions": [
   {
    "symbol": "VINE",
    "cost": 2.02,
-   "value": 1.9158,
-   "pnl_pct": -5.16,
+   "value": 1.9228,
+   "pnl_pct": -4.81,
    "best_pct": 3.24,
    "opened": "2026-12-06T00:37+00:00",
    "url": "https://dexscreener.com/solana/58fzjmbx5patnfjpqwwsqkvfprkptkbb5r2vcw4qq3z9"
@@ -1355,8 +1361,8 @@
   {
    "symbol": "Fartcoin ",
    "cost": 2.02,
-   "value": 2.1359,
-   "pnl_pct": 5.74,
+   "value": 2.1318,
+   "pnl_pct": 5.53,
    "best_pct": 11.53,
    "opened": "2026-12-06T06:58+00:00",
    "url": "https://dexscreener.com/solana/bzc9nzfmqkxr6fz1dbph7bdf9broyef6pnzesp7v5iiw"
@@ -1364,29 +1370,29 @@
   {
    "symbol": "CATE",
    "cost": 2.02,
-   "value": 1.9823,
-   "pnl_pct": -1.87,
+   "value": 1.9816,
+   "pnl_pct": -1.9,
    "best_pct": 2.81,
    "opened": "2026-12-06T19:31+00:00",
    "url": "https://dexscreener.com/solana/hmzvseemtzhhvznw9uwbag85hctmfnkbhzux16cy7ca3"
   },
   {
-   "symbol": "neet",
-   "cost": 2.02,
-   "value": 1.9518,
-   "pnl_pct": -3.38,
-   "best_pct": 0.03,
-   "opened": "2026-12-07T15:41+00:00",
-   "url": "https://dexscreener.com/solana/5wnu5qhdprgrl37ffcd6tmmqzugqgxwafgz477rshthy"
-  },
-  {
    "symbol": "LAURA",
    "cost": 2.02,
-   "value": 2.1125,
-   "pnl_pct": 4.58,
+   "value": 2.0184,
+   "pnl_pct": -0.08,
    "best_pct": 7.67,
    "opened": "2026-12-07T22:28+00:00",
    "url": "https://dexscreener.com/solana/8xak2nrsqhpvkpeagb8emmzzn9irq2qpcxdcqt8picfw"
+  },
+  {
+   "symbol": "neet",
+   "cost": 2.02,
+   "value": 1.9493,
+   "pnl_pct": -3.5,
+   "best_pct": 0.03,
+   "opened": "2026-12-07T15:41+00:00",
+   "url": "https://dexscreener.com/solana/5wnu5qhdprgrl37ffcd6tmmqzugqgxwafgz477rshthy"
   }
  ],
  "trades": [
@@ -3949,7 +3955,7 @@
   {
    "step": 3,
    "stage": "Blocked by Rug Checker / News",
-   "coins": 220
+   "coins": 219
   },
   {
    "step": 4,
@@ -3960,19 +3966,19 @@
  "skips": [
   {
    "reason": "pool too small",
-   "count": 2518
+   "count": 2456
   },
   {
    "reason": "not rising",
-   "count": 1863
+   "count": 1818
   },
   {
    "reason": "sellers winning",
-   "count": 1532
+   "count": 1497
   },
   {
    "reason": "low volume",
-   "count": 992
+   "count": 973
   }
  ],
  "checklist": [

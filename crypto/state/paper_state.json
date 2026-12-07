@@ -16,7 +16,7 @@
     "6AJcP7wuLwmRYLBNbi825wgguaPsWzPBEHcHndpRpump": {
       "cost_usd": 2.02,
       "entry_liq": 1160257.91,
-      "last_value": 1.915778,
+      "last_value": 1.922848,
       "opened_at": "2026-12-06T00:37:31.600232+00:00",
       "peak_value": 2.085485,
       "qty_raw": "281341522",
@@ -27,7 +27,7 @@
     "9BB6NFEcjBCtnNLFko2FqVQBq8HHM13kCyYcdQbgpump": {
       "cost_usd": 2.02,
       "entry_liq": 3568991.58,
-      "last_value": 2.135912,
+      "last_value": 2.131751,
       "opened_at": "2026-12-06T06:58:31.978412+00:00",
       "peak_value": 2.252817,
       "qty_raw": "35012306",
@@ -38,7 +38,7 @@
     "Ai66LHZG9MCzg1WKdawwqduVAXpNDUuV8M3uyq5ppump": {
       "cost_usd": 2.02,
       "entry_liq": 1237482.33,
-      "last_value": 1.982254,
+      "last_value": 1.98161,
       "opened_at": "2026-12-06T19:31:01.265696+00:00",
       "peak_value": 2.076807,
       "qty_raw": "109498838",
@@ -49,7 +49,7 @@
     "CEiGQGYpAtgP6X6RSusNg17UBEAYgWBnzsNegLyTETCH": {
       "cost_usd": 2.02,
       "entry_liq": 36981.47,
-      "last_value": 2.11246,
+      "last_value": 2.018417,
       "opened_at": "2026-12-07T22:28:22.445939+00:00",
       "peak_value": 2.175009,
       "qty_raw": "10980810594",
@@ -60,7 +60,7 @@
     "Ce2gx9KGXJ6C9Mp5b5x1sn9Mg87JwEbrQby4Zqo3pump": {
       "cost_usd": 2.02,
       "entry_liq": 1146014.19,
-      "last_value": 1.951803,
+      "last_value": 1.949334,
       "opened_at": "2026-12-07T15:41:26.202812+00:00",
       "peak_value": 2.020641,
       "qty_raw": "98999412",
@@ -69,13 +69,7 @@
       "url": "https://dexscreener.com/solana/5wnu5qhdprgrl37ffcd6tmmqzugqgxwafgz477rshthy"
     }
   },
-  "reject_cache": {
-    "2nP9yKQNSGQy851iyawDvBkzkK2R2aqKArQCKc2gpump": "2026-12-07T22:49:32.569815+00:00",
-    "3NZ9JMVBmGAqocybic2c7LQCJScmgsAZ6vQqTDzcqmJh": "2026-12-07T22:56:15.453453+00:00",
-    "3x1ydqRnN2Ca2DNTpDNzLqNzf169N47n6BrskmvDqCBs": "2026-12-07T22:56:15.453453+00:00",
-    "BKGYsKkJ8f3CkvYWYRaP6imVg5tM2yLZHMKcDctq6x7T": "2026-12-07T22:49:32.569815+00:00",
-    "DEW9dSN6QpWyNthphCpMmAbZP1Q4cEKR9xQXAri98WDP": "2026-12-07T22:49:32.569815+00:00"
-  },
+  "reject_cache": {},
   "start_balance": 20.0,
   "started": "2026-12-03",
   "stats": {
