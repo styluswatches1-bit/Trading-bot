@@ -318,3 +318,4 @@ time,symbol,mint,price,liquidity,stage,reason
 2026-12-07T15:03:59.620943+00:00,USELESS,Dz9mQ9NzkBcCsuGPFJ3r1bS4wgqKMHBPiVuniW8Mbonk,0.07745,2251885.12,rug_checker,top 10 wallets hold 39.7%
 2026-12-07T15:06:11.410694+00:00,TRUMP,6p6xgHyF7AeE6TZkSmFsko444wqoP15icUSqi2jfGiPN,0.7509,3297523.27,rug_checker,RugCheck danger: Top 10 holders high ownership; RugCheck danger: Single holder ownership; RugCheck danger: High ownership; one wallet holds 69.6%; top 10 wallets hold 87.9%
 2026-12-07T15:06:11.410694+00:00,SI,DEW9dSN6QpWyNthphCpMmAbZP1Q4cEKR9xQXAri98WDP,0.01566,470453.11,rug_checker,insider wallet network detected (15 wallets)
+2026-12-07T15:23:36.427880+00:00,ZEC,A7bdiYdS5GjqGFtxf17ppRHtDKPkkRqbKtR27dxvQXaS,781.18,2663153.91,rug_checker,mint authority active (creator can print more coins); RugCheck danger: Mint Authority still enabled
