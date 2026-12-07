@@ -1,12 +1,12 @@
 {
  "summary": [
   {
-   "updated_at": "2026-12-07T04:49+00:00",
+   "updated_at": "2026-12-07T05:12+00:00",
    "mode": "paper",
-   "wallet": 20.5529,
+   "wallet": 20.5899,
    "cash": 12.2689,
    "start": 20.0,
-   "change_pct": 2.76,
+   "change_pct": 2.95,
    "realized": 0.3489,
    "trades": 5,
    "wins": 3,
@@ -1070,14 +1070,20 @@
    "wallet": 20.5529,
    "cash": 12.2689,
    "holding": 4
+  },
+  {
+   "time": "2026-12-07T05:12+00:00",
+   "wallet": 20.5899,
+   "cash": 12.2689,
+   "holding": 4
   }
  ],
  "positions": [
   {
    "symbol": "TROLL",
    "cost": 2.02,
-   "value": 2.1621,
-   "pnl_pct": 7.03,
+   "value": 2.1711,
+   "pnl_pct": 7.48,
    "best_pct": 11.1,
    "opened": "2026-12-05T21:55+00:00",
    "url": "https://dexscreener.com/solana/4w2cysotx6czaugmmwg13hdpy4qemg2czekyeqyk9ama"
@@ -1085,8 +1091,8 @@
   {
    "symbol": "VINE",
    "cost": 2.02,
-   "value": 1.9967,
-   "pnl_pct": -1.15,
+   "value": 1.9934,
+   "pnl_pct": -1.32,
    "best_pct": 3.24,
    "opened": "2026-12-06T00:37+00:00",
    "url": "https://dexscreener.com/solana/58fzjmbx5patnfjpqwwsqkvfprkptkbb5r2vcw4qq3z9"
@@ -1094,17 +1100,17 @@
   {
    "symbol": "Fartcoin ",
    "cost": 2.02,
-   "value": 2.1502,
-   "pnl_pct": 6.44,
-   "best_pct": 7.46,
+   "value": 2.171,
+   "pnl_pct": 7.47,
+   "best_pct": 7.8,
    "opened": "2026-12-06T06:58+00:00",
    "url": "https://dexscreener.com/solana/bzc9nzfmqkxr6fz1dbph7bdf9broyef6pnzesp7v5iiw"
   },
   {
    "symbol": "CATE",
    "cost": 2.02,
-   "value": 1.975,
-   "pnl_pct": -2.23,
+   "value": 1.9856,
+   "pnl_pct": -1.7,
    "best_pct": 0.0,
    "opened": "2026-12-06T19:31+00:00",
    "url": "https://dexscreener.com/solana/hmzvseemtzhhvznw9uwbag85hctmfnkbhzux16cy7ca3"
@@ -2638,6 +2644,41 @@
    "stage": "rug_checker",
    "category": "mint authority active",
    "reason": "mint authority active (creator can print more coins); freeze authority active (creator can freeze your coins); RugCheck danger: Mint Authority still enabled; RugCheck danger: Permanent Control Enabled"
+  },
+  {
+   "time": "2026-12-07T04:55+00:00",
+   "symbol": "TRUMP",
+   "stage": "rug_checker",
+   "category": "RugCheck danger: Top 10 holders high ownership",
+   "reason": "RugCheck danger: Top 10 holders high ownership; RugCheck danger: Single holder ownership; RugCheck danger: High ownership; one wallet holds 69.6%; top 10 wallets hold 88.1%"
+  },
+  {
+   "time": "2026-12-07T05:02+00:00",
+   "symbol": "PUMP",
+   "stage": "rug_checker",
+   "category": "one wallet holds 28.0%",
+   "reason": "one wallet holds 28.0%; top 10 wallets hold 59.7%"
+  },
+  {
+   "time": "2026-12-07T05:06+00:00",
+   "symbol": "WETH",
+   "stage": "rug_checker",
+   "category": "mint authority active",
+   "reason": "mint authority active (creator can print more coins); RugCheck danger: Mint Authority still enabled; RugCheck danger: Top 10 holders high ownership; RugCheck danger: Single holder ownership"
+  },
+  {
+   "time": "2026-12-07T05:10+00:00",
+   "symbol": "ZEC",
+   "stage": "rug_checker",
+   "category": "mint authority active",
+   "reason": "mint authority active (creator can print more coins); RugCheck danger: Mint Authority still enabled"
+  },
+  {
+   "time": "2026-12-07T05:12+00:00",
+   "symbol": "USELESS",
+   "stage": "rug_checker",
+   "category": "top 10 wallets hold 39.3%",
+   "reason": "top 10 wallets hold 39.3%"
   }
  ],
  "funnel": [
@@ -2654,7 +2695,7 @@
   {
    "step": 3,
    "stage": "Blocked by Rug Checker / News",
-   "coins": 133
+   "coins": 138
   },
   {
    "step": 4,
@@ -2665,19 +2706,19 @@
  "skips": [
   {
    "reason": "pool too small",
-   "count": 1635
+   "count": 1691
   },
   {
    "reason": "not rising",
-   "count": 1097
+   "count": 1143
   },
   {
    "reason": "sellers winning",
-   "count": 865
+   "count": 892
   },
   {
    "reason": "low volume",
-   "count": 532
+   "count": 551
   }
  ],
  "checklist": [
