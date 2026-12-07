@@ -1,12 +1,12 @@
 {
  "summary": [
   {
-   "updated_at": "2026-12-07T17:07+00:00",
+   "updated_at": "2026-12-07T17:31+00:00",
    "mode": "paper",
-   "wallet": 20.3821,
+   "wallet": 20.3346,
    "cash": 10.2489,
    "start": 20.0,
-   "change_pct": 1.91,
+   "change_pct": 1.67,
    "realized": 0.3489,
    "trades": 5,
    "wins": 3,
@@ -1256,14 +1256,20 @@
    "wallet": 20.3821,
    "cash": 10.2489,
    "holding": 5
+  },
+  {
+   "time": "2026-12-07T17:31+00:00",
+   "wallet": 20.3346,
+   "cash": 10.2489,
+   "holding": 5
   }
  ],
  "positions": [
   {
    "symbol": "TROLL",
    "cost": 2.02,
-   "value": 2.0785,
-   "pnl_pct": 2.9,
+   "value": 2.0644,
+   "pnl_pct": 2.2,
    "best_pct": 11.1,
    "opened": "2026-12-05T21:55+00:00",
    "url": "https://dexscreener.com/solana/4w2cysotx6czaugmmwg13hdpy4qemg2czekyeqyk9ama"
@@ -1271,8 +1277,8 @@
   {
    "symbol": "VINE",
    "cost": 2.02,
-   "value": 1.9298,
-   "pnl_pct": -4.47,
+   "value": 1.9172,
+   "pnl_pct": -5.09,
    "best_pct": 3.24,
    "opened": "2026-12-06T00:37+00:00",
    "url": "https://dexscreener.com/solana/58fzjmbx5patnfjpqwwsqkvfprkptkbb5r2vcw4qq3z9"
@@ -1280,8 +1286,8 @@
   {
    "symbol": "Fartcoin ",
    "cost": 2.02,
-   "value": 2.1707,
-   "pnl_pct": 7.46,
+   "value": 2.1449,
+   "pnl_pct": 6.18,
    "best_pct": 11.53,
    "opened": "2026-12-06T06:58+00:00",
    "url": "https://dexscreener.com/solana/bzc9nzfmqkxr6fz1dbph7bdf9broyef6pnzesp7v5iiw"
@@ -1289,8 +1295,8 @@
   {
    "symbol": "CATE",
    "cost": 2.02,
-   "value": 1.9944,
-   "pnl_pct": -1.27,
+   "value": 1.9871,
+   "pnl_pct": -1.63,
    "best_pct": 2.81,
    "opened": "2026-12-06T19:31+00:00",
    "url": "https://dexscreener.com/solana/hmzvseemtzhhvznw9uwbag85hctmfnkbhzux16cy7ca3"
@@ -1298,8 +1304,8 @@
   {
    "symbol": "neet",
    "cost": 2.02,
-   "value": 1.9598,
-   "pnl_pct": -2.98,
+   "value": 1.972,
+   "pnl_pct": -2.38,
    "best_pct": 0.0,
    "opened": "2026-12-07T15:41+00:00",
    "url": "https://dexscreener.com/solana/5wnu5qhdprgrl37ffcd6tmmqzugqgxwafgz477rshthy"
