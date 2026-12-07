@@ -61,3 +61,13 @@ One-line lesson: The Skeptic's filter-whipsaw warning on IOT came true the same 
 No action. Startup: keys set, market open, equity $100,000, cash $100,000, 0 positions, 0 open orders, RECONCILE OK. Brake OFF. No STOP PENDING.
 Positions to manage: none. Sector check: no losses yet. Midday buy re-looks: none (pre-market approved no orders).
 MARKET FILTER OFF (SPY Dec 4 close 728.16 vs 200d 734.63, -0.88%; hard rule 6) — no buys allowed today. Regime RISK-OFF intraday: SPY 720.12 < 20d 733.38 / 50d 752.90 / 200d 734.79, 7.86% under 52w high. SPY needs a close > ~734.8 (+2.0% from here) to turn the filter ON for Tuesday; unlikely. Holding cash.
+
+### EOD 2026-12-07
+Equity: $100,000.00 | Day: +$0.00 (+0.00%) | Total: +$0.00 (+0.00%) | Green days: 0 of 3 | Trial day: 3 of 10
+Bot vs SPY since Day 0: bot +0.00% | SPY -2.40% (738.85 -> 721.09, IEX) ($100k in SPY = $97,596.26) | gap +2.40 pts
+SPY today: -0.97% (728.16 -> 721.09) | Cash: $100,000.00 | Peak equity: $100,000.00 | Drawdown: 0.00% | Emergency brake: OFF
+Green-day streak: 0 | Avg green-day gain: n/a | Avg red-day loss: n/a (3 flat days) | Market filter: **OFF** (SPY close 721.09 < 200d 734.79, -1.86%) — no new buys Tuesday; no positions to sell
+Positions: none
+Trades today: none (market filter OFF all day, hard rule 6). $ risk taken: $0 (0% of 2% max). No trades over a Skeptic objection.
+Reconcile (post-log): RECONCILE OK (0 positions, 0 stop orders, 0 fills since Day 0)
+One-line lesson: The 200d filter kept the bot in cash through a second straight red SPY day; the bot now leads SPY by 2.40 pts without taking a trade, but 0 green days means the owner's green-day goal isn't being met either.
