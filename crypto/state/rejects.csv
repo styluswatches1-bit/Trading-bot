@@ -222,3 +222,11 @@ time,symbol,mint,price,liquidity,stage,reason
 2026-12-07T06:39:57.696167+00:00,USELESS,Dz9mQ9NzkBcCsuGPFJ3r1bS4wgqKMHBPiVuniW8Mbonk,0.07961,2300848.73,rug_checker,top 10 wallets hold 39.3%
 2026-12-07T06:46:12.290728+00:00,WBTC,3NZ9JMVBmGAqocybic2c7LQCJScmgsAZ6vQqTDzcqmJh,48322.42,1309904.47,rug_checker,mint authority active (creator can print more coins); RugCheck danger: Mint Authority still enabled; RugCheck danger: Single holder ownership
 2026-12-07T06:48:18.701106+00:00,JitoSOL,J1toso1uCk3RLmjorhTtrVwY9HJ7X8V9yYac6Y7kGCPn,81.68,182125.52,rug_checker,mint authority active (creator can print more coins); RugCheck danger: Mint Authority still enabled; insider wallet network detected (18 wallets); top 10 wallets hold 36.7%
+2026-12-07T06:55:05.506320+00:00,QRL,C5Mg3nw1kohvnnfaZK5a2JvcgdZ2BZJx6RdZFBvLtPUg,0.0001209,161163.09,rug_checker,RugCheck danger: Large Amount of LP Unlocked; liquidity not locked/burned (best 0%)
+2026-12-07T06:59:14.884740+00:00,ORE,oreoU2P8bN6jkk3jbaiVxYnG1dCXcYxwhwyK9jSybcp,77.10,210522.86,rug_checker,mint authority active (creator can print more coins); RugCheck danger: Mint Authority still enabled; one wallet holds 27.0%; top 10 wallets hold 55.0%
+2026-12-07T07:05:42.272328+00:00,ANSEM,9cRCn9rGT8V2imeM2BaKs13yhMEais3ruM3rPvTGpump,0.01712,688198.23,rug_checker,RugCheck danger: Single holder ownership; insider wallet network detected (52 wallets); one wallet holds 49.2%; top 10 wallets hold 58.0%
+2026-12-07T07:05:42.272328+00:00,CARDS,CARDSccUMFKoPRZxt5vt3ksUbxEFEcnZ3H2pd3dKxYjp,0.1378,2719660.01,rug_checker,RugCheck danger: Top 10 holders high ownership; RugCheck danger: Single holder ownership; one wallet holds 54.5%; top 10 wallets hold 72.3%
+2026-12-07T07:10:20.722561+00:00,USELESS,Dz9mQ9NzkBcCsuGPFJ3r1bS4wgqKMHBPiVuniW8Mbonk,0.07978,2306902.17,rug_checker,RugCheck report unavailable
+2026-12-07T07:10:20.722561+00:00,JOB,9Pq7aLAbhDG2tTnS22cm6kuysZVcZpLFE368HWuypump,0.004490,236990.27,rug_checker,insider wallet network detected (385 wallets)
+2026-12-07T07:13:05.660131+00:00,USELESS,Dz9mQ9NzkBcCsuGPFJ3r1bS4wgqKMHBPiVuniW8Mbonk,0.07993,2308936.25,rug_checker,top 10 wallets hold 39.3%
+2026-12-07T07:13:05.660131+00:00,ZEC,A7bdiYdS5GjqGFtxf17ppRHtDKPkkRqbKtR27dxvQXaS,803.41,2684232.64,rug_checker,mint authority active (creator can print more coins); RugCheck danger: Mint Authority still enabled
