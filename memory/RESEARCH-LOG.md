@@ -2,6 +2,16 @@
 Dated entries, NEWEST AT THE TOP: add each new entry directly below this header, above older ones.
 Read from the top: the first entry is the latest.
 
+## 2026-12-07 Pre-market (Mon, Day 3), ~7:08-7:20 AM ET
+Account: equity $100,000, cash $100,000, 0 positions, 0 open orders. **RECONCILE OK**. Emergency brake OFF ($100,000 vs $90,000). Drawdown 0%, no losing streak. Market CLOSED at run time (opens 09:30 ET).
+Regime/VIX: **RISK-OFF** (SPY 728.16 below 20d 734.15, 50d 753.93, 200d 734.63; 6.84% under 52w high; ATR 2.13%). **MARKET FILTER OFF** (Dec 4 close -0.88% vs 200d) and it uses the last completed close, so no buys are possible today. VIX 21.67 Dec 4 close (+17.4%), ~21.8 early today (premarketdaily, Yahoo).
+Researcher summary: no trade ideas (filter OFF). Weekend: NVDA disclosed material weaknesses in reporting controls and filed a late-filing notice (10-Q delayed to at least Dec 9); Nov payrolls -6K (revisions -78K), UE 4.0% on lower participation. Futures ~flat, Nasdaq slightly weaker (sources conflict; UNVERIFIED). 10y ~5.02%, WTI $84.3. Sectors (script): XLK and XLI below their 200d; defensives (XLU, XLV, XLP) holding. Today: NY Fed inflation expectations, consumer credit; TOL earnings (likely AMC, UNVERIFIED). Week: FOMC Wed Dec 9 (25 bp hike priced, Warsh presser), AVGO/ADBE Wed AMC, CPI Thu Dec 10 (core 2.9% y/y cons.). SPY needs a close >= ~734.63 (+0.89%, ~0.4 ATR) to turn the filter ON for Tuesday; futures don't point to it.
+Watchlist re-check (script, Dec 4 data; all above 20/50/200d, no flags; no overnight news): ULTA 673.74, KR 70.28, AMGN 485.43 (0.6% under 52w high), OGS 85.80, DHI 149.61 (weakest; TOL read-across today). Not buy candidates until the filter is ON.
+Skeptic verdicts + objections: not started (no ideas to review).
+Leader decision: **HOLD CASH.** Hard rule 6 blocks all buys today. Even if SPY reclaims its 200d today, any Tuesday buy would sit directly in front of FOMC and CPI, so evening prep should demand a full Researcher + Skeptic review before approving anything. No Skeptic objection overruled.
+Approved orders for market-open: **none**. Market-open: filter OFF but no positions, so no sell-all needed.
+Tools: nothing blocked; `alpaca.sh quote SPY` is stale pre-market (Friday quote), don't use it for pre-market levels.
+
 ## 2026-12-06 Evening prep (Sun, for Mon 2026-12-07, Day 3), ~7:42-7:50 PM ET
 Market CLOSED (next open Mon 09:30 ET). No orders placed, changed or cancelled; trader not started.
 Startup: keys set. Equity $100,000, cash $100,000, 0 positions, 0 open orders. **RECONCILE OK** (0 positions, 0 stops, 0 fills). Emergency brake OFF ($100,000 vs $90,000). Drawdown 0%, no losing streak.
