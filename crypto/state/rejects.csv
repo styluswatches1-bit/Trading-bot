@@ -133,3 +133,6 @@ time,symbol,mint,price,liquidity,stage,reason
 2026-12-07T00:34:38.584485+00:00,JOB,9Pq7aLAbhDG2tTnS22cm6kuysZVcZpLFE368HWuypump,0.004560,236287.41,rug_checker,insider wallet network detected (385 wallets)
 2026-12-07T00:36:47.030229+00:00,MONA,AqdGUDWapWqs4wKAicjFBnuF71g6bDWKAN4bNh2LSqkN,0.0001896,196035.59,rug_checker,RugCheck danger: Large Amount of LP Unlocked; liquidity not locked/burned (best 0%)
 2026-12-07T00:47:22.283513+00:00,PQC,7K52aYQW9rWGjwZmQ7o2d1P6E7bji6hSMsqaLy5EcxLh,0.0001900,49286.52,rug_checker,insider wallet network detected (54 wallets)
+2026-12-07T01:06:30.916597+00:00,QBTC,6XEE4YaxNArfMdh9KMqen9UgpwuMSCydY2mB5o31pump,0.0001592,25436.95,rug_checker,insider wallet network detected (8 wallets)
+2026-12-07T01:06:30.916597+00:00,DOGE,DoGEV7LASBkQbibMc5k5vKnTZoMg423GpJ5QtJEGfm7R,0.04933,141005.82,rug_checker,mint authority active (creator can print more coins); RugCheck danger: Mint Authority still enabled; RugCheck danger: Large Amount of LP Unlocked; RugCheck danger: Low Liquidity; insider wallet network detected (5501 wallets); top 10 wallets hold 36.7%
+2026-12-07T01:08:36.729362+00:00,MONA,AqdGUDWapWqs4wKAicjFBnuF71g6bDWKAN4bNh2LSqkN,0.0001953,200930.55,rug_checker,RugCheck danger: Large Amount of LP Unlocked; liquidity not locked/burned (best 0%)
