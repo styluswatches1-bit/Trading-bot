@@ -2,6 +2,32 @@
 Dated entries, NEWEST AT THE TOP: add each new entry directly below this header, above older ones.
 Read from the top: the first entry is the latest.
 
+## 2026-12-06 Evening prep (Sun, for Mon 2026-12-07, Day 3), ~7:42-7:50 PM ET
+Market CLOSED (next open Mon 09:30 ET). No orders placed, changed or cancelled; trader not started.
+Startup: keys set. Equity $100,000, cash $100,000, 0 positions, 0 open orders. **RECONCILE OK** (0 positions, 0 stops, 0 fills). Emergency brake OFF ($100,000 vs $90,000). Drawdown 0%, no losing streak.
+**MARKET FILTER: OFF** (SPY Dec 4 close 728.16 vs 200d 734.63, -0.88%). **No buys allowed Monday.** No positions, so the market-open sell-all has nothing to sell. Filter turns ON again only after a SPY close above its 200d (~734.6, about +0.9%).
+Regime (--regime): **RISK-OFF** — SPY 728.16 below 20d 734.15, 50d 753.93 and 200d 734.63; 6.84% under 52w high 781.59; ATR 2.13%. VIX: Dec 4 close UNVERIFIED (Dec 3 close 18.46; ~20.1 pre-market Dec 4).
+Sectors (script, via Researcher): above 20/50/200d: XLV, XLY, XLP, XLU, XLB (defensive/cyclical rotation). Mixed: XLI, XLC, XLE, IGV, XLF, IWM. Below all three: XLK (-1.93% vs 20d), SMH (-4.07% vs 20d). Tech/chips are the weak spot.
+
+**Fri Dec 4 / weekend:** S&P 500 -1.5% (7,297.07), Nasdaq -2.4%, on an AI selloff (WSJ: OpenAI missing internal Q4 revenue targets): NVDA -7.8%, AVGO -7.9%, AMD -8%, CRWV -12.2%; ULTA +5.9%, KR +3.8%. Breadth positive. 10y 5.01% (from 5.07%), Brent $91.63. **Nov jobs: payrolls -6K vs +90K cons.** (revisions -78K), UE 4.0%, AHE +3.0% y/y. UMich 1y inflation exp. 3.5%. Weekend news and Sunday futures: UNVERIFIED (no dated sources found). Holdings news: none (no positions).
+
+**Calendar Mon Dec 7:** consumer credit (3 PM ET, time UNVERIFIED). Fed in pre-FOMC blackout (usual practice; UNVERIFIED by source). Earnings: none notable before the open; TOL after close.
+Later this week: Tue Dec 8 NFIB, trade balance, FOMC day 1; AZO/OLLI/ASO/SAIL BMO, LULU/SNPS/CASY/AVAV/BRZE AMC. **Wed Dec 9 FOMC decision 2:00 PM ET, presser 2:30 PM** (CME Dec 4: 25 bp hike 94.6%, 50 bp 5.4%); CHWY/CPB BMO; **AVGO, ADBE**, MTN AMC. **Thu Dec 10 CPI 8:30 ET** + claims; CIEN BMO; COST (timing single-source), PL AMC. ORCL Mon Dec 14, PPI Dec 16. Correction to Dec 3 log: LULU and CHWY report Dec 8/9, not Dec 3.
+
+**Buy candidates: NONE** — market filter OFF (hard rule 6). Skeptic not started (no candidates to review).
+**Up-and-coming / re-check watchlist** (NOT buy candidates; only after the filter is ON; script numbers as of Dec 4; all universe PASS, no flags):
+| Sym | Price | 20d / 50d / 200d | Note |
+|---|---|---|---|
+| ULTA | 673.74 | 646.73 / 614.39 / 549.63 | Beat-and-raise Dec 3 AMC (EPS 5.90 vs 5.67, FY guide up); +5.9% Fri; prefer pullback ~655-660; earnings ~Mar 2027 (UNVERIFIED) |
+| KR | 70.28 | 68.82 / 65.47 / 64.03 | Q3 adj EPS +17%, guide up, $2B buyback (Dec 3); bear: IDs +0.1%, LIFO-driven; earnings ~Mar 2027 (UNVERIFIED) |
+| AMGN | 485.43 | 463.79 / 445.08 / 387.85 | Healthcare leadership, 0.6% under 52w high; no fresh catalyst checked; earnings ~Feb 2027 (UNVERIFIED) |
+| OGS | 85.80 | 82.93 / 78.48 / 81.11 | 2027 guide + LT EPS growth raised to 6-8% (Nov 30); XLU strong; "Dec 10" catalyst UNVERIFIED |
+| DHI | 149.61 | 148.66 / 144.19 / 146.67 | Rate-sensitive housing on weak jobs/falling yields; weakest (0.64% over 20d); TOL read-across Mon AMC; hawkish Fed hurts |
+Dropped: BIIB, SAIL (CHASING/EXTENDED/VOLATILE), CIEN (below 50/200d), PL, ASO, CASY, TOL (trend fails), BRZE (possible deal pin, UNVERIFIED), Alpaca movers (warrants/sub-$5 pumps).
+Tools: WebFetch worked (foxbusiness, finviz, ajc, stocktitan); nothing blocked. VIX Dec 4 close and Sunday futures not found.
+
+**Leader decision: HOLD CASH, no trade ideas for Mon Dec 7** (hard rule 6: filter OFF). With FOMC (Wed) and CPI (Thu) ahead and tech leading lower, being 100% cash costs nothing. Pre-market: re-check the filter (it uses the last completed close, so it stays OFF all Monday). If SPY closes above ~734.63, evening prep Monday re-checks the watchlist with a full Researcher + Skeptic review.
+
 ## 2026-12-04 Market-open (Fri, Day 2)
 Run ~10:06 ET; market OPEN. No orders placed, changed or cancelled; trader not started.
 Startup: keys set. Equity $100,000, cash $100,000, 0 positions, 0 open orders. **RECONCILE OK** (0 positions, 0 stops, 0 fills). Emergency brake OFF. No STOP PENDING.
