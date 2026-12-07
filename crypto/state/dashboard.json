@@ -1,12 +1,12 @@
 {
  "summary": [
   {
-   "updated_at": "2026-12-07T08:00+00:00",
+   "updated_at": "2026-12-07T08:24+00:00",
    "mode": "paper",
-   "wallet": 20.5676,
+   "wallet": 20.6287,
    "cash": 12.2689,
    "start": 20.0,
-   "change_pct": 2.84,
+   "change_pct": 3.14,
    "realized": 0.3489,
    "trades": 5,
    "wins": 3,
@@ -1118,14 +1118,20 @@
    "wallet": 20.5676,
    "cash": 12.2689,
    "holding": 4
+  },
+  {
+   "time": "2026-12-07T08:24+00:00",
+   "wallet": 20.6287,
+   "cash": 12.2689,
+   "holding": 4
   }
  ],
  "positions": [
   {
    "symbol": "TROLL",
    "cost": 2.02,
-   "value": 2.16,
-   "pnl_pct": 6.93,
+   "value": 2.1837,
+   "pnl_pct": 8.1,
    "best_pct": 11.1,
    "opened": "2026-12-05T21:55+00:00",
    "url": "https://dexscreener.com/solana/4w2cysotx6czaugmmwg13hdpy4qemg2czekyeqyk9ama"
@@ -1133,8 +1139,8 @@
   {
    "symbol": "VINE",
    "cost": 2.02,
-   "value": 2.0037,
-   "pnl_pct": -0.81,
+   "value": 2.0124,
+   "pnl_pct": -0.38,
    "best_pct": 3.24,
    "opened": "2026-12-06T00:37+00:00",
    "url": "https://dexscreener.com/solana/58fzjmbx5patnfjpqwwsqkvfprkptkbb5r2vcw4qq3z9"
@@ -1142,8 +1148,8 @@
   {
    "symbol": "Fartcoin ",
    "cost": 2.02,
-   "value": 2.1436,
-   "pnl_pct": 6.12,
+   "value": 2.162,
+   "pnl_pct": 7.03,
    "best_pct": 7.89,
    "opened": "2026-12-06T06:58+00:00",
    "url": "https://dexscreener.com/solana/bzc9nzfmqkxr6fz1dbph7bdf9broyef6pnzesp7v5iiw"
@@ -1151,8 +1157,8 @@
   {
    "symbol": "CATE",
    "cost": 2.02,
-   "value": 1.9914,
-   "pnl_pct": -1.42,
+   "value": 2.0016,
+   "pnl_pct": -0.91,
    "best_pct": 0.97,
    "opened": "2026-12-06T19:31+00:00",
    "url": "https://dexscreener.com/solana/hmzvseemtzhhvznw9uwbag85hctmfnkbhzux16cy7ca3"
@@ -2980,6 +2986,48 @@
    "stage": "rug_checker",
    "category": "mint authority active",
    "reason": "mint authority active (creator can print more coins); RugCheck danger: Mint Authority still enabled; RugCheck danger: Large Amount of LP Unlocked; RugCheck danger: Low Liquidity; liquidity not locked/"
+  },
+  {
+   "time": "2026-12-07T08:03+00:00",
+   "symbol": "mihao",
+   "stage": "rug_checker",
+   "category": "insider wallet network detected",
+   "reason": "insider wallet network detected (37 wallets)"
+  },
+  {
+   "time": "2026-12-07T08:15+00:00",
+   "symbol": "CLAUDIA",
+   "stage": "rug_checker",
+   "category": "insider wallet network detected",
+   "reason": "insider wallet network detected (100 wallets)"
+  },
+  {
+   "time": "2026-12-07T08:18+00:00",
+   "symbol": "ACR",
+   "stage": "rug_checker",
+   "category": "RugCheck danger: Large Amount of LP Unlocked",
+   "reason": "RugCheck danger: Large Amount of LP Unlocked; liquidity not locked/burned (best 0%)"
+  },
+  {
+   "time": "2026-12-07T08:20+00:00",
+   "symbol": "duh",
+   "stage": "rug_checker",
+   "category": "insider wallet network detected",
+   "reason": "insider wallet network detected (17 wallets)"
+  },
+  {
+   "time": "2026-12-07T08:24+00:00",
+   "symbol": "ZEC",
+   "stage": "rug_checker",
+   "category": "mint authority active",
+   "reason": "mint authority active (creator can print more coins); RugCheck danger: Mint Authority still enabled"
+  },
+  {
+   "time": "2026-12-07T08:24+00:00",
+   "symbol": "PEPE",
+   "stage": "rug_checker",
+   "category": "mint authority active",
+   "reason": "mint authority active (creator can print more coins); RugCheck danger: Mint Authority still enabled; RugCheck danger: Large Amount of LP Unlocked; RugCheck danger: Low Liquidity; liquidity not locked/"
   }
  ],
  "funnel": [
@@ -2996,7 +3044,7 @@
   {
    "step": 3,
    "stage": "Blocked by Rug Checker / News",
-   "coins": 167
+   "coins": 173
   },
   {
    "step": 4,
@@ -3007,19 +3055,19 @@
  "skips": [
   {
    "reason": "pool too small",
-   "count": 2038
+   "count": 2095
   },
   {
    "reason": "not rising",
-   "count": 1363
+   "count": 1410
   },
   {
    "reason": "sellers winning",
-   "count": 1093
+   "count": 1120
   },
   {
    "reason": "low volume",
-   "count": 669
+   "count": 693
   }
  ],
  "checklist": [
