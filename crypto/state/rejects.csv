@@ -310,3 +310,4 @@ time,symbol,mint,price,liquidity,stage,reason
 2026-12-07T14:16:00.626590+00:00,jellyjelly,FeR8VBqNRSUD5NtXAj2n3j1dAHkZHfyDktKuLXD4pump,0.03995,3280638.47,rug_checker,one wallet holds 34.7%; top 10 wallets hold 70.8%
 2026-12-07T14:20:16.390774+00:00,QBTC,6XEE4YaxNArfMdh9KMqen9UgpwuMSCydY2mB5o31pump,0.0001726,26988.73,rug_checker,insider wallet network detected (8 wallets)
 2026-12-07T14:20:16.390774+00:00,SPCX,SPCXxcqXj6e5dJDVNovHN8744zkbhM2bYudU45BimGb,133.15,2310369.22,rug_checker,mint authority active (creator can print more coins); freeze authority active (creator can freeze your coins); RugCheck danger: Mint Authority still enabled; RugCheck danger: Permanent Control Enabled; RugCheck danger: Freeze Authority still enabled; top 10 wallets hold 35.5%
+2026-12-07T14:27:06.640774+00:00,Pois,CM65K38bqGePYkNQBjGRRDYMhyxgh9xTQg2HPQTFpump,0.002167,131977.7,rug_checker,insider wallet network detected (710 wallets)
