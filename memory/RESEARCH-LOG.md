@@ -2,6 +2,13 @@
 Dated entries, NEWEST AT THE TOP: add each new entry directly below this header, above older ones.
 Read from the top: the first entry is the latest.
 
+## 2026-12-07 Market-open (Mon, Day 3)
+Run ~10:06 ET; market OPEN. No orders placed, changed or cancelled; trader not started.
+Startup: keys set. Equity $100,000, cash $100,000, 0 positions, 0 open orders. **RECONCILE OK** (0 positions, 0 stops, 0 fills). Emergency brake OFF. No STOP PENDING.
+Market filter (hard rule 6): **OFF** (SPY Dec 4 close 728.16 vs 200d 734.63, -0.88%). No positions, so nothing to sell. No buys today.
+Regime re-check (context): **RISK-OFF** — SPY 723.60 intraday, below 20d 733.56, 50d 752.97 and 200d 734.80; 7.42% under 52w high; ATR 2.04%. Weaker than Friday's close. VIX not re-checked (no orders depended on it).
+Leader decision: **no trade, hold cash.** Pre-market approved no orders and hard rule 6 blocks buys. No Skeptic objection overruled.
+
 ## 2026-12-07 Pre-market (Mon, Day 3), ~7:08-7:20 AM ET
 Account: equity $100,000, cash $100,000, 0 positions, 0 open orders. **RECONCILE OK**. Emergency brake OFF ($100,000 vs $90,000). Drawdown 0%, no losing streak. Market CLOSED at run time (opens 09:30 ET).
 Regime/VIX: **RISK-OFF** (SPY 728.16 below 20d 734.15, 50d 753.93, 200d 734.63; 6.84% under 52w high; ATR 2.13%). **MARKET FILTER OFF** (Dec 4 close -0.88% vs 200d) and it uses the last completed close, so no buys are possible today. VIX 21.67 Dec 4 close (+17.4%), ~21.8 early today (premarketdaily, Yahoo).
