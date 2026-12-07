@@ -215,3 +215,10 @@ time,symbol,mint,price,liquidity,stage,reason
 2026-12-07T06:16:31.826088+00:00,POPCAT,7GCihgDB8fe6KNjn2MYtkzZcRjQy3t9GHdC8uHYmW2hr,0.02418,2008258.74,rug_checker,one wallet holds 16.8%; top 10 wallets hold 37.7%
 2026-12-07T06:20:45.867411+00:00,jellyjelly,FeR8VBqNRSUD5NtXAj2n3j1dAHkZHfyDktKuLXD4pump,0.04019,3314368.24,rug_checker,RugCheck danger: Top 10 holders high ownership; one wallet holds 37.3%; top 10 wallets hold 73.4%
 2026-12-07T06:24:59.536843+00:00,QRL,C5Mg3nw1kohvnnfaZK5a2JvcgdZ2BZJx6RdZFBvLtPUg,0.0001106,185591.91,rug_checker,RugCheck danger: Large Amount of LP Unlocked; liquidity not locked/burned (best 0%)
+2026-12-07T06:29:31.636674+00:00,ZCAT,HcRLc9VDgjLeK154xDawfb1dmVJ98DoSqcwTHGqiDeJR,0.01818,539036.58,rug_checker,insider wallet network detected (959 wallets)
+2026-12-07T06:29:31.636674+00:00,QBTC,6XEE4YaxNArfMdh9KMqen9UgpwuMSCydY2mB5o31pump,0.0001573,25636.67,rug_checker,insider wallet network detected (8 wallets)
+2026-12-07T06:31:37.582525+00:00,duh,ngwxpGYdkauMcxLFrNTKp8qBgK7JV53zVvd7F2spump,0.0001780,34523.28,rug_checker,insider wallet network detected (17 wallets)
+2026-12-07T06:31:37.582525+00:00,SI,DEW9dSN6QpWyNthphCpMmAbZP1Q4cEKR9xQXAri98WDP,0.01629,490866.32,rug_checker,insider wallet network detected (15 wallets)
+2026-12-07T06:39:57.696167+00:00,USELESS,Dz9mQ9NzkBcCsuGPFJ3r1bS4wgqKMHBPiVuniW8Mbonk,0.07961,2300848.73,rug_checker,top 10 wallets hold 39.3%
+2026-12-07T06:46:12.290728+00:00,WBTC,3NZ9JMVBmGAqocybic2c7LQCJScmgsAZ6vQqTDzcqmJh,48322.42,1309904.47,rug_checker,mint authority active (creator can print more coins); RugCheck danger: Mint Authority still enabled; RugCheck danger: Single holder ownership
+2026-12-07T06:48:18.701106+00:00,JitoSOL,J1toso1uCk3RLmjorhTtrVwY9HJ7X8V9yYac6Y7kGCPn,81.68,182125.52,rug_checker,mint authority active (creator can print more coins); RugCheck danger: Mint Authority still enabled; insider wallet network detected (18 wallets); top 10 wallets hold 36.7%

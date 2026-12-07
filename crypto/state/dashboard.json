@@ -1,12 +1,12 @@
 {
  "summary": [
   {
-   "updated_at": "2026-12-07T06:25+00:00",
+   "updated_at": "2026-12-07T06:48+00:00",
    "mode": "paper",
-   "wallet": 20.5965,
+   "wallet": 20.6406,
    "cash": 12.2689,
    "start": 20.0,
-   "change_pct": 2.98,
+   "change_pct": 3.2,
    "realized": 0.3489,
    "trades": 5,
    "wins": 3,
@@ -1094,14 +1094,20 @@
    "wallet": 20.5965,
    "cash": 12.2689,
    "holding": 4
+  },
+  {
+   "time": "2026-12-07T06:48+00:00",
+   "wallet": 20.6406,
+   "cash": 12.2689,
+   "holding": 4
   }
  ],
  "positions": [
   {
    "symbol": "TROLL",
    "cost": 2.02,
-   "value": 2.1624,
-   "pnl_pct": 7.05,
+   "value": 2.1727,
+   "pnl_pct": 7.56,
    "best_pct": 11.1,
    "opened": "2026-12-05T21:55+00:00",
    "url": "https://dexscreener.com/solana/4w2cysotx6czaugmmwg13hdpy4qemg2czekyeqyk9ama"
@@ -1109,8 +1115,8 @@
   {
    "symbol": "VINE",
    "cost": 2.02,
-   "value": 2.0101,
-   "pnl_pct": -0.49,
+   "value": 2.0192,
+   "pnl_pct": -0.04,
    "best_pct": 3.24,
    "opened": "2026-12-06T00:37+00:00",
    "url": "https://dexscreener.com/solana/58fzjmbx5patnfjpqwwsqkvfprkptkbb5r2vcw4qq3z9"
@@ -1118,8 +1124,8 @@
   {
    "symbol": "Fartcoin ",
    "cost": 2.02,
-   "value": 2.1449,
-   "pnl_pct": 6.18,
+   "value": 2.1557,
+   "pnl_pct": 6.72,
    "best_pct": 7.89,
    "opened": "2026-12-06T06:58+00:00",
    "url": "https://dexscreener.com/solana/bzc9nzfmqkxr6fz1dbph7bdf9broyef6pnzesp7v5iiw"
@@ -1127,9 +1133,9 @@
   {
    "symbol": "CATE",
    "cost": 2.02,
-   "value": 2.0101,
-   "pnl_pct": -0.49,
-   "best_pct": 0.0,
+   "value": 2.0241,
+   "pnl_pct": 0.2,
+   "best_pct": 0.2,
    "opened": "2026-12-06T19:31+00:00",
    "url": "https://dexscreener.com/solana/hmzvseemtzhhvznw9uwbag85hctmfnkbhzux16cy7ca3"
   }
@@ -2788,6 +2794,55 @@
    "stage": "rug_checker",
    "category": "RugCheck danger: Large Amount of LP Unlocked",
    "reason": "RugCheck danger: Large Amount of LP Unlocked; liquidity not locked/burned (best 0%)"
+  },
+  {
+   "time": "2026-12-07T06:29+00:00",
+   "symbol": "ZCAT",
+   "stage": "rug_checker",
+   "category": "insider wallet network detected",
+   "reason": "insider wallet network detected (959 wallets)"
+  },
+  {
+   "time": "2026-12-07T06:29+00:00",
+   "symbol": "QBTC",
+   "stage": "rug_checker",
+   "category": "insider wallet network detected",
+   "reason": "insider wallet network detected (8 wallets)"
+  },
+  {
+   "time": "2026-12-07T06:31+00:00",
+   "symbol": "duh",
+   "stage": "rug_checker",
+   "category": "insider wallet network detected",
+   "reason": "insider wallet network detected (17 wallets)"
+  },
+  {
+   "time": "2026-12-07T06:31+00:00",
+   "symbol": "SI",
+   "stage": "rug_checker",
+   "category": "insider wallet network detected",
+   "reason": "insider wallet network detected (15 wallets)"
+  },
+  {
+   "time": "2026-12-07T06:39+00:00",
+   "symbol": "USELESS",
+   "stage": "rug_checker",
+   "category": "top 10 wallets hold 39.3%",
+   "reason": "top 10 wallets hold 39.3%"
+  },
+  {
+   "time": "2026-12-07T06:46+00:00",
+   "symbol": "WBTC",
+   "stage": "rug_checker",
+   "category": "mint authority active",
+   "reason": "mint authority active (creator can print more coins); RugCheck danger: Mint Authority still enabled; RugCheck danger: Single holder ownership"
+  },
+  {
+   "time": "2026-12-07T06:48+00:00",
+   "symbol": "JitoSOL",
+   "stage": "rug_checker",
+   "category": "mint authority active",
+   "reason": "mint authority active (creator can print more coins); RugCheck danger: Mint Authority still enabled; insider wallet network detected (18 wallets); top 10 wallets hold 36.7%"
   }
  ],
  "funnel": [
@@ -2804,30 +2859,30 @@
   {
    "step": 3,
    "stage": "Blocked by Rug Checker / News",
-   "coins": 145
+   "coins": 150
   },
   {
    "step": 4,
    "stage": "Bought",
-   "coins": 3
+   "coins": 2
   }
  ],
  "skips": [
   {
    "reason": "pool too small",
-   "count": 1871
+   "count": 1873
   },
   {
    "reason": "not rising",
-   "count": 1254
+   "count": 1251
   },
   {
    "reason": "sellers winning",
-   "count": 1002
+   "count": 998
   },
   {
    "reason": "low volume",
-   "count": 615
+   "count": 609
   }
  ],
  "checklist": [
