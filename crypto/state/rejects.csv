@@ -124,3 +124,7 @@ time,symbol,mint,price,liquidity,stage,reason
 2026-12-06T23:40:22.510831+00:00,PUMP,pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn,0.002350,17479728.15,rug_checker,one wallet holds 28.0%; top 10 wallets hold 59.7%
 2026-12-06T23:48:50.164490+00:00,WBTC,3NZ9JMVBmGAqocybic2c7LQCJScmgsAZ6vQqTDzcqmJh,46501.90,1256981.54,rug_checker,mint authority active (creator can print more coins); RugCheck danger: Mint Authority still enabled; RugCheck danger: Single holder ownership
 2026-12-06T23:50:58.886312+00:00,mihao,4CxjZyMNoF1p6eXHXHv1TWpS2X47CuUmLwtGe18spump,0.002888,205535.65,rug_checker,insider wallet network detected (37 wallets)
+2026-12-07T00:04:08.097614+00:00,JOB,9Pq7aLAbhDG2tTnS22cm6kuysZVcZpLFE368HWuypump,0.004538,235753.06,rug_checker,insider wallet network detected (385 wallets)
+2026-12-07T00:06:16.283683+00:00,MONA,AqdGUDWapWqs4wKAicjFBnuF71g6bDWKAN4bNh2LSqkN,0.0001844,190177.96,rug_checker,RugCheck danger: Large Amount of LP Unlocked; liquidity not locked/burned (best 0%)
+2026-12-07T00:10:30.802021+00:00,PUMP,pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn,0.002377,17579400.56,rug_checker,one wallet holds 28.0%; top 10 wallets hold 59.7%
+2026-12-07T00:25:32.491645+00:00,WBTC,3NZ9JMVBmGAqocybic2c7LQCJScmgsAZ6vQqTDzcqmJh,46716.64,1260911.71,rug_checker,mint authority active (creator can print more coins); RugCheck danger: Mint Authority still enabled; RugCheck danger: Single holder ownership
