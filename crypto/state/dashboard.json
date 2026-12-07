@@ -1,12 +1,12 @@
 {
  "summary": [
   {
-   "updated_at": "2026-12-07T19:31+00:00",
+   "updated_at": "2026-12-07T19:57+00:00",
    "mode": "paper",
-   "wallet": 20.288,
+   "wallet": 20.3243,
    "cash": 10.2489,
    "start": 20.0,
-   "change_pct": 1.44,
+   "change_pct": 1.62,
    "realized": 0.3489,
    "trades": 5,
    "wins": 3,
@@ -1292,14 +1292,20 @@
    "wallet": 20.288,
    "cash": 10.2489,
    "holding": 5
+  },
+  {
+   "time": "2026-12-07T19:57+00:00",
+   "wallet": 20.3243,
+   "cash": 10.2489,
+   "holding": 5
   }
  ],
  "positions": [
   {
    "symbol": "TROLL",
    "cost": 2.02,
-   "value": 2.0336,
-   "pnl_pct": 0.67,
+   "value": 2.0477,
+   "pnl_pct": 1.37,
    "best_pct": 11.1,
    "opened": "2026-12-05T21:55+00:00",
    "url": "https://dexscreener.com/solana/4w2cysotx6czaugmmwg13hdpy4qemg2czekyeqyk9ama"
@@ -1307,8 +1313,8 @@
   {
    "symbol": "VINE",
    "cost": 2.02,
-   "value": 1.9169,
-   "pnl_pct": -5.11,
+   "value": 1.9046,
+   "pnl_pct": -5.71,
    "best_pct": 3.24,
    "opened": "2026-12-06T00:37+00:00",
    "url": "https://dexscreener.com/solana/58fzjmbx5patnfjpqwwsqkvfprkptkbb5r2vcw4qq3z9"
@@ -1316,8 +1322,8 @@
   {
    "symbol": "Fartcoin ",
    "cost": 2.02,
-   "value": 2.1653,
-   "pnl_pct": 7.19,
+   "value": 2.1739,
+   "pnl_pct": 7.62,
    "best_pct": 11.53,
    "opened": "2026-12-06T06:58+00:00",
    "url": "https://dexscreener.com/solana/bzc9nzfmqkxr6fz1dbph7bdf9broyef6pnzesp7v5iiw"
@@ -1325,8 +1331,8 @@
   {
    "symbol": "CATE",
    "cost": 2.02,
-   "value": 1.9502,
-   "pnl_pct": -3.46,
+   "value": 1.9767,
+   "pnl_pct": -2.14,
    "best_pct": 2.81,
    "opened": "2026-12-06T19:31+00:00",
    "url": "https://dexscreener.com/solana/hmzvseemtzhhvznw9uwbag85hctmfnkbhzux16cy7ca3"
@@ -1334,8 +1340,8 @@
   {
    "symbol": "neet",
    "cost": 2.02,
-   "value": 1.9731,
-   "pnl_pct": -2.32,
+   "value": 1.9725,
+   "pnl_pct": -2.35,
    "best_pct": 0.03,
    "opened": "2026-12-07T15:41+00:00",
    "url": "https://dexscreener.com/solana/5wnu5qhdprgrl37ffcd6tmmqzugqgxwafgz477rshthy"
@@ -3805,7 +3811,7 @@
   {
    "step": 3,
    "stage": "Blocked by Rug Checker / News",
-   "coins": 243
+   "coins": 239
   },
   {
    "step": 4,
@@ -3816,19 +3822,19 @@
  "skips": [
   {
    "reason": "pool too small",
-   "count": 2978
+   "count": 2913
   },
   {
    "reason": "not rising",
-   "count": 2179
+   "count": 2137
   },
   {
    "reason": "sellers winning",
-   "count": 1775
+   "count": 1745
   },
   {
    "reason": "low volume",
-   "count": 1138
+   "count": 1118
   }
  ],
  "checklist": [
