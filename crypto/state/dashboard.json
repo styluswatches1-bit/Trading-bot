@@ -1,12 +1,12 @@
 {
  "summary": [
   {
-   "updated_at": "2026-12-07T13:56+00:00",
+   "updated_at": "2026-12-07T14:20+00:00",
    "mode": "paper",
-   "wallet": 20.4136,
+   "wallet": 20.4606,
    "cash": 12.2689,
    "start": 20.0,
-   "change_pct": 2.07,
+   "change_pct": 2.3,
    "realized": 0.3489,
    "trades": 5,
    "wins": 3,
@@ -1208,14 +1208,20 @@
    "wallet": 20.4136,
    "cash": 12.2689,
    "holding": 4
+  },
+  {
+   "time": "2026-12-07T14:20+00:00",
+   "wallet": 20.4606,
+   "cash": 12.2689,
+   "holding": 4
   }
  ],
  "positions": [
   {
    "symbol": "TROLL",
    "cost": 2.02,
-   "value": 2.1106,
-   "pnl_pct": 4.49,
+   "value": 2.1086,
+   "pnl_pct": 4.39,
    "best_pct": 11.1,
    "opened": "2026-12-05T21:55+00:00",
    "url": "https://dexscreener.com/solana/4w2cysotx6czaugmmwg13hdpy4qemg2czekyeqyk9ama"
@@ -1223,8 +1229,8 @@
   {
    "symbol": "VINE",
    "cost": 2.02,
-   "value": 1.9389,
-   "pnl_pct": -4.02,
+   "value": 1.9369,
+   "pnl_pct": -4.11,
    "best_pct": 3.24,
    "opened": "2026-12-06T00:37+00:00",
    "url": "https://dexscreener.com/solana/58fzjmbx5patnfjpqwwsqkvfprkptkbb5r2vcw4qq3z9"
@@ -1232,8 +1238,8 @@
   {
    "symbol": "Fartcoin ",
    "cost": 2.02,
-   "value": 2.1437,
-   "pnl_pct": 6.13,
+   "value": 2.1487,
+   "pnl_pct": 6.37,
    "best_pct": 11.53,
    "opened": "2026-12-06T06:58+00:00",
    "url": "https://dexscreener.com/solana/bzc9nzfmqkxr6fz1dbph7bdf9broyef6pnzesp7v5iiw"
@@ -1241,8 +1247,8 @@
   {
    "symbol": "CATE",
    "cost": 2.02,
-   "value": 1.9515,
-   "pnl_pct": -3.39,
+   "value": 1.9974,
+   "pnl_pct": -1.12,
    "best_pct": 2.81,
    "opened": "2026-12-06T19:31+00:00",
    "url": "https://dexscreener.com/solana/hmzvseemtzhhvznw9uwbag85hctmfnkbhzux16cy7ca3"
@@ -3525,6 +3531,48 @@
    "stage": "rug_checker",
    "category": "insider wallet network detected",
    "reason": "insider wallet network detected (8 wallets)"
+  },
+  {
+   "time": "2026-12-07T13:58+00:00",
+   "symbol": "TRUMP",
+   "stage": "rug_checker",
+   "category": "RugCheck danger: Top 10 holders high ownership",
+   "reason": "RugCheck danger: Top 10 holders high ownership; RugCheck danger: Single holder ownership; RugCheck danger: High ownership; one wallet holds 69.6%; top 10 wallets hold 87.9%"
+  },
+  {
+   "time": "2026-12-07T14:05+00:00",
+   "symbol": "BP",
+   "stage": "rug_checker",
+   "category": "mint authority active",
+   "reason": "mint authority active (creator can print more coins); freeze authority active (creator can freeze your coins); RugCheck danger: Mint Authority still enabled; RugCheck danger: Freeze Authority still en"
+  },
+  {
+   "time": "2026-12-07T14:16+00:00",
+   "symbol": "Jesus",
+   "stage": "rug_checker",
+   "category": "insider wallet network detected",
+   "reason": "insider wallet network detected (839 wallets)"
+  },
+  {
+   "time": "2026-12-07T14:16+00:00",
+   "symbol": "jellyjelly",
+   "stage": "rug_checker",
+   "category": "one wallet holds 34.7%",
+   "reason": "one wallet holds 34.7%; top 10 wallets hold 70.8%"
+  },
+  {
+   "time": "2026-12-07T14:20+00:00",
+   "symbol": "QBTC",
+   "stage": "rug_checker",
+   "category": "insider wallet network detected",
+   "reason": "insider wallet network detected (8 wallets)"
+  },
+  {
+   "time": "2026-12-07T14:20+00:00",
+   "symbol": "SPCX",
+   "stage": "rug_checker",
+   "category": "mint authority active",
+   "reason": "mint authority active (creator can print more coins); freeze authority active (creator can freeze your coins); RugCheck danger: Mint Authority still enabled; RugCheck danger: Permanent Control Enabled"
   }
  ],
  "funnel": [
@@ -3541,7 +3589,7 @@
   {
    "step": 3,
    "stage": "Blocked by Rug Checker / News",
-   "coins": 232
+   "coins": 238
   },
   {
    "step": 4,
@@ -3552,19 +3600,19 @@
  "skips": [
   {
    "reason": "pool too small",
-   "count": 2842
+   "count": 2897
   },
   {
    "reason": "not rising",
-   "count": 2045
+   "count": 2100
   },
   {
    "reason": "sellers winning",
-   "count": 1661
+   "count": 1696
   },
   {
    "reason": "low volume",
-   "count": 1054
+   "count": 1078
   }
  ],
  "checklist": [
