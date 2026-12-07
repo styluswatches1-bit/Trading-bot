@@ -4,6 +4,7 @@
 Run:  python3 -m unittest discover -s tests -v
 """
 import copy
+import csv
 import datetime as dt
 import os
 import sys
@@ -251,6 +252,27 @@ class BotFlowTests(Base):
         with open(self.trades) as f:
             self.assertIn("written off", f.read())
 
+    def test_short_quote_outage_is_not_a_write_off(self):
+        self.run_bot()
+        self.c.no_sell.add(MINT)
+        for i in range(1, 5):                                  # 4 failed quotes 2 minutes apart (nonstop mode)
+            self.run_bot(NOW + dt.timedelta(minutes=2 * i))
+        self.assertIn(MINT, self.state["positions"])
+        self.assertEqual(self.state["stats"]["writeoffs"], 0)
+        self.c.no_sell.discard(MINT)                           # quotes come back: the clock resets
+        self.run_bot(NOW + dt.timedelta(minutes=10))
+        self.assertNotIn("fail_since", self.state["positions"][MINT])
+
+    def test_sell_price_logged_without_a_live_pair(self):
+        self.run_bot()
+        p = self.state["positions"][MINT]
+        entry = float(p["entry_price"])
+        value = (p["cost_usd"] - config.FEE_USD_PER_SWAP) * 1.5
+        executor.close(self.state, MINT, value, "test", NOW, self.trades)
+        with open(self.trades) as f:
+            sell = [r for r in csv.DictReader(f) if r["action"] == "SELL"][-1]
+        self.assertAlmostEqual(float(sell["price"]), entry * 1.5, places=6)
+
     def test_daily_loss_limit_blocks_buys(self):
         self.state["daily"] = {"date": "2026-12-03", "realized": -config.DAILY_LOSS_LIMIT_USD}
         line = self.run_bot()
@@ -441,6 +463,19 @@ class DashboardExportTests(Base):
         self.assertEqual(len(data["equity"]), 1)
         self.assertEqual(len(data["settings"]), len(config.TUNABLE))
         self.assertEqual(data["checklist"][1]["current"], 1)
+    def test_funnel_reads_extra_lists_and_all_scout_totals(self):
+        from crypto import dashboard_export
+        log = os.path.join(self.tmp.name, "runs.log")
+        with open(log, "w") as f:
+            f.write(f"{NOW.isoformat()} equity $20.00 | scouted 40 coins (extra lists: gecko +5), 3 with a buy signal "
+                    "(skipped: low volume x9)\n")
+            f.write(f"{NOW.isoformat()} equity $20.00 | scouted 40 coins (extra lists: gecko +5), 3 with a buy signal "
+                    "(skipped: low volume x9) | nonstop: 13 scouts | all scouts: scouted 500 coins, 30 with a buy "
+                    "signal (skipped: low volume x100, not rising x7)\n")
+        funnel, skips = dashboard_export.funnel_and_skips(NOW + dt.timedelta(minutes=1), path=log)[:2]
+        self.assertEqual(funnel[0]["coins"], 540)
+        self.assertEqual(funnel[1]["coins"], 33)
+        self.assertEqual({r["reason"]: r["count"] for r in skips}, {"low volume": 109, "not rising": 7})
 
 
 if __name__ == "__main__":
@@ -560,6 +595,29 @@ class NonstopLoopTests(unittest.TestCase):
         bot.cycle(FakeClients(), clock=lambda: t["now"], sleep=sleep)
         self.assertEqual(self.calls[0][1]["news"], config.MAX_NEWS_CHECKS_PER_RUN)
         self.assertEqual(self.calls[1][1]["news"], config.MAX_NEWS_CHECKS_PER_RUN - 1)   # not reset per scout
+
+    def test_scout_totals_cover_every_scout(self):
+        t = {"now": NOW}
+        def sleep(sec):
+            t["now"] += dt.timedelta(seconds=sec)
+        line = bot.cycle(FakeClients(), clock=lambda: t["now"], sleep=sleep)
+        self.assertIn("| all scouts: scouted 65 coins, 0 with a buy signal", line)   # 13 scouts x 5
+
+    def test_a_crashing_scout_does_not_end_the_run(self):
+        t = {"now": NOW}
+        def sleep(sec):
+            t["now"] += dt.timedelta(seconds=sec)
+        real = bot.run
+        def flaky(clients, state, now=None, budget=None, **kw):
+            if len(self.calls) == 3:
+                self.calls.append((now, dict(budget)))
+                raise AttributeError("'list' object has no attribute 'get'")
+            return real(clients, state, now=now, budget=budget, **kw)
+        from unittest import mock
+        with mock.patch.object(bot, "run", flaky):
+            line = bot.cycle(FakeClients(), clock=lambda: t["now"], sleep=sleep)
+        self.assertEqual(len(self.calls), 13)
+        self.assertIn("stopped: sub-run error AttributeError", line)
 
     def test_nonstop_is_off_unless_the_workflow_turns_it_on(self):
         import importlib

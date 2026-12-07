@@ -63,6 +63,7 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}   # War Room feed: saves each fight to warroom/live/
         run: python -m crypto.bot
       - name: Save state
+        if: always()   # keep the trades already made even if the bot step crashed
         run: |
           git config user.name "crypto-bot"
           git config user.email "crypto-bot@users.noreply.github.com"
@@ -72,7 +73,7 @@ jobs:
           for i in 1 2 3; do git pull --rebase origin main && git push origin HEAD:main && exit 0; sleep 5; done
           exit 1
       - name: Start the next run (nonstop mode, public repo only)
-        if: steps.vis.outputs.loop != '0'
+        if: always() && steps.vis.outcome == 'success' && steps.vis.outputs.loop != '0'   # a bot crash must not stop the chain (failed tests still do)
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh workflow run crypto-bot.yml --ref main --repo ${{ github.repository }}

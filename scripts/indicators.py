@@ -112,14 +112,17 @@ def size(equity, entry, stop, risk_pct=MAX_RISK_PCT):
         sys.exit("Stop must be below entry.")
     risk_pct = min(float(risk_pct), MAX_RISK_PCT)
     qty = max(0, int((equity * risk_pct / 100) // risk_per_share))
-    return {"qty": qty, "risk_pct_used": risk_pct, "cost": round(qty * entry, 2),
+    dist = risk_per_share / entry * 100
+    warning = ("stop is more than 7% below entry: pretrade will BLOCK it (hard rule 2)" if dist > 7.005 else
+               "stop is within 3% of entry: pretrade will BLOCK it" if dist < 2.995 else "")
+    return {"qty": qty, "warning": warning, "risk_pct_used": risk_pct, "cost": round(qty * entry, 2),
             "cost_pct_of_equity": round(qty * entry / equity * 100, 2),
             "stop_distance_pct": round(risk_per_share / entry * 100, 2),
             "max_loss_at_stop": round(qty * risk_per_share, 2),
             "max_loss_pct_of_equity": round(qty * risk_per_share / equity * 100, 2)}
 
 
-US_EXCHANGES = {"NYSE", "NASDAQ", "ARCA", "AMEX", "BATS"}   # Alpaca names; "OTC" = pink sheets
+US_EXCHANGES = {"NYSE", "NASDAQ", "ARCA", "NYSEARCA", "AMEX", "BATS"}   # Alpaca names; "OTC" = pink sheets
 MIN_PRICE = 5.0
 MIN_DOLLAR_VOLUME = 20_000_000
 

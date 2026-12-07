@@ -43,6 +43,14 @@ RULES = {
     "size": 50, "maxPos": 4, "minScore": 78, "minLiq": 30000, "minAge": 60, "minDip": 10, "maxDip": 25,
     "tp": 40, "sl": 20, "maxHold": 120, "cool": 60, "bounce": 1.5, "knifeMin": 3,
 }
+# Allowed range for each rule when an approved change (rule_changes.json) sets it. A value outside its
+# range is ignored and reported, so a typo like "sl": 0.5 or "size": 1000 can't reach the bot.
+RULE_LIMITS = {
+    "size": (5, 100), "maxPos": (1, 10), "minScore": (50, 100), "minLiq": (10000, 10000000),
+    "minAge": (10, 100000), "minDip": (1, 50), "maxDip": (2, 80), "tp": (5, 500), "sl": (3, 50),
+    "maxHold": (10, 2880), "cool": (1, 10080), "bounce": (0.1, 20), "knifeMin": (1, 30),
+}
+WHOLE_NUMBER_RULES = ("maxPos", "knifeMin")
 DIP_TEXT = "buy the dip: 5m change between -10% and -25%, and only once it stops falling (+1.5% off its 3-min low)"
 KNIFE_POINTS = 4                 # price checks needed before the falling-knife check can pass
 LABELS = {

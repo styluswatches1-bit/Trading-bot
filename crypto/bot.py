@@ -12,6 +12,7 @@ Order of work each run:
 import datetime as dt
 import json
 import os
+import re
 import sys
 import time
 from zoneinfo import ZoneInfo
@@ -224,6 +225,20 @@ def watch(clients, state, until, trades_path=None, sleep=time.sleep,
     return looks, sold
 
 
+def _add_counts(totals, line):
+    """Adds one run line's scout, buy-signal and skip counts to the nonstop totals."""
+    m = re.search(r"scouted (\d+) coins(?: \([^)]*\))?, (\d+) with a buy signal", line)
+    if m:
+        totals["scouted"] += int(m.group(1))
+        totals["signal"] += int(m.group(2))
+    k = re.search(r"\(skipped: ([^)]*)\)", line)
+    if k:
+        for part in k.group(1).split(", "):
+            name, _, n = part.rpartition(" x")
+            if name and n.isdigit():
+                totals["skips"][name] = totals["skips"].get(name, 0) + int(n)
+
+
 EVENTS = ("BUY ", "REJECT ", "SKIP ", "stopped:", "no buys:")
 
 
@@ -247,6 +262,8 @@ def cycle(clients, clock=lambda: dt.datetime.now(dt.timezone.utc), sleep=time.sl
         os.environ.pop("CRYPTO_FORCE_SUMMARY", None)           # a manual test summary goes out once
         end = start + dt.timedelta(minutes=config.LOOP_MAX_MIN)
         scouts, looks, sold, events = 1, 0, 0, []
+        totals = {"scouted": 0, "signal": 0, "skips": {}}
+        _add_counts(totals, line)
         while True:
             next_scout = clock() + dt.timedelta(seconds=max(30.0, config.SCOUT_EVERY_SEC))
             if next_scout > end:
@@ -257,9 +274,14 @@ def cycle(clients, clock=lambda: dt.datetime.now(dt.timezone.utc), sleep=time.sl
             wait = (next_scout - clock()).total_seconds()
             if wait > 0:
                 sleep(wait)
-            sub = run(clients, state, now=clock(), budget=budget)
+            try:
+                sub = run(clients, state, now=clock(), budget=budget)
+            except Exception as e:                             # one bad API answer must not end the 25-min loop
+                sub = f"{clock().isoformat()} | stopped: sub-run error {type(e).__name__}: {str(e)[:120]}"
+                print(f"sub-run error: {e!r}", file=sys.stderr)
             saved(state)
             scouts += 1
+            _add_counts(totals, sub)
             for part in sub.split(" | ")[1:]:
                 if part.startswith(EVENTS) and part not in events and part not in line:
                     events.append(part)
@@ -267,6 +289,9 @@ def cycle(clients, clock=lambda: dt.datetime.now(dt.timezone.utc), sleep=time.sl
         line += f" | nonstop: {scouts} scouts every {config.SCOUT_EVERY_SEC / 60:.0f} min" \
                 + (f", watched {looks}x every {config.WATCH_EVERY_SEC:.0f}s, sold {sold}" if looks else "") \
                 + "".join(f" | {e}" for e in events) \
+                + f" | all scouts: scouted {totals['scouted']} coins, {totals['signal']} with a buy signal" \
+                + (" (skipped: " + ", ".join(f"{k} x{v}" for k, v in totals["skips"].items()) + ")"
+                   if totals["skips"] else "") \
                 + f" | equity now ${eq:.2f} holding {len(state['positions'])}"
     elif state["positions"] and config.WATCH_MAX_MIN > 0:
         looks, sold = watch(clients, state, watch_until(start), on_sale=saved)

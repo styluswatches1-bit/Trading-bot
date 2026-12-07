@@ -34,7 +34,7 @@ TOP: this week's entries are the first ones).
    - A lesson seen in 2 weeks → status: confirmed. A lesson that didn't help → dropped.
    - A mistake repeated (same kind, 2+ times) becomes a dashboard suggestion (step 9), with the trades as evidence.
 6. Strategy changes: only GUIDELINES in TRADING-STRATEGY.md, only from a CONFIRMED lesson, at most one
-   per week, with a dated line in its Change log. Never change the five HARD rules or bring back a
+   per week, with a dated line in its Change log. Never change the six HARD rules or bring back a
    removed hard limit yourself: that is a dashboard suggestion for the owner.
 6b. Emergency brake: if equity fell below $90,000 since the last BRAKE-RESET, explain the cause (which
    trades, which decisions, what the Skeptic said) and what changes. Only after that, you may append

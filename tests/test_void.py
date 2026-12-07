@@ -336,6 +336,22 @@ class LearningTests(Base):
         finally:
             config.LEARNING = old
 
+    def test_learning_keeps_counting_after_the_log_is_full(self):
+        self.s["learn"]["on"] = True
+        self.fake_trades(20)                       # the log only holds the last 20 trades...
+        self.s["learn"].update({"n": 220, "since": 200})    # ...but 220 have closed, last review at 200
+        self.learn()
+        self.assertEqual(self.s["learn"]["since"], 220)
+        self.assertTrue(any("Review after 220 bot trades" in m for m in self.c.sent))
+
+    def test_trade_counter_seeded_and_counts_sells(self):
+        self.fake_trades(3)
+        s = engine.fix_state(self.s)
+        self.assertEqual(s["learn"]["n"], 3)
+        s["pos"][MINT] = {"sym": "X", "tokens": 50.0, "cost": 50.0, "opened": 0, "bot": True, "f": {"score": 90}}
+        engine.sell(s, {MINT: {"price": 1.0, "liq": 1e9}}, MINT, "test", T0.timestamp() * 1000)
+        self.assertEqual(s["learn"]["n"], 4)
+
 
 class StrategySwitchTests(Base):
     def old_state(self):
@@ -366,6 +382,7 @@ class StrategySwitchTests(Base):
         self.assertIn("buy the dip", sent[0])
         self.assertFalse(engine.switch_strategy(s, 2000, lambda k, t: sent.append(t)))
         self.assertEqual(len(sent), 1)
+        self.assertEqual([h["id"] for h in s["strategyHist"]], [config.STRATEGY])   # history kept
 
     def test_new_state_needs_no_switch(self):
         self.assertFalse(engine.switch_strategy(self.s, 1000, lambda k, t: None))
@@ -454,6 +471,18 @@ class ReviewHookTests(unittest.TestCase):
         self.assertFalse(bot.apply_rule_changes(self.s, lambda k, t: sent.append(t), p))
         self.assertEqual(self.s["rules"]["minDip"], 11)
         self.assertEqual(len(sent), 1)
+
+    def test_rule_change_out_of_range_is_ignored(self):
+        import json
+        p = os.path.join(self.d, "rule_changes.json")
+        with open(p, "w") as f:
+            json.dump({"id": "x-1", "rules": {"sl": 0.5, "size": 1000, "maxPos": 2.5, "tp": 30}}, f)
+        sent = []
+        self.assertTrue(bot.apply_rule_changes(self.s, lambda k, t: sent.append(t), p))
+        self.assertEqual(self.s["rules"]["tp"], 30)
+        for k in ("sl", "size", "maxPos"):
+            self.assertEqual(self.s["rules"][k], config.RULES[k])
+        self.assertIn("out of range", sent[0])
 
     def test_no_rule_change_file(self):
         self.assertFalse(bot.apply_rule_changes(self.s, print, os.path.join(self.d, "missing.json")))

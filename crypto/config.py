@@ -53,6 +53,7 @@ TAKE_PROFIT_PCT = 60         # sell everything if up 60%
 MAX_HOLD_HOURS = 48          # sell anything held longer than this
 LIQUIDITY_DROP_EXIT_PCT = 40  # pool money dropped this much since we bought = possible rug, sell now
 SELL_FAIL_WRITE_OFF = 3      # can't get a sell quote this many runs in a row = counted as lost
+SELL_FAIL_MIN_MINUTES = 30   # ...and only once the failures have lasted this long (a short API outage is not a rug)
 
 # ---- Watching held coins between runs ------------------------------------------------------
 # While the bot holds a coin, each run stays open and re-checks the exits every WATCH_EVERY_SEC

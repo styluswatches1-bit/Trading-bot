@@ -214,21 +214,23 @@ class Runner:
 
     def run(self, until):
         last_discover, last_save = -1e18, self.ms()
-        while True:
-            t0 = self.clock()
-            if t0 + dt.timedelta(seconds=config.REFRESH_SEC) > until and self.counts["ticks"]:
-                break
-            last_discover = self.tick(last_discover)
-            if self.ms() - last_save >= config.SAVE_EVERY_SEC * 1000:
-                self.s["updated"] = self.ms()
-                save_state(self.s, self.state_path)
-                last_save = self.ms()
-            wait = config.REFRESH_SEC - (self.clock() - t0).total_seconds()
-            if self.clock() + dt.timedelta(seconds=max(wait, 0)) > until:
-                break
-            if wait > 0:
-                self.sleep(wait)
-        self.finish()
+        try:
+            while True:
+                t0 = self.clock()
+                if t0 + dt.timedelta(seconds=config.REFRESH_SEC) > until and self.counts["ticks"]:
+                    break
+                last_discover = self.tick(last_discover)
+                if self.ms() - last_save >= config.SAVE_EVERY_SEC * 1000:
+                    self.s["updated"] = self.ms()
+                    save_state(self.s, self.state_path)
+                    last_save = self.ms()
+                wait = config.REFRESH_SEC - (self.clock() - t0).total_seconds()
+                if self.clock() + dt.timedelta(seconds=max(wait, 0)) > until:
+                    break
+                if wait > 0:
+                    self.sleep(wait)
+        finally:
+            self.finish()                                      # save trades even if a tick crashed
 
     def finish(self):
         now_ms = self.ms()
@@ -270,14 +272,19 @@ def apply_rule_changes(s, notify, path=OVERRIDES):
     cid, rules = ch.get("id"), ch.get("rules") or {}
     if not cid or cid == s.get("ruleChangeApplied") or not isinstance(rules, dict):
         return False
-    done = []
+    done, refused = [], []
     for k, v in rules.items():
         if k in config.RULES and isinstance(v, (int, float)) and not isinstance(v, bool) and v > 0:
+            lo, hi = config.RULE_LIMITS.get(k, (0, float("inf")))
+            if not lo <= v <= hi or (k in config.WHOLE_NUMBER_RULES and v != int(v)):
+                refused.append(f"{config.LABELS[k]} {v} (allowed {lo} to {hi})")
+                continue
             done.append(f"{config.LABELS[k]} {s['rules'][k]} -> {v}")
             s["rules"][k] = v
     s["ruleChangeApplied"] = cid
-    if done:
-        notify("learn", f"🛠️ VOID rule change you approved ({cid}): " + ", ".join(done) + ".")
+    if done or refused:
+        notify("learn", f"🛠️ VOID rule change you approved ({cid}): " + (", ".join(done) or "nothing applied") + "."
+               + (" Ignored, out of range: " + ", ".join(refused) + "." if refused else ""))
     return bool(done)
 
 

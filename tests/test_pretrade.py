@@ -126,7 +126,7 @@ class PretradeTest(unittest.TestCase):
     def test_stop_more_than_7pct_blocked(self):
         res, ok = self.run_check(buy(stop="92.5"), stop=92.5)
         self.assertFalse(ok)
-        self.assertIn("stop at most 7% below price (and not within 3%)", self.failed(res))
+        self.assertIn("stop at most 7% below entry (and not within 3% of price)", self.failed(res))
 
     def test_stop_exactly_7pct_passes(self):
         res, ok = self.run_check(buy(qty="100", stop="93"), stop=93.0)
@@ -135,6 +135,24 @@ class PretradeTest(unittest.TestCase):
     def test_stop_within_3pct_blocked(self):
         res, ok = self.run_check(buy(stop="98"), stop=98.0)
         self.assertFalse(ok)
+
+    def test_buy_stop_order_blocked(self):           # fills above the ask: risk would be understated
+        res, ok = self.run_check(buy(qty="550", stop="96.5", type="stop", stop_price="106"), stop=96.5)
+        self.assertFalse(ok)
+        self.assertIn("buy is a market or limit order (no buy-stop / trailing buy)", self.failed(res))
+
+    def test_limit_above_ask_sizes_risk_on_limit(self):
+        # ask 100, limit 104, stop 97: 7% check and 2% risk use 104, so 7 x 300 = $2,100 > $2,000
+        res, ok = self.run_check(buy(qty="300", stop="97", type="limit", limit_price="104"), stop=97.0)
+        self.assertFalse(ok)
+        self.assertIn("max loss at stop <= 2% of equity", self.failed(res))
+        res, ok = self.run_check(buy(qty="280", stop="97", type="limit", limit_price="104"), stop=97.0)
+        self.assertTrue(ok, self.failed(res))
+
+    def test_size_warns_when_stop_outside_3_to_7pct(self):
+        self.assertIn("more than 7%", pretrade.indicators.size(100_000, 100, 91)["warning"])
+        self.assertIn("within 3%", pretrade.indicators.size(100_000, 100, 98)["warning"])
+        self.assertEqual(pretrade.indicators.size(100_000, 100, 95)["warning"], "")
 
     def test_no_attached_stop_blocked(self):
         o = buy(); o.pop("order_class"); o.pop("stop_loss")

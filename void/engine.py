@@ -28,6 +28,9 @@ def fix_state(s):
         s["rules"].setdefault(k, v)
     for k, v in base["learn"].items():
         s["learn"].setdefault(k, v)
+    # Running count of closed bot trades. The log is capped at LOG_KEEP entries, so counting the log
+    # stops growing after ~200 trades and learning would never run again.
+    s["learn"].setdefault("n", len(_bot_trades(s)))
     s["learn"]["on"] = config.LEARNING         # config.LEARNING is the one on/off switch
     for k, v in base["stats"].items():
         s["stats"].setdefault(k, v)
@@ -46,6 +49,7 @@ def switch_strategy(s, now_ms, notify):
     s["strategy"] = config.STRATEGY
     s["strategyStart"] = {"t": now_ms, "id": config.STRATEGY, "from": old, "cash": round(s["cash"], 2),
                           "open": len(s["pos"])}
+    s.setdefault("strategyHist", []).append(dict(s["strategyStart"]))   # every switch, oldest first
     was = {"momentum": "5m rise +6% to +25% with more buyers than sellers",
            "dip-v1": "buy the dip with no falling-knife check"}.get(old, old)
     msg = (f"🔄 VOID switched its entry rule to {config.DIP_TEXT} (was: {was}). Same safety checks, "
@@ -251,6 +255,9 @@ def sell(s, coins, a, why, now_ms):
              "pnl": pnl, "why": why, "cost": p["cost"], "f": p["f"], "bot": p.get("bot", True), "a": a,
              "rule": p.get("rule", "momentum"),
              "held_min": round((now_ms - p["opened"]) / 60000)})
+    if p.get("bot", True) and p.get("f") and p["cost"]:          # same test as _bot_trades
+        L = s["learn"]
+        L["n"] = L["n"] + 1 if "n" in L else len(_bot_trades(s))
     return f"Sold {p['sym']} for {usd(out)} ({'+' if pnl >= 0 else ''}{usd(pnl)})."
 
 
@@ -396,9 +403,10 @@ def learn(s, coins, now_ms, notify):
         return
     _grade(s, now_ms, notify)
     allt = _bot_trades(s)
-    if len(allt) - L["since"] < config.REVIEW:
+    n = L.get("n", len(allt))
+    if n - L["since"] < config.REVIEW:
         return
-    L["since"] = len(allt)
+    L["since"] = n
     recent = allt[:40]
     best = None
     for k, name, stepf, fk in config.TUNE:
@@ -418,7 +426,7 @@ def learn(s, coins, now_ms, notify):
             best = {"k": k, "cur": cur, "nxt": nxt, "gain": gain,
                     "why": f"{len(skip)} of the last {len(recent)} bot trades had {name} under {nxt} and "
                            f"averaged {a:.1f}%; the other {len(keep)} averaged {b:.1f}%."}
-    head = (f"Review after {len(allt)} bot trades · last {min(config.REVIEW, len(allt))}: "
+    head = (f"Review after {n} bot trades · last {min(config.REVIEW, len(allt))}: "
             f"{_fmt(allt[:config.REVIEW])} · equity {usd(equity(s, coins))}.")
     if best:
         s["rules"][best["k"]] = best["nxt"]
@@ -427,7 +435,7 @@ def learn(s, coins, now_ms, notify):
     else:
         msg = f"{head} No rule change clearly helps yet, so nothing changed."
     L["hist"].insert(0, {"t": now_ms, "k": best and best["k"], "from": best and best["cur"],
-                         "to": best and best["nxt"], "msg": msg, "at": len(allt)})
+                         "to": best and best["nxt"], "msg": msg, "at": n})
     _log(s, {"t": now_ms, "side": "LEARN", "sym": "-", "why": msg})
     notify("learn", "🧠 VOID learned: " + msg)
 

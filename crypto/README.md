@@ -28,7 +28,7 @@ live-trading code yet: it refuses to run in any mode except `paper`.
 ### Exits (checked every run, and every 30 seconds while holding a coin)
 Stop-loss -15% · trailing stop 12% once up 20% · take profit +60% · 48-hour time limit ·
 sell at once if the pool loses 40% of its money or RugCheck marks it rugged · a coin that
-can't be sold 3 runs in a row is counted as a total loss.
+can't be sold 3 checks in a row, for at least 30 minutes, is counted as a total loss.
 
 **Watching between runs:** while the bot holds a coin, the run stays open and re-checks the price
 every 30 seconds until just before the next run (every 15 minutes), so a crash is caught in seconds instead of

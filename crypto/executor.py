@@ -37,15 +37,30 @@ def buy(clients, state, mint, pair, size_usd, quote, why, now, trades_path=None)
         "symbol": sym, "qty_raw": str(quote["outAmount"]), "cost_usd": cost,
         "opened_at": now.isoformat(), "peak_value": cost, "last_value": cost,
         "entry_liq": ((pair.get("liquidity") or {}).get("usd")) or 0,
-        "url": pair.get("url", ""), "sell_fails": 0,
+        "url": pair.get("url", ""), "sell_fails": 0, "entry_price": pair.get("priceUsd", ""),
     }
     log_trade({"time": now.isoformat(), "action": "BUY", "symbol": sym, "mint": mint, "usd": f"{cost:.2f}",
                "price": pair.get("priceUsd", ""), "reason": why, "url": pair.get("url", "")}, trades_path)
     return state["positions"][mint]
 
 
+def _implied_price(p, value_usd):
+    """Sell price when no live pair price is at hand (watch loop): entry price scaled by the
+    position's value change. Empty if the entry price is unknown or the value is zero."""
+    try:
+        entry = float(p.get("entry_price") or 0)
+        bought = p["cost_usd"] - config.FEE_USD_PER_SWAP
+        if entry > 0 and bought > 0 and value_usd > 0:
+            return f"{entry * value_usd / bought:.10g}"
+    except (TypeError, ValueError):
+        pass
+    return ""
+
+
 def close(state, mint, value_usd, reason, now, trades_path=None, price=""):
     p = state["positions"].pop(mint)
+    if not price:
+        price = _implied_price(p, value_usd)
     proceeds = max(0.0, value_usd - config.FEE_USD_PER_SWAP) if value_usd > 0 else 0.0
     pnl = proceeds - p["cost_usd"]
     state["cash"] = round(state["cash"] + proceeds, 6)
@@ -97,13 +112,18 @@ def manage_exits(clients, state, pairs, now, notify, trades_path=None, quick=Fal
             continue
         if not q:
             p["sell_fails"] = p.get("sell_fails", 0) + 1
-            if p["sell_fails"] >= config.SELL_FAIL_WRITE_OFF:
+            p.setdefault("fail_since", now.isoformat())
+            failing_min = (now - dt.datetime.fromisoformat(p["fail_since"])).total_seconds() / 60
+            # Nonstop mode calls this every 2 minutes, so a count alone would write a coin off after a
+            # ~5-minute quote outage. It must also have failed for SELL_FAIL_MIN_MINUTES straight.
+            if p["sell_fails"] >= config.SELL_FAIL_WRITE_OFF and failing_min >= config.SELL_FAIL_MIN_MINUTES:
                 _, pnl, _ = close(state, mint, 0.0, f"no sell route {p['sell_fails']} runs in a row: written off",
                                   now, trades_path)
                 state["stats"]["writeoffs"] = state["stats"].get("writeoffs", 0) + 1
                 notify(f"🚨 {p['symbol']}: can't sell it anymore (honeypot or rug). Counted as lost: ${pnl:+.2f}")
             continue
         p["sell_fails"] = 0
+        p.pop("fail_since", None)
         value = int(q["outAmount"]) / 10 ** config.USDC_DECIMALS
         p["last_value"] = round(value, 6)
         report = None if quick else clients.rugcheck_report(mint)

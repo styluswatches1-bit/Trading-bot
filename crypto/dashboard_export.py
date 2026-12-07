@@ -79,13 +79,16 @@ def funnel_and_skips(now, path=RUN_LOG):
             if when < since:
                 continue
             t["runs"] += 1
-            s = re.search(r"scouted (\d+) coins, (\d+) with a buy signal", line)
+            # Nonstop runs end with "| all scouts: ..." totals for every scout in the run; older lines
+            # only have the first scout's counts. Extra coin lists add "(extra lists: ...)" (Dec 5+).
+            part = line.split("| all scouts: ", 1)[1] if "| all scouts: " in line else line
+            s = re.search(r"scouted (\d+) coins(?: \([^)]*\))?, (\d+) with a buy signal", part)
             if s:
                 t["scouted"] += int(s.group(1))
                 t["signal"] += int(s.group(2))
             t["rejected"] += line.count("| REJECT ")
             t["bought"] += line.count("| BUY ")
-            k = re.search(r"\(skipped: ([^)]*)\)", line)
+            k = re.search(r"\(skipped: ([^)]*)\)", part)
             if k:
                 for part in k.group(1).split(", "):
                     name, _, n = part.rpartition(" x")

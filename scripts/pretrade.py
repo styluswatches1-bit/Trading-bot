@@ -128,6 +128,14 @@ def check(order, stop, adv_cited):
         return results
 
     # ---------------- BUY ----------------
+    # A buy-stop or trailing buy fills ABOVE the ask (and can rest and fill on a later day, after the
+    # market filter or brake changed), so the stop and 2% checks below would use too low an entry.
+    add("buy is a market or limit order (no buy-stop / trailing buy)", otype in ("market", "limit"), str(otype))
+    try:
+        lim = float(order.get("limit_price") or 0) if otype == "limit" else 0.0
+    except (TypeError, ValueError):
+        lim = 0.0
+    entry = max(price, lim)               # worst-case fill price the risk is sized on
     asset = api("asset", sym)
     add("stock or ETF (us_equity)", asset.get("class") == "us_equity", f"class={asset.get('class')}")
     u = indicators.universe(sym)
@@ -165,18 +173,19 @@ def check(order, stop, adv_cited):
         return results
     add("attached stop == approved --stop", leg_stop is not None and abs(leg_stop - stop) < 0.005,
         f"stop_loss.stop_price={leg_stop}, --stop={stop}")
-    dist = (price - stop) / price * 100
-    add("stop at most 7% below price (and not within 3%)",
-        STOP_MIN_GAP_PCT - 0.005 <= dist <= STOP_MAX_PCT + 0.005,
-        f"stop={stop}, price={price}, distance={dist:.2f}%")
+    dist = (entry - stop) / entry * 100
+    gap = (price - stop) / price * 100
+    add("stop at most 7% below entry (and not within 3% of price)",
+        dist <= STOP_MAX_PCT + 0.005 and gap >= STOP_MIN_GAP_PCT - 0.005,
+        f"stop={stop}, entry={entry}, price={price}, below entry {dist:.2f}%, below price {gap:.2f}%")
 
     # Hard rule 3: max loss per trade <= 2% of current equity
-    risk = qty * (price - stop)
+    risk = qty * (entry - stop)
     add(f"max loss at stop <= {MAX_RISK_PCT:g}% of equity", risk <= equity * MAX_RISK_PCT / 100 + 0.01,
-        f"({price} - {stop}) x {qty} = ${risk:,.2f} = {risk / equity * 100:.2f}% of ${equity:,.2f}")
+        f"({entry} - {stop}) x {qty} = ${risk:,.2f} = {risk / equity * 100:.2f}% of ${equity:,.2f}")
 
     # Scope rules kept from CLAUDE.md: no leverage
-    cost = qty * price
+    cost = qty * entry
     add("no leverage: cost <= cash", cost <= cash + 0.01, f"cost=${cost:,.2f}, cash=${cash:,.2f}")
     if equity < 25000:
         dtc = int(acct.get("daytrade_count") or 0)

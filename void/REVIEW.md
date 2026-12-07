@@ -51,7 +51,10 @@ Rules for judging:
   rule blocked the most buy chances and by how much.
 
 ## 2b. Dip-rule scorecard (every week)
-From SELL entries with `rule` == `dip-v1` (ignore `momentum` ones), this week and since `strategyStart`:
+From SELL entries whose `rule` starts with `dip-` (ignore `momentum` ones), this week and since the dip
+rules began. Score each dip version (`dip-v1`, `dip-v2`, and any later one) in its own row, then all dip
+trades together. Each version's start is in `strategyHist` (every switch, oldest first; for switches made
+before that list existed, use the version's first BUY time); `strategyStart` is only the latest switch:
 - Equity now (`equity`) and change since `strategyStart` (cash then + $50 per coin open then, as a
   rough start value; say it is rough if coins were open).
 - Closed trades, win rate (pnl > 0), average return per trade (pnl / cost, %), total $ P&L, and the
