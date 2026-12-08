@@ -1,5 +1,5 @@
 {
-  "cash": 15.530989,
+  "cash": 13.510989,
   "cooldown": {
     "5UUH9RTDiSpq6HKS6bp4NdU9PNJpXRXuiw6ShBTBhgH2": "2026-12-08T21:55:37.342289+00:00",
     "6AJcP7wuLwmRYLBNbi825wgguaPsWzPBEHcHndpRpump": "2026-12-09T00:37:35.797003+00:00",
@@ -21,7 +21,7 @@
     "Ai66LHZG9MCzg1WKdawwqduVAXpNDUuV8M3uyq5ppump": {
       "cost_usd": 2.02,
       "entry_liq": 1237482.33,
-      "last_value": 2.064583,
+      "last_value": 2.06264,
       "opened_at": "2026-12-06T19:31:01.265696+00:00",
       "peak_value": 2.112436,
       "qty_raw": "109498838",
@@ -29,10 +29,21 @@
       "symbol": "CATE",
       "url": "https://dexscreener.com/solana/hmzvseemtzhhvznw9uwbag85hctmfnkbhzux16cy7ca3"
     },
+    "BKGYsKkJ8f3CkvYWYRaP6imVg5tM2yLZHMKcDctq6x7T": {
+      "cost_usd": 2.02,
+      "entry_liq": 30236.91,
+      "last_value": 1.927035,
+      "opened_at": "2026-12-08T11:21:15.595218+00:00",
+      "peak_value": 2.02,
+      "qty_raw": "16296834106",
+      "sell_fails": 0,
+      "symbol": "SHRINCS",
+      "url": "https://dexscreener.com/solana/7m1nxfzi92ugnb2hmdxq2rqde8nf9rnvakoycvwh67r5"
+    },
     "Ce2gx9KGXJ6C9Mp5b5x1sn9Mg87JwEbrQby4Zqo3pump": {
       "cost_usd": 2.02,
       "entry_liq": 1146014.19,
-      "last_value": 1.935098,
+      "last_value": 1.940185,
       "opened_at": "2026-12-07T15:41:26.202812+00:00",
       "peak_value": 2.020641,
       "qty_raw": "98999412",
@@ -42,10 +53,10 @@
     }
   },
   "reject_cache": {
-    "BJL6UgRceGFc5JVtX7EPrVQdCbertqNtyVdAFWyHETCH": "2026-12-08T11:17:39.650248+00:00",
+    "6AJ1bDKRAabChS8UkLj2bc2zYdFVUketp6BmYJufpump": "2026-12-08T11:49:09.670999+00:00",
+    "6p6xgHyF7AeE6TZkSmFsko444wqoP15icUSqi2jfGiPN": "2026-12-08T11:36:43.482133+00:00",
     "CM65K38bqGePYkNQBjGRRDYMhyxgh9xTQg2HPQTFpump": "2026-12-08T11:25:57.061763+00:00",
-    "CiYjMv6g6QvsAExDtdpcHPraCcZPRNu28Fad4ekEETCH": "2026-12-08T11:17:39.650248+00:00",
-    "DEW9dSN6QpWyNthphCpMmAbZP1Q4cEKR9xQXAri98WDP": "2026-12-08T11:11:26.831756+00:00",
+    "GM8EysYT8NRSsoULdeYShbRsUdhoUoiB9EN4eW3YETCH": "2026-12-08T11:36:43.482133+00:00",
     "pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn": "2026-12-08T11:25:57.061763+00:00"
   },
   "start_balance": 20.0,

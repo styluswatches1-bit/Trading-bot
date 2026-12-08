@@ -409,3 +409,6 @@ time,symbol,mint,price,liquidity,stage,reason
 2026-12-08T10:47:39.650248+00:00,OPCAT,BJL6UgRceGFc5JVtX7EPrVQdCbertqNtyVdAFWyHETCH,0.0006657,74146.37,rug_checker,insider wallet network detected (27 wallets)
 2026-12-08T10:55:57.061763+00:00,Pois,CM65K38bqGePYkNQBjGRRDYMhyxgh9xTQg2HPQTFpump,0.001615,113799.6,rug_checker,insider wallet network detected (721 wallets)
 2026-12-08T10:55:57.061763+00:00,PUMP,pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn,0.002422,17753212,rug_checker,one wallet holds 28.0%; top 10 wallets hold 59.7%
+2026-12-08T11:06:43.482133+00:00,ETCHY,GM8EysYT8NRSsoULdeYShbRsUdhoUoiB9EN4eW3YETCH,0.002908,142844.99,rug_checker,insider wallet network detected (56 wallets); one wallet holds 16.9%; top 10 wallets hold 46.4%
+2026-12-08T11:06:43.482133+00:00,TRUMP,6p6xgHyF7AeE6TZkSmFsko444wqoP15icUSqi2jfGiPN,0.7735,99399.35,rug_checker,RugCheck danger: Top 10 holders high ownership; RugCheck danger: Single holder ownership; RugCheck danger: High ownership; insider wallet network detected (4342 wallets); one wallet holds 69.6%; top 10 wallets hold 87.6%
+2026-12-08T11:19:09.670999+00:00,MIM,6AJ1bDKRAabChS8UkLj2bc2zYdFVUketp6BmYJufpump,0.0002221,31949.34,rug_checker,RugCheck danger: Creator history of rugged tokens
