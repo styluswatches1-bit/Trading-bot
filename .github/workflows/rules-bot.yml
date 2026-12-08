@@ -1,0 +1,49 @@
+# Rules bot (rules/): plain Python, runs once each weekday evening after the US market close and queues
+# orders that fill at the next open. Trades the SECOND Alpaca paper account only.
+# Secrets (repo Settings -> Secrets and variables -> Actions):
+#   RULES_ALPACA_API_KEY, RULES_ALPACA_SECRET_KEY  - keys of the SECOND paper account (required)
+#   DISCORD_WEBHOOK_URL                             - optional, same webhook as the other bots
+# Without the keys, or without a passing rules/approved.json, it does nothing.
+name: rules-bot
+
+on:
+  schedule:
+    - cron: "31 1 * * 2-6"   # 01:31 UTC Tue-Sat = 7:31 PM Central Mon-Fri (8:31 PM in summer)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: rules-bot
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests pandas numpy
+      - name: Tests (the bot won't run if a safety test fails)
+        run: python -m unittest tests.test_rules
+      - name: Run the rules bot
+        env:
+          RULES_ALPACA_API_KEY: ${{ secrets.RULES_ALPACA_API_KEY }}
+          RULES_ALPACA_SECRET_KEY: ${{ secrets.RULES_ALPACA_SECRET_KEY }}
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+        run: python -m rules.bot
+      - name: Save state
+        run: |
+          git config user.name "rules-bot"
+          git config user.email "rules-bot@users.noreply.github.com"
+          git add -A rules/
+          git diff --cached --quiet && exit 0
+          git commit -m "rules bot run $(date -u +%Y-%m-%dT%H:%MZ)"
+          for i in 1 2 3; do git pull --rebase origin main && git push origin HEAD:main && exit 0; sleep 5; done
+          exit 1

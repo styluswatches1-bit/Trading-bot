@@ -117,3 +117,11 @@ Format:
 - Context: `void/BACKTEST.md` (+3.5% per trade on Nov 14 - Dec 5 prices). This is the VOID memecoin
   paper bot, not the stock team: the stock routines never act on it.
 - Evidence: (filled in by weekly reviews)
+
+## Rules-first agent roles (added 2026-12-07, AI Pathways "ALPHA" course video)
+- Idea: after the trial, stop having the Leader pick stocks from daily research. Researcher writes new
+  rule ideas (market, setup, filter, entry, exit, stop, size); Skeptic runs each through the funnel
+  (profit after costs, enough trades, profit factor >= 1.3, neighbors, one locked test); Leader only
+  runs rules that passed; Trader unchanged. Built separately first as the rules bot (`rules/`, second
+  paper account) so both can be compared against SPY from Dec 18.
+- Evidence: (filled in by weekly reviews)

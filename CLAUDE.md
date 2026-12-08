@@ -71,6 +71,8 @@ Scope and process rules (also kept):
   commit anything in `crypto/`, and the "no crypto" rule above still applies to the stock team.
   The same goes for `void/` and `.github/workflows/void-bot.yml` (the VOID memecoin bot, see
   `void/README.md`).
+  The same goes for `rules/` and `.github/workflows/rules-bot.yml` (the rules-first bot on its own
+  second paper account, see `rules/README.md`).
 - Always read `memory/TRADING-STRATEGY.md` first. Its hard rules win over your own ideas; its
   guidelines are defaults you may break with a logged reason.
 - Never place a stop within 3% of the current price.
