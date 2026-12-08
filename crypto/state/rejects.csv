@@ -339,3 +339,5 @@ time,symbol,mint,price,liquidity,stage,reason
 2026-12-08T00:42:43.680346+00:00,WASTED,GexThZHgaswpAQ7Fi8QrHFubjPimUNSYhJiAA7XZpump,0.0003473,54438.88,rug_checker,insider wallet network detected (940 wallets)
 2026-12-08T00:44:49.478534+00:00,OPCAT,BJL6UgRceGFc5JVtX7EPrVQdCbertqNtyVdAFWyHETCH,0.0007152,76421.26,rug_checker,insider wallet network detected (26 wallets)
 2026-12-08T00:46:55.122572+00:00,CLAUDIA,2j5SaS7xy776qCBpyPQbZjyQSAtKiFgrwjfErthnW2ZM,0.01214,503396.73,rug_checker,insider wallet network detected (107 wallets)
+2026-12-08T01:18:53.978634+00:00,BITCOINER,CiYjMv6g6QvsAExDtdpcHPraCcZPRNu28Fad4ekEETCH,0.0001250,32920.78,rug_checker,insider wallet network detected (72 wallets)
+2026-12-08T01:31:17.719783+00:00,ETCHY,GM8EysYT8NRSsoULdeYShbRsUdhoUoiB9EN4eW3YETCH,0.002248,124538.05,rug_checker,insider wallet network detected (56 wallets); one wallet holds 16.8%; top 10 wallets hold 46.4%
