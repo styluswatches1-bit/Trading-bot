@@ -1,23 +1,23 @@
 {
  "summary": [
   {
-   "updated_at": "2026-12-08T14:15+00:00",
+   "updated_at": "2026-12-08T14:38+00:00",
    "mode": "paper",
-   "wallet": 18.7465,
-   "cash": 12.8428,
+   "wallet": 18.6549,
+   "cash": 14.5227,
    "start": 20.0,
-   "change_pct": -6.27,
-   "realized": -1.0972,
-   "trades": 14,
+   "change_pct": -6.73,
+   "realized": -1.4373,
+   "trades": 15,
    "wins": 5,
-   "win_rate": 35.7,
+   "win_rate": 33.3,
    "writeoffs": 0,
-   "open_count": 3,
+   "open_count": 2,
    "max_open": 5,
    "halted": "",
    "days": 6,
    "runs_24h": 59,
-   "today_realized": -0.9359
+   "today_realized": -1.276
   }
  ],
  "equity": [
@@ -1568,32 +1568,29 @@
    "wallet": 18.7465,
    "cash": 12.8428,
    "holding": 3
+  },
+  {
+   "time": "2026-12-08T14:38+00:00",
+   "wallet": 18.6549,
+   "cash": 14.5227,
+   "holding": 2
   }
  ],
  "positions": [
   {
-   "symbol": "PINO",
-   "cost": 2.02,
-   "value": 1.8314,
-   "pnl_pct": -9.33,
-   "best_pct": 0.0,
-   "opened": "2026-12-08T12:48+00:00",
-   "url": "https://dexscreener.com/solana/bhkyty1uddxswakhkefn8zwnqzjfqrmc672d2uw874dd"
-  },
-  {
    "symbol": "CATE",
    "cost": 2.02,
-   "value": 2.1449,
-   "pnl_pct": 6.18,
-   "best_pct": 6.28,
+   "value": 2.2025,
+   "pnl_pct": 9.03,
+   "best_pct": 9.03,
    "opened": "2026-12-06T19:31+00:00",
    "url": "https://dexscreener.com/solana/hmzvseemtzhhvznw9uwbag85hctmfnkbhzux16cy7ca3"
   },
   {
    "symbol": "neet",
    "cost": 2.02,
-   "value": 1.9274,
-   "pnl_pct": -4.59,
+   "value": 1.9297,
+   "pnl_pct": -4.47,
    "best_pct": 0.03,
    "opened": "2026-12-07T15:41+00:00",
    "url": "https://dexscreener.com/solana/5wnu5qhdprgrl37ffcd6tmmqzugqgxwafgz477rshthy"
@@ -1909,6 +1906,16 @@
    "pnl_pct": -17.0,
    "reason": "stop-loss (-16.0%)",
    "url": "https://dexscreener.com/solana/7zgfcrqumiyrm4dnqdtmhptuc7pzqzt4jurcihrpyg4e"
+  },
+  {
+   "time": "2026-12-08T14:17+00:00",
+   "action": "SELL",
+   "symbol": "PINO",
+   "usd": 1.68,
+   "pnl_usd": -0.34,
+   "pnl_pct": -16.8,
+   "reason": "stop-loss (-15.8%)",
+   "url": "https://dexscreener.com/solana/bhkyty1uddxswakhkefn8zwnqzjfqrmc672d2uw874dd"
   }
  ],
  "rejects": [
@@ -5026,6 +5033,55 @@
    "stage": "rug_checker",
    "category": "RugCheck danger: Large Amount of LP Unlocked",
    "reason": "RugCheck danger: Large Amount of LP Unlocked; liquidity not locked/burned (best 0%)"
+  },
+  {
+   "time": "2026-12-08T14:24+00:00",
+   "symbol": "STONK",
+   "stage": "rug_checker",
+   "category": "insider wallet network detected",
+   "reason": "insider wallet network detected (8758 wallets)"
+  },
+  {
+   "time": "2026-12-08T14:26+00:00",
+   "symbol": "LC",
+   "stage": "rug_checker",
+   "category": "insider wallet network detected",
+   "reason": "insider wallet network detected (24 wallets); top 10 wallets hold 36.7%"
+  },
+  {
+   "time": "2026-12-08T14:26+00:00",
+   "symbol": "SI",
+   "stage": "rug_checker",
+   "category": "insider wallet network detected",
+   "reason": "insider wallet network detected (15 wallets)"
+  },
+  {
+   "time": "2026-12-08T14:30+00:00",
+   "symbol": "OPCAT",
+   "stage": "rug_checker",
+   "category": "insider wallet network detected",
+   "reason": "insider wallet network detected (27 wallets)"
+  },
+  {
+   "time": "2026-12-08T14:32+00:00",
+   "symbol": "MIM",
+   "stage": "rug_checker",
+   "category": "RugCheck danger: Creator history of rugged tokens",
+   "reason": "RugCheck danger: Creator history of rugged tokens"
+  },
+  {
+   "time": "2026-12-08T14:34+00:00",
+   "symbol": "JOB",
+   "stage": "rug_checker",
+   "category": "insider wallet network detected",
+   "reason": "insider wallet network detected (385 wallets)"
+  },
+  {
+   "time": "2026-12-08T14:36+00:00",
+   "symbol": "ETCHY",
+   "stage": "rug_checker",
+   "category": "insider wallet network detected",
+   "reason": "insider wallet network detected (56 wallets); one wallet holds 16.9%; top 10 wallets hold 46.8%"
   }
  ],
  "funnel": [
@@ -5042,7 +5098,7 @@
   {
    "step": 3,
    "stage": "Blocked by Rug Checker / News",
-   "coins": 134
+   "coins": 140
   },
   {
    "step": 4,
@@ -5053,19 +5109,19 @@
  "skips": [
   {
    "reason": "pool too small",
-   "count": 2064
+   "count": 2060
   },
   {
    "reason": "not rising",
-   "count": 1530
+   "count": 1527
   },
   {
    "reason": "sellers winning",
-   "count": 1243
+   "count": 1246
   },
   {
    "reason": "low volume",
-   "count": 954
+   "count": 952
   }
  ],
  "checklist": [
@@ -5078,9 +5134,9 @@
   },
   {
    "item": "Closed trades",
-   "current": 14,
+   "current": 15,
    "target": 30,
-   "progress": 0.467,
+   "progress": 0.5,
    "status": "not yet"
   },
   {
