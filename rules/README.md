@@ -24,8 +24,8 @@ To pause/resume/sell everything, just tell Claude "pause the rules bot" / "resum
 1. GitHub repo → Settings → Secrets and variables → Actions → New repository secret: add
    `ALPACA_API_KEY` and `ALPACA_SECRET_KEY` (your existing paper account's keys, from Alpaca's
    dashboard; regenerate them there if you don't have them saved). `DISCORD_WEBHOOK_URL` is already there.
-2. Open Google Colab, paste `research/backtest_v9_rules_first.py` into one cell, Run (~5 min),
-   and send Claude the RESULTS TO PASTE block. If everything passes, Claude saves the APPROVED
+2. The v9 backtest runs on GitHub by itself (Actions -> **rules-backtest-v9**, results in
+   `research/results/rules_v9_results.md` + Discord), or paste it into Colab. Ask Claude to use the results. If everything passes, Claude saves the APPROVED
    JSON as `rules/approved.json`.
 3. Actions tab → **rules-bot** → Run workflow once to test (it does nothing until steps 1–2 are done).
 

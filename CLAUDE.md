@@ -14,7 +14,8 @@ Research backtests may also run on GitHub: `.github/workflows/void-backtest-v4.y
 `research/backtest_void_v4_point_in_time.py` / `research/backtest_void_v5_young_coins.py` when that file changes
 (never trade, post results). `void-forward-v6.yml` re-runs the meme coin test on NEW days every Friday
 4:17 PM Central (Wyatt asked Dec 8; `research/backtest_void_v6_forward.py`, log `research/results/void_forward_log.md`).
-`crypto-backtest-c3.yml` ... `-c9.yml` do the same for the c3 ... c9 scripts. Progress: `research/results/SCOREBOARD.md`. Overnight log:
+`crypto-backtest-c3.yml` ... `-c9.yml` do the same for the c3 ... c9 scripts. `rules-backtest-v9.yml` runs the stock bot's
+v9 backtest the same way (results `research/results/rules_v9_results.md`; never changes `rules/approved.json`). Progress: `research/results/SCOREBOARD.md`. Overnight log:
 `research/results/OVERNIGHT.md`.
 
 `old-bot/` is the retired Claude agent stock bot (Leader/Researcher/Skeptic/Trader, Dec 2–7, 2026),
