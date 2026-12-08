@@ -10,7 +10,7 @@ through), paper only, and no bot's rules change without Wyatt's OK.
 | 2 | c3 trend on many coins (`crypto_c3_results.md`) | Crypto | Does the 200-day trend rule beat holding across 62 big coins (incl. faded/crashed ones), 2022-now? | FAIL |
 | 3 | c4 breakout on unseen years (`crypto_c4_results.md`) | Crypto | c3's best reference rule (20-day breakout) on 2018-2019 and 2020-2021, which c3 never judged | **PASS** |
 | 4 | c5 breakout robustness (`crypto_c5_results.md`) | Crypto | Does the breakout still work with 1% costs, trades a day later, and nearby settings (10/5, 30/15, 55/20)? | NOT robust |
-| 5 | v5 young coins (`void_v5_results.md`) | Meme coin (VOID) | Same 55 rules on the coins the bot watched while 1 hour to 1 day old (none tested before); must pass BOTH ways and beat random at p < 0.01 | running |
+| 5 | v5 young coins (`void_v5_results.md`) | Meme coin (VOID) | Same 55 rules on the coins the bot watched while 1 hour to 1 day old (none tested before); must pass BOTH ways and beat random at p < 0.01 | FAIL (nothing passed; every combo lost money) |
 
 ## 2. c3 in plain English
 The 200-day trend rule did what trend rules do: it lost far less than holding (2022-2023: -12% vs -61%; beat
@@ -66,3 +66,16 @@ since. The test again matched the live bot (replaying its 13 trades: test -8.1%/
   are still alive today. Too few and too mixed to mean anything. Written down now as a hypothesis for a future
   re-run on days after Dec 8 (no peeking).
 - No sign that buying dips (or jumps, breakouts or trends) in these coins has an edge right now.
+
+## 5. v5 in plain English (meme coin bot, young coins)
+312 coins the bot watched while they were RugCheck-clean and 1 hour to 1 day old (Dec 4-8), incl. coins that died.
+Only 2 of them still have $50k+ pools today: almost all young coins died.
+- All 55 combinations lost money (from -1.3% to -16% a trade). Nothing made money on either half, so **nothing passed**.
+- The current rule on these coins: 382 trades, -8.9% a trade, 25% wins. With $1,000 and 4 coins at a time it would
+  have lost everything (the safety score that blocks young coins is doing its job).
+
+## Where the night ended
+No more honest tests were left: the meme coin data since Dec 4 has been used for both older (v4) and young (v5)
+coins, more crypto backtests on 2018-now prices would be fishing, and the stock bot already has an approved v9
+setup. New data (days after Dec 8) is the only honest next test: re-run v4 later on those days, with DEEP+WIDE and
+DEEP+LONG written down in advance (void/BACKTEST.md).

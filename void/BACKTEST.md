@@ -98,6 +98,13 @@ RugCheck-clean and 1+ day old: 101 coins incl. coins that died since. Live check
   DEEP+LONG. Pass there = profit per trade, 25+ trades, beats random buys (p < 0.05).
 No rule change.
 
+## 2026-12-08: v5 young coins (GitHub Actions; `research/results/void_v5_results.md`)
+Same simulator and rules as v4 (minus OLDCOIN) on coins the bot watched while RugCheck-clean and 1 hour to 1 day old:
+312 coins with prices (only 2 still have $50k+ pools today). Stricter bar: pass both ways, random-buy p < 0.01.
+- Every one of the 55 combinations lost money over Dec 4-8 (-1.3% to -16%/trade); nothing made money on either half.
+- Current rule on these coins: 382 trades, -8.86%/trade, win 25%; a $1,000 wallet would have been wiped out.
+**Nothing passed.** The safety score's 1-day age rule is protecting the bot; no reason to loosen it.
+
 ## v4 design notes
 
 `research/backtest_void_v4_point_in_time.py`, run by `.github/workflows/void-backtest-v4.yml` (no Colab needed).
