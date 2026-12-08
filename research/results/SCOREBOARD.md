@@ -22,7 +22,8 @@ Every pass bar was written in the script before it ran. Paper only; no bot rule 
 ## Where things stand
 - **Meme coin bot:** DELETED Dec 8 at Wyatt's request: no rule tested had an edge on the coins it really watched
   (v4/v5: all 115 combos lost money). The forward test v6 was cancelled with it.
-- **Crypto bot:** memecoin buying paused since Dec 8 (rules failed c1); the trend and breakout wallets keep running.
+- **Crypto bot:** memecoin buying paused since Dec 8 (rules failed c1); the trend, breakout and hold wallets and the
+  20-coin breakout basket keep running.
   The 20-day breakout passed on two never-seen crypto sets of mostly bigger coins (c4, c6), failed on
   small fading coins (c9) and on stock/bond ETFs (c7). So it is a crypto effect that needs coins with real, lasting
   trends; the paper wallet's BTC/ETH/SOL fits that. It runs as a $30 paper
@@ -30,8 +31,8 @@ Every pass bar was written in the script before it ran. Paper only; no bot rule 
   period (2024-now) it lost money on smaller coins.
 
 ## Guarding against the known risks (Dec 8)
-- One hot week fooling the meme coin test: a pass now needs profit in 2+ separate weeks, and each week's market mood
-  is logged.
+- One hot week fooling the meme coin test: made stricter (profit in 2+ separate weeks), then cancelled the same day
+  when Wyatt had the meme coin bot deleted.
 - The breakout rule disappointing live: a 20-coin research basket runs the same rule, for a surer verdict sooner.
 - Never finding a winner: a hold wallet (BTC/ETH/SOL bought once, never sold) is the yardstick. If nothing beats it,
   simply holding is the answer.
