@@ -381,3 +381,6 @@ time,symbol,mint,price,liquidity,stage,reason
 2026-12-08T06:33:05.936889+00:00,ZEC,A7bdiYdS5GjqGFtxf17ppRHtDKPkkRqbKtR27dxvQXaS,779.29,2873053.67,rug_checker,mint authority active (creator can print more coins); RugCheck danger: Mint Authority still enabled
 2026-12-08T06:33:05.936889+00:00,USELESS,Dz9mQ9NzkBcCsuGPFJ3r1bS4wgqKMHBPiVuniW8Mbonk,0.08170,2296315.87,rug_checker,top 10 wallets hold 38.5%
 2026-12-08T06:43:30.620254+00:00,JOB,9Pq7aLAbhDG2tTnS22cm6kuysZVcZpLFE368HWuypump,0.003950,220380.15,rug_checker,insider wallet network detected (385 wallets)
+2026-12-08T06:56:13.928094+00:00,CLAUDIA,2j5SaS7xy776qCBpyPQbZjyQSAtKiFgrwjfErthnW2ZM,0.01253,516047.11,rug_checker,insider wallet network detected (108 wallets)
+2026-12-08T07:00:22.597746+00:00,PsyopAnime,2nP9yKQNSGQy851iyawDvBkzkK2R2aqKArQCKc2gpump,0.0006870,135935.36,rug_checker,insider wallet network detected (22 wallets)
+2026-12-08T07:14:46.210122+00:00,BITCOINER,CiYjMv6g6QvsAExDtdpcHPraCcZPRNu28Fad4ekEETCH,0.0001496,36497.34,rug_checker,insider wallet network detected (73 wallets)

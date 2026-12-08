@@ -1,23 +1,23 @@
 {
  "summary": [
   {
-   "updated_at": "2026-12-08T06:51+00:00",
+   "updated_at": "2026-12-08T07:16+00:00",
    "mode": "paper",
-   "wallet": 19.9272,
-   "cash": 13.7787,
+   "wallet": 19.5022,
+   "cash": 15.531,
    "start": 20.0,
-   "change_pct": -0.36,
-   "realized": -0.1613,
-   "trades": 10,
-   "wins": 4,
-   "win_rate": 40.0,
+   "change_pct": -2.49,
+   "realized": -0.429,
+   "trades": 12,
+   "wins": 5,
+   "win_rate": 41.7,
    "writeoffs": 0,
-   "open_count": 3,
+   "open_count": 2,
    "max_open": 5,
    "halted": "",
    "days": 6,
    "runs_24h": 59,
-   "today_realized": 0.0
+   "today_realized": -0.2677
   }
  ],
  "equity": [
@@ -1460,23 +1460,20 @@
    "wallet": 19.9272,
    "cash": 13.7787,
    "holding": 3
+  },
+  {
+   "time": "2026-12-08T07:16+00:00",
+   "wallet": 19.5022,
+   "cash": 15.531,
+   "holding": 2
   }
  ],
  "positions": [
   {
-   "symbol": "Fartcoin ",
-   "cost": 2.02,
-   "value": 2.1251,
-   "pnl_pct": 5.2,
-   "best_pct": 11.53,
-   "opened": "2026-12-06T06:58+00:00",
-   "url": "https://dexscreener.com/solana/bzc9nzfmqkxr6fz1dbph7bdf9broyef6pnzesp7v5iiw"
-  },
-  {
    "symbol": "CATE",
    "cost": 2.02,
-   "value": 2.0718,
-   "pnl_pct": 2.56,
+   "value": 2.0501,
+   "pnl_pct": 1.49,
    "best_pct": 4.58,
    "opened": "2026-12-06T19:31+00:00",
    "url": "https://dexscreener.com/solana/hmzvseemtzhhvznw9uwbag85hctmfnkbhzux16cy7ca3"
@@ -1484,8 +1481,8 @@
   {
    "symbol": "neet",
    "cost": 2.02,
-   "value": 1.9516,
-   "pnl_pct": -3.38,
+   "value": 1.9212,
+   "pnl_pct": -4.89,
    "best_pct": 0.03,
    "opened": "2026-12-07T15:41+00:00",
    "url": "https://dexscreener.com/solana/5wnu5qhdprgrl37ffcd6tmmqzugqgxwafgz477rshthy"
@@ -1721,6 +1718,36 @@
    "pnl_pct": -19.6,
    "reason": "stop-loss (-18.6%)",
    "url": "https://dexscreener.com/solana/64qzwhblrg1lxfjmvox6ssgnhf5qsvtwft4nsrym9d8x"
+  },
+  {
+   "time": "2026-12-08T06:54+00:00",
+   "action": "BUY",
+   "symbol": "SATINU",
+   "usd": 2.02,
+   "pnl_usd": null,
+   "pnl_pct": null,
+   "reason": "signal 52.9 (1h +10.1%, 9772 buys / 5224 sells, vol $66,175/h); sell test ok (round trip -1.6%); GoPlus: no red flags",
+   "url": "https://dexscreener.com/solana/eqpdoxhyagtupspyuxngxwyignkh1zifcvqcdjvqjh9k"
+  },
+  {
+   "time": "2026-12-08T06:58+00:00",
+   "action": "SELL",
+   "symbol": "Fartcoin ",
+   "usd": 2.1,
+   "pnl_usd": 0.08,
+   "pnl_pct": 3.8,
+   "reason": "held 48h (time limit, +4.8%)",
+   "url": "https://dexscreener.com/solana/bzc9nzfmqkxr6fz1dbph7bdf9broyef6pnzesp7v5iiw"
+  },
+  {
+   "time": "2026-12-08T07:09+00:00",
+   "action": "SELL",
+   "symbol": "SATINU",
+   "usd": 1.68,
+   "pnl_usd": -0.34,
+   "pnl_pct": -17.1,
+   "reason": "stop-loss (-16.1%)",
+   "url": "https://dexscreener.com/solana/eqpdoxhyagtupspyuxngxwyignkh1zifcvqcdjvqjh9k"
   }
  ],
  "rejects": [
@@ -4397,6 +4424,27 @@
    "stage": "rug_checker",
    "category": "insider wallet network detected",
    "reason": "insider wallet network detected (385 wallets)"
+  },
+  {
+   "time": "2026-12-08T06:56+00:00",
+   "symbol": "CLAUDIA",
+   "stage": "rug_checker",
+   "category": "insider wallet network detected",
+   "reason": "insider wallet network detected (108 wallets)"
+  },
+  {
+   "time": "2026-12-08T07:00+00:00",
+   "symbol": "PsyopAnime",
+   "stage": "rug_checker",
+   "category": "insider wallet network detected",
+   "reason": "insider wallet network detected (22 wallets)"
+  },
+  {
+   "time": "2026-12-08T07:14+00:00",
+   "symbol": "BITCOINER",
+   "stage": "rug_checker",
+   "category": "insider wallet network detected",
+   "reason": "insider wallet network detected (73 wallets)"
   }
  ],
  "funnel": [
@@ -4413,30 +4461,30 @@
   {
    "step": 3,
    "stage": "Blocked by Rug Checker / News",
-   "coins": 151
+   "coins": 150
   },
   {
    "step": 4,
    "stage": "Bought",
-   "coins": 4
+   "coins": 5
   }
  ],
  "skips": [
   {
    "reason": "pool too small",
-   "count": 2131
+   "count": 2124
   },
   {
    "reason": "not rising",
-   "count": 1591
+   "count": 1599
   },
   {
    "reason": "sellers winning",
-   "count": 1324
+   "count": 1317
   },
   {
    "reason": "low volume",
-   "count": 921
+   "count": 925
   }
  ],
  "checklist": [
@@ -4449,9 +4497,9 @@
   },
   {
    "item": "Closed trades",
-   "current": 10,
+   "current": 12,
    "target": 30,
-   "progress": 0.333,
+   "progress": 0.4,
    "status": "not yet"
   },
   {
