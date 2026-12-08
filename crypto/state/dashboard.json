@@ -1,23 +1,23 @@
 {
  "summary": [
   {
-   "updated_at": "2026-12-08T12:37+00:00",
+   "updated_at": "2026-12-08T13:01+00:00",
    "mode": "paper",
-   "wallet": 19.1845,
-   "cash": 13.1855,
+   "wallet": 18.7937,
+   "cash": 12.8428,
    "start": 20.0,
-   "change_pct": -4.08,
-   "realized": -0.7545,
-   "trades": 13,
+   "change_pct": -6.03,
+   "realized": -1.0972,
+   "trades": 14,
    "wins": 5,
-   "win_rate": 38.5,
+   "win_rate": 35.7,
    "writeoffs": 0,
    "open_count": 3,
    "max_open": 5,
    "halted": "",
    "days": 6,
    "runs_24h": 59,
-   "today_realized": -0.5932
+   "today_realized": -0.9359
   }
  ],
  "equity": [
@@ -1544,14 +1544,20 @@
    "wallet": 19.1845,
    "cash": 13.1855,
    "holding": 3
+  },
+  {
+   "time": "2026-12-08T13:01+00:00",
+   "wallet": 18.7937,
+   "cash": 12.8428,
+   "holding": 3
   }
  ],
  "positions": [
   {
    "symbol": "CATE",
    "cost": 2.02,
-   "value": 2.0933,
-   "pnl_pct": 3.63,
+   "value": 2.0841,
+   "pnl_pct": 3.17,
    "best_pct": 4.58,
    "opened": "2026-12-06T19:31+00:00",
    "url": "https://dexscreener.com/solana/hmzvseemtzhhvznw9uwbag85hctmfnkbhzux16cy7ca3"
@@ -1559,20 +1565,20 @@
   {
    "symbol": "neet",
    "cost": 2.02,
-   "value": 1.9461,
-   "pnl_pct": -3.66,
+   "value": 1.9466,
+   "pnl_pct": -3.63,
    "best_pct": 0.03,
    "opened": "2026-12-07T15:41+00:00",
    "url": "https://dexscreener.com/solana/5wnu5qhdprgrl37ffcd6tmmqzugqgxwafgz477rshthy"
   },
   {
-   "symbol": "TENDIES",
+   "symbol": "PINO",
    "cost": 2.02,
-   "value": 1.9596,
-   "pnl_pct": -2.99,
+   "value": 1.9202,
+   "pnl_pct": -4.94,
    "best_pct": 0.0,
-   "opened": "2026-12-08T12:24+00:00",
-   "url": "https://dexscreener.com/solana/7zgfcrqumiyrm4dnqdtmhptuc7pzqzt4jurcihrpyg4e"
+   "opened": "2026-12-08T12:48+00:00",
+   "url": "https://dexscreener.com/solana/bhkyty1uddxswakhkefn8zwnqzjfqrmc672d2uw874dd"
   }
  ],
  "trades": [
@@ -1864,6 +1870,26 @@
    "pnl_usd": null,
    "pnl_pct": null,
    "reason": "signal 52.3 (1h +17.5%, 147 buys / 104 sells, vol $13,686/h); sell test ok (round trip -3.1%); GoPlus: no red flags",
+   "url": "https://dexscreener.com/solana/7zgfcrqumiyrm4dnqdtmhptuc7pzqzt4jurcihrpyg4e"
+  },
+  {
+   "time": "2026-12-08T12:48+00:00",
+   "action": "BUY",
+   "symbol": "PINO",
+   "usd": 2.02,
+   "pnl_usd": null,
+   "pnl_pct": null,
+   "reason": "signal 46.3 (1h +10.0%, 349 buys / 263 sells, vol $40,385/h); sell test ok (round trip -1.8%); GoPlus: no red flags",
+   "url": "https://dexscreener.com/solana/bhkyty1uddxswakhkefn8zwnqzjfqrmc672d2uw874dd"
+  },
+  {
+   "time": "2026-12-08T12:51+00:00",
+   "action": "SELL",
+   "symbol": "TENDIES",
+   "usd": 1.68,
+   "pnl_usd": -0.34,
+   "pnl_pct": -17.0,
+   "reason": "stop-loss (-16.0%)",
    "url": "https://dexscreener.com/solana/7zgfcrqumiyrm4dnqdtmhptuc7pzqzt4jurcihrpyg4e"
   }
  ],
@@ -4884,6 +4910,41 @@
    "stage": "rug_checker",
    "category": "insider wallet network detected",
    "reason": "insider wallet network detected (385 wallets)"
+  },
+  {
+   "time": "2026-12-08T12:46+00:00",
+   "symbol": "USELESS",
+   "stage": "rug_checker",
+   "category": "top 10 wallets hold 38.5%",
+   "reason": "top 10 wallets hold 38.5%"
+  },
+  {
+   "time": "2026-12-08T12:52+00:00",
+   "symbol": "CARDS",
+   "stage": "rug_checker",
+   "category": "RugCheck danger: Top 10 holders high ownership",
+   "reason": "RugCheck danger: Top 10 holders high ownership; RugCheck danger: Single holder ownership; one wallet holds 54.5%; top 10 wallets hold 72.5%"
+  },
+  {
+   "time": "2026-12-08T12:56+00:00",
+   "symbol": "Blip",
+   "stage": "rug_checker",
+   "category": "insider wallet network detected",
+   "reason": "insider wallet network detected (42 wallets)"
+  },
+  {
+   "time": "2026-12-08T13:01+00:00",
+   "symbol": "$WIF",
+   "stage": "rug_checker",
+   "category": "one wallet holds 15.4%",
+   "reason": "one wallet holds 15.4%; top 10 wallets hold 41.8%"
+  },
+  {
+   "time": "2026-12-08T13:01+00:00",
+   "symbol": "BITCOINER",
+   "stage": "rug_checker",
+   "category": "insider wallet network detected",
+   "reason": "insider wallet network detected (73 wallets)"
   }
  ],
  "funnel": [
@@ -4900,30 +4961,30 @@
   {
    "step": 3,
    "stage": "Blocked by Rug Checker / News",
-   "coins": 133
+   "coins": 136
   },
   {
    "step": 4,
    "stage": "Bought",
-   "coins": 7
+   "coins": 8
   }
  ],
  "skips": [
   {
    "reason": "pool too small",
-   "count": 2093
+   "count": 2085
   },
   {
    "reason": "not rising",
-   "count": 1574
+   "count": 1560
   },
   {
    "reason": "sellers winning",
-   "count": 1249
+   "count": 1245
   },
   {
    "reason": "low volume",
-   "count": 962
+   "count": 961
   }
  ],
  "checklist": [
@@ -4936,9 +4997,9 @@
   },
   {
    "item": "Closed trades",
-   "current": 13,
+   "current": 14,
    "target": 30,
-   "progress": 0.433,
+   "progress": 0.467,
    "status": "not yet"
   },
   {

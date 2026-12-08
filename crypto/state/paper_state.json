@@ -1,8 +1,9 @@
 {
-  "cash": 13.185518,
+  "cash": 12.842842,
   "cooldown": {
     "5UUH9RTDiSpq6HKS6bp4NdU9PNJpXRXuiw6ShBTBhgH2": "2026-12-08T21:55:37.342289+00:00",
     "6AJcP7wuLwmRYLBNbi825wgguaPsWzPBEHcHndpRpump": "2026-12-09T00:37:35.797003+00:00",
+    "7xJyitSgMkx9uM9Wxsc5bukhXaeRah7W4LwkL3nWkbH5": "2026-12-09T12:51:51.801070+00:00",
     "9BB6NFEcjBCtnNLFko2FqVQBq8HHM13kCyYcdQbgpump": "2026-12-09T06:58:52.597818+00:00",
     "ACb7gZZvc73phDQfaLxUffHcdBymyiJsGCqioFQrpump": "2026-12-08T22:18:02.569818+00:00",
     "BKGYsKkJ8f3CkvYWYRaP6imVg5tM2yLZHMKcDctq6x7T": "2026-12-09T12:06:26.358614+00:00",
@@ -12,28 +13,28 @@
   },
   "daily": {
     "date": "2026-12-08",
-    "realized": -0.593192
+    "realized": -0.935868
   },
   "halted": "",
   "last_summary": "2026-12-07",
   "last_weekly": "2026-12-04",
   "outbox_sent": "84ed5b7eb3f7dc29",
   "positions": {
-    "7xJyitSgMkx9uM9Wxsc5bukhXaeRah7W4LwkL3nWkbH5": {
+    "6d9fD5SxvN4DAG4SHQD8pebm8TM6XeSbYezPDjdapump": {
       "cost_usd": 2.02,
-      "entry_liq": 28166.34,
-      "last_value": 1.959559,
-      "opened_at": "2026-12-08T12:24:49.818278+00:00",
+      "entry_liq": 73825.32,
+      "last_value": 1.920209,
+      "opened_at": "2026-12-08T12:48:35.692524+00:00",
       "peak_value": 2.02,
-      "qty_raw": "10270007306",
+      "qty_raw": "1992465144",
       "sell_fails": 0,
-      "symbol": "TENDIES",
-      "url": "https://dexscreener.com/solana/7zgfcrqumiyrm4dnqdtmhptuc7pzqzt4jurcihrpyg4e"
+      "symbol": "PINO",
+      "url": "https://dexscreener.com/solana/bhkyty1uddxswakhkefn8zwnqzjfqrmc672d2uw874dd"
     },
     "Ai66LHZG9MCzg1WKdawwqduVAXpNDUuV8M3uyq5ppump": {
       "cost_usd": 2.02,
       "entry_liq": 1237482.33,
-      "last_value": 2.093288,
+      "last_value": 2.084078,
       "opened_at": "2026-12-06T19:31:01.265696+00:00",
       "peak_value": 2.112436,
       "qty_raw": "109498838",
@@ -44,7 +45,7 @@
     "Ce2gx9KGXJ6C9Mp5b5x1sn9Mg87JwEbrQby4Zqo3pump": {
       "cost_usd": 2.02,
       "entry_liq": 1146014.19,
-      "last_value": 1.946119,
+      "last_value": 1.94662,
       "opened_at": "2026-12-07T15:41:26.202812+00:00",
       "peak_value": 2.020641,
       "qty_raw": "98999412",
@@ -54,19 +55,19 @@
     }
   },
   "reject_cache": {
+    "2V1VcRwbu9qpdfApnZ8iMwX8dTjZJK8eRy55jR5Upump": "2026-12-08T13:26:58.748568+00:00",
     "374WpWvUAR7a4FNvQQg1VsjtK8rAacekPubvzixSjwQW": "2026-12-08T13:03:08.309781+00:00",
-    "6AJ1bDKRAabChS8UkLj2bc2zYdFVUketp6BmYJufpump": "2026-12-08T13:01:02.678035+00:00",
-    "6GmAFSYs4gk3FDao5FzzySQpPZaWsa4rUJHacpMpUNgx": "2026-12-08T12:50:40.351760+00:00",
     "9Pq7aLAbhDG2tTnS22cm6kuysZVcZpLFE368HWuypump": "2026-12-08T13:05:13.718835+00:00",
-    "CARDSccUMFKoPRZxt5vt3ksUbxEFEcnZ3H2pd3dKxYjp": "2026-12-08T12:52:45.235611+00:00",
-    "DKu9kykSfbN5LBfFXtNNDPaX35o4Fv6vJ9FKk7pZpump": "2026-12-08T12:39:59.755278+00:00",
-    "Dz9mQ9NzkBcCsuGPFJ3r1bS4wgqKMHBPiVuniW8Mbonk": "2026-12-08T12:44:28.321328+00:00"
+    "CARDSccUMFKoPRZxt5vt3ksUbxEFEcnZ3H2pd3dKxYjp": "2026-12-08T13:22:51.726868+00:00",
+    "CiYjMv6g6QvsAExDtdpcHPraCcZPRNu28Fad4ekEETCH": "2026-12-08T13:31:05.670662+00:00",
+    "Dz9mQ9NzkBcCsuGPFJ3r1bS4wgqKMHBPiVuniW8Mbonk": "2026-12-08T13:16:22.021198+00:00",
+    "EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm": "2026-12-08T13:31:05.670662+00:00"
   },
   "start_balance": 20.0,
   "started": "2026-12-03",
   "stats": {
-    "realized": -0.754482,
-    "trades": 13,
+    "realized": -1.097158,
+    "trades": 14,
     "wins": 5,
     "writeoffs": 0
   }
