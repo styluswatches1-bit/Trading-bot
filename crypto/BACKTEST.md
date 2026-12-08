@@ -96,3 +96,18 @@ BRK 20/10 on BTC, ETH and SOL, $10 per coin, 0.3% per buy/sell, decided and fill
 - It counts as working if, by then, it made money OR lost clearly less than holding BTC/ETH/SOL equally, with a
   smaller worst drop than holding.
 - Real money is a separate decision for Wyatt, and only after that.
+
+## c6, run 2026-12-08 on GitHub (research/backtest_c6_breakout_new_coins.py)
+63 coins never used by any earlier test (bar fixed in advance: smaller drop than holding in every period, money
+made in 3+ of 4, coin flip p < 0.05 in 3+ of 4; the original coins met this bar in c4/c5).
+
+| Period | Coins | BRK | Holding | BRK drop | Hold drop | p | BRK+BTC fix | fix p |
+|---|---|---|---|---|---|---|---|---|
+| 2018-2019 | 9 | +63% | -91% | -57% | -97% | 0.020 | -3% | 0.389 |
+| 2020-2021 | 30 | +2164% | +2988% | -27% | -67% | 0.000 | +1481% | 0.001 |
+| 2022-2023 | 54 | +6% | -42% | -45% | -79% | 0.041 | +49% | 0.000 |
+| 2024-now | 63 | -24% | -60% | -63% | -85% | 0.418 | -4% | 0.014 |
+
+Verdict: **BRK PASSED on never-used coins** (second independent pass after c4). The Bitcoin-trend fix (new buys only
+while BTC is above its 200-day average) did NOT pass its pre-set test (worse than BRK in 2018-2019; made money in
+only 2 of 4), although it helped a lot from 2022 on (also on the original coins, reference only: +28% and +56%).

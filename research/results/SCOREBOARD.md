@@ -1,0 +1,23 @@
+# Research scoreboard
+
+Wyatt's goal: keep testing until something is close to right, getting closer each test. To keep that honest,
+only results on data a test had NEVER seen count as progress; stress tests on old data can only find weak spots.
+Every pass bar was written in the script before it ran. Paper only; no bot rule changes without Wyatt.
+
+| Date | Test | Never-seen data? | Result | Closer? |
+|---|---|---|---|---|
+| Dec 7 | v3: meme coin rules, 1-minute, live-like (today's busy coins) | partly | nothing passed; matched the live bot within 0.3 points | tool ready |
+| Dec 8 | v4: meme coin rules on the coins the bot really watched (1+ day old) | yes | FAIL: all 60 combos lost money | no |
+| Dec 8 | v5: same, young coins (1 hour-1 day old) | yes | FAIL: all 55 combos lost money | no |
+| Dec 8 | c3: 200-day trend rule, 62 big coins, 2022-now | yes | FAIL: lost money (less than holding) | no |
+| Dec 8 | c4: 20-day breakout, unseen years 2018-2021 | yes | **PASS**: made money in both, drops about half of holding | **yes, first pass** |
+| Dec 8 | c5: breakout stress test (costs, delay, settings) | no | NOT robust at 1% cost or 10/5, 55/20 | found weak spots |
+| Dec 8 | c6: breakout on 63 never-used coins | yes | **PASS**: same bar as the original coins | **yes, replicated** |
+| Dec 8 | c6: Bitcoin-trend fix for down years | yes | FAIL: big help in 2022-now, hurt 2018-19 | no |
+
+## Where things stand
+- **Meme coin bot:** no rule tested has an edge on the coins it really watches. The only honest next test is new
+  days: re-run v4 on days after Dec 8 (DEEP+WIDE and DEEP+LONG written down in advance).
+- **Crypto bot:** the 20-day breakout has now passed on two separate sets of never-seen data. It runs as a $30 paper
+  wallet on BTC/ETH/SOL since Dec 8 (judged after 6 months). Weak spots: it needs cheap trades, and on the newest
+  period (2024-now) it lost money on smaller coins.

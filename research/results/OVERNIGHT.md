@@ -84,3 +84,5 @@ DEEP+LONG written down in advance (void/BACKTEST.md).
 Wyatt approved a paper test of the breakout rule: the crypto bot now runs a separate $30 breakout wallet on
 BTC/ETH/SOL next to the trend wallet (judged after 6 months, see crypto/BACKTEST.md). Testing continues, with a
 scoreboard of results on never-seen data only.
+
+From Dec 8 on, progress is tracked in `research/results/SCOREBOARD.md`.
