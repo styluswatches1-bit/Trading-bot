@@ -1,0 +1,128 @@
+"""Writes rules/state/dashboard.json for the Flow screen (docs/flow.html). REPORTING ONLY: it reads the bot's own files
+(state.json, trades.csv, runs.log, approved.json) and changes no trade, no rule and no state. No network, no keys.
+The rules-bot workflow runs it after each nightly run (python -m rules.dashboard_export); a failure never stops the bot.
+
+Tables:
+  summary    equity, start, P&L, peak, worst drop, paused?, last run, closed trades / wins / losses
+  equity     [date, equity] for every run that reported it
+  trades     every fill and every closed sleeve trade (newest first)
+  holdings   what the bot holds now, plus orders waiting for the open
+  watch      what the bot checks each night (core engine/safe asset, each approved sleeve) and what it said last
+  last_run   the last run's messages, split into lines
+"""
+import csv
+import datetime as dt
+import json
+import pathlib
+import re
+
+ROOT = pathlib.Path(__file__).resolve().parent
+STATE_DIR = ROOT / "state"
+
+
+def _load(path, default):
+    try:
+        return json.loads(pathlib.Path(path).read_text())
+    except (FileNotFoundError, json.JSONDecodeError):
+        return default
+
+
+def parse_runs(text):
+    """runs.log lines 'DATE STATUS | msg | msg' -> list of {date, status, msgs}."""
+    out = []
+    for line in text.splitlines():
+        parts = [p.strip() for p in line.split(" | ")]
+        if not parts or not re.match(r"\d{4}-\d{2}-\d{2} ", parts[0] + " "):
+            continue
+        out.append({"date": parts[0][:10], "status": parts[0][11:].strip(), "msgs": [p for p in parts[1:] if p]})
+    return out
+
+
+def build(state_dir=STATE_DIR, approved_path=ROOT / "approved.json", pause_path=ROOT / "PAUSE", now=None):
+    state_dir = pathlib.Path(state_dir)
+    state = _load(state_dir / "state.json", {})
+    ap = _load(approved_path, {}) or {}
+    runs_path = state_dir / "runs.log"
+    runs = parse_runs(runs_path.read_text()) if runs_path.exists() else []
+    eq = {}
+    for r in runs:
+        for m in r["msgs"]:
+            hit = re.match(r"Equity \$([\d,]+(?:\.\d+)?)", m)
+            if hit:
+                eq[r["date"]] = float(hit.group(1).replace(",", ""))
+    equity = sorted(eq.items())
+    trades = []
+    tpath = state_dir / "trades.csv"
+    if tpath.exists():
+        with tpath.open(newline="") as fh:
+            for r in csv.DictReader(fh):
+                row = dict(r)
+                for k in ("qty", "price", "ret"):
+                    try:
+                        row[k] = float(row[k]) if row.get(k) not in (None, "") else None
+                    except ValueError:
+                        row[k] = None
+                trades.append(row)
+    trades.reverse()
+    closed = [t for t in trades if t.get("ret") is not None]
+    wins = sum(1 for t in closed if t["ret"] > 0)
+    start = float(state.get("start_equity") or (equity[0][1] if equity else 0) or 0)
+    last_eq = equity[-1][1] if equity else start
+    last = runs[-1] if runs else {"date": state.get("last_run", ""), "status": state.get("last_status", ""), "msgs": []}
+    holdings = []
+    core = state.get("core") or {}
+    if core.get("symbol") and core.get("qty"):
+        holdings.append({"symbol": core["symbol"], "qty": core["qty"], "role": "core", "since": "", "entry": None})
+    for sid, rec in (state.get("sleeves") or {}).items():
+        holdings.append({"symbol": rec.get("symbol"), "qty": rec.get("qty"), "role": f"sleeve {sid}",
+                         "since": rec.get("entry_date", ""), "entry": rec.get("entry_px")})
+    for p in state.get("pending") or []:
+        holdings.append({"symbol": p.get("symbol"), "qty": p.get("qty"), "role": f"{p.get('role')} {p.get('side')} (waiting for the open)",
+                         "since": p.get("date", ""), "entry": None, "pending": True})
+    said = last.get("msgs", [])
+    watch = []
+    c = ap.get("core") or {}
+    if c:
+        core_msg = next((m for m in said if m.startswith("Core:")), "")
+        watch.append({"symbol": c.get("engine"), "role": "core engine", "rule": f"hold it while above its {c.get('n', 200)}-day average",
+                      "said": core_msg})
+        watch.append({"symbol": c.get("safe"), "role": "core safe asset", "rule": f"hold it while {c.get('engine')} is below its 200-day",
+                      "said": core_msg})
+    for s in ap.get("sleeves") or []:
+        msg = next((m for m in said if m.startswith(f"Sleeve {s.get('id')}")), "")
+        rule = {"dip": "buys a sharp dip in an uptrend", "cross": "buys when the 20-day crosses above the 50-day",
+                "breakout": "buys a new 50-day high"}.get(s.get("kind"), s.get("kind", ""))
+        watch.append({"symbol": s.get("ticker"), "role": f"sleeve {s.get('id')}", "rule": rule, "said": msg or "no signal tonight"})
+    if ap:
+        watch.append({"symbol": "SPY", "role": "market check", "rule": "half-size sleeve buys on volatile days", "said": ""})
+    summary = {
+        "updated_at": (now or dt.datetime.now(dt.timezone.utc)).astimezone(dt.timezone.utc).isoformat(timespec="minutes"),
+        "mode": "paper", "start": start, "equity": last_eq, "pnl": round(last_eq - start, 2) if start else 0.0,
+        "change_pct": round((last_eq / start - 1) * 100, 2) if start else 0.0,
+        "peak": state.get("peak"), "worst_drop": state.get("worst_drop", 0.0), "paused": pathlib.Path(pause_path).exists(),
+        "last_run": last.get("date", ""), "last_status": last.get("status", ""),
+        "closed": len(closed), "wins": wins, "losses": len(closed) - wins,
+        "win_rate": round(100 * wins / len(closed), 1) if closed else None,
+        "approved": bool(ap and not ap.get("synthetic") and ap.get("backtester_ok") and ap.get("core_ok")),
+        "fingerprint": ap.get("fingerprint", ""),
+    }
+    return {"summary": summary, "equity": [[d, v] for d, v in equity], "trades": trades[:300], "holdings": holdings,
+            "watch": watch, "last_run": last}
+
+
+def write(path=STATE_DIR / "dashboard.json", **kw):
+    """Writes the file. Never raises: the dashboard must never break a bot run. Returns True if written."""
+    try:
+        data = build(**kw)
+        path = pathlib.Path(path)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        tmp = path.with_suffix(".tmp")
+        tmp.write_text(json.dumps(data, indent=1))
+        tmp.replace(path)
+        return True
+    except Exception:  # noqa: BLE001 - reporting must never break anything
+        return False
+
+
+if __name__ == "__main__":
+    print("dashboard written" if write() else "dashboard NOT written (reporting only, bot unaffected)")

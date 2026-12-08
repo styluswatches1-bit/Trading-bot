@@ -1,0 +1,84 @@
+{
+ "summary": {
+  "updated_at": "2026-12-08T19:12+00:00",
+  "mode": "paper",
+  "start": 100000.0,
+  "equity": 100000.0,
+  "pnl": 0.0,
+  "change_pct": 0.0,
+  "peak": 100000.0,
+  "worst_drop": 0.0,
+  "paused": false,
+  "last_run": "2026-12-07",
+  "last_status": "ok",
+  "closed": 0,
+  "wins": 0,
+  "losses": 0,
+  "win_rate": null,
+  "approved": true,
+  "fingerprint": "54a1f544f7"
+ },
+ "equity": [
+  [
+   "2026-12-07",
+   100000.0
+  ]
+ ],
+ "trades": [],
+ "holdings": [
+  {
+   "symbol": "GLD",
+   "qty": 202,
+   "role": "core buy (waiting for the open)",
+   "since": "2026-12-07",
+   "entry": null,
+   "pending": true
+  }
+ ],
+ "watch": [
+  {
+   "symbol": "QQQ",
+   "role": "core engine",
+   "rule": "hold it while above its 200-day average",
+   "said": "Core: BUY 202 GLD at the open (QQQ below its 200-day)."
+  },
+  {
+   "symbol": "GLD",
+   "role": "core safe asset",
+   "rule": "hold it while QQQ is below its 200-day",
+   "said": "Core: BUY 202 GLD at the open (QQQ below its 200-day)."
+  },
+  {
+   "symbol": "AAPL",
+   "role": "sleeve AAPL-cross",
+   "rule": "buys when the 20-day crosses above the 50-day",
+   "said": "no signal tonight"
+  },
+  {
+   "symbol": "IEF",
+   "role": "sleeve IEF-cross",
+   "rule": "buys when the 20-day crosses above the 50-day",
+   "said": "no signal tonight"
+  },
+  {
+   "symbol": "XLI",
+   "role": "sleeve XLI-dip",
+   "rule": "buys a sharp dip in an uptrend",
+   "said": "no signal tonight"
+  },
+  {
+   "symbol": "SPY",
+   "role": "market check",
+   "rule": "half-size sleeve buys on volatile days",
+   "said": ""
+  }
+ ],
+ "last_run": {
+  "date": "2026-12-07",
+  "status": "ok",
+  "msgs": [
+   "Equity $100,000 (+0.00% today, +0.00% since start).",
+   "Core: BUY 202 GLD at the open (QQQ below its 200-day)."
+  ]
+ }
+}

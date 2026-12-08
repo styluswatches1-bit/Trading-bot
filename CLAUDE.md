@@ -8,6 +8,10 @@ Claude builds, tests and reviews them, and changes rules only with Wyatt's appro
 | Stock (rules) bot | `rules/` | `.github/workflows/rules-bot.yml`, weekdays 7:31 PM Central | See `rules/README.md`. Rules in `rules/signals.py`, what it trades in `rules/approved.json` |
 | Crypto bot | `crypto/` | `crypto-bot.yml`, hourly | BTC/ETH/SOL paper wallets (trend, breakout, hold, 20-coin basket). See `crypto/README.md` |
 | Watchdog | `scripts/watchdog.py` | `watchdog.yml` | Alerts on Discord when a bot stops |
+| Options-flow research (NOT a bot) | `flow/` | `flow-backtest-f1.yml` (on push) | Homemade "Flow Bot" idea from Wyatt's TikTok, Dec 8. Rules in `flow/signals.py`; backtest `research/backtest_f1_options_flow.py`; results `research/results/flow_f1_results.md`. No trading code exists; a paper bot only if f1 passes AND Wyatt says go |
+
+Flow screen (Flow Bot-style dashboard, Dec 8): `docs/flow.html` (planned; reads `rules/state/dashboard.json` written by
+`rules/dashboard_export.py`, `crypto/state/dashboard.json`, and the f1 replay `research/results/flow_f1_replay.json`).
 
 The VOID meme coin bot was DELETED on 2026-12-08 at Wyatt's request (every rule tested lost money); its code is in
 git history before that date. Don't rebuild it unless he asks. The crypto bot's own memecoin wallet (Solana coin

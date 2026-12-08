@@ -38,6 +38,8 @@ jobs:
           ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
         run: python -m rules.bot
+      - name: Flow screen data (reporting only, never stops the bot)
+        run: python -m rules.dashboard_export || true
       - name: Save state
         run: |
           git config user.name "rules-bot"
