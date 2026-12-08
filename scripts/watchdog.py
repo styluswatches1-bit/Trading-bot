@@ -1,7 +1,7 @@
 """WATCHDOG: checks all three bots every 30 minutes (.github/workflows/watchdog.yml) and tells the owner on
 Discord when one has stopped. Read-only for trading: it never places, changes or skips a trade.
 
-- Crypto and meme coin (VOID) bots: alarm if their state hasn't been saved for STALE_MIN minutes and no
+- Crypto bot: alarm if their state hasn't been saved for STALE_MIN minutes and no
   run has started recently, or if their last runs keep failing. A stalled bot is restarted (the same
   thing the workflows' backup timers do). Alarm if the repo is private (both bots pause then).
 - Stock (rules) bot: on market days, alarm if its nightly commit ("rules-bot YYYY-MM-DD") is missing
@@ -26,8 +26,7 @@ RECENT_START_MIN = 35          # a run that started this recently may still be g
 FAILS = 2                      # this many failed runs in a row = problem
 REMIND_H = 6
 DAILY_HOUR = 20
-BOTS = {"void": ("void-bot.yml", "void/state", "Meme coin bot"),
-        "crypto": ("crypto-bot.yml", "crypto/state", "Crypto bot")}
+BOTS = {"crypto": ("crypto-bot.yml", "crypto/state", "Crypto bot")}
 STOCK_START = dt.date(2026, 12, 8)     # rules bot replaced the Claude stock team on Dec 7
 STOCK_DUE = [("rules-bot", 20, 45)]   # rules bot commits "rules-bot YYYY-MM-DD" after its 7:31 PM run
 # NYSE full-day closures (no stock routines expected)

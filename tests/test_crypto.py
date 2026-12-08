@@ -606,11 +606,9 @@ class GeckoTests(unittest.TestCase):
         for bad in (None, [], {}, {"data": None}, "oops"):
             self.assertEqual(gecko_mints(bad), [])
 
-    def test_switched_on_for_both_bots(self):
+    def test_switched_on(self):
         from crypto import config as cc
-        from void import config as vc
         self.assertTrue(cc.USE_EXTRA_SOURCES)
-        self.assertTrue(vc.USE_EXTRA_SOURCES)
 
     def test_reads_plain_token_lists(self):
         from crypto.clients import any_mints

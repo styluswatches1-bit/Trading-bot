@@ -14,7 +14,6 @@
    LAYOUT: tabs, arena (hero), speech panel, stats, kill feed, graveyard. Stacks on phones. */
 :root{color-scheme:dark;--bg:#07060c;--panel:#100e19;--line:#262238;--ink:#f1eefb;--dim:#9a94b4;--go:#2ee59d;--die:#ff3b5c;--acc:#ffc83d;--acc2:#4da3ff}
 body[data-room=crypto]{--acc:#38e1ff;--acc2:#a78bfa}
-body[data-room=void]{--acc:#ff3df0;--acc2:#ff8a3d}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;transition:background .6s}
 body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(900px 500px at 50% -10%,color-mix(in srgb,var(--acc) 22%,transparent),transparent 70%),radial-gradient(600px 400px at 100% 100%,color-mix(in srgb,var(--acc2) 14%,transparent),transparent 70%),repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 4px)}
@@ -248,10 +247,6 @@ crypto:{tab:'The Gauntlet',sub:'Crypto bot',house:'HOUSE OF THE GAUNTLET',color:
  cast:{sct:['Scout','Finds new Solana coins nonstop','#38e1ff','circle'],sig:['Signal','Scores the buy signal','#a78bfa','diamond'],
        rug:['Rug Checker','Kills scams and rugs (RugCheck + GoPlus)','#ff3b5c','triangle'],rsk:['Risk Boss','Sizes the bet, sets the stops','#ffc83d','hex'],exe:['Executor','Places the paper trade','#2ee59d','square']},
  order:['sct','sig','rug','rsk','exe'],gtitle:'Graveyard · last 24 hours'},
-void:{tab:'The Pit',sub:'Meme coin bot (VOID)',house:'HOUSE OF THE PIT',color:'#ff3df0',
- cast:{dip:['Dip Hunter','Hunts 10–25% drops, waits for the bounce','#ff3df0','circle'],saf:['Safety Scanner','Needs a safety score of 78+','#ff8a3d','triangle'],
-       pool:['Pool Guard','$30K+ pool, 60+ min old','#38e1ff','diamond'],gate:['Gatekeeper','Max 4 coins, 60 min cooldown','#ffc83d','hex'],exe:['Executor','Fires the $50 paper buy','#2ee59d','square']},
- order:['dip','saf','pool','gate','exe'],gtitle:'Graveyard · last run'}
 };
 const STAMP={go:['ENACTED','var(--go)'],kill:['KILLED','var(--die)'],win:['CASHED OUT','var(--go)'],loss:['STOPPED OUT','var(--die)'],stop:['STOP SET','var(--acc)']};
 
@@ -356,8 +351,8 @@ function confetti(){if(reduce)return;const a=$('arena'),cols=['#2ee59d','#ffc83d
   const step=()=>{if(stop)return;if(i>=L.length){t.textContent=L.join('\n');setTimeout(end,350);return}t.textContent=L.slice(0,i).join('\n')+(i?'\n':'')+L[i].slice(0,j)+'█';
     j+=3;if(j>L[i].length){i++;j=0;setTimeout(step,120)}else setTimeout(step,14)};step()})();
 
-const DATA={stock:null,crypto:null,void:null};
-const seen=new Set(),liveQ={stock:[],crypto:[],void:[]};
+const DATA={stock:null,crypto:null};
+const seen=new Set(),liveQ={stock:[],crypto:[]};
 let curLive=false,firstLoad=true,room='stock',R=ROOMS.stock,RID=0,paused=false,speed=1,meter=0,cur=null,histI=-1;
 
 function ago(t){const ms=Date.now()-new Date(t).getTime();if(!(ms>=0))return '';const m=Math.round(ms/60000);
@@ -481,8 +476,8 @@ function ingest(k,D){if(!D)return;const prev=DATA[k];DATA[k]=D;
 let sha='',lastOk=0,errMsg='',limitLeft=60,timer=0;
 async function getJSON(u){const r=await fetch(u);if(!r.ok)throw new Error(r.status);return r.json()}
 async function load(s){const base=`https://raw.githubusercontent.com/${OWNER}/${REPO}/${s}/`;
-  const [c,v,st]=await Promise.allSettled([getJSON(base+'warroom/live/crypto.json'),getJSON(base+'warroom/live/void.json'),fetch(base+'old-bot/memory/TRADE-LOG.md').then(r=>{if(!r.ok)throw 0;return r.text()})]);
-  if(c.status==='fulfilled')ingest('crypto',c.value);if(v.status==='fulfilled')ingest('void',v.value);
+  const [c,st]=await Promise.allSettled([getJSON(base+'warroom/live/crypto.json'),fetch(base+'old-bot/memory/TRADE-LOG.md').then(r=>{if(!r.ok)throw 0;return r.text()})]);
+  if(c.status==='fulfilled')ingest('crypto',c.value);
   if(st.status==='fulfilled')ingest('stock',parseStock(st.value));
   const wasFirst=firstLoad;firstLoad=false;tape();
   if(wasFirst){render();return}
@@ -503,7 +498,7 @@ async function poll(){clearTimeout(timer);
   timer=setTimeout(poll,every)}
 function paint(){const a=lastOk?Math.round((Date.now()-lastOk)/1000):null;
   $('status').querySelector('.dot').className='dot '+(errMsg&&(!lastOk||a>150)?'err':lastOk?'on':'');
-  const ups=['crypto','void'].map(k=>DATA[k]?.updated?`${ROOMS[k].sub.split(' ')[0].replace('Meme','Meme coin')} bot ${ago(DATA[k].updated)}`:'').filter(Boolean).join(' · ');
+  const ups=['crypto'].map(k=>DATA[k]?.updated?`${ROOMS[k].sub.split(' ')[0].replace('Meme','Meme coin')} bot ${ago(DATA[k].updated)}`:'').filter(Boolean).join(' · ');
   $('stxt').textContent=errMsg&&(!lastOk||a>150)?errMsg:lastOk?`LIVE · checked ${a<5?'just now':a+'s ago'}${ups?' · last update: '+ups:''}`:'Connecting to your bots…'}
 setInterval(paint,1000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)poll()});

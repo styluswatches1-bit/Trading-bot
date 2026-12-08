@@ -19,7 +19,7 @@ def bot(now, quiet_min=10, started_min=12, running=True, fails=0):
 
 class Problems(unittest.TestCase):
     def info(self, now, **bots):
-        b = {"void": bot(now), "crypto": bot(now)}
+        b = {"crypto": bot(now)}
         b.update(bots)
         return {"public": True, "bots": b, "stock": ["pre-market 2026-12-04", "market-open 2026-12-04"]}
 
@@ -28,9 +28,9 @@ class Problems(unittest.TestCase):
 
     def test_stalled_bot_is_flagged_and_restarted(self):
         now = SAT_NIGHT_CT
-        probs, restart = wd.find_problems(now, self.info(now, void=bot(now, quiet_min=90, started_min=80, running=False)))
-        self.assertIn("void-stale", probs)
-        self.assertEqual(restart, ["void"])
+        probs, restart = wd.find_problems(now, self.info(now, crypto=bot(now, quiet_min=90, started_min=80, running=False)))
+        self.assertIn("crypto-stale", probs)
+        self.assertEqual(restart, ["crypto"])
 
     def test_recent_start_is_not_stale(self):
         now = SAT_NIGHT_CT
@@ -43,7 +43,7 @@ class Problems(unittest.TestCase):
 
     def test_private_repo_no_restart(self):
         now = SAT_NIGHT_CT
-        i = self.info(now, void=bot(now, quiet_min=90, started_min=90, running=False))
+        i = self.info(now, crypto=bot(now, quiet_min=90, started_min=90, running=False))
         i["public"] = False
         probs, restart = wd.find_problems(now, i)
         self.assertIn("private", probs)
@@ -64,16 +64,16 @@ class Problems(unittest.TestCase):
 class Messages(unittest.TestCase):
     def test_alert_once_remind_then_clear(self):
         t = SAT_NIGHT_CT - dt.timedelta(hours=4)                 # 5 PM CT, before the daily check
-        msgs, st = wd.plan_messages(t, {"void-stale": "x"}, {}, "s")
+        msgs, st = wd.plan_messages(t, {"crypto-stale": "x"}, {}, "s")
         self.assertEqual(len(msgs), 1)
-        msgs, st = wd.plan_messages(t + dt.timedelta(minutes=30), {"void-stale": "x"}, st, "s")
+        msgs, st = wd.plan_messages(t + dt.timedelta(minutes=30), {"crypto-stale": "x"}, st, "s")
         self.assertEqual(msgs, [])
-        msgs, st = wd.plan_messages(t + dt.timedelta(hours=6, minutes=1), {"void-stale": "x"}, st, "s")
+        msgs, st = wd.plan_messages(t + dt.timedelta(hours=6, minutes=1), {"crypto-stale": "x"}, st, "s")
         self.assertTrue(msgs[0].startswith("⏰"))
         self.assertTrue(any("✅ Watchdog daily" not in m for m in msgs))
 
     def test_fixed_and_daily_once(self):
-        msgs, st = wd.plan_messages(SAT_NIGHT_CT, {}, {"open": {"void-stale": {"since": "2026-12-06T01:00+00:00", "alerted": "2026-12-06T01:00+00:00"}}}, "status")
+        msgs, st = wd.plan_messages(SAT_NIGHT_CT, {}, {"open": {"crypto-stale": {"since": "2026-12-06T01:00+00:00", "alerted": "2026-12-06T01:00+00:00"}}}, "status")
         self.assertTrue(any(m.startswith("✅ Watchdog: fixed") for m in msgs))
         self.assertTrue(any("all 3 bots are running" in m for m in msgs))
         msgs, st = wd.plan_messages(SAT_NIGHT_CT + dt.timedelta(minutes=30), {}, st, "status")

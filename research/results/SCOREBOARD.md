@@ -20,9 +20,8 @@ Every pass bar was written in the script before it ran. Paper only; no bot rule 
 | Dec 8 | c8: check every 6 hours instead of daily (Coinbase 6-hour bars) | yes | NOT better (more profit in only 1 of 3 periods); daily is fine. Daily breakout on 58 Coinbase-listed coins made money in all 3 periods (+257% / +22% / +95% vs holding +260% / -28% / +23%) | yes: confirms the live wallet's daily design |
 
 ## Where things stand
-- **Meme coin bot:** paused since Dec 8 (no new buys; still watching for the Friday test). No rule tested has an edge on the coins it really watches. The only honest next test is new
-  days: the forward test v6 (every Friday from Dec 11) judges DEEP+WIDE and DEEP+LONG,
-  written down in advance, on days after Dec 8 only.
+- **Meme coin bot:** DELETED Dec 8 at Wyatt's request: no rule tested had an edge on the coins it really watched
+  (v4/v5: all 115 combos lost money). The forward test v6 was cancelled with it.
 - **Crypto bot:** memecoin buying paused since Dec 8 (rules failed c1); the trend and breakout wallets keep running.
   The 20-day breakout passed on two never-seen crypto sets of mostly bigger coins (c4, c6), failed on
   small fading coins (c9) and on stock/bond ETFs (c7). So it is a crypto effect that needs coins with real, lasting
