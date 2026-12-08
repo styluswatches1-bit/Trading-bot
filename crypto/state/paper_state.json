@@ -25,7 +25,7 @@
     "Ai66LHZG9MCzg1WKdawwqduVAXpNDUuV8M3uyq5ppump": {
       "cost_usd": 2.02,
       "entry_liq": 1237482.33,
-      "last_value": 2.130858,
+      "last_value": 2.108378,
       "opened_at": "2026-12-06T19:31:01.265696+00:00",
       "peak_value": 2.203839,
       "qty_raw": "109498838",
@@ -36,7 +36,7 @@
     "Ce2gx9KGXJ6C9Mp5b5x1sn9Mg87JwEbrQby4Zqo3pump": {
       "cost_usd": 2.02,
       "entry_liq": 1146014.19,
-      "last_value": 1.880586,
+      "last_value": 1.878225,
       "opened_at": "2026-12-07T15:41:26.202812+00:00",
       "peak_value": 2.020641,
       "qty_raw": "98999412",
@@ -49,8 +49,11 @@
   "start_balance": 20.0,
   "started": "2026-12-03",
   "stats": {
+    "loss_streak": 4,
+    "loss_usd": -3.96,
     "realized": -1.437325,
     "trades": 15,
+    "win_usd": 2.53,
     "wins": 5,
     "writeoffs": 0
   }
