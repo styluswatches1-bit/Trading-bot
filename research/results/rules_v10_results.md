@@ -1,4 +1,4 @@
-# v10 drawdown test (stock bot), run 2026-12-08 13:59 Central
+# v10 drawdown test (stock bot), run 2026-12-08 14:05 Central
 
 Research only. rules/approved.json is NOT changed by this run.
 
@@ -16,7 +16,13 @@ self-checks: {'v9 backtester': 'PASS', 'loop matches v9 math': 'PASS', 'matches 
 helps (all 3 rules): ['vol']
 pick: vol | worst drop 2012-2024 -17.5% | TUNE +10.8%/yr, CHECK +24.2%/yr
 REAL-MONEY SIZE: put at most 55% of the money you'd trade into the bot (the rest in cash) to keep the worst 2012-2024 drop within 10%.
-NOTE: research only. rules/ is unchanged; any change to the bot needs Wyatt's OK and its own paper trial.
+
+=== REALISTIC RESIZING (core resized only when its target moves 10%+ of the account) ===
+  vol banded TUNE +11.1%/yr drop -16.1% r/d 0.69 | CHECK +24.2%/yr drop -9.9% r/d 2.44 | 2025-now* +10.7%/yr drop -16.3%
+  core trades per year: bot as is 5.2, vol daily 124.0, vol banded 12.3
+  tune r/d 0.69 vs 0.54 x1.1 PASS | check 2.44 vs 2.27 PASS | neighbor bands 5%/15% 0.62/0.61 PASS
+BANDED VOLATILITY CONTROL: PASS -> OK to build into the live bot (Wyatt said go on Dec 8)
+NOTE: research only. rules/ is unchanged by this script; any change to the bot needs Wyatt's OK.
 ```
 
 <details><summary>Full log</summary>
@@ -61,6 +67,12 @@ self-checks: {'v9 backtester': 'PASS', 'loop matches v9 math': 'PASS', 'matches 
 helps (all 3 rules): ['vol']
 pick: vol | worst drop 2012-2024 -17.5% | TUNE +10.8%/yr, CHECK +24.2%/yr
 REAL-MONEY SIZE: put at most 55% of the money you'd trade into the bot (the rest in cash) to keep the worst 2012-2024 drop within 10%.
-NOTE: research only. rules/ is unchanged; any change to the bot needs Wyatt's OK and its own paper trial.
+
+=== REALISTIC RESIZING (core resized only when its target moves 10%+ of the account) ===
+  vol banded TUNE +11.1%/yr drop -16.1% r/d 0.69 | CHECK +24.2%/yr drop -9.9% r/d 2.44 | 2025-now* +10.7%/yr drop -16.3%
+  core trades per year: bot as is 5.2, vol daily 124.0, vol banded 12.3
+  tune r/d 0.69 vs 0.54 x1.1 PASS | check 2.44 vs 2.27 PASS | neighbor bands 5%/15% 0.62/0.61 PASS
+BANDED VOLATILITY CONTROL: PASS -> OK to build into the live bot (Wyatt said go on Dec 8)
+NOTE: research only. rules/ is unchanged by this script; any change to the bot needs Wyatt's OK.
 ```
 </details>
