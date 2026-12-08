@@ -86,6 +86,15 @@ rules showed no edge in backtest c1, while slow trend-following looked promising
 c2 (see `BACKTEST.md`). Running both shows live which does better. Code `crypto/trend.py`, state
 `crypto/state/trend_state.json`, tests `tests/test_trend.py`. Trades are posted to the crypto Discord.
 
+## Breakout wallet (third paper strategy, added 2026-12-08, Wyatt approved)
+A second separate $30 paper wallet, same coins ($10 slot each for BTC, ETH, SOL), same costs and prices as the
+trend wallet: once a day after the 00:00 UTC close it buys a coin when its close beats its highest close of
+the 20 days before, and sells when it closes below its lowest close of the 10 days before. Why: in backtests
+c3-c5 this rule made money in 3 of 4 periods since 2018 with far smaller drops than holding, but it was not
+robust to high trading costs (see `BACKTEST.md`), so it runs on paper only, on cheap-to-trade coins. It started
+quietly (no trade at an old close); its first decision is at the next daily close. Same code and tests as the
+trend wallet (`crypto/trend.py`, `tests/test_trend.py`), state `crypto/state/breakout_state.json`.
+
 ## Second opinion (GoPlus, free)
 After the Rug Checker passes a coin, `crypto/news.py` asks GoPlus Security's free Solana scam scan
 (no key). It blocks the buy if the creator can change balances, close accounts, mint, freeze, block

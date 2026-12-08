@@ -77,5 +77,86 @@ class TrendTests(unittest.TestCase):
             self.assertIsNone(trend.daily(self.notify, get=lambda u, p: None, path=os.path.join(d, "t.json")))
 
 
+
+class BreakoutTests(unittest.TestCase):
+    """The breakout wallet (added 2026-12-08): 20-day high to buy, 10-day low to sell."""
+    def setUp(self):
+        self.sent = []
+        self.s = trend.new_state()
+
+    def notify(self, m):
+        self.sent.append(m)
+
+    def test_buys_on_a_new_20_day_high(self):
+        line = trend.step(self.s, closes([100.0] * 20 + [101.0]), self.notify, "breakout")
+        self.assertIn("bought BTC", line)
+        self.assertTrue(line.startswith("breakout wallet"))
+        self.assertGreater(self.s["slots"]["BTC"]["qty"], 0)
+        self.assertTrue(all(m.startswith("📈 Breakout wallet (paper)") for m in self.sent))
+        self.assertEqual(self.s["log"][0]["high20"], 100.0)
+
+    def test_no_buy_at_or_below_the_old_high(self):
+        trend.step(self.s, closes([100.0] * 20 + [100.0]), self.notify, "breakout")
+        self.assertEqual(self.s["slots"]["BTC"]["qty"], 0)
+        self.assertEqual(self.sent, [])
+
+    def test_only_the_20_days_before_count(self):
+        # a 120 high 25 days ago is outside the 20-day window, so 101 is a breakout
+        trend.step(self.s, closes([120.0] + [100.0] * 24 + [101.0]), self.notify, "breakout")
+        self.assertGreater(self.s["slots"]["BTC"]["qty"], 0)
+
+    def test_sells_below_the_10_day_low_and_not_before(self):
+        up = [100.0] * 20 + [110.0]
+        trend.step(self.s, closes(up), self.notify, "breakout")
+        hold = up + [105.0] * 9 + [105.0]                  # equal to the 10-day low: keep holding
+        trend.step(self.s, closes(hold), self.notify, "breakout")
+        self.assertGreater(self.s["slots"]["BTC"]["qty"], 0)
+        down = hold + [104.0]                              # below the lowest close of the 10 days before
+        line = trend.step(self.s, closes(down), self.notify, "breakout")
+        self.assertIn("sold BTC", line)
+        sl = self.s["slots"]["BTC"]
+        self.assertEqual(sl["qty"], 0)
+        self.assertAlmostEqual(sl["cash"], 10 * (1 - 0.003) / 110 * 104 * (1 - 0.003))
+        self.assertEqual(self.s["log"][0]["low10"], 105.0)
+
+    def test_not_enough_history(self):
+        line = trend.step(self.s, closes([100.0] * 15 + [200.0]), self.notify, "breakout")
+        self.assertIn("not enough history", line)
+        self.assertEqual(self.s["slots"]["BTC"]["qty"], 0)
+
+    def test_trend_wallet_unchanged_by_default(self):
+        line = trend.step(self.s, closes([100.0] * 199 + [120.0]), self.notify)
+        self.assertTrue(line.startswith("trend wallet"))
+        self.assertIn("200-day average", self.sent[0])
+
+
+class DailyAllTests(unittest.TestCase):
+    def test_new_wallet_starts_quietly_then_trades_next_day(self):
+        sent = []
+        with tempfile.TemporaryDirectory() as d:
+            paths = {"sma200": os.path.join(d, "t.json"), "breakout": os.path.join(d, "b.json")}
+            rows = [100.0] * 20 + [101.0]
+            def kraken(n):
+                def get(url, params):
+                    out = [[1767225600 + i * 86400, "1", "1", "1", str(p), "1", "1", 1] for i, p in enumerate(n)]
+                    return {"error": [], "result": {"X": out + [out[-1]], "last": 1}}
+                return get
+            line = trend.daily_all(sent.append, get=kraken(rows), paths=paths)
+            self.assertIn("breakout wallet started", line)
+            self.assertEqual(sent, [])                     # no trade at an old close
+            line = trend.daily_all(sent.append, get=kraken(rows + [130.0]), paths=paths)
+            self.assertIn("breakout wallet", line)
+            self.assertIn("bought BTC", line)
+            self.assertTrue(any("Breakout wallet" in m for m in sent))
+
+    def test_never_breaks_the_bot(self):
+        with tempfile.TemporaryDirectory() as d:
+            def boom(url, params):
+                raise RuntimeError("network down")
+            paths = {"sma200": os.path.join(d, "t.json"), "breakout": os.path.join(d, "b.json")}
+            self.assertIn("error", trend.daily_all(lambda m: None, get=boom, paths=paths))
+            self.assertIsNone(trend.daily_all(lambda m: None, get=lambda u, p: None, paths=paths))
+
+
 if __name__ == "__main__":
     unittest.main()

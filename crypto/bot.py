@@ -276,7 +276,7 @@ def cycle(clients, clock=lambda: dt.datetime.now(dt.timezone.utc), sleep=time.sl
                     f"equity now ${eq:.2f} holding {len(state['positions'])}"
     save_state(state)
     from crypto import trend
-    tline = trend.daily(clients.notify)               # separate $30 trend wallet; acts once a day
+    tline = trend.daily_all(clients.notify)           # separate $30 trend + $30 breakout wallets; once a day
     if tline:
         line += " | " + tline
     append_run_log(line)

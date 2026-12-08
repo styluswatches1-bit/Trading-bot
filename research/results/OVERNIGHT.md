@@ -79,3 +79,8 @@ No more honest tests were left: the meme coin data since Dec 4 has been used for
 coins, more crypto backtests on 2018-now prices would be fishing, and the stock bot already has an approved v9
 setup. New data (days after Dec 8) is the only honest next test: re-run v4 later on those days, with DEEP+WIDE and
 DEEP+LONG written down in advance (void/BACKTEST.md).
+
+## Morning, Dec 8: what happened next
+Wyatt approved a paper test of the breakout rule: the crypto bot now runs a separate $30 breakout wallet on
+BTC/ETH/SOL next to the trend wallet (judged after 6 months, see crypto/BACKTEST.md). Testing continues, with a
+scoreboard of results on never-seen data only.
