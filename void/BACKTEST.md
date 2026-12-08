@@ -55,3 +55,12 @@ saw. Paper only: this never counts toward real money.
 the profit. The dip entry is still positive on these new dates (+3.93%, close to the first backtest's +3.52%).
 Live trades so far are much worse (13 dip trades, 5 wins, -$54.82, no take profit reached, stops landing at
 -23% to -36%), so the gap between backtest and live is the thing to watch at the ~2027-01-05 recheck.
+
+## Pending: v3 live-like search
+
+`research/backtest_void_v3_live_like.py` (one Google Colab cell, ~35 min). 1-minute prices, buys the first
+minute the rule fires (like the live bot), includes the falling-knife check, checks prices twice a minute
+so stops can slip like live, adds the coins the live bot traded, and replays the live trades as a check.
+Tries 9 entry rules x 4 exits; picks the best 3 on the first two thirds of the 14 days and judges them only
+on the last third (plus: profit without top 3 coins, beats the current bot, 25+ trades, beats random buys).
+No rule changes until Wyatt sends the result and approves.
