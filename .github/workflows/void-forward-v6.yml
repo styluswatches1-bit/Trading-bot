@@ -1,10 +1,13 @@
 # VOID forward test v6 (research/backtest_void_v6_forward.py): the meme coin rules on new days only (after Dec 8).
-# Runs only when started by hand: Actions -> void-forward-v6 -> Run workflow. (A weekly schedule needs Wyatt's OK.)
+# Runs every Friday at 4:17 PM Central (Wyatt asked for this on Dec 8), or by hand: Actions -> void-forward-v6 ->
+# Run workflow. To stop the weekly run, delete the two `schedule` lines below.
 # Research only: it never trades and never changes a bot's rules. Results: research/results/void_v6_results.md,
 # research/results/void_forward_log.md (one line per run) and the VOID Discord channel.
 name: void-forward-v6
 
 on:
+  schedule:
+    - cron: "17 22 * * 5"     # Fridays 22:17 UTC = 4:17 PM Central
   workflow_dispatch:
 
 permissions:

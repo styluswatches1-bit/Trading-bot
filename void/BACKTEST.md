@@ -102,7 +102,7 @@ No rule change.
 `research/backtest_void_v6_forward.py` (GitHub: Actions -> void-forward-v6 -> Run workflow) runs v4's live-like test on
 NEW days only (after 2026-12-08 06:00 UTC) and judges the two rules written down on Dec 8 (DEEP+WIDE, DEEP+LONG:
 25+ trades, profit per trade, better than random buys p < 0.05; "waiting" until 25 trades). One line per run in
-`research/results/void_forward_log.md`. Meant to run once a week; a weekly schedule only with Wyatt's OK.
+`research/results/void_forward_log.md`. Runs every Friday 4:17 PM Central (Wyatt asked on Dec 8); first run Dec 11.
 
 ## 2026-12-08: v5 young coins (GitHub Actions; `research/results/void_v5_results.md`)
 Same simulator and rules as v4 (minus OLDCOIN) on coins the bot watched while RugCheck-clean and 1 hour to 1 day old:

@@ -21,7 +21,7 @@ Every pass bar was written in the script before it ran. Paper only; no bot rule 
 
 ## Where things stand
 - **Meme coin bot:** no rule tested has an edge on the coins it really watches. The only honest next test is new
-  days: the forward test v6 (ready; run by hand or weekly if Wyatt OKs a schedule) judges DEEP+WIDE and DEEP+LONG,
+  days: the forward test v6 (every Friday from Dec 11) judges DEEP+WIDE and DEEP+LONG,
   written down in advance, on days after Dec 8 only.
 - **Crypto bot:** the 20-day breakout passed on two never-seen crypto sets of mostly bigger coins (c4, c6), failed on
   small fading coins (c9) and on stock/bond ETFs (c7). So it is a crypto effect that needs coins with real, lasting

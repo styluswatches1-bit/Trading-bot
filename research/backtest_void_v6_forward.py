@@ -1,8 +1,7 @@
 # VOID forward test v6 - the meme coin rules on NEW days only (after 2026-12-08 06:00 UTC), re-run each week.
 # Same live-like simulator as v4 (it matched the bot's 13 live trades within 0.3 points), same point-in-time coins
 # (only minutes when the live bot watched a coin while RugCheck-clean and 1+ day old, incl. coins that die later).
-# Runs on GitHub Actions when started by hand (.github/workflows/void-forward-v6.yml); a weekly schedule
-# needs Wyatt's OK. Results:
+# Runs on GitHub Actions every Friday 4:17 PM Central, or by hand (.github/workflows/void-forward-v6.yml). Results:
 # research/results/void_v6_results.md (latest), research/results/void_forward_log.md (one line per run), VOID Discord.
 #
 # WHY: v4 and v5 used every meme coin minute up to Dec 8, and nothing passed. New days are the only honest test left.
