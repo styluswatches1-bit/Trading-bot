@@ -404,3 +404,8 @@ time,symbol,mint,price,liquidity,stage,reason
 2026-12-08T10:16:26.521551+00:00,OPCAT,BJL6UgRceGFc5JVtX7EPrVQdCbertqNtyVdAFWyHETCH,0.0007400,78388.22,rug_checker,insider wallet network detected (27 wallets)
 2026-12-08T10:24:39.774275+00:00,PUMP,pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn,0.002386,17621426.81,rug_checker,one wallet holds 28.0%; top 10 wallets hold 59.7%
 2026-12-08T10:26:44.719611+00:00,AVA,DKu9kykSfbN5LBfFXtNNDPaX35o4Fv6vJ9FKk7pZpump,0.008440,988915.01,rug_checker,RugCheck danger: Top 10 holders high ownership; insider wallet network detected (117 wallets); one wallet holds 20.0%; top 10 wallets hold 71.7%
+2026-12-08T10:41:26.831756+00:00,SI,DEW9dSN6QpWyNthphCpMmAbZP1Q4cEKR9xQXAri98WDP,0.01561,475455.68,rug_checker,insider wallet network detected (15 wallets)
+2026-12-08T10:47:39.650248+00:00,BITCOINER,CiYjMv6g6QvsAExDtdpcHPraCcZPRNu28Fad4ekEETCH,0.0001809,40679.82,rug_checker,insider wallet network detected (73 wallets)
+2026-12-08T10:47:39.650248+00:00,OPCAT,BJL6UgRceGFc5JVtX7EPrVQdCbertqNtyVdAFWyHETCH,0.0006657,74146.37,rug_checker,insider wallet network detected (27 wallets)
+2026-12-08T10:55:57.061763+00:00,Pois,CM65K38bqGePYkNQBjGRRDYMhyxgh9xTQg2HPQTFpump,0.001615,113799.6,rug_checker,insider wallet network detected (721 wallets)
+2026-12-08T10:55:57.061763+00:00,PUMP,pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn,0.002422,17753212,rug_checker,one wallet holds 28.0%; top 10 wallets hold 59.7%
