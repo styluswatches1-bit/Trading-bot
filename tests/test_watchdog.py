@@ -28,7 +28,7 @@ class Problems(unittest.TestCase):
 
     def test_stalled_bot_is_flagged_and_restarted(self):
         now = SAT_NIGHT_CT
-        probs, restart = wd.find_problems(now, self.info(now, crypto=bot(now, quiet_min=90, started_min=80, running=False)))
+        probs, restart = wd.find_problems(now, self.info(now, crypto=bot(now, quiet_min=200, started_min=190, running=False)))
         self.assertIn("crypto-stale", probs)
         self.assertEqual(restart, ["crypto"])
 

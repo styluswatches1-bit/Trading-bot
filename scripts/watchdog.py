@@ -3,7 +3,7 @@ Discord when one has stopped. Read-only for trading: it never places, changes or
 
 - Crypto bot: alarm if their state hasn't been saved for STALE_MIN minutes and no
   run has started recently, or if their last runs keep failing. A stalled bot is restarted (the same
-  thing the workflows' backup timers do). Alarm if the repo is private (both bots pause then).
+  thing the workflow's hourly timer does). Alarm if the repo is private (free GitHub minutes are limited then).
 - Stock (rules) bot: on market days, alarm if its nightly commit ("rules-bot YYYY-MM-DD") is missing
   past its deadline.
 - One alert per problem, a reminder every REMIND_H hours while it lasts, an "all clear" when fixed, and
@@ -21,8 +21,8 @@ from zoneinfo import ZoneInfo
 CT = ZoneInfo("America/Chicago")
 API = "https://api.github.com"
 STATE_PATH = "watchdog/state.json"
-STALE_MIN = 50                 # each run saves about every 25 minutes
-RECENT_START_MIN = 35          # a run that started this recently may still be going (runs time out at 35)
+STALE_MIN = 150                # the crypto bot runs hourly (GitHub's timer can run late); was 50 while it ran nonstop
+RECENT_START_MIN = 15          # a run that started this recently may still be going (runs time out at 10)
 FAILS = 2                      # this many failed runs in a row = problem
 REMIND_H = 6
 DAILY_HOUR = 20
@@ -44,7 +44,7 @@ def find_problems(now, info):
     Returns ({problem_key: message}, [bot keys to restart])."""
     probs, restart = {}, []
     if info.get("public") is False:
-        probs["private"] = "The repo is private, so the crypto and meme coin bots are paused (they only run while it's public)."
+        probs["private"] = "The repo is private, so GitHub's free run-time is limited and the bots may stop when it runs out."
     for key, b in info.get("bots", {}).items():
         name = BOTS[key][2]
         last, started = b.get("last"), b.get("started")

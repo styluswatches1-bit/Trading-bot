@@ -6,11 +6,12 @@ Claude builds, tests and reviews them, and changes rules only with Wyatt's appro
 | Bot | Folder | Runs | Notes |
 |---|---|---|---|
 | Stock (rules) bot | `rules/` | `.github/workflows/rules-bot.yml`, weekdays 7:31 PM Central | See `rules/README.md`. Rules in `rules/signals.py`, what it trades in `rules/approved.json` |
-| Crypto bot | `crypto/` | `crypto-bot.yml` | See `crypto/README.md` |
+| Crypto bot | `crypto/` | `crypto-bot.yml`, hourly | BTC/ETH/SOL paper wallets (trend, breakout, hold, 20-coin basket). See `crypto/README.md` |
 | Watchdog | `scripts/watchdog.py` | `watchdog.yml` | Alerts on Discord when a bot stops |
 
 The VOID meme coin bot was DELETED on 2026-12-08 at Wyatt's request (every rule tested lost money); its code is in
-git history before that date. Don't rebuild it unless he asks.
+git history before that date. Don't rebuild it unless he asks. The crypto bot's own memecoin wallet (Solana coin
+scouting, rug checks) was removed the same day for the same reason; it is in git history too.
 Research backtests may also run on GitHub (never trade, post results): `crypto-backtest-c3.yml` ... `-c9.yml` run
 the c3 ... c9 scripts when that file changes. `rules-backtest-v9.yml` runs the stock bot's
 v9 backtest the same way (results `research/results/rules_v9_results.md`; never changes `rules/approved.json`). Progress: `research/results/SCOREBOARD.md`. Overnight log:
@@ -24,8 +25,6 @@ kept for reference only. Never run its routines or scripts, and never trade with
   touch `.env`, keys or secrets. Never print or commit API keys.
 - Never place, change or cancel orders yourself. Wyatt can ask to pause the rules bot (create
   `rules/PAUSE`), resume (delete it) or sell everything (create `rules/SELL_ALL`); commit and push to main.
-  The crypto bot's memecoin wallet (`crypto/PAUSE`) has the same kind of pause switch
-  (no new buys; it keeps watching and selling). Paused since 2026-12-08.
 - `rules/signals.py` is the single rules file. After editing it, run `python -m rules.sync_signals`
   so the Colab backtest stays identical, then `python3 -m unittest discover -s tests`.
 - `rules/approved.json` changes only from a passing v9 backtest that Wyatt sent, and only when he asks.

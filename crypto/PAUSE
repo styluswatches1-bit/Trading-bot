@@ -1,5 +1,0 @@
-Paused 2026-12-08 (Wyatt said "fix it"): the main wallet makes no new memecoin buys.
-Why: the memecoin rules showed no edge in backtest c1 and lost a little on paper (14 trades, 5 wins, -$1.09 by Dec 8),
-the same pattern the VOID bot showed in its realistic tests. The bot still sells the coins it holds, keeps scouting
-and logging, and the trend wallet and breakout wallet keep running.
-Resume: delete this file (or ask Claude to resume the crypto bot's memecoin buying).
