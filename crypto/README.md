@@ -39,9 +39,12 @@ only when the repo is public, so a private repo never burns its free minutes on 
 A stop can still fill below -15% if a coin drops a lot within 30 seconds.
 
 ### Money limits
-$20 fake wallet · $2 max per coin · 5 coins at once · $0.02 fee per swap · no new buys after
-losing $5 in a day · stop buying for good if the wallet drops under $10 · no rebuying a coin for 24h.
-All numbers are in `config.py`.
+$20 fake wallet · $2 max per coin (a -15% stop risks about 1.5% of the wallet per trade) · 5 coins at once ·
+$0.02 fee per swap · no new buys after losing $1 in a day (5%) · stop buying for good if the wallet drops
+under $17 (15% below start) · 3 losing trades in a row = no new buys for 4 hours · no rebuying a coin for 24h.
+All numbers are in `config.py`. The daily summary shows average win vs. average loss and the losing streak.
+(Daily limit was $5, kill switch $10, no streak pause, until 2026-12-08: tightened at Wyatt's request.)
+The weekly review may only tune a setting after 30+ closed trades since the last change.
 
 ## How it learns (like the stock bot)
 - The bot records every coin the Rug Checker or News agent rejected (`state/rejects.csv`) and the

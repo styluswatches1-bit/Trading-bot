@@ -54,6 +54,15 @@ def close(state, mint, value_usd, reason, now, trades_path=None, price=""):
     st["trades"] += 1
     st["wins"] += 1 if pnl > 0 else 0
     st["realized"] = round(st["realized"] + pnl, 6)
+    # Scorecard (average win vs average loss) and the losing-streak cooldown
+    if pnl > 0:
+        st["win_usd"] = round(st.get("win_usd", 0.0) + pnl, 6)
+        st["loss_streak"] = 0
+    else:
+        st["loss_usd"] = round(st.get("loss_usd", 0.0) + pnl, 6)
+        st["loss_streak"] = st.get("loss_streak", 0) + 1
+        if st["loss_streak"] >= config.LOSS_STREAK_LIMIT:
+            state["streak_pause_until"] = (now + dt.timedelta(hours=config.LOSS_STREAK_PAUSE_HOURS)).isoformat()
     state["cooldown"][mint] = (now + dt.timedelta(hours=config.COOLDOWN_HOURS)).isoformat()
     pct = pnl / p["cost_usd"] * 100
     log_trade({"time": now.isoformat(), "action": "SELL", "symbol": p["symbol"], "mint": mint,

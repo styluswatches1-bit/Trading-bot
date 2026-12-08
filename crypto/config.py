@@ -22,8 +22,14 @@ MODE = os.environ.get("CRYPTO_MODE", "paper").strip().lower()
 START_BALANCE_USD = _num("CRYPTO_START_BALANCE", 20.0)   # fake wallet size
 MAX_TRADE_USD = _num("CRYPTO_MAX_TRADE_USD", 2.0)        # most money in any one coin
 MAX_OPEN_POSITIONS = int(_num("CRYPTO_MAX_OPEN", 5))     # most coins held at once
-DAILY_LOSS_LIMIT_USD = _num("CRYPTO_DAILY_LOSS", 5.0)    # no new buys for the rest of the day after this
-KILL_SWITCH_EQUITY_USD = _num("CRYPTO_KILL_SWITCH", 10.0)  # wallet worth less than this = stop buying for good
+# 2026-12-08 (Wyatt asked, from TJR's risk-management video): daily loss limit $5 -> $1 (5% of the wallet) and
+# kill switch $10 -> $17 (a 15% max drop from the $20 start, was 50%). "Live to trade another day."
+DAILY_LOSS_LIMIT_USD = _num("CRYPTO_DAILY_LOSS", 1.0)    # no new buys for the rest of the day after this
+KILL_SWITCH_EQUITY_USD = _num("CRYPTO_KILL_SWITCH", 17.0)  # wallet worth less than this = stop buying for good
+# Losing-streak cooldown (2026-12-08, same video: no "revenge trading"): after this many losing trades in a
+# row, no new buys for LOSS_STREAK_PAUSE_HOURS. A win resets the count.
+LOSS_STREAK_LIMIT = int(_num("CRYPTO_LOSS_STREAK", 3))
+LOSS_STREAK_PAUSE_HOURS = _num("CRYPTO_LOSS_STREAK_HOURS", 4)
 COOLDOWN_HOURS = 24                                      # don't rebuy a coin within this long of selling it
 FEE_USD_PER_SWAP = 0.02                                  # network + priority fee estimate per swap
 SLIPPAGE_BPS = 300                                       # 3% slippage allowed on quotes

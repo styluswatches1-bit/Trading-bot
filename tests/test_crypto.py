@@ -266,6 +266,43 @@ class BotFlowTests(Base):
         self.assertIn("kill switch", line)
         self.assertEqual(self.state["positions"], {})
 
+    def _close_at(self, mint, value, now=NOW):
+        self.state["positions"][mint] = {"symbol": mint, "cost_usd": 2.02, "opened_at": now.isoformat(), "url": ""}
+        return executor.close(self.state, mint, value, "test", now, self.trades)
+
+    def test_losing_streak_cools_off(self):
+        for i in range(config.LOSS_STREAK_LIMIT):
+            self._close_at(f"LOSS{i}", 1.70)
+        self.assertEqual(self.state["stats"]["loss_streak"], config.LOSS_STREAK_LIMIT)
+        ok, why = risk.can_buy_anything(self.state, NOW)
+        self.assertFalse(ok)
+        self.assertIn("losses in a row", why)
+        self.state["daily"]["realized"] = 0.0           # look only at the streak rule
+        later = NOW + dt.timedelta(hours=config.LOSS_STREAK_PAUSE_HOURS, minutes=1)
+        self.assertTrue(risk.can_buy_anything(self.state, later)[0])
+
+    def test_win_resets_streak_and_scorecard_averages(self):
+        self._close_at("A", 1.70)
+        self._close_at("B", 1.70)
+        self._close_at("C", 3.02)
+        st = self.state["stats"]
+        self.assertEqual(st["loss_streak"], 0)
+        self.assertNotIn("streak_pause_until", self.state)
+        self.assertAlmostEqual(st["win_usd"], 0.98, places=4)
+        self.assertAlmostEqual(st["loss_usd"], -0.68, places=4)
+        text = bot.summary(self.state)
+        self.assertIn("avg win $+0.98", text)
+        self.assertIn("avg loss $-0.34", text)
+
+    def test_scorecard_backfilled_from_trades_csv(self):
+        for mint, v in (("A", 3.02), ("B", 1.70), ("C", 1.70)):
+            self._close_at(mint, v)
+        stats = {"trades": 3, "wins": 1}
+        bot.backfill_scorecard(stats, self.trades)
+        self.assertEqual(stats["loss_streak"], 2)
+        self.assertAlmostEqual(stats["win_usd"], 0.98, places=2)
+        self.assertAlmostEqual(stats["loss_usd"], -0.68, places=2)
+
     def test_only_paper_mode(self):
         old = config.MODE
         try:

@@ -39,6 +39,8 @@ Change a setting only if ALL are true:
 - The setting is in `TUNABLE` and the new value is inside its limits.
 - At most 2 settings change per week, each by a modest step (no more than about 25% of its current value).
 - Not within 2 weeks of the last change to the same setting (give each change time to show results).
+- At least 30 closed trades since the last change to ANY setting (count SELL rows in `state/trades.csv`
+  after the last change-log date). Fewer trades is too little evidence: don't strategy-hop (added 2026-12-08).
 Also: if a past change (see the change log) has now had 2 weeks and the results got worse, change it back.
 How: edit only `crypto/tuning.json` → `{"values": {"SETTING": number, ...}, "note": ...}` (keep the note),
 then run `python3 -m unittest tests.test_crypto`. If any test fails, undo your tuning change.

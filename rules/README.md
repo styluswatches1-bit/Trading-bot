@@ -17,7 +17,10 @@ Orders fill at the next morning's open. It must be the only thing trading Wyatt'
 `rules/PAUSE` (no new buys; exits/stops still work) · `rules/SELL_ALL` (sell everything, then pause) ·
 >5% down in a day = auto-PAUSE + alert · >3% down = no new sleeve buys that night ·
 equity under $90k-equivalent (10% below start) = PAUSE · positions it didn't place = it stops trading ·
-every sleeve buy has an 8% stop held at Alpaca · paper URL hard-coded.
+every sleeve buy has an 8% stop held at Alpaca (10% sleeve x 8% stop = under 1% of the account at risk per trade) ·
+paper URL hard-coded.
+Each nightly message ends with a **scorecard** (added 2026-12-08, reporting only): closed trades out of 50, wins,
+average win vs. average loss, worst drop from the peak. Real money isn't discussed before 50 closed trades with a net gain.
 To pause/resume/sell everything, just tell Claude "pause the rules bot" / "resume" / "sell everything".
 
 ## Setup (Wyatt)

@@ -191,6 +191,22 @@ class RulesTests(unittest.TestCase):
         self.assertTrue((self.tmp / "PAUSE").exists())
         self.assertFalse((self.tmp / "SELL_ALL").exists())
 
+    def test_scorecard_reports_track_record_only(self):
+        fb = FakeBroker(bars(trend=0.002))
+        b = self.bot(fb)
+        b.dir.mkdir(parents=True, exist_ok=True)
+        for ret in ("0.05", "-0.02", "0.03", ""):          # "" = a buy row, not a closed trade
+            b.log_trade(date="2026-12-01", role="sleeve", side="sell", symbol="XLF", ret=ret)
+        b.state["worst_drop"] = -0.04
+        text = b.scorecard()
+        self.assertIn("3/50 closed trades, 2 wins", text)
+        self.assertIn("avg win +4.0%", text)
+        self.assertIn("avg loss -2.0%", text)
+        self.assertIn("worst drop from peak -4.0%", text)
+        self.assertNotIn("READY", text)
+        b.run()
+        self.assertTrue(any("Scorecard:" in m for m in self.sent))
+
     def test_holiday_or_stale_data_skips(self):
         fb = FakeBroker(bars(end="2026-12-04"))
         self.assertTrue(self.bot(fb).run().startswith("skipped"))

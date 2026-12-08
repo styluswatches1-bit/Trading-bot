@@ -36,6 +36,7 @@ ET = zoneinfo.ZoneInfo("America/New_York")
 BAD_DAY_PAUSE = -0.05
 BAD_DAY_SKIP = -0.03
 FLOOR = 0.90
+SCORECARD_MIN_TRADES = 50   # closed paper trades (with a net gain) before real money is even discussed
 
 
 def load_json(path, default):
@@ -124,6 +125,7 @@ class Bot:
         self.state.setdefault("start_equity", equity)
         self.state["peak"] = max(self.state.get("peak", equity), equity)
         day = equity / last - 1 if last else 0.0
+        self.state["worst_drop"] = min(self.state.get("worst_drop", 0.0), equity / self.state["peak"] - 1)
         self.say(f"Equity ${equity:,.0f} ({day:+.2%} today, {equity / self.state['start_equity'] - 1:+.2%} since start).")
 
         if not self.reconcile():
@@ -146,7 +148,30 @@ class Bot:
             self.say("PAUSED: no new sleeve buys or core switch-ins; exits and stops still work.")
         self.do_core(core, C, equity, paused)
         self.do_sleeves(ap, sleeves, bars, equity, paused or day <= BAD_DAY_SKIP)
+        self.say(self.scorecard())
         return self.finish("ok" if not self.alerts else "warning")
+
+    def scorecard(self):
+        """Track record of closed sleeve trades (reporting only; changes no trade). Added 2026-12-08 from
+        TJR's video: prove it on paper before real money."""
+        rets = []
+        f = self.dir / "trades.csv"
+        if f.exists():
+            with f.open(newline="") as fh:
+                for r in csv.DictReader(fh):
+                    try:
+                        rets.append(float(r["ret"]))
+                    except (KeyError, TypeError, ValueError):
+                        continue
+        wins, losses = [r for r in rets if r > 0], [r for r in rets if r <= 0]
+        parts = [f"{len(rets)}/{SCORECARD_MIN_TRADES} closed trades", f"{len(wins)} wins"]
+        if wins:
+            parts.append(f"avg win {sum(wins) / len(wins):+.1%}")
+        if losses:
+            parts.append(f"avg loss {sum(losses) / len(losses):+.1%}")
+        parts.append(f"worst drop from peak {self.state.get('worst_drop', 0.0):.1%}")
+        ready = len(rets) >= SCORECARD_MIN_TRADES and sum(rets) > 0
+        return "Scorecard: " + ", ".join(parts) + (" -> READY to talk about real money." if ready else ".")
 
     # ---------- order bookkeeping ----------
     def pend(self, order, **info):

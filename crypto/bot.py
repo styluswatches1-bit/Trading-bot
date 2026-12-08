@@ -27,7 +27,8 @@ CENTRAL = ZoneInfo("America/Chicago")
 def new_state():
     return {"cash": config.START_BALANCE_USD, "start_balance": config.START_BALANCE_USD, "positions": {},
             "cooldown": {}, "daily": {"date": "", "realized": 0.0}, "halted": "",
-            "stats": {"trades": 0, "wins": 0, "realized": 0.0, "writeoffs": 0}, "last_summary": "",
+            "stats": {"trades": 0, "wins": 0, "realized": 0.0, "writeoffs": 0,
+                      "win_usd": 0.0, "loss_usd": 0.0, "loss_streak": 0}, "last_summary": "",
             "started": ""}
 
 
@@ -56,6 +57,30 @@ def append_run_log(line, path=RUN_LOG, keep=3000):
         f.write("\n".join(lines) + "\n")
 
 
+def backfill_scorecard(stats, trades_path):
+    """One time, for wallets older than the scorecard (added 2026-12-08): total won, total lost and the
+    current losing streak, rebuilt from the SELL rows in trades.csv."""
+    import csv
+    win = loss = 0.0
+    streak = 0
+    try:
+        with open(trades_path, newline="") as f:
+            for r in csv.DictReader(f):
+                if r.get("action") != "SELL":
+                    continue
+                try:
+                    pnl = float(r.get("pnl_usd") or 0)
+                except ValueError:
+                    continue
+                if pnl > 0:
+                    win, streak = win + pnl, 0
+                else:
+                    loss, streak = loss + pnl, streak + 1
+    except OSError:
+        pass
+    stats.update(win_usd=round(win, 6), loss_usd=round(loss, 6), loss_streak=streak)
+
+
 def run(clients, state, now=None, trades_path=None, rejects_path=None, weekly_path=None, outbox_path=None,
         budget=None):
     """One cycle. Returns a short text summary of what happened. `budget` ({"news": n}) lets the scouts
@@ -66,6 +91,8 @@ def run(clients, state, now=None, trades_path=None, rejects_path=None, weekly_pa
     today = local.date().isoformat()
     state.setdefault("started", today)
     state.setdefault("stats", {}).setdefault("writeoffs", 0)
+    if "win_usd" not in state["stats"]:
+        backfill_scorecard(state["stats"], trades_path or executor.TRADES_CSV)
     if not state["started"]:
         state["started"] = today
     if state["daily"]["date"] != today:
@@ -180,6 +207,13 @@ def summary(state):
                      f"({(p.get('last_value', p['cost_usd']) / p['cost_usd'] - 1) * 100:+.0f}%)"
                      for p in state["positions"].values()) or "nothing"
     win = f"{st['wins']}/{st['trades']} wins" if st["trades"] else "no closed trades yet"
+    losses = st["trades"] - st["wins"]
+    if st["wins"] and "win_usd" in st:
+        win += f", avg win ${st['win_usd'] / st['wins']:+.2f}"
+    if losses and "loss_usd" in st:
+        win += f", avg loss ${st['loss_usd'] / losses:+.2f}"
+    if st.get("loss_streak", 0) >= 2:
+        win += f", {st['loss_streak']} losses in a row"
     halted = f"\n⚠️ Buying stopped: {state['halted']}" if state.get("halted") else ""
     days = 0
     if state.get("started") and state["daily"].get("date"):

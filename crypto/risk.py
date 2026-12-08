@@ -17,6 +17,10 @@ def can_buy_anything(state, now):
         return False, "paused (crypto/PAUSE): no new memecoin buys"
     if state.get("halted"):
         return False, f"kill switch on: {state['halted']}"
+    until = state.get("streak_pause_until")
+    if until and dt.datetime.fromisoformat(until) > now:
+        n = state.get("stats", {}).get("loss_streak", 0)
+        return False, f"{n} losses in a row: cooling off until {until[11:16]} UTC"
     eq = equity(state)
     if eq < config.KILL_SWITCH_EQUITY_USD:
         state["halted"] = f"wallet fell to ${eq:.2f} on {now.date()} (limit ${config.KILL_SWITCH_EQUITY_USD:.2f})"
