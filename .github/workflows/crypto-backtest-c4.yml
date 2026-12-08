@@ -1,0 +1,63 @@
+# Runs the crypto c4 backtest (research/backtest_c4_breakout_holdout.py, uses the c3 file) on GitHub's computers.
+# Research only: it never trades and never changes a bot's rules. A few minutes.
+# Starts when the script or this file changes on main, or by hand (Actions -> crypto-backtest-c4 -> Run workflow).
+# Results: research/results/crypto_c4_results.md (committed here) and the crypto bot's Discord channel.
+name: crypto-backtest-c4
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - research/backtest_c4_breakout_holdout.py
+      - .github/workflows/crypto-backtest-c4.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: crypto-backtest-c4
+  cancel-in-progress: true
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Only run while the repo is public (free run-time)
+        id: vis
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "$(gh api repos/${{ github.repository }} --jq .private 2>/dev/null)" = "false" ]; then
+            echo "public=yes" >> "$GITHUB_OUTPUT"
+          else
+            echo "Repo is private (or unknown): backtest skipped so it can't use up the free minutes."
+            echo "public=no" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/setup-python@v5
+        if: steps.vis.outputs.public == 'yes'
+        with:
+          python-version: "3.12"
+      - if: steps.vis.outputs.public == 'yes'
+        run: pip install numpy pandas yfinance requests
+      - name: Run the backtest
+        if: steps.vis.outputs.public == 'yes'
+        timeout-minutes: 45
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          PYTHONUNBUFFERED: "1"
+        run: python research/backtest_c4_breakout_holdout.py
+      - name: Save results
+        if: always() && steps.vis.outputs.public == 'yes'
+        run: |
+          git config user.name "crypto-backtest"
+          git config user.email "crypto-backtest@users.noreply.github.com"
+          git add research/results 2>/dev/null || true
+          git diff --cached --quiet && exit 0
+          git commit -m "Crypto backtest c4 results $(date -u +%Y-%m-%dT%H:%MZ)"
+          for i in 1 2 3 4 5 6; do git pull --rebase origin main && git push origin HEAD:main && exit 0; sleep 10; done
+          exit 1

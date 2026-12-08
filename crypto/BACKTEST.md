@@ -43,8 +43,17 @@ Verdict: promising, not proven. Better than the current rules on every count, bu
 more than luck. Choosing the best-looking version after seeing results would be curve-fitting, so
 any paper test should use a rule picked for an outside reason (e.g. T200, already backtested on stocks).
 
-## c3, running on GitHub (started 2026-12-08 ~05:00 UTC)
-`research/backtest_c3_trend_many_coins.py` via `.github/workflows/crypto-backtest-c3.yml`. The 200-day trend rule
-(T200, fixed in advance) on ~60 coins that were big at some point since 2018, including ones that faded or
-crashed. Pass (fixed in advance), in 2022-2023 AND 2024-now: beats holding, smaller worst drop, coin flip p < 0.05
-(on average growth per coin), and made money over 2022-now combined. Results: `research/results/crypto_c3_results.md`.
+## c3, run 2026-12-08 on GitHub (research/backtest_c3_trend_many_coins.py)
+200-day trend rule (T200, fixed in advance) on 62 Yahoo coins that were big at some point since 2018, incl. faded
+and crashed ones (EOS, NEO, LUNC, FTT, CEL, SRM...). Equal money per coin, cash when out, 0.3% per side.
+
+| Rule | 2022-2023 rule vs hold | 2024-now rule vs hold | 2022-now combined | Coin flip p (22-23 / 24-now) |
+|---|---|---|---|---|
+| **T200 (the test)** | -12% vs -61% | -41% vs -18% | -49% vs -70% | 0.181 / 0.986 |
+| T100 (ref) | -13% vs -61% | -25% vs -18% | -41% vs -70% | 0.032 / 0.675 |
+| T50 (ref) | -2% vs -61% | -8% vs -18% | -28% vs -70% | 0.000 / 0.349 |
+| BRK 20/10 (ref) | -2% vs -61% | +34% vs -18% | +16% vs -70% | 0.045 / 0.083 |
+
+Verdict: T200 FAILED (lost money 2022-now; timing not better than random). Trend rules cut losses on most coins
+(beat holding on 77-89% of coins) but did not make money on this alt-heavy list. BRK was the only one with a
+profit; it was reference-only, so c4 checks it on unseen years (2018-2019, 2020-2021).
