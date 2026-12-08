@@ -19,7 +19,7 @@
     "9BB6NFEcjBCtnNLFko2FqVQBq8HHM13kCyYcdQbgpump": {
       "cost_usd": 2.02,
       "entry_liq": 3568991.58,
-      "last_value": 2.11232,
+      "last_value": 2.115545,
       "opened_at": "2026-12-06T06:58:31.978412+00:00",
       "peak_value": 2.252817,
       "qty_raw": "35012306",
@@ -30,9 +30,9 @@
     "Ai66LHZG9MCzg1WKdawwqduVAXpNDUuV8M3uyq5ppump": {
       "cost_usd": 2.02,
       "entry_liq": 1237482.33,
-      "last_value": 2.058941,
+      "last_value": 2.081837,
       "opened_at": "2026-12-06T19:31:01.265696+00:00",
-      "peak_value": 2.076807,
+      "peak_value": 2.086683,
       "qty_raw": "109498838",
       "sell_fails": 0,
       "symbol": "CATE",
@@ -41,7 +41,7 @@
     "Ce2gx9KGXJ6C9Mp5b5x1sn9Mg87JwEbrQby4Zqo3pump": {
       "cost_usd": 2.02,
       "entry_liq": 1146014.19,
-      "last_value": 1.920844,
+      "last_value": 1.935755,
       "opened_at": "2026-12-07T15:41:26.202812+00:00",
       "peak_value": 2.020641,
       "qty_raw": "98999412",
@@ -51,11 +51,6 @@
     }
   },
   "reject_cache": {
-    "7vfCXTUXx5WJV5JADk17DUJ4ksgau7utNKj4b963voxs": "2026-12-08T03:13:26.586267+00:00",
-    "9cRCn9rGT8V2imeM2BaKs13yhMEais3ruM3rPvTGpump": "2026-12-08T03:15:35.013933+00:00",
-    "CiYjMv6g6QvsAExDtdpcHPraCcZPRNu28Fad4ekEETCH": "2026-12-08T03:32:42.473421+00:00",
-    "DKu9kykSfbN5LBfFXtNNDPaX35o4Fv6vJ9FKk7pZpump": "2026-12-08T03:24:20.394516+00:00",
-    "Dz9mQ9NzkBcCsuGPFJ3r1bS4wgqKMHBPiVuniW8Mbonk": "2026-12-08T03:13:26.586267+00:00",
     "orcaEKTdK7LKz57vaAYr9QeNsVEPfiu6QeMU1kektZE": "2026-12-08T03:38:58.457023+00:00"
   },
   "start_balance": 20.0,
