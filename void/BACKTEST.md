@@ -85,3 +85,11 @@ entry rules but lost to it on the train days for all 9.
 
 **Decision:** no rule change (nothing passed). Use this v3 script for the ~2027-01-05 recheck, on days it has
 never seen. Paper only: nothing here supports real money.
+
+## Running: v4 point-in-time test (on GitHub, started 2026-12-08 ~05:00 UTC)
+
+`research/backtest_void_v4_point_in_time.py`, run by `.github/workflows/void-backtest-v4.yml` (no Colab needed).
+Uses the coins the live bot actually watched (every saved `void/state/state.json` since 2026-12-04), including
+coins that died, only at minutes when the bot watched them and they were RugCheck-clean and 1+ day old. Same
+trading math as v3. 12 entries x 5 exits; picks the best 3 on one half and judges them on the other, both ways.
+Results: `research/results/void_v4_results.md` and the VOID Discord channel. No rule changes without Wyatt.

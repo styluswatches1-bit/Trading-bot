@@ -10,6 +10,9 @@ Claude builds, tests and reviews them, and changes rules only with Wyatt's appro
 | VOID memecoin bot | `void/` | `void-bot.yml` | See `void/README.md` |
 | Watchdog | `scripts/watchdog.py` | `watchdog.yml` | Alerts on Discord when a bot stops |
 
+Research backtests may also run on GitHub: `.github/workflows/void-backtest-v4.yml` runs
+`research/backtest_void_v4_point_in_time.py` when that file changes (never trades, posts results).
+
 `old-bot/` is the retired Claude agent stock bot (Leader/Researcher/Skeptic/Trader, Dec 2–7, 2026),
 kept for reference only. Never run its routines or scripts, and never trade with it.
 
