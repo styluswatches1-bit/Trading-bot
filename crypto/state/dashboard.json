@@ -1,12 +1,12 @@
 {
  "summary": [
   {
-   "updated_at": "2026-12-08T04:24+00:00",
+   "updated_at": "2026-12-08T04:48+00:00",
    "mode": "paper",
-   "wallet": 19.9196,
+   "wallet": 19.9093,
    "cash": 13.7787,
    "start": 20.0,
-   "change_pct": -0.4,
+   "change_pct": -0.45,
    "realized": -0.1613,
    "trades": 10,
    "wins": 4,
@@ -1424,14 +1424,20 @@
    "wallet": 19.9196,
    "cash": 13.7787,
    "holding": 3
+  },
+  {
+   "time": "2026-12-08T04:48+00:00",
+   "wallet": 19.9093,
+   "cash": 13.7787,
+   "holding": 3
   }
  ],
  "positions": [
   {
    "symbol": "Fartcoin ",
    "cost": 2.02,
-   "value": 2.1187,
-   "pnl_pct": 4.89,
+   "value": 2.1242,
+   "pnl_pct": 5.16,
    "best_pct": 11.53,
    "opened": "2026-12-06T06:58+00:00",
    "url": "https://dexscreener.com/solana/bzc9nzfmqkxr6fz1dbph7bdf9broyef6pnzesp7v5iiw"
@@ -1439,8 +1445,8 @@
   {
    "symbol": "CATE",
    "cost": 2.02,
-   "value": 2.0811,
-   "pnl_pct": 3.02,
+   "value": 2.0631,
+   "pnl_pct": 2.13,
    "best_pct": 4.58,
    "opened": "2026-12-06T19:31+00:00",
    "url": "https://dexscreener.com/solana/hmzvseemtzhhvznw9uwbag85hctmfnkbhzux16cy7ca3"
@@ -1448,8 +1454,8 @@
   {
    "symbol": "neet",
    "cost": 2.02,
-   "value": 1.9411,
-   "pnl_pct": -3.91,
+   "value": 1.9432,
+   "pnl_pct": -3.8,
    "best_pct": 0.03,
    "opened": "2026-12-07T15:41+00:00",
    "url": "https://dexscreener.com/solana/5wnu5qhdprgrl37ffcd6tmmqzugqgxwafgz477rshthy"
@@ -4249,6 +4255,20 @@
    "stage": "rug_checker",
    "category": "RugCheck danger: Single holder ownership",
    "reason": "RugCheck danger: Single holder ownership; insider wallet network detected (52 wallets); one wallet holds 49.2%; top 10 wallets hold 58.0%"
+  },
+  {
+   "time": "2026-12-08T04:39+00:00",
+   "symbol": "STONK",
+   "stage": "rug_checker",
+   "category": "insider wallet network detected",
+   "reason": "insider wallet network detected (8751 wallets)"
+  },
+  {
+   "time": "2026-12-08T04:48+00:00",
+   "symbol": "USELESS",
+   "stage": "rug_checker",
+   "category": "top 10 wallets hold 38.5%",
+   "reason": "top 10 wallets hold 38.5%"
   }
  ],
  "funnel": [
@@ -4265,7 +4285,7 @@
   {
    "step": 3,
    "stage": "Blocked by Rug Checker / News",
-   "coins": 176
+   "coins": 170
   },
   {
    "step": 4,
@@ -4276,19 +4296,19 @@
  "skips": [
   {
    "reason": "pool too small",
-   "count": 2196
+   "count": 2180
   },
   {
    "reason": "not rising",
-   "count": 1636
+   "count": 1626
   },
   {
    "reason": "sellers winning",
-   "count": 1369
+   "count": 1363
   },
   {
    "reason": "low volume",
-   "count": 936
+   "count": 929
   }
  ],
  "checklist": [
