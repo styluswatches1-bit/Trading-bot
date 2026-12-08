@@ -8,7 +8,7 @@ Claude builds, tests and reviews them, and changes rules only with Wyatt's appro
 | Stock (rules) bot | `rules/` | `.github/workflows/rules-bot.yml`, weekdays 7:31 PM Central | See `rules/README.md`. Rules in `rules/signals.py`, what it trades in `rules/approved.json` |
 | Crypto bot | `crypto/` | `crypto-bot.yml`, hourly | BTC/ETH/SOL paper wallets (trend, breakout, hold, 20-coin basket). See `crypto/README.md` |
 | Watchdog | `scripts/watchdog.py` | `watchdog.yml` | Alerts on Discord when a bot stops |
-| Options-flow research (NOT a bot) | `flow/` | `flow-backtest-f1.yml` (on push) | Homemade "Flow Bot" idea from Wyatt's TikTok, Dec 8. Rules in `flow/signals.py`; backtest `research/backtest_f1_options_flow.py`; results `research/results/flow_f1_results.md`. No trading code exists; a paper bot only if f1 passes AND Wyatt says go |
+| Options-flow research (NOT a bot) | `flow/` | `flow-backtest-f1.yml` (on push) | Homemade "Flow Bot" idea from Wyatt's TikTok, Dec 8. Rules in `flow/signals.py`; backtest `research/backtest_f1_options_flow.py`; results `research/results/flow_f1_results.md`. **f1 FAILED Dec 8** (lost money, no better than random calls): no options bot. No trading code exists; don't re-tune f1 after seeing results |
 
 Flow screen (Flow Bot-style dashboard, Dec 8): `docs/flow.html` (GitHub Pages, linked from the War Room; reads `rules/state/dashboard.json` written by
 `rules/dashboard_export.py`, `crypto/state/dashboard.json`, and the f1 replay `research/results/flow_f1_replay.json`).

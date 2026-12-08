@@ -175,7 +175,7 @@ function drawMind(names,center){const s=$('mind');s.innerHTML='';M.nodes={};
   M.beams=el('g',{},s);
   names.forEach((nm,i)=>{const a=-Math.PI/2+i*2*Math.PI/names.length,x=M.cx+M.r*Math.cos(a),y=M.cy+M.r*Math.sin(a);
     const dot=el('circle',{cx:x,cy:y,r:3.5,fill:'#4b5870'},s);
-    const tx=el('text',{x:M.cx+(M.r+14)*Math.cos(a),y:M.cy+(M.r+14)*Math.sin(a)+5,'text-anchor':Math.cos(a)>.3?'start':Math.cos(a)<-.3?'end':'middle','font-size':15,fill:'#8b98ad','font-family':'JetBrains Mono, monospace'},s);tx.textContent=nm;
+    const tx=el('text',{x:M.cx+(M.r+14)*Math.cos(a),y:M.cy+(M.r+14)*Math.sin(a)+5,'text-anchor':Math.cos(a)>.3?'start':Math.cos(a)<-.3?'end':'middle','font-size':names.length>12?13:15,fill:'#8b98ad','font-family':'JetBrains Mono, monospace'},s);tx.textContent=nm;
     M.nodes[nm]={x,y,dot,tx}});
   el('circle',{cx:M.cx,cy:M.cy,r:26,fill:'#0b1d1a',stroke:'#2ee59d','stroke-width':1.5},s);
   const c=el('text',{x:M.cx,y:M.cy+4,'text-anchor':'middle','font-size':center.length>5?11:13,'font-weight':800,fill:'#e6edf7','font-family':'JetBrains Mono, monospace'},s);c.textContent=center;
@@ -243,7 +243,9 @@ function flowView(){const F=D.flow;$('sub').textContent='// options flow';$('mod
   $('verdict').innerHTML=`<details class="verdict ${pass?'pass':'fail'}"><summary><b class="${pass?'up':'down'}">${pass?'PASSED the backtest':'FAILED the backtest'}</b> · tap for the ${(m.gates||[]).length} checks</summary><p>${esc(m.verdict)}</p><ul>${(m.gates||[]).map(g=>`<li><span class="${g.ok?'up':'down'}">${g.ok?'PASS':'FAIL'}</span> ${esc(g.gate)} <span class="dim">${esc(g.detail)}</span></li>`).join('')}</ul></details>`;
   $('note').innerHTML=`Replay of a <b>backtest</b> on past Alpaca data (${esc(m.windows.tune[0])} to ${esc(m.locked_run?m.windows.locked[1]:m.windows.check[1])}), not live trades. Picked: ${esc(m.pick)}. $${m.budget} per trade, up to ${m.max_open} open. Tune window = rules learned; check window = first unseen test${m.locked_run?'; locked = the one final test':''}. ${m.synthetic?'<b class="down">FAKE DATA (test file)</b>':''}`;
   drawPipe(PIPES.flow,PIPES.flow.map(()=>({txt:'IDLE'})));
-  drawMind((m.universe||[]).slice(0,24),'GRADER');
+  const cnt={};for(const t of F.trades)cnt[t.t]=(cnt[t.t]||0)+1;            // ring = the 16 stocks it traded most
+  const ring=Object.keys(cnt).sort((x,y)=>cnt[y]-cnt[x]).slice(0,16);
+  drawMind(ring.length?ring:(m.universe||[]).slice(0,16),'GRADER');
   $('ctrl').innerHTML=`<button id="play" aria-pressed="false">▶ play</button><button data-s="1" aria-pressed="true">1×</button><button data-s="4" aria-pressed="false">4×</button><button data-s="16" aria-pressed="false">16×</button><button id="again">↺</button><div class="when" id="when"></div>`;
   $('play').onclick=()=>R.playing?pause():play();$('again').onclick=()=>{resetReplay();play()};
   $('ctrl').querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{R.speed=+b.dataset.s;$('ctrl').querySelectorAll('[data-s]').forEach(x=>x.setAttribute('aria-pressed',x===b));if(R.playing){pause();play()}});

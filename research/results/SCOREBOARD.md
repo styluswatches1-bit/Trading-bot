@@ -18,8 +18,10 @@ Every pass bar was written in the script before it ran. Paper only; no bot rule 
 | Dec 8 | c9: breakout on a third set of 58 smaller coins | yes | FAIL: lost far less than holding (holding -93%/-42%/-85% in 3 periods) but made money only in the 2020-21 bull | no: works on bigger coins, not small fading ones |
 | Dec 8 | c9: sizing trades by volatility | yes | FAIL (pre-set bar): cut losses in every period and drops by a third, but still made money in only 1 of 4 | partly: safer, not profitable on weak coins |
 | Dec 8 | c8: check every 6 hours instead of daily (Coinbase 6-hour bars) | yes | NOT better (more profit in only 1 of 3 periods); daily is fine. Daily breakout on 58 Coinbase-listed coins made money in all 3 periods (+257% / +22% / +95% vs holding +260% / -28% / +23%) | yes: confirms the live wallet's daily design |
+| Dec 8 | f1: homemade options flow (the "Flow Bot" TikTok idea): buy calls the morning after unusual call buying, 30 big stocks, Alpaca option data Mar 2024-Dec 2025 | yes (check window) | FAIL: lost money in tune (614 trades, 32% wins, -4.0% a trade, PF 0.85) and check (388 trades, 33% wins, -1.3%, PF 0.95); no better than random calls on the same stocks; 2026 locked test not run | no: unusual volume carried no edge in daily data |
 
 ## Where things stand
+- **Options flow (Flow Bot idea):** FAILED f1 on Dec 8. Homemade unusual-call alerts lost money in both windows and did about the same as random calls on the same stocks; the grader's facts had almost no link to results (largest correlation 0.08). No options bot. The 2026 option data is still unseen, for a different future idea.
 - **Meme coin bot:** DELETED Dec 8 at Wyatt's request: no rule tested had an edge on the coins it really watched
   (v4/v5: all 115 combos lost money). The forward test v6 was cancelled with it.
 - **Crypto bot:** memecoin buying paused since Dec 8 (rules failed c1); the trend, breakout and hold wallets and the
