@@ -1,23 +1,23 @@
 {
  "summary": [
   {
-   "updated_at": "2026-12-08T00:23+00:00",
+   "updated_at": "2026-12-08T00:47+00:00",
    "mode": "paper",
-   "wallet": 20.439,
-   "cash": 9.8685,
+   "wallet": 20.2082,
+   "cash": 14.1742,
    "start": 20.0,
-   "change_pct": 2.19,
-   "realized": -0.0315,
-   "trades": 7,
-   "wins": 3,
-   "win_rate": 42.9,
+   "change_pct": 1.04,
+   "realized": 0.2342,
+   "trades": 9,
+   "wins": 4,
+   "win_rate": 44.4,
    "writeoffs": 0,
-   "open_count": 5,
+   "open_count": 3,
    "max_open": 5,
    "halted": "",
    "days": 5,
    "runs_24h": 60,
-   "today_realized": -0.3804
+   "today_realized": -0.1147
   }
  ],
  "equity": [
@@ -1364,23 +1364,20 @@
    "wallet": 20.439,
    "cash": 9.8685,
    "holding": 5
+  },
+  {
+   "time": "2026-12-08T00:47+00:00",
+   "wallet": 20.2082,
+   "cash": 14.1742,
+   "holding": 3
   }
  ],
  "positions": [
   {
-   "symbol": "VINE",
-   "cost": 2.02,
-   "value": 1.9141,
-   "pnl_pct": -5.24,
-   "best_pct": 3.24,
-   "opened": "2026-12-06T00:37+00:00",
-   "url": "https://dexscreener.com/solana/58fzjmbx5patnfjpqwwsqkvfprkptkbb5r2vcw4qq3z9"
-  },
-  {
    "symbol": "Fartcoin ",
    "cost": 2.02,
-   "value": 2.1245,
-   "pnl_pct": 5.17,
+   "value": 2.1258,
+   "pnl_pct": 5.24,
    "best_pct": 11.53,
    "opened": "2026-12-06T06:58+00:00",
    "url": "https://dexscreener.com/solana/bzc9nzfmqkxr6fz1dbph7bdf9broyef6pnzesp7v5iiw"
@@ -1388,26 +1385,17 @@
   {
    "symbol": "CATE",
    "cost": 2.02,
-   "value": 1.9985,
-   "pnl_pct": -1.07,
+   "value": 1.9705,
+   "pnl_pct": -2.45,
    "best_pct": 2.81,
    "opened": "2026-12-06T19:31+00:00",
    "url": "https://dexscreener.com/solana/hmzvseemtzhhvznw9uwbag85hctmfnkbhzux16cy7ca3"
   },
   {
-   "symbol": "LAURA",
-   "cost": 2.02,
-   "value": 2.5862,
-   "pnl_pct": 28.03,
-   "best_pct": 31.82,
-   "opened": "2026-12-07T22:28+00:00",
-   "url": "https://dexscreener.com/solana/8xak2nrsqhpvkpeagb8emmzzn9irq2qpcxdcqt8picfw"
-  },
-  {
    "symbol": "neet",
    "cost": 2.02,
-   "value": 1.9471,
-   "pnl_pct": -3.61,
+   "value": 1.9377,
+   "pnl_pct": -4.07,
    "best_pct": 0.03,
    "opened": "2026-12-07T15:41+00:00",
    "url": "https://dexscreener.com/solana/5wnu5qhdprgrl37ffcd6tmmqzugqgxwafgz477rshthy"
@@ -1602,6 +1590,26 @@
    "pnl_usd": null,
    "pnl_pct": null,
    "reason": "signal 50.8 (1h +13.2%, 167 buys / 98 sells, vol $12,848/h); sell test ok (round trip -2.7%); GoPlus: no red flags",
+   "url": "https://dexscreener.com/solana/8xak2nrsqhpvkpeagb8emmzzn9irq2qpcxdcqt8picfw"
+  },
+  {
+   "time": "2026-12-08T00:37+00:00",
+   "action": "SELL",
+   "symbol": "VINE",
+   "usd": 1.89,
+   "pnl_usd": -0.13,
+   "pnl_pct": -6.2,
+   "reason": "held 48h (time limit, -5.2%)",
+   "url": "https://dexscreener.com/solana/58fzjmbx5patnfjpqwwsqkvfprkptkbb5r2vcw4qq3z9"
+  },
+  {
+   "time": "2026-12-08T00:39+00:00",
+   "action": "SELL",
+   "symbol": "LAURA",
+   "usd": 2.41,
+   "pnl_usd": 0.39,
+   "pnl_pct": 19.4,
+   "reason": "trailing stop (fell 13% from best, now +20.4%)",
    "url": "https://dexscreener.com/solana/8xak2nrsqhpvkpeagb8emmzzn9irq2qpcxdcqt8picfw"
   }
  ],
@@ -3957,6 +3965,34 @@
    "stage": "rug_checker",
    "category": "mint authority active",
    "reason": "mint authority active (creator can print more coins); RugCheck danger: Mint Authority still enabled; RugCheck danger: Single holder ownership"
+  },
+  {
+   "time": "2026-12-08T00:40+00:00",
+   "symbol": "ANT",
+   "stage": "rug_checker",
+   "category": "mint authority active",
+   "reason": "mint authority active (creator can print more coins); freeze authority active (creator can freeze your coins); RugCheck danger: Mint Authority still enabled; RugCheck danger: Permanent Control Enabled"
+  },
+  {
+   "time": "2026-12-08T00:42+00:00",
+   "symbol": "WASTED",
+   "stage": "rug_checker",
+   "category": "insider wallet network detected",
+   "reason": "insider wallet network detected (940 wallets)"
+  },
+  {
+   "time": "2026-12-08T00:44+00:00",
+   "symbol": "OPCAT",
+   "stage": "rug_checker",
+   "category": "insider wallet network detected",
+   "reason": "insider wallet network detected (26 wallets)"
+  },
+  {
+   "time": "2026-12-08T00:46+00:00",
+   "symbol": "CLAUDIA",
+   "stage": "rug_checker",
+   "category": "insider wallet network detected",
+   "reason": "insider wallet network detected (107 wallets)"
   }
  ],
  "funnel": [
@@ -3973,7 +4009,7 @@
   {
    "step": 3,
    "stage": "Blocked by Rug Checker / News",
-   "coins": 207
+   "coins": 206
   },
   {
    "step": 4,
@@ -3984,19 +4020,19 @@
  "skips": [
   {
    "reason": "pool too small",
-   "count": 2271
+   "count": 2209
   },
   {
    "reason": "not rising",
-   "count": 1689
+   "count": 1645
   },
   {
    "reason": "sellers winning",
-   "count": 1392
+   "count": 1354
   },
   {
    "reason": "low volume",
-   "count": 911
+   "count": 888
   }
  ],
  "checklist": [
@@ -4009,9 +4045,9 @@
   },
   {
    "item": "Closed trades",
-   "current": 7,
+   "current": 9,
    "target": 30,
-   "progress": 0.233,
+   "progress": 0.3,
    "status": "not yet"
   },
   {

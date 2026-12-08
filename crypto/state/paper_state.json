@@ -1,33 +1,24 @@
 {
-  "cash": 9.868523,
+  "cash": 14.174217,
   "cooldown": {
     "5UUH9RTDiSpq6HKS6bp4NdU9PNJpXRXuiw6ShBTBhgH2": "2026-12-08T21:55:37.342289+00:00",
-    "ACb7gZZvc73phDQfaLxUffHcdBymyiJsGCqioFQrpump": "2026-12-08T22:18:02.569818+00:00"
+    "6AJcP7wuLwmRYLBNbi825wgguaPsWzPBEHcHndpRpump": "2026-12-09T00:37:35.797003+00:00",
+    "ACb7gZZvc73phDQfaLxUffHcdBymyiJsGCqioFQrpump": "2026-12-08T22:18:02.569818+00:00",
+    "CEiGQGYpAtgP6X6RSusNg17UBEAYgWBnzsNegLyTETCH": "2026-12-09T00:39:07.827230+00:00"
   },
   "daily": {
     "date": "2026-12-07",
-    "realized": -0.380401
+    "realized": -0.114707
   },
   "halted": "",
   "last_summary": "2026-12-06",
   "last_weekly": "2026-12-04",
   "outbox_sent": "84ed5b7eb3f7dc29",
   "positions": {
-    "6AJcP7wuLwmRYLBNbi825wgguaPsWzPBEHcHndpRpump": {
-      "cost_usd": 2.02,
-      "entry_liq": 1160257.91,
-      "last_value": 1.914148,
-      "opened_at": "2026-12-06T00:37:31.600232+00:00",
-      "peak_value": 2.085485,
-      "qty_raw": "281341522",
-      "sell_fails": 0,
-      "symbol": "VINE",
-      "url": "https://dexscreener.com/solana/58fzjmbx5patnfjpqwwsqkvfprkptkbb5r2vcw4qq3z9"
-    },
     "9BB6NFEcjBCtnNLFko2FqVQBq8HHM13kCyYcdQbgpump": {
       "cost_usd": 2.02,
       "entry_liq": 3568991.58,
-      "last_value": 2.1245,
+      "last_value": 2.1258,
       "opened_at": "2026-12-06T06:58:31.978412+00:00",
       "peak_value": 2.252817,
       "qty_raw": "35012306",
@@ -38,7 +29,7 @@
     "Ai66LHZG9MCzg1WKdawwqduVAXpNDUuV8M3uyq5ppump": {
       "cost_usd": 2.02,
       "entry_liq": 1237482.33,
-      "last_value": 1.998462,
+      "last_value": 1.970532,
       "opened_at": "2026-12-06T19:31:01.265696+00:00",
       "peak_value": 2.076807,
       "qty_raw": "109498838",
@@ -46,21 +37,10 @@
       "symbol": "CATE",
       "url": "https://dexscreener.com/solana/hmzvseemtzhhvznw9uwbag85hctmfnkbhzux16cy7ca3"
     },
-    "CEiGQGYpAtgP6X6RSusNg17UBEAYgWBnzsNegLyTETCH": {
-      "cost_usd": 2.02,
-      "entry_liq": 36981.47,
-      "last_value": 2.586227,
-      "opened_at": "2026-12-07T22:28:22.445939+00:00",
-      "peak_value": 2.662787,
-      "qty_raw": "10980810594",
-      "sell_fails": 0,
-      "symbol": "LAURA",
-      "url": "https://dexscreener.com/solana/8xak2nrsqhpvkpeagb8emmzzn9irq2qpcxdcqt8picfw"
-    },
     "Ce2gx9KGXJ6C9Mp5b5x1sn9Mg87JwEbrQby4Zqo3pump": {
       "cost_usd": 2.02,
       "entry_liq": 1146014.19,
-      "last_value": 1.9471,
+      "last_value": 1.937693,
       "opened_at": "2026-12-07T15:41:26.202812+00:00",
       "peak_value": 2.020641,
       "qty_raw": "98999412",
@@ -69,13 +49,18 @@
       "url": "https://dexscreener.com/solana/5wnu5qhdprgrl37ffcd6tmmqzugqgxwafgz477rshthy"
     }
   },
-  "reject_cache": {},
+  "reject_cache": {
+    "2j5SaS7xy776qCBpyPQbZjyQSAtKiFgrwjfErthnW2ZM": "2026-12-08T01:16:55.122572+00:00",
+    "ANTBTZQ1EUuTxUs3tfeampxdqTWPHmwyJmcWj4xoAyNe": "2026-12-08T01:10:37.827182+00:00",
+    "BJL6UgRceGFc5JVtX7EPrVQdCbertqNtyVdAFWyHETCH": "2026-12-08T01:14:49.478534+00:00",
+    "GexThZHgaswpAQ7Fi8QrHFubjPimUNSYhJiAA7XZpump": "2026-12-08T01:12:43.680346+00:00"
+  },
   "start_balance": 20.0,
   "started": "2026-12-03",
   "stats": {
-    "realized": -0.031477,
-    "trades": 7,
-    "wins": 3,
+    "realized": 0.234217,
+    "trades": 9,
+    "wins": 4,
     "writeoffs": 0
   }
 }
