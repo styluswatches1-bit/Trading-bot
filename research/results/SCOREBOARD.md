@@ -17,6 +17,7 @@ Every pass bar was written in the script before it ran. Paper only; no bot rule 
 | Dec 8 | c7: breakout on 50 stock/bond/gold ETFs since 2007 | yes | FAIL: small profits, smaller drops, but timing no better than random in 4 of 5 periods; S&P-trend fix failed too | no: the edge is crypto-specific |
 | Dec 8 | c9: breakout on a third set of 58 smaller coins | yes | FAIL: lost far less than holding (holding -93%/-42%/-85% in 3 periods) but made money only in the 2020-21 bull | no: works on bigger coins, not small fading ones |
 | Dec 8 | c9: sizing trades by volatility | yes | FAIL (pre-set bar): cut losses in every period and drops by a third, but still made money in only 1 of 4 | partly: safer, not profitable on weak coins |
+| Dec 8 | c8: check every 6 hours instead of daily (Coinbase 6-hour bars) | yes | NOT better (more profit in only 1 of 3 periods); daily is fine. Daily breakout on 58 Coinbase-listed coins made money in all 3 periods (+257% / +22% / +95% vs holding +260% / -28% / +23%) | yes: confirms the live wallet's daily design |
 
 ## Where things stand
 - **Meme coin bot:** no rule tested has an edge on the coins it really watches. The only honest next test is new

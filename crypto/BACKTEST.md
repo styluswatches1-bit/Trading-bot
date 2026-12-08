@@ -132,3 +132,13 @@ Verdict: **BRK FAILED** on these coins (made money only in the 2020-21 bull) alt
 Volatility sizing (trade size = 60% / the coin's 30-day volatility, at most a full position) cut losses and drops in
 every period and beat random timing in 3 of 4, but still made money in only 1 of 4, so it did not pass. Takeaway:
 the breakout needs coins with real, lasting trends (bigger coins); on small fading coins it only loses less.
+
+## c8, run 2026-12-08 (research/backtest_c8_breakout_6h.py)
+Daily vs every-6-hours breakout (same 20/10-day spans) on 58 Coinbase-listed coins, Coinbase 6-hour bars, 0.3% cost.
+| Period | Coins | DAILY | 6H | Holding | DAILY drop | 6H drop | DAILY p | 6H p |
+|---|---|---|---|---|---|---|---|---|
+| 2019-2020 | 6 | +257% | +233% | +260% | -31% | -26% | 0.013 | 0.019 |
+| 2021-2022 | 24 | +22% | +65% | -28% | -52% | -41% | 0.404 | 0.065 |
+| 2023-now | 56 | +95% | +74% | +23% | -48% | -48% | 0.000 | 0.000 |
+Verdict: 6-hour checks are **NOT better** (more profit in 1 of 3), so the paper wallet's once-a-day design stays.
+Side note: on Coinbase-listed (bigger, vetted) coins the daily breakout made money in all 3 periods.
