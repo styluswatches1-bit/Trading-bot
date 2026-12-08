@@ -4,8 +4,20 @@
   "qty": 0
  },
  "sleeves": {},
- "pending": [],
+ "pending": [
+  {
+   "oid": "c97ce028-882b-4b47-af4d-5535f390989e",
+   "date": "2026-12-07",
+   "role": "core",
+   "side": "buy",
+   "symbol": "GLD",
+   "qty": 202,
+   "why": "core switch"
+  }
+ ],
  "not_approved_said": "2026-12-07",
  "last_run": "2026-12-07",
- "last_status": "not approved"
+ "last_status": "ok",
+ "start_equity": 100000.0,
+ "peak": 100000.0
 }
