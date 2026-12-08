@@ -367,3 +367,7 @@ time,symbol,mint,price,liquidity,stage,reason
 2026-12-08T04:21:56.997470+00:00,ANSEM,9cRCn9rGT8V2imeM2BaKs13yhMEais3ruM3rPvTGpump,0.02037,735702.66,rug_checker,RugCheck danger: Single holder ownership; insider wallet network detected (52 wallets); one wallet holds 49.2%; top 10 wallets hold 58.0%
 2026-12-08T04:39:31.106236+00:00,STONK,6GmAFSYs4gk3FDao5FzzySQpPZaWsa4rUJHacpMpUNgx,0.05207,504196.3,rug_checker,insider wallet network detected (8751 wallets)
 2026-12-08T04:48:04.299968+00:00,USELESS,Dz9mQ9NzkBcCsuGPFJ3r1bS4wgqKMHBPiVuniW8Mbonk,0.08087,2275098.06,rug_checker,top 10 wallets hold 38.5%
+2026-12-08T04:52:39.960155+00:00,JOB,9Pq7aLAbhDG2tTnS22cm6kuysZVcZpLFE368HWuypump,0.003864,217187.13,rug_checker,insider wallet network detected (385 wallets)
+2026-12-08T05:09:41.354406+00:00,STONK,6GmAFSYs4gk3FDao5FzzySQpPZaWsa4rUJHacpMpUNgx,0.05252,507839.64,rug_checker,RugCheck report unavailable
+2026-12-08T05:13:11.078264+00:00,PsyopAnime,2nP9yKQNSGQy851iyawDvBkzkK2R2aqKArQCKc2gpump,0.0007345,140138.12,rug_checker,insider wallet network detected (22 wallets)
+2026-12-08T05:13:11.078264+00:00,STONK,6GmAFSYs4gk3FDao5FzzySQpPZaWsa4rUJHacpMpUNgx,0.05252,506703.05,rug_checker,insider wallet network detected (8751 wallets)
