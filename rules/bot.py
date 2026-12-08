@@ -261,9 +261,28 @@ class Bot:
         eng, safe = core["engine"], core["safe"]
         on = bool(sg.core_in_engine(C[eng].dropna(), core.get("n", 200), core.get("kind", "sma")).iloc[-1])
         target = eng if on else safe
+        why = f"{eng} {'above' if on else 'below'} its 200-day"
+        c = C[target].dropna()
+        px = float(c.iloc[-1])
+        vc = sg.CORE_VOL
+        mult = float(sg.core_scale(c, vc["n"], vc["median"]).iloc[-1]) if vc else 1.0
+        size = f"core at {mult:.0%} of full size" if vc else "full size"
+        want = math.floor(core.get("weight", 0.7) * mult * equity / px)
         cur = self.state["core"]
         if cur["symbol"] == target:
-            self.say(f"Core: holding {target} ({eng} {'above' if on else 'below'} its 200-day).")
+            diff = want - cur["qty"]
+            band = vc["band"] * equity if vc else math.inf          # no control: never resize (the old behavior)
+            if diff == 0 or abs(diff) * px < band:
+                self.say(f"Core: holding {cur['qty']} {target} ({why}; {size}).")
+                return
+            if diff < 0:                                             # jumpier than usual: hold less (allowed even when paused)
+                self.pend(self.b.sell(target, -diff), role="core", side="sell", symbol=target, qty=-diff, why="core resize")
+                self.say(f"Core: SELL {-diff} {target} at the open ({target} jumpier than usual; {size}).")
+            elif paused:
+                self.say(f"Core: would buy {diff} more {target} ({size}), but the bot is paused.")
+            else:
+                self.pend(self.b.buy(target, diff), role="core", side="buy", symbol=target, qty=diff, why="core resize")
+                self.say(f"Core: BUY {diff} more {target} at the open ({target} calmer again; {size}).")
             return
         if cur["symbol"] and cur["qty"]:
             self.pend(self.b.sell(cur["symbol"], cur["qty"]), role="core", side="sell", symbol=cur["symbol"], qty=cur["qty"], why="core switch")
@@ -271,10 +290,9 @@ class Bot:
         if paused:
             self.say(f"Core: would buy {target}, but the bot is paused.")
             return
-        qty = math.floor(core.get("weight", 0.7) * equity / float(C[target].dropna().iloc[-1]))
-        if qty > 0:
-            self.pend(self.b.buy(target, qty), role="core", side="buy", symbol=target, qty=qty, why="core switch")
-            self.say(f"Core: BUY {qty} {target} at the open ({eng} {'above' if on else 'below'} its 200-day).")
+        if want > 0:
+            self.pend(self.b.buy(target, want), role="core", side="buy", symbol=target, qty=want, why="core switch")
+            self.say(f"Core: BUY {want} {target} at the open ({why}; {size}).")
 
     def do_sleeves(self, ap, sleeves, bars, equity, no_new):
         O, H, L, C = bars["O"], bars["H"], bars["L"], bars["C"]

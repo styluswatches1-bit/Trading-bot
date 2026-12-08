@@ -15,3 +15,11 @@
   Locked 2025-now: account +12.2%/yr, max drop -18.9% | core alone +14.5%/yr, -26.0% | SPY +12.3%/yr, -19.8%.
   AAPL-cross locked +13.5% vs holding AAPL +46%. Caveat: AAPL was picked by the video after a strong run.
   Bench (passed locked, not picked): QQQ-dip. Settings NOT tuned after seeing the locked test.
+- 2026-12-08: CORE VOLATILITY CONTROL switched on (Wyatt: "do what you want" after seeing the results). Backtest v10
+  (research/backtest_v10_drawdown.py, results research/results/rules_v10_results.md) rebuilt the live bot from
+  approved.json and tested 4 drop controls against rules fixed before running; only the volatility control passed.
+  The core holds 70% x (asset's 1-year median 20-day volatility / its current 20-day volatility, max 1) and is only
+  resized when the target moves 10%+ of the account. Banded result: 2012-22 +11.1%/yr, worst drop -16.1% (was +12.0%,
+  -22.5%); 2023-24 +24.2%/yr, -9.9% (was +25.9%, -11.4%); 2025-now (already seen) +10.7%/yr, -16.3% (was +12.2%, -18.9%).
+  About 12 core trades a year (was ~5). Lives in signals.py (CORE_VOL; None = off); approved.json unchanged.
+  Still above the 10% real-money limit: put at most ~55% of real money in the bot.

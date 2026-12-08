@@ -85,6 +85,21 @@ def core_in_engine(c, n=200, kind="sma"):
     return (c > line) & line.notna()
 
 
+# Core volatility control (backtest v10, Dec 8, 2026; Wyatt said go). The core holds less of its asset while that asset
+# is jumpier than usual, and only resizes when the change is at least `band` of the account. Passed all 3 pre-set
+# rules: worst drop 22.5% -> 16.1% (2012-22) and 11.4% -> 9.9% (2023-24) for ~1-2 points a year less return.
+# Set CORE_VOL = None to turn it off (the core then always holds its full weight, as before).
+CORE_VOL = {"n": 20, "median": 252, "band": 0.10}
+
+
+def core_scale(c, n=20, med=252):
+    """Core size multiplier between 0 and 1: the asset's typical (1-year median) 20-day volatility divided by its
+    current 20-day volatility, never above 1. Uses data up to each day's close only."""
+    v = c.pct_change().rolling(n, min_periods=n).std()
+    m = v.rolling(med, min_periods=med // 2).median()
+    return (m / v).clip(upper=1.0).fillna(1.0)
+
+
 def entry_signal(kind, c, p):
     """True on days whose close says 'buy at the next open'."""
     if kind == "cross":

@@ -9,7 +9,7 @@ Orders fill at the next morning's open. It must be the only thing trading Wyatt'
 | Rules file | `signals.py` | Core switch, dip buy, breakout, 20/50 moving-average crossover, exits. The backtest carries an exact copy (a test checks) |
 | Backtest | `../research/backtest_v9_rules_first.py` | Self-checks the backtester, asset study, core, sleeve funnel, account, ONE locked test |
 | Approved rules | `approved.json` | Pasted from a passing v9 run. Missing/failed/synthetic = the bot does nothing |
-| Bot | `bot.py`, `broker.py` | Core 70% (engine above 200-day, else safe asset) + up to 3 sleeves x 10%. No borrowing |
+| Bot | `bot.py`, `broker.py` | Core up to 70% (engine above 200-day, else safe asset; smaller while that asset is jumpier than usual, see CHANGELOG Dec 8) + up to 3 sleeves x 10%. No borrowing |
 | AI layer | `FED-SHADOW.md` | Claude makes one call per Fed statement, saved but NOT traded (shadow) |
 | Reviews | `REVIEW.md` | Weekly checks, monthly sleeve check, quarterly re-pick (Wyatt approves) |
 

@@ -1,6 +1,7 @@
 """Offline tests for the rules bot (rules/). No network, no keys: the broker is faked.
 Run:  python -m unittest tests.test_rules -v"""
 import json
+import math
 import pathlib
 import tempfile
 import unittest
@@ -216,6 +217,93 @@ class RulesTests(unittest.TestCase):
         self.assertIn('PAPER_URL = "https://paper-api.alpaca.markets"', src)
         self.assertNotIn("ALPACA_ENDPOINT", src)
         self.assertNotIn("ALLOW_LIVE", src)
+
+
+def jumpy(n=400, end="2026-12-07", jump=0.04):
+    """Rising prices whose last 20 days are 4x jumpier than usual (for the core volatility control)."""
+    b = bars(n, end, trend=0.002, seed=1)
+    rng = np.random.default_rng(5)
+    c = b["C"]["QQQ"].to_numpy().copy()
+    r = np.diff(np.log(c))
+    r[-20:] = rng.normal(0.004, jump, 20)
+    c = c[0] * np.exp(np.r_[0, np.cumsum(r)])
+    for k, f in (("C", 1.0), ("O", 0.999), ("H", 1.01), ("L", 0.99)):
+        b[k]["QQQ"] = c * f
+    return b
+
+
+class CoreVolTests(unittest.TestCase):
+    """Core volatility control (v10, Dec 8, 2026): hold less of the core asset while it is jumpier than usual."""
+    setUp = RulesTests.setUp
+    bot = RulesTests.bot
+
+    def hold(self, broker, sym, qty):
+        st = self.tmp / "state"
+        st.mkdir(parents=True, exist_ok=True)
+        (st / "state.json").write_text(json.dumps({"core": {"symbol": sym, "qty": qty}, "sleeves": {}, "pending": [],
+                                                   "start_equity": 100000.0}))
+        broker.pos[sym] = qty
+
+    def want(self, b, sym, equity=100_000):
+        c = b["C"][sym].dropna()
+        return math.floor(0.7 * float(sg.core_scale(c).iloc[-1]) * equity / float(c.iloc[-1]))
+
+    def core_orders(self, fb, side):
+        return [o for o in fb.orders.values() if o["symbol"] == "QQQ" and o["side"] == side]
+
+    def test_core_scale_is_0_to_1_and_never_looks_ahead(self):
+        c = jumpy()["C"]["QQQ"]
+        s = sg.core_scale(c)
+        self.assertTrue(((s >= 0) & (s <= 1)).all())
+        self.assertLess(float(s.iloc[-1]), 0.5)                     # a 4x jumpier month -> much smaller core
+        for d in c.index[300::23]:
+            self.assertAlmostEqual(float(s.loc[d]), float(sg.core_scale(c.loc[:d]).loc[d]))
+
+    def test_jumpy_core_is_sold_down_to_its_target(self):
+        b = jumpy()
+        fb = FakeBroker(b)
+        full = math.floor(0.7 * 100_000 / float(b["C"]["QQQ"].iloc[-1]))
+        self.hold(fb, "QQQ", full)
+        self.bot(fb).run()
+        sells = self.core_orders(fb, "sell")
+        self.assertEqual(len(sells), 1)
+        self.assertEqual(full - int(sells[0]["qty"]), self.want(b, "QQQ"))
+
+    def test_small_change_holds(self):
+        b = bars(trend=0.002)
+        fb = FakeBroker(b)
+        self.hold(fb, "QQQ", self.want(b, "QQQ") + 3)              # a few shares off: inside the 10% band
+        self.bot(fb).run()
+        self.assertEqual(self.core_orders(fb, "buy") + self.core_orders(fb, "sell"), [])
+
+    def test_calmer_core_buys_back_up_but_never_while_paused(self):
+        b = bars(trend=0.002)
+        fb = FakeBroker(b)
+        w = self.want(b, "QQQ")
+        self.hold(fb, "QQQ", w // 3)
+        (self.tmp / "PAUSE").write_text("x")
+        self.bot(fb).run()
+        self.assertEqual(self.core_orders(fb, "buy"), [])
+        (self.tmp / "PAUSE").unlink()
+        self.hold(fb, "QQQ", w // 3)
+        self.bot(fb, "2026-12-07").run()
+        buys = self.core_orders(fb, "buy")
+        self.assertEqual([int(o["qty"]) for o in buys], [w - w // 3])
+
+    def test_new_core_buy_is_sized_down_when_jumpy(self):
+        b = jumpy()
+        fb = FakeBroker(b)
+        self.bot(fb).run()
+        self.assertEqual([int(o["qty"]) for o in self.core_orders(fb, "buy")], [self.want(b, "QQQ")])
+
+    def test_turning_it_off_restores_full_size(self):
+        import unittest.mock as m
+        b = jumpy()
+        fb = FakeBroker(b)
+        with m.patch.object(sg, "CORE_VOL", None):
+            self.bot(fb).run()
+        full = math.floor(0.7 * 100_000 / float(b["C"]["QQQ"].iloc[-1]))
+        self.assertEqual([int(o["qty"]) for o in self.core_orders(fb, "buy")], [full])
 
 
 if __name__ == "__main__":
