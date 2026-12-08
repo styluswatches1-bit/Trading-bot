@@ -13,7 +13,7 @@ Claude builds, tests and reviews them, and changes rules only with Wyatt's appro
 Research backtests may also run on GitHub: `.github/workflows/void-backtest-v4.yml` / `-v5.yml` run
 `research/backtest_void_v4_point_in_time.py` / `research/backtest_void_v5_young_coins.py` when that file changes
 (never trade, post results).
-`crypto-backtest-c3.yml` ... `-c8.yml` do the same for the c3 ... c8 scripts. Progress: `research/results/SCOREBOARD.md`. Overnight log:
+`crypto-backtest-c3.yml` ... `-c9.yml` do the same for the c3 ... c9 scripts. Progress: `research/results/SCOREBOARD.md`. Overnight log:
 `research/results/OVERNIGHT.md`.
 
 `old-bot/` is the retired Claude agent stock bot (Leader/Researcher/Skeptic/Trader, Dec 2–7, 2026),
