@@ -1,12 +1,12 @@
 {
  "summary": [
   {
-   "updated_at": "2026-12-08T09:42+00:00",
+   "updated_at": "2026-12-08T10:07+00:00",
    "mode": "paper",
-   "wallet": 19.5482,
+   "wallet": 19.5329,
    "cash": 15.531,
    "start": 20.0,
-   "change_pct": -2.26,
+   "change_pct": -2.34,
    "realized": -0.429,
    "trades": 12,
    "wins": 5,
@@ -1502,14 +1502,20 @@
    "wallet": 19.5482,
    "cash": 15.531,
    "holding": 2
+  },
+  {
+   "time": "2026-12-08T10:07+00:00",
+   "wallet": 19.5329,
+   "cash": 15.531,
+   "holding": 2
   }
  ],
  "positions": [
   {
    "symbol": "CATE",
    "cost": 2.02,
-   "value": 2.0695,
-   "pnl_pct": 2.45,
+   "value": 2.0642,
+   "pnl_pct": 2.19,
    "best_pct": 4.58,
    "opened": "2026-12-06T19:31+00:00",
    "url": "https://dexscreener.com/solana/hmzvseemtzhhvznw9uwbag85hctmfnkbhzux16cy7ca3"
@@ -1517,8 +1523,8 @@
   {
    "symbol": "neet",
    "cost": 2.02,
-   "value": 1.9478,
-   "pnl_pct": -3.58,
+   "value": 1.9377,
+   "pnl_pct": -4.07,
    "best_pct": 0.03,
    "opened": "2026-12-07T15:41+00:00",
    "url": "https://dexscreener.com/solana/5wnu5qhdprgrl37ffcd6tmmqzugqgxwafgz477rshthy"
@@ -4565,6 +4571,27 @@
    "stage": "rug_checker",
    "category": "insider wallet network detected",
    "reason": "insider wallet network detected (3141 wallets); one wallet holds 24.8%; top 10 wallets hold 64.7%"
+  },
+  {
+   "time": "2026-12-08T09:51+00:00",
+   "symbol": "PUMP",
+   "stage": "rug_checker",
+   "category": "one wallet holds 28.0%",
+   "reason": "one wallet holds 28.0%; top 10 wallets hold 59.7%"
+  },
+  {
+   "time": "2026-12-08T10:03+00:00",
+   "symbol": "JUP",
+   "stage": "rug_checker",
+   "category": "insider wallet network detected",
+   "reason": "insider wallet network detected (3142 wallets); one wallet holds 24.8%; top 10 wallets hold 64.7%"
+  },
+  {
+   "time": "2026-12-08T10:07+00:00",
+   "symbol": "Pois",
+   "stage": "rug_checker",
+   "category": "insider wallet network detected",
+   "reason": "insider wallet network detected (721 wallets)"
   }
  ],
  "funnel": [
@@ -4581,7 +4608,7 @@
   {
    "step": 3,
    "stage": "Blocked by Rug Checker / News",
-   "coins": 123
+   "coins": 122
   },
   {
    "step": 4,
@@ -4592,19 +4619,19 @@
  "skips": [
   {
    "reason": "pool too small",
-   "count": 2114
+   "count": 2117
   },
   {
    "reason": "not rising",
-   "count": 1646
+   "count": 1622
   },
   {
    "reason": "sellers winning",
-   "count": 1325
+   "count": 1311
   },
   {
    "reason": "low volume",
-   "count": 961
+   "count": 967
   }
  ],
  "checklist": [
