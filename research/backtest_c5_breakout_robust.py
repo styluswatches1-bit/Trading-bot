@@ -26,7 +26,8 @@ spec = importlib.util.spec_from_file_location("c3", os.path.join(HERE, "backtest
 c3 = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(c3)
 
-c3.MIN_HISTORY = 60
+c3.MIN_HISTORY = 30    # as c4. (The first c5 run used 60, which dropped 2018-2019: Yahoo's prices for most coins
+                       # start in Nov 2017. Fixed so all 4 planned periods run; the checks are unchanged.)
 OUT_MD = os.environ.get("BT_OUT", "research/results/crypto_c5_results.md")
 PERIODS = {"2018-2019": ("2018-01-01", "2019-12-31"), "2020-2021": ("2020-01-01", "2021-12-31"),
            "2022-2023": ("2022-01-01", "2023-12-31"), "2024-now": ("2024-01-01", "2100-01-01")}

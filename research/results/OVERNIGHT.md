@@ -29,3 +29,9 @@ fixed before the run:
 Together with c3 (2022-now: +16% vs holding -70%), that is four periods in a row where it made money with much
 smaller drops. Caveats: most of these coins are not on Solana, and big gains came from big bull runs. Test 4
 checks it is not fragile before anything is suggested for the crypto bot.
+
+## 4. c5, first run (a mistake on my side)
+The first c5 run required 60 days of prices before each period, which left 2018-2019 with too few coins, so every
+"3 of 4 periods" check became "3 of 3". Re-run with 30 days (as c4), checks unchanged. First-run numbers, for the
+record (2020-2021 / 2022-2023 / 2024-now): 1% cost +890% / -18% / -0%; 2-day delay +1043% / -6% / +39%;
+10/5 +1001% / -24% / -12%; 30/15 +1711% / -3% / +75%; 55/20 +1255% / +11% / +23%.
