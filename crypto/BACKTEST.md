@@ -142,3 +142,10 @@ Daily vs every-6-hours breakout (same 20/10-day spans) on 58 Coinbase-listed coi
 | 2023-now | 56 | +95% | +74% | +23% | -48% | -48% | 0.000 | 0.000 |
 Verdict: 6-hour checks are **NOT better** (more profit in 1 of 3), so the paper wallet's once-a-day design stays.
 Side note: on Coinbase-listed (bigger, vetted) coins the daily breakout made money in all 3 periods.
+
+## Added 2026-12-08 (Wyatt: fix the risks): hold wallet and breakout basket
+- Hold wallet: BTC/ETH/SOL bought once, never sold ($10 each): the live yardstick for the trend and breakout wallets.
+- Breakout basket: the same BRK 20/10 on 20 big Kraken coins ($10 each, quiet). Written down in advance: after 6
+  months (about 2027-06-08) the rule counts as still working live if the basket made money OR lost clearly less than
+  holding its 20 coins equally, with a smaller worst drop. It trades ~7x more often than the 3-coin wallet, so this
+  verdict is much surer than the 3-coin wallet's alone.

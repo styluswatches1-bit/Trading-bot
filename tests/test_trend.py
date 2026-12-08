@@ -1,4 +1,5 @@
 """Tests for the crypto bot's separate trend wallet (crypto/trend.py). No network."""
+import json
 import os
 import tempfile
 import unittest
@@ -156,6 +157,70 @@ class DailyAllTests(unittest.TestCase):
             paths = {"sma200": os.path.join(d, "t.json"), "breakout": os.path.join(d, "b.json")}
             self.assertIn("error", trend.daily_all(lambda m: None, get=boom, paths=paths))
             self.assertIsNone(trend.daily_all(lambda m: None, get=lambda u, p: None, paths=paths))
+
+
+
+class HoldAndBasketTests(unittest.TestCase):
+    """Hold wallet (the just-hold yardstick) and the quiet 20-coin breakout basket (added 2026-12-08)."""
+    def test_hold_buys_once_and_never_sells(self):
+        s, sent = trend.new_state(), []
+        line = trend.step(s, closes([100.0]), sent.append, "hold")
+        self.assertIn("bought BTC", line)
+        self.assertTrue(all(m.startswith("📈 Hold wallet (paper)") for m in sent))
+        crash = closes([100.0, 10.0])
+        line = trend.step(s, crash, sent.append, "hold")
+        self.assertNotIn("sold", line)
+        self.assertGreater(s["slots"]["BTC"]["qty"], 0)
+        self.assertEqual(len(sent), 3)                     # one buy per coin, then nothing
+
+    def test_basket_skips_coins_without_todays_price(self):
+        s = trend.new_state(trend.BASKET)
+        data = {"BTC": series([100.0] * 20 + [101.0]), "ETH": series([100.0] * 20 + [99.0]),
+                "SOL": series([100.0] * 19 + [101.0])}     # SOL is a day behind
+        line = trend.step(s, data, lambda m: None, "breakout", "Breakout basket", strict=False)
+        self.assertIn("bought BTC", line)
+        self.assertIn("SOL no price", line)
+        self.assertEqual(s["slots"]["SOL"]["qty"], 0)
+        self.assertIn("of 20 coins held", line)
+
+    def wallets(self, d):
+        return {"hold": dict(trend.WALLETS["hold"], file=os.path.join(d, "h.json")),
+                "basket": dict(trend.WALLETS["basket"], file=os.path.join(d, "k.json"))}
+
+    def kraken(self, prices):
+        calls = []
+        def get(url, params):
+            calls.append(params["pair"])
+            out = [[1767225600 + i * 86400, "1", "1", "1", str(p), "1", "1", 1] for i, p in enumerate(prices)]
+            return {"error": [], "result": {"X": out + [out[-1]], "last": 1}}
+        return get, calls
+
+    def test_basket_is_quiet_and_hold_is_loud(self):
+        sent = []
+        with tempfile.TemporaryDirectory() as d:
+            w = self.wallets(d)
+            get, calls = self.kraken([100.0] * 20 + [101.0])
+            trend.daily_all(sent.append, get=get, wallets=w)           # both start quietly
+            self.assertEqual(sent, [])
+            get, calls = self.kraken([100.0] * 20 + [101.0, 130.0])
+            line = trend.daily_all(sent.append, get=get, wallets=w)
+            self.assertIn("breakout basket", line)
+            self.assertIn("20 of 20 coins held", line)
+            self.assertTrue(sent and all("Hold wallet" in m for m in sent))   # no basket messages
+            self.assertEqual(len(set(calls)), 20)                  # one download per coin
+
+    def test_no_download_once_every_wallet_decided_yesterday(self):
+        import datetime as dt
+        with tempfile.TemporaryDirectory() as d:
+            w = self.wallets(d)
+            get, calls = self.kraken([100.0] * 20 + [101.0])
+            trend.daily_all(lambda m: None, get=get, wallets=w)
+            with open(w["hold"]["file"]) as f:
+                last = json.load(f)["last_day"]
+            today = dt.date.fromisoformat(last) + dt.timedelta(days=1)
+            get2, calls2 = self.kraken([100.0] * 22)
+            self.assertIsNone(trend.daily_all(lambda m: None, get=get2, wallets=w, today=today))
+            self.assertEqual(calls2, [])                           # nothing new to decide: no Kraken calls
 
 
 if __name__ == "__main__":

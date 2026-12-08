@@ -1,19 +1,27 @@
-"""Trend wallet and breakout wallet: two separate, small PAPER strategies inside the crypto bot.
+"""Small PAPER wallets inside the crypto bot that decide once a day, after the 00:00 UTC daily close (Kraken prices).
 
-Trend wallet (since 2026-12-04; the same 200-day rule the stock bot uses): once a day, after the daily close
-(00:00 UTC), hold each of BTC, ETH and SOL while its daily close is above its 200-day average, otherwise cash.
-Breakout wallet (since 2026-12-08, approved by Wyatt after backtests c3-c5): buy a coin when its daily close
-beats its highest close of the 20 days before; sell when it closes below its lowest close of the 10 days before.
-Each wallet has its own $10 slot per coin ($30 each), and 0.3% is charged on every buy and sell. Both fill at the
-daily close they decide on. Backtests: crypto/BACKTEST.md (c2-c5). Prices: Kraken's free daily candles.
-They run next to the memecoin rules so all three can be compared live. PAPER ONLY: nothing is ever traded.
+Trend wallet (since 2026-12-04; the 200-day rule the stock bot uses): hold each of BTC, ETH and SOL while its daily
+  close is above its 200-day average, otherwise cash.
+Breakout wallet (since 2026-12-08, Wyatt approved after backtests c3-c6): buy a coin when its daily close beats its
+  highest close of the 20 days before; sell when it closes below its lowest close of the 10 days before. BTC/ETH/SOL.
+Hold wallet (since 2026-12-08): buys BTC, ETH and SOL once and never sells. It is the "just hold" yardstick every
+  strategy is compared with; if nothing beats it, holding is the answer.
+Breakout basket (since 2026-12-08, research only, no Discord messages): the breakout rule on 20 big coins. Three coins
+  trade too rarely to tell within months whether the rule still works live; 20 coins give a surer answer sooner.
+Each wallet has $10 per coin, 0.3% is charged on every buy and sell, and fills are at the daily close decided on.
+Backtests: crypto/BACKTEST.md (c2-c9). PAPER ONLY: nothing is ever traded.
 """
+import datetime as dt
 import json
 import os
 
 from crypto.clients import _get
 
 COINS = {"BTC": "XBTUSD", "ETH": "ETHUSD", "SOL": "SOLUSD"}
+BASKET = {"BTC": "XBTUSD", "ETH": "ETHUSD", "SOL": "SOLUSD", "XRP": "XRPUSD", "ADA": "ADAUSD", "DOGE": "XDGUSD",
+          "LINK": "LINKUSD", "AVAX": "AVAXUSD", "DOT": "DOTUSD", "LTC": "LTCUSD", "BCH": "BCHUSD", "XLM": "XLMUSD",
+          "ATOM": "ATOMUSD", "UNI": "UNIUSD", "AAVE": "AAVEUSD", "NEAR": "NEARUSD", "TRX": "TRXUSD", "ETC": "ETCUSD",
+          "FIL": "FILUSD", "ALGO": "ALGOUSD"}
 SLOT = 10.0
 COST = 0.003
 SMA_DAYS = 200
@@ -21,21 +29,31 @@ BRK_HIGH, BRK_LOW = 20, 10                            # breakout: 20-day high to
 HERE = os.path.dirname(os.path.abspath(__file__))
 STATE_FILE = os.path.join(HERE, "state", "trend_state.json")
 BREAKOUT_FILE = os.path.join(HERE, "state", "breakout_state.json")
-RULES = {"sma200": "Trend wallet", "breakout": "Breakout wallet"}
+HOLD_FILE = os.path.join(HERE, "state", "hold_state.json")
+BASKET_FILE = os.path.join(HERE, "state", "basket_state.json")
+RULES = {"sma200": "Trend wallet", "breakout": "Breakout wallet", "hold": "Hold wallet"}
+# loud: buys and sells go to the crypto Discord. strict: wait until every coin has the same latest day.
+WALLETS = {
+    "trend": dict(label="Trend wallet", rule="sma200", coins=COINS, file=STATE_FILE, loud=True, strict=True),
+    "breakout": dict(label="Breakout wallet", rule="breakout", coins=COINS, file=BREAKOUT_FILE, loud=True, strict=True),
+    "hold": dict(label="Hold wallet", rule="hold", coins=COINS, file=HOLD_FILE, loud=True, strict=True),
+    "basket": dict(label="Breakout basket", rule="breakout", coins=BASKET, file=BASKET_FILE, loud=False, strict=False),
+}
+NEED = {"sma200": SMA_DAYS, "breakout": BRK_HIGH + 1, "hold": 1}
 
 
-def new_state():
-    return {"slots": {c: {"cash": SLOT, "qty": 0.0, "entry": None, "since": None} for c in COINS},
+def new_state(coins=COINS):
+    return {"slots": {c: {"cash": SLOT, "qty": 0.0, "entry": None, "since": None} for c in coins},
             "last_day": "", "log": [], "history": []}
 
 
-def load(path=STATE_FILE):
+def load(path=STATE_FILE, coins=COINS):
     try:
         with open(path) as f:
             s = json.load(f)
     except (OSError, ValueError):
-        return new_state()
-    for c in COINS:
+        return new_state(coins)
+    for c in coins:
         s["slots"].setdefault(c, {"cash": SLOT, "qty": 0.0, "entry": None, "since": None})
     return s
 
@@ -50,7 +68,6 @@ def save(s, path=STATE_FILE):
 def kraken_closes(pair, get=_get):
     """Completed daily closes, oldest first, as [(day 'YYYY-MM-DD', close)]. The last candle Kraken
     sends is today's unfinished one, so it is dropped. None if the answer is unusable."""
-    import datetime as dt
     data = get("https://api.kraken.com/0/public/OHLC", {"pair": pair, "interval": 1440})
     if not isinstance(data, dict) or data.get("error"):
         return None
@@ -68,38 +85,47 @@ def equity(s, prices):
     return sum(sl["cash"] + sl["qty"] * prices.get(c, sl["entry"] or 0) for c, sl in s["slots"].items())
 
 
-def step(s, closes, notify, rule="sma200"):
-    """One daily decision for one wallet. closes: {coin: [(day, close), ...]} of completed days.
-    rule: "sma200" (trend wallet) or "breakout". Returns a summary line, or None if today's decision was
-    already made or prices are missing."""
-    label = RULES[rule]
-    need = SMA_DAYS if rule == "sma200" else BRK_HIGH + 1
-    days = [v[-1][0] for v in closes.values() if v]
-    if len(days) != len(COINS) or len(set(days)) != 1:
+def step(s, closes, notify, rule="sma200", label=None, strict=True):
+    """One daily decision for one wallet. closes: {coin: [(day, close), ...]} of completed days. rule: "sma200",
+    "breakout" or "hold". strict: every coin must have the same latest day, else wait for the next run; not strict:
+    coins without the latest day are skipped. Returns a summary line, or None if there is nothing to decide."""
+    label = label or RULES[rule]
+    vals = list(closes.values())
+    days = [v[-1][0] for v in vals if v]
+    if not days:
+        return None
+    if strict and (len(days) != len(vals) or len(set(days)) != 1):
         return None                                   # missing or mismatched data: decide next run
-    day = days[0]
+    day = max(days)
     if s["last_day"] == day:
         return None
     prices, notes = {}, []
     for c, series in closes.items():
-        if len(series) < need:
+        if not series or series[-1][0] != day:
+            notes.append(f"{c} no price for {day}")
+            continue
+        if len(series) < NEED[rule]:
             notes.append(f"{c} not enough history")
             continue
         close = series[-1][1]
         prices[c] = close
-        sl = s["slots"][c]
+        sl = s["slots"].setdefault(c, {"cash": SLOT, "qty": 0.0, "entry": None, "since": None})
         if rule == "sma200":
             sma = sum(x[1] for x in series[-SMA_DAYS:]) / SMA_DAYS
             buy, sell, level = close > sma, close <= sma, {"sma200": round(sma, 2)}
             why_buy = f"its close is above the 200-day average (${sma:,.2f})."
             why_sell = f"it closed below the 200-day average (${sma:,.2f}). Holding cash until it is back above."
-        else:
+        elif rule == "breakout":
             hi = max(x[1] for x in series[-BRK_HIGH - 1:-1])
             lo = min(x[1] for x in series[-BRK_LOW - 1:-1])
             buy, sell, level = close > hi, close < lo, {"high20": round(hi, 2), "low10": round(lo, 2)}
             why_buy = f"it closed above its highest close of the {BRK_HIGH} days before (${hi:,.2f})."
             why_sell = (f"it closed below its lowest close of the {BRK_LOW} days before (${lo:,.2f}). "
                         f"Holding cash until its next {BRK_HIGH}-day high.")
+        else:                                         # hold: buy once, never sell
+            buy, sell, level = True, False, {}
+            why_buy = "the just-hold yardstick: it buys once and never sells, so every strategy can be compared with it."
+            why_sell = ""
         if buy and sl["qty"] == 0 and sl["cash"] > 0:
             sl["qty"] = sl["cash"] * (1 - COST) / close
             sl["entry"], sl["since"], sl["cash"] = close, day, 0.0
@@ -117,15 +143,18 @@ def step(s, closes, notify, rule="sma200"):
     del s["log"][300:]
     s["last_day"] = day
     eq = equity(s, prices)
-    s["history"].append({"day": day, "equity": round(eq, 4),
-                         "held": [c for c, sl in s["slots"].items() if sl["qty"] > 0]})
+    held_list = [c for c, sl in s["slots"].items() if sl["qty"] > 0]
+    s["history"].append({"day": day, "equity": round(eq, 4), "held": held_list})
     del s["history"][:-800]
-    held = ", ".join(c for c, sl in s["slots"].items() if sl["qty"] > 0) or "all cash"
+    if len(s["slots"]) <= 5:
+        held = ", ".join(held_list) or "all cash"
+    else:
+        held = f"{len(held_list)} of {len(s['slots'])} coins held"
     return f"{label.lower()} {day}: ${eq:.2f} ({held})" + (f"; {', '.join(notes)}" if notes else "")
 
 
 def daily(notify, get=_get, path=STATE_FILE, rule="sma200"):
-    """One wallet; acts once per completed day. Never raises."""
+    """One wallet on BTC/ETH/SOL; acts once per completed day. Never raises."""
     try:
         s = load(path)
         closes = {}
@@ -142,36 +171,53 @@ def daily(notify, get=_get, path=STATE_FILE, rule="sma200"):
         return f"{RULES[rule].lower()} error: {type(e).__name__}"
 
 
-def daily_all(notify, get=_get, paths=None):
-    """Called by every crypto bot run: both wallets from one Kraken download; each acts once per completed
-    day. A wallet with no saved state yet starts quietly at the latest completed day (no trade at an old
-    close), so its first decision is at the next daily close. Never raises."""
-    paths = paths or {"sma200": STATE_FILE, "breakout": BREAKOUT_FILE}
+def daily_all(notify, get=_get, paths=None, wallets=None, today=None):
+    """Called by every crypto bot run: all wallets from one Kraken download, only when a new daily close is ready.
+    A wallet with no saved state yet starts quietly at the latest completed day (no trade at an old close), so its
+    first decision is at the next daily close. paths ({"sma200"|"breakout": file}) limits it to those wallets on
+    BTC/ETH/SOL (tests). Never raises."""
+    if wallets is None:
+        if paths:
+            wallets = {("trend" if r == "sma200" else r): dict(WALLETS["trend" if r == "sma200" else r], file=p)
+                       for r, p in paths.items()}
+        else:
+            wallets = WALLETS
+    today = today or dt.datetime.now(dt.timezone.utc).date()
+    yday = (today - dt.timedelta(days=1)).isoformat()
+    states = {}
+    for k, w in wallets.items():
+        if os.path.exists(w["file"]):
+            states[k] = load(w["file"], w["coins"])
+    if len(states) == len(wallets) and all(s["last_day"] >= yday for s in states.values()):
+        return None                                   # every wallet already decided yesterday's close
+    pairs = {}
+    for w in wallets.values():
+        pairs.update(w["coins"])
     try:
-        closes = {}
-        for c, pair in COINS.items():
-            series = kraken_closes(pair, get)
-            if not series:
-                return None
-            closes[c] = series
+        closes = {c: kraken_closes(pair, get) for c, pair in pairs.items()}
     except Exception as e:
         return f"trend wallets error: {type(e).__name__}"
     lines = []
-    for rule, path in paths.items():
+    for k, w in wallets.items():
         try:
-            if not os.path.exists(path):
-                s = new_state()
-                day = min(v[-1][0] for v in closes.values())
+            wc = {c: closes.get(c) for c in w["coins"]}
+            avail = {c: v for c, v in wc.items() if v}
+            if not avail or (w["strict"] and len(avail) != len(wc)):
+                continue                                  # prices missing: try again next run
+            if k not in states:
+                s = new_state(w["coins"])
+                day = max(v[-1][0] for v in avail.values())
                 s["last_day"] = day
-                s["history"].append({"day": day, "equity": SLOT * len(COINS), "held": []})
-                save(s, path)
-                lines.append(f"{RULES[rule].lower()} started (first decision after the next daily close)")
+                s["history"].append({"day": day, "equity": SLOT * len(w["coins"]), "held": []})
+                save(s, w["file"])
+                lines.append(f"{w['label'].lower()} started (first decision after the next daily close)")
                 continue
-            s = load(path)
-            line = step(s, closes, notify, rule)
+            s = states[k]
+            line = step(s, wc if w["strict"] else avail, notify if w["loud"] else (lambda m: None),
+                        w["rule"], w["label"], w["strict"])
             if line:
-                save(s, path)
+                save(s, w["file"])
                 lines.append(line)
         except Exception as e:                        # a wallet must never break the main bot
-            lines.append(f"{RULES[rule].lower()} error: {type(e).__name__}")
+            lines.append(f"{w['label'].lower()} error: {type(e).__name__}")
     return " | ".join(lines) or None

@@ -101,6 +101,15 @@ robust to high trading costs (see `BACKTEST.md`), so it runs on paper only, on c
 quietly (no trade at an old close); its first decision is at the next daily close. Same code and tests as the
 trend wallet (`crypto/trend.py`, `tests/test_trend.py`), state `crypto/state/breakout_state.json`.
 
+## Hold wallet and breakout basket (added 2026-12-08)
+- **Hold wallet** ($30): buys BTC, ETH and SOL once at the first daily close after it starts and never sells. It is
+  the "just hold" yardstick: every strategy is judged against it, and if nothing beats it, holding is the answer.
+- **Breakout basket** ($200, research only, no Discord messages): the breakout rule on 20 big coins (BTC, ETH, SOL,
+  XRP, ADA, DOGE, LINK, AVAX, DOT, LTC, BCH, XLM, ATOM, UNI, AAVE, NEAR, TRX, ETC, FIL, ALGO; Kraken prices). Three
+  coins trade too rarely to tell within months whether the rule still works live; 20 coins give a surer answer sooner.
+Same code as the other wallets (`crypto/trend.py`); state `crypto/state/hold_state.json` and `basket_state.json`.
+Kraken is only asked for prices once a day, when a new daily close is ready.
+
 ## Second opinion (GoPlus, free)
 After the Rug Checker passes a coin, `crypto/news.py` asks GoPlus Security's free Solana scam scan
 (no key). It blocks the buy if the creator can change balances, close accounts, mint, freeze, block

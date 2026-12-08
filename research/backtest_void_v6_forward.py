@@ -7,8 +7,9 @@
 # WHY: v4 and v5 used every meme coin minute up to Dec 8, and nothing passed. New days are the only honest test left.
 # WRITTEN DOWN IN ADVANCE (void/BACKTEST.md, Dec 8, before any of these days existed): DEEP+WIDE and DEEP+LONG
 #   (5-minute drop of 15-35% plus the falling-knife check; sell at +80%/-30%/4h or +40%/-20%/4h).
-#   PASS = 25+ trades, profit per trade after costs, and better than random buys (p < 0.05). Until a rule has 25
-#   trades the verdict is "waiting". Every other combination is shown for reference only (not used to pick).
+#   PASS = 25+ trades, profit per trade after costs, better than random buys (p < 0.05), and (added Dec 8 before
+#   the first run, to stop one hot week from making a false winner) profit in at least 2 separate weeks with 8+
+#   trades each. Until then the verdict is "waiting". Each run also logs each week's market mood. Every other combination is shown for reference only (not used to pick).
 # Limits as v4. Paper only; no bot rule changes without Wyatt.
 
 import os, sys, time, json, subprocess, warnings, collections, traceback
@@ -28,6 +29,7 @@ OUT_MD = os.environ.get("BT_OUT", "research/results/void_v6_results.md")
 LOG_MD = os.environ.get("BT_LOG", "research/results/void_forward_log.md")
 T0 = datetime(2026, 12, 8, 6, 0, tzinfo=timezone.utc).timestamp()   # new days start here (v4/v5 data ended before)
 TESTED = [("DEEP", "WIDE"), ("DEEP", "LONG")]                         # written down on Dec 8, before these days
+MIN_WEEKS, WEEK_TRADES = 2, 8   # stricter (Dec 8, before the first run): profit in 2+ separate weeks of 8+ trades
 WEBHOOK = os.environ.get("VOID_DISCORD_WEBHOOK_URL", "").strip()
 
 FEE, SIZE = 0.01, 50.0
@@ -618,25 +620,50 @@ def main():
     out(f"**Wallet** ($1,000, $50 a coin, 4 coins max) with the current bot: ${w_end:,.2f} after {w_n} trades "
         f"(biggest drop ${w_dd:,.2f}).", True)
 
-    # the test written down in advance
+    # the test written down in advance (made stricter on Dec 8, before the first run: 2 separate profitable weeks)
+    def week(t):
+        y, w, _ = datetime.fromtimestamp(t, timezone.utc).isocalendar()
+        return f"{y}-W{w:02d}"
+    mood = {}
+    for wk in sorted({week(t) for co in coins for t in co["d"]["ts"]}):
+        moves = []
+        for co in coins:
+            m = np.array([week(t) == wk for t in co["d"]["ts"]])
+            if m.sum() >= 24 * 60:                          # a full day of prices in that week
+                cw = co["d"]["c"][m]
+                moves.append(cw[-1] / cw[0] - 1)
+        if moves:
+            med = float(np.median(moves)) * 100
+            mood[wk] = (med, "hot" if med > 10 else "cold" if med < -10 else "flat", len(moves))
+    out("**Market mood by week** (median watched coin): " + (", ".join(
+        f"{wk} {lab} ({med:+.0f}%, {n} coins)" for wk, (med, lab, n) in mood.items()) or "no full week yet"), True)
     passes, log_parts = [], []
-    out("**Written down in advance (Dec 8):** DEEP+WIDE and DEEP+LONG need 25+ trades, profit per trade, and "
-        "better-than-random buys (p < 0.05).", True)
+    out(f"**Written down in advance (Dec 8):** DEEP+WIDE and DEEP+LONG need {MIN_JUDGE}+ trades, profit per trade, "
+        f"better-than-random buys (p < 0.05), AND profit in at least {MIN_WEEKS} separate weeks with {WEEK_TRADES}+ "
+        f"trades each (so one hot week can't make a false winner).", True)
     for en, xn in TESTED:
         r = R[("ALL", en, xn)]
         a = r["all"]
         p = random_p(coins, EXITS[xn], r["trades"], a["avg"], "ALL", t_start, t_end + 1, rng, N_RANDOM) if a["n"] else None
-        if a["n"] < MIN_JUDGE:
-            v = f"WAITING ({a['n']} of {MIN_JUDGE} trades so far)"
-        elif a["avg"] > 0 and p is not None and p < 0.05:
+        by_week = {}
+        for t in r["trades"]:
+            by_week.setdefault(week(t["t"]), []).append(t["pnl"] / SIZE * 100)
+        full = {wk: float(np.mean(v)) for wk, v in by_week.items() if len(v) >= WEEK_TRADES}
+        good = [wk for wk, avg in full.items() if avg > 0]
+        if a["n"] < MIN_JUDGE or len(full) < MIN_WEEKS:
+            v = f"WAITING ({a['n']} of {MIN_JUDGE} trades, {len(full)} of {MIN_WEEKS} weeks with {WEEK_TRADES}+ trades)"
+        elif a["avg"] > 0 and p is not None and p < 0.05 and len(good) >= MIN_WEEKS:
             v = "PASS"
             passes.append(f"{en}+{xn}")
         else:
-            v = "FAIL: " + ", ".join(x for x in ("lost money" if a["avg"] <= 0 else "",
-                                                 "not better than random buys" if (p is None or p >= 0.05) else "") if x)
+            v = "FAIL: " + ", ".join(x for x in (
+                "lost money" if a["avg"] <= 0 else "",
+                "not better than random buys" if (p is None or p >= 0.05) else "",
+                f"profitable in only {len(good)} of {len(full)} full weeks" if len(good) < MIN_WEEKS else "") if x)
+        weeks_txt = ", ".join(f"{wk} {len(v_)} trades {np.mean(v_):+.1f}%" for wk, v_ in sorted(by_week.items()))
         out(f" - {en}+{xn}: {a['n']} trades, {pct(a['avg'])}/trade, win {a['win']}%, w/o top 3 {pct(a['no3'])}, "
-            f"random p={fp(p)}, ALIVE {pct(R[('ALIVE', en, xn)]['all']['avg'])} -> {v}", True)
-        log_parts.append(f"{en}+{xn} {a['n']} trades {pct(a['avg'])} p={fp(p)} {v.split(' ')[0]}")
+            f"random p={fp(p)}, ALIVE {pct(R[('ALIVE', en, xn)]['all']['avg'])}; by week: {weeks_txt or 'none'} -> {v}", True)
+        log_parts.append(f"{en}+{xn} {a['n']} trades {pct(a['avg'])} p={fp(p)} weeks [{weeks_txt}] {v.split(' ')[0]}")
     out("**RESULT:** " + ("PASS -> " + ", ".join(passes) if passes else "no pass yet"), True)
     try:
         os.makedirs(os.path.dirname(LOG_MD) or ".", exist_ok=True)
@@ -645,8 +672,8 @@ def main():
             if new:
                 f.write("# VOID forward test log (v6, new days after Dec 8 06:00 UTC)\n\n")
             f.write(f"- {datetime.now(timezone.utc).strftime('%Y-%m-%d')}: {day(t_start)} - {day(t_end)} UTC, "
-                    f"{len(coins)} coins; current rule {cur['all']['n']} trades {pct(cur['all']['avg'])}; "
-                    + "; ".join(log_parts) + "\n")
+                    f"{len(coins)} coins; mood " + (", ".join(f"{wk} {lab} {med:+.0f}%" for wk, (med, lab, n) in mood.items()) or "n/a")
+                    + f"; current rule {cur['all']['n']} trades {pct(cur['all']['avg'])}; " + "; ".join(log_parts) + "\n")
     except OSError:
         pass
 

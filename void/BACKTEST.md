@@ -105,7 +105,9 @@ Wyatt OK'd pausing new buys (`void/PAUSE`): the dip rule lost money in v3-v5 and
 ## Forward test (v6), ready 2026-12-08
 `research/backtest_void_v6_forward.py` (GitHub: Actions -> void-forward-v6 -> Run workflow) runs v4's live-like test on
 NEW days only (after 2026-12-08 06:00 UTC) and judges the two rules written down on Dec 8 (DEEP+WIDE, DEEP+LONG:
-25+ trades, profit per trade, better than random buys p < 0.05; "waiting" until 25 trades). One line per run in
+25+ trades, profit per trade, better than random buys p < 0.05; "waiting" until 25 trades). Made stricter on
+Dec 8, before the first run: it must also make money in at least 2 separate weeks with 8+ trades each, so one hot
+week can't create a false winner; each run logs the week's market mood (median watched coin: hot/flat/cold). One line per run in
 `research/results/void_forward_log.md`. Runs every Friday 4:17 PM Central (Wyatt asked on Dec 8); first run Dec 11.
 
 ## 2026-12-08: v5 young coins (GitHub Actions; `research/results/void_v5_results.md`)

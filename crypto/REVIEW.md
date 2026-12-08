@@ -80,14 +80,17 @@ Changes made: <setting old -> new, why> | none
 Real money checklist: <met>/<4> — <what's missing>
 Trend wallet (BTC/ETH/SOL 200-day rule, separate $30): $X (±Y% since start), holding <coins | cash>
 Breakout wallet (BTC/ETH/SOL 20-day breakout, separate $30, since Dec 8): $X (±Y% since start), holding <coins | cash>
+Hold wallet (just holds BTC/ETH/SOL, $30, since Dec 8): $X (±Y%) <- the yardstick
+Breakout basket (20 coins, $200, research): $X (±Y% since start; holding those 20 coins equally: ±Z%), N of 20 held
 ```
 If `crypto/PAUSE` exists, the main wallet makes no new memecoin buys: say "main wallet paused (no new buys)" in
 the report, and don't count the missing trades against it.
 The trend and breakout wallets (`crypto/trend.py`, state in `crypto/state/trend_state.json` and
 `crypto/state/breakout_state.json`) are separate paper
 experiments comparing slow strategies with the memecoin rules (see `crypto/BACKTEST.md`). Report their
-values and trades next to the main wallet every week, plus what simply holding BTC/ETH/SOL equally would have
-done since each started. Never tune or change their rules, and never count them toward the real-money checklist.
+values and trades next to the main wallet every week, compared with the hold wallet (the just-hold yardstick;
+state `crypto/state/hold_state.json`); for the breakout basket (`crypto/state/basket_state.json`, 20 coins) compare
+with holding its 20 coins equally since it started. Never tune or change their rules, and never count them toward the real-money checklist.
 If `crypto/state/runs.log`'s last line is more than 3 hours old, the bot may not be running: put
 "⚠️ The bot hasn't run since <time>" at the top, and if the Gmail connector is available, also email the
 report to wyattboening@gmail.com (subject "Crypto bot weekly review <date>").

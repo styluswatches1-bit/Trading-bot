@@ -29,3 +29,10 @@ Every pass bar was written in the script before it ran. Paper only; no bot rule 
   trends; the paper wallet's BTC/ETH/SOL fits that. It runs as a $30 paper
   wallet on BTC/ETH/SOL since Dec 8 (judged after 6 months). Weak spots: it needs cheap trades, and on the newest
   period (2024-now) it lost money on smaller coins.
+
+## Guarding against the known risks (Dec 8)
+- One hot week fooling the meme coin test: a pass now needs profit in 2+ separate weeks, and each week's market mood
+  is logged.
+- The breakout rule disappointing live: a 20-coin research basket runs the same rule, for a surer verdict sooner.
+- Never finding a winner: a hold wallet (BTC/ETH/SOL bought once, never sold) is the yardstick. If nothing beats it,
+  simply holding is the answer.
