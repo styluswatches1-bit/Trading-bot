@@ -1,12 +1,12 @@
 {
  "summary": [
   {
-   "updated_at": "2026-12-08T01:35+00:00",
+   "updated_at": "2026-12-08T02:00+00:00",
    "mode": "paper",
-   "wallet": 20.232,
+   "wallet": 20.2438,
    "cash": 14.1742,
    "start": 20.0,
-   "change_pct": 1.16,
+   "change_pct": 1.22,
    "realized": 0.2342,
    "trades": 9,
    "wins": 4,
@@ -1382,14 +1382,20 @@
    "wallet": 20.232,
    "cash": 14.1742,
    "holding": 3
+  },
+  {
+   "time": "2026-12-08T02:00+00:00",
+   "wallet": 20.2438,
+   "cash": 14.1742,
+   "holding": 3
   }
  ],
  "positions": [
   {
    "symbol": "Fartcoin ",
    "cost": 2.02,
-   "value": 2.1096,
-   "pnl_pct": 4.44,
+   "value": 2.1207,
+   "pnl_pct": 4.99,
    "best_pct": 11.53,
    "opened": "2026-12-06T06:58+00:00",
    "url": "https://dexscreener.com/solana/bzc9nzfmqkxr6fz1dbph7bdf9broyef6pnzesp7v5iiw"
@@ -1397,8 +1403,8 @@
   {
    "symbol": "CATE",
    "cost": 2.02,
-   "value": 2.0142,
-   "pnl_pct": -0.29,
+   "value": 2.0166,
+   "pnl_pct": -0.17,
    "best_pct": 2.81,
    "opened": "2026-12-06T19:31+00:00",
    "url": "https://dexscreener.com/solana/hmzvseemtzhhvznw9uwbag85hctmfnkbhzux16cy7ca3"
@@ -1406,8 +1412,8 @@
   {
    "symbol": "neet",
    "cost": 2.02,
-   "value": 1.934,
-   "pnl_pct": -4.26,
+   "value": 1.9322,
+   "pnl_pct": -4.35,
    "best_pct": 0.03,
    "opened": "2026-12-07T15:41+00:00",
    "url": "https://dexscreener.com/solana/5wnu5qhdprgrl37ffcd6tmmqzugqgxwafgz477rshthy"
@@ -4019,6 +4025,27 @@
    "stage": "rug_checker",
    "category": "insider wallet network detected",
    "reason": "insider wallet network detected (56 wallets); one wallet holds 16.8%; top 10 wallets hold 46.4%"
+  },
+  {
+   "time": "2026-12-08T01:54+00:00",
+   "symbol": "ZEC",
+   "stage": "rug_checker",
+   "category": "mint authority active",
+   "reason": "mint authority active (creator can print more coins); RugCheck danger: Mint Authority still enabled"
+  },
+  {
+   "time": "2026-12-08T01:54+00:00",
+   "symbol": "BITCOINER",
+   "stage": "rug_checker",
+   "category": "insider wallet network detected",
+   "reason": "insider wallet network detected (72 wallets)"
+  },
+  {
+   "time": "2026-12-08T01:56+00:00",
+   "symbol": "TRUMP",
+   "stage": "rug_checker",
+   "category": "RugCheck danger: Top 10 holders high ownership",
+   "reason": "RugCheck danger: Top 10 holders high ownership; RugCheck danger: Single holder ownership; RugCheck danger: High ownership; insider wallet network detected (4337 wallets); one wallet holds 69.6%; top 1"
   }
  ],
  "funnel": [
@@ -4035,7 +4062,7 @@
   {
    "step": 3,
    "stage": "Blocked by Rug Checker / News",
-   "coins": 202
+   "coins": 197
   },
   {
    "step": 4,
@@ -4046,19 +4073,19 @@
  "skips": [
   {
    "reason": "pool too small",
-   "count": 2215
+   "count": 2214
   },
   {
    "reason": "not rising",
-   "count": 1632
+   "count": 1626
   },
   {
    "reason": "sellers winning",
-   "count": 1354
+   "count": 1362
   },
   {
    "reason": "low volume",
-   "count": 905
+   "count": 909
   }
  ],
  "checklist": [

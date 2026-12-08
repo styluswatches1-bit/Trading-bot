@@ -341,3 +341,6 @@ time,symbol,mint,price,liquidity,stage,reason
 2026-12-08T00:46:55.122572+00:00,CLAUDIA,2j5SaS7xy776qCBpyPQbZjyQSAtKiFgrwjfErthnW2ZM,0.01214,503396.73,rug_checker,insider wallet network detected (107 wallets)
 2026-12-08T01:18:53.978634+00:00,BITCOINER,CiYjMv6g6QvsAExDtdpcHPraCcZPRNu28Fad4ekEETCH,0.0001250,32920.78,rug_checker,insider wallet network detected (72 wallets)
 2026-12-08T01:31:17.719783+00:00,ETCHY,GM8EysYT8NRSsoULdeYShbRsUdhoUoiB9EN4eW3YETCH,0.002248,124538.05,rug_checker,insider wallet network detected (56 wallets); one wallet holds 16.8%; top 10 wallets hold 46.4%
+2026-12-08T01:54:16.870812+00:00,ZEC,A7bdiYdS5GjqGFtxf17ppRHtDKPkkRqbKtR27dxvQXaS,750.85,2789017.85,rug_checker,mint authority active (creator can print more coins); RugCheck danger: Mint Authority still enabled
+2026-12-08T01:54:16.870812+00:00,BITCOINER,CiYjMv6g6QvsAExDtdpcHPraCcZPRNu28Fad4ekEETCH,0.0001285,33360.08,rug_checker,insider wallet network detected (72 wallets)
+2026-12-08T01:56:23.527175+00:00,TRUMP,6p6xgHyF7AeE6TZkSmFsko444wqoP15icUSqi2jfGiPN,0.7506,97276.17,rug_checker,RugCheck danger: Top 10 holders high ownership; RugCheck danger: Single holder ownership; RugCheck danger: High ownership; insider wallet network detected (4337 wallets); one wallet holds 69.6%; top 10 wallets hold 87.6%
