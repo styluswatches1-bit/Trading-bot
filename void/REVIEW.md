@@ -56,8 +56,9 @@ From SELL entries with `rule` == `dip-v1` (ignore `momentum` ones), this week an
   rough start value; say it is rough if coins were open).
 - Closed trades, win rate (pnl > 0), average return per trade (pnl / cost, %), total $ P&L, and the
   count of each exit (`why`).
-- Compare the average per trade with the backtest's **+3.5% per trade** (after the 1% fee each way and
-  price impact). Say plainly: ahead, about the same (within ~1 point), or behind. Under 20 dip trades,
+- Compare the average per trade with the first backtest's **+3.5% per trade** and the live-like v3 test's
+  **-0.9% per trade** on Dec 3-8 2026 (the realistic one; see `void/BACKTEST.md`), both after the 1% fee each way and
+  price impact. Say plainly: ahead, about the same (within ~1 point), or behind. Under 20 dip trades,
   say the sample is too small to judge.
 - Never count this toward real money, and never suggest real money from it.
 - **Too few dip buys:** if the bot made fewer than about 5 dip buys in a full week, say so and check the
@@ -100,7 +101,7 @@ then deletes it). Plain text, under 1800 characters, short and readable for a be
 ```
 📘 VOID weekly review: <date> — Grade <A-F>
 Equity $X (started $1,000, ±Y%). This week: N trades, W wins, $±Z.
-Dip rule: N trades, W% wins, avg ±A%/trade vs backtest +3.5% (<ahead/same/behind/too few to judge>). Paper only.
+Dip rule: N trades, W% wins, avg ±A%/trade vs backtest +3.5% / live-like test -0.9% (<ahead/same/behind/too few to judge>). Paper only.
 What went wrong / right: <1-3 lines>
 Why so few buys: <top 2 "no buy because" rules with counts> (only if under ~1 trade a day)
 Lessons: <name> (seen N weeks) ...

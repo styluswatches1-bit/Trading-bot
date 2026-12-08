@@ -12,14 +12,14 @@ is open. **Paper only:** a fake $1,000, no wallet, no real trades.
 - **Falling knife check (dip-v2, since 2026-12-05, owner's request):** a dip only qualifies once it has
   stopped falling: price at least 1.5% above its lowest price of the last 3 minutes, and not lower than on
   the previous 15-second check (`bounce` / `knifeMin` in `void/config.py`). The first minute of each run only
-  collects prices. Skips show up as "still falling" / "waiting for price history". Not backtested;
-  dip-v1 trades stay in the log (tagged `dip-v1`) for comparison.
+  collects prices. Skips show up as "still falling" / "waiting for price history". Backtested 2026-12-07
+  (v3, 1-minute prices, see `void/BACKTEST.md`): no rule passed. dip-v1 trades stay in the log (tagged `dip-v1`) for comparison.
 - **Exits, unchanged:** +40% take profit, -20% stop loss (on value after fees), after 120 minutes, or if
   the coin turns unsafe. 1% fee each way plus a price-impact charge for small pools, like the app.
 - **Learning is ON** (`LEARNING = True` in `void/config.py`; Wyatt turned it back on 2026-12-05). Every 20
   closed bot trades it tests making one entry rule a step stricter, then grades that change after 20 more.
   `LEARNING` is the one switch: each run sets `learn.on` in `state.json` to match it.
-  Recheck: re-run the backtest on fresh prices around 2027-01-05 (rules may have moved by then).
+  Recheck: re-run `research/backtest_void_v3_live_like.py` on fresh prices around 2027-01-05 (rules may have moved by then).
 - **Switch-over:** the first run on the new code resets `rules` in `state.json` to the dip rules, turns
   learning off, and saves `strategyStart` (time, cash, open coins). Cash and open coins are kept. Every
   buy and sell carries `rule` (`dip-v1`, or `momentum` for coins bought under the old rule).

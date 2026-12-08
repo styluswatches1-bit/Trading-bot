@@ -56,11 +56,32 @@ the profit. The dip entry is still positive on these new dates (+3.93%, close to
 Live trades so far are much worse (13 dip trades, 5 wins, -$54.82, no take profit reached, stops landing at
 -23% to -36%), so the gap between backtest and live is the thing to watch at the ~2027-01-05 recheck.
 
-## Pending: v3 live-like search
+## 2026-12-07: v3 live-like search (Wyatt, Google Colab)
 
-`research/backtest_void_v3_live_like.py` (one Google Colab cell, ~35 min). 1-minute prices, buys the first
-minute the rule fires (like the live bot), includes the falling-knife check, checks prices twice a minute
-so stops can slip like live, adds the coins the live bot traded, and replays the live trades as a check.
-Tries 9 entry rules x 4 exits; picks the best 3 on the first two thirds of the 14 days and judges them only
-on the last third (plus: profit without top 3 coins, beats the current bot, 25+ trades, beats random buys).
-No rule changes until Wyatt sends the result and approves.
+`research/backtest_void_v3_live_like.py`. 40 coins (4 of them added because the live bot traded them),
+Nov 24 - Dec 8 2026, 1-minute prices, buys the first minute the rule fires, prices checked twice a minute,
+1% fee each way plus price impact. Train: Nov 24 - Dec 3 11:53 UTC. Test: after that (includes the live bot's days).
+
+**The test matches live:** the 13 live dip trades replayed at the same minutes with the live exits gave
+-8.13%/trade (live: -8.44%). Stop losses averaged -23.0% (live: -25.8%). The rule fired within 3 minutes
+on 9 of the 13 live buys.
+
+| Combination | Train trades | Train avg | Test trades | Test avg | Test without top 3 coins | vs random buys | Verdict |
+|---|---|---|---|---|---|---|---|
+| Current bot (dip-v2, +40% / -20% / 2 h) | 40 | +10.58% | 100 | **-0.89%** | -4.22% | | reference |
+| Best on train: dip-v2 + trailing stop | 41 | +12.78% | 98 | -4.70% | -6.91% | p=0.94 | FAIL |
+| 5-minute-bar timing (old tests) + current exits | 67 | +12.00% | 146 | -0.72% | -3.70% | p=0.33 | FAIL |
+| 5-minute-bar timing + hold 4 h | 60 | +11.47% | 134 | +0.16% | -3.08% | p=0.20 | FAIL |
+
+**Result: nothing passed (36 combinations).** Every dip rule looked strong on the train days (+5% to +18% a
+trade) and about break-even or worse on the test days, where the dip buys were no better than random buys.
+Most likely reason: the test can only see coins that are still busy today, so their older dips look like they
+always bounced (survivorship). The newest days are closest to live. This is probably also why the earlier
++3.52% and +3.93% results were too good.
+
+Ideas only (not judged: under 30 train trades, or noticed after seeing all results): waiting for a +4% bounce
+(+18.37% train / +2.90% test, 21 / 54 trades); holding up to 4 hours beat 2 hours on the test days for 8 of 9
+entry rules but lost to it on the train days for all 9.
+
+**Decision:** no rule change (nothing passed). Use this v3 script for the ~2027-01-05 recheck, on days it has
+never seen. Paper only: nothing here supports real money.
