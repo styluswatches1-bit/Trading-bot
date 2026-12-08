@@ -57,3 +57,16 @@ and crashed ones (EOS, NEO, LUNC, FTT, CEL, SRM...). Equal money per coin, cash 
 Verdict: T200 FAILED (lost money 2022-now; timing not better than random). Trend rules cut losses on most coins
 (beat holding on 77-89% of coins) but did not make money on this alt-heavy list. BRK was the only one with a
 profit; it was reference-only, so c4 checks it on unseen years (2018-2019, 2020-2021).
+
+## c4, run 2026-12-08 on GitHub (research/backtest_c4_breakout_holdout.py)
+BRK 20/10 (picked from c3's reference rules) judged on years c3 never judged, bar fixed in advance: made money,
+smaller worst drop than holding, coin flip p < 0.05, in BOTH periods.
+
+| Period | Coins | BRK | Holding | BRK worst drop | Holding worst drop | Coin flip p |
+|---|---|---|---|---|---|---|
+| 2018-2019 | 34 | +23% | -72% | -37% | -91% | 0.002 |
+| 2020-2021 | 48 | +1118% | +2313% | -32% | -69% | 0.000 |
+
+Verdict: **PASS** in both unseen periods. With c3 (2022-2023 -2% vs -61%; 2024-now +34% vs -18%), BRK made money
+or nearly broke even with far smaller drops in all four periods since 2018. c5 checks robustness (costs, delay,
+nearby settings) and Solana-tradable coins. No change to the crypto bot without Wyatt's OK.
