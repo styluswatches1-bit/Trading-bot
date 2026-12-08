@@ -96,6 +96,11 @@ class Bot:
     def run(self):
         ap = load_json(self.approved_path, None)
         if not ap or ap.get("synthetic") or not ap.get("backtester_ok") or not ap.get("core_ok"):
+            try:                                    # prove the keys work while waiting for approval
+                acct = self.b.account()
+                self.say(f"Alpaca keys work (paper equity ${float(acct['equity']):,.0f}).")
+            except Exception as e:                  # noqa: BLE001 - report any login problem
+                self.alert(f"Alpaca rejected the keys: {str(e)[:150]}")
             if self.state.get("not_approved_said") != str(self.today):
                 self.state["not_approved_said"] = str(self.today)
                 self.say("No approved rules yet (rules/approved.json missing or from a failed/synthetic backtest). Not trading.")
