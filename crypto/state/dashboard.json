@@ -1,12 +1,12 @@
 {
  "summary": [
   {
-   "updated_at": "2026-12-08T08:52+00:00",
+   "updated_at": "2026-12-08T09:17+00:00",
    "mode": "paper",
-   "wallet": 19.5169,
+   "wallet": 19.5447,
    "cash": 15.531,
    "start": 20.0,
-   "change_pct": -2.42,
+   "change_pct": -2.28,
    "realized": -0.429,
    "trades": 12,
    "wins": 5,
@@ -1490,14 +1490,20 @@
    "wallet": 19.5169,
    "cash": 15.531,
    "holding": 2
+  },
+  {
+   "time": "2026-12-08T09:17+00:00",
+   "wallet": 19.5447,
+   "cash": 15.531,
+   "holding": 2
   }
  ],
  "positions": [
   {
    "symbol": "CATE",
    "cost": 2.02,
-   "value": 2.0392,
-   "pnl_pct": 0.95,
+   "value": 2.0594,
+   "pnl_pct": 1.95,
    "best_pct": 4.58,
    "opened": "2026-12-06T19:31+00:00",
    "url": "https://dexscreener.com/solana/hmzvseemtzhhvznw9uwbag85hctmfnkbhzux16cy7ca3"
@@ -1505,8 +1511,8 @@
   {
    "symbol": "neet",
    "cost": 2.02,
-   "value": 1.9468,
-   "pnl_pct": -3.62,
+   "value": 1.9543,
+   "pnl_pct": -3.25,
    "best_pct": 0.03,
    "opened": "2026-12-07T15:41+00:00",
    "url": "https://dexscreener.com/solana/5wnu5qhdprgrl37ffcd6tmmqzugqgxwafgz477rshthy"
@@ -4511,6 +4517,34 @@
    "stage": "rug_checker",
    "category": "RugCheck danger: Single holder ownership",
    "reason": "RugCheck danger: Single holder ownership; insider wallet network detected (52 wallets); one wallet holds 49.2%; top 10 wallets hold 58.0%"
+  },
+  {
+   "time": "2026-12-08T08:55+00:00",
+   "symbol": "JOB",
+   "stage": "rug_checker",
+   "category": "insider wallet network detected",
+   "reason": "insider wallet network detected (385 wallets)"
+  },
+  {
+   "time": "2026-12-08T08:57+00:00",
+   "symbol": "STONK",
+   "stage": "rug_checker",
+   "category": "insider wallet network detected",
+   "reason": "insider wallet network detected (8752 wallets)"
+  },
+  {
+   "time": "2026-12-08T08:57+00:00",
+   "symbol": "USELESS",
+   "stage": "rug_checker",
+   "category": "top 10 wallets hold 38.5%",
+   "reason": "top 10 wallets hold 38.5%"
+  },
+  {
+   "time": "2026-12-08T09:17+00:00",
+   "symbol": "PUMP",
+   "stage": "rug_checker",
+   "category": "one wallet holds 28.0%",
+   "reason": "one wallet holds 28.0%; top 10 wallets hold 59.7%"
   }
  ],
  "funnel": [
@@ -4527,7 +4561,7 @@
   {
    "step": 3,
    "stage": "Blocked by Rug Checker / News",
-   "coins": 127
+   "coins": 126
   },
   {
    "step": 4,
@@ -4538,19 +4572,19 @@
  "skips": [
   {
    "reason": "pool too small",
-   "count": 2114
+   "count": 2112
   },
   {
    "reason": "not rising",
-   "count": 1627
+   "count": 1644
   },
   {
    "reason": "sellers winning",
-   "count": 1336
+   "count": 1334
   },
   {
    "reason": "low volume",
-   "count": 948
+   "count": 955
   }
  ],
  "checklist": [
