@@ -2,7 +2,7 @@
 
 It reads rules/approved.json (written from a PASSING Colab backtest v9 run), works out tonight's
 signals with rules/signals.py (the same code the backtest uses), and queues market orders that fill
-at the next open. It trades ONLY its own second Alpaca paper account.
+at the next open. It must be the ONLY thing trading its Alpaca paper account.
 
 Safety (can only make the bot do LESS, never change a rule):
   - rules/PAUSE exists     -> no new sleeve buys and no core switch-ins; exits and stops keep working.
@@ -12,7 +12,7 @@ Safety (can only make the bot do LESS, never change a rule):
   - equity under 90% of the start -> PAUSE (Wyatt's 10% max drawdown).
   - positions it didn't place / that don't match its records -> it stops trading and alerts you.
   - no borrowing: core 70% + at most 3 sleeves x 10% = 100% of equity, never more.
-Run:  python -m rules.bot   (needs RULES_ALPACA_API_KEY / RULES_ALPACA_SECRET_KEY)
+Run:  python -m rules.bot   (needs ALPACA_API_KEY / ALPACA_SECRET_KEY)
 """
 import csv
 import datetime as dt
@@ -217,7 +217,7 @@ class Bot:
         if bad:
             self.alert("Positions don't match the bot's records (account has, bot expects): "
                        + ", ".join(f"{s} {a}/{b}" for s, (a, b) in sorted(bad.items()))
-                       + ". Trading stopped until this is fixed. Two bots must never share this account.")
+                       + ". Trading stopped until this is fixed. Nothing else may trade this account.")
             return False
         return True
 
@@ -322,6 +322,9 @@ def main():
         from rules.broker import Alpaca
         broker = Alpaca()
     except RuntimeError as e:
+        today = dt.datetime.now(ET).date()
+        with (STATE_DIR / "runs.log").open("a") as fh:      # nightly heartbeat for the watchdog
+            fh.write(f"{today} not set up: {e}\n")
         print(f"Rules bot not set up: {e}. Nothing to do.")
         return 0
     status = Bot(broker).run()

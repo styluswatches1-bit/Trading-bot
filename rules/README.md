@@ -1,8 +1,8 @@
 # Rules bot (rules-first system, from the "ALPHA" course plan, Dec 7, 2026)
 
-A separate bot from the Claude stock team. **Rules make every trade; Claude only builds, tests and
-reviews them.** Plain Python, run by GitHub Actions once each weekday evening after the close.
-Orders fill at the next morning's open. It trades its **own second Alpaca paper account**.
+The stock bot (replaced the Claude agent team on Dec 7, 2026; that bot is archived in `old-bot/`).
+**Rules make every trade; Claude only builds, tests and reviews them.** Plain Python, run by GitHub Actions once each weekday evening after the close.
+Orders fill at the next morning's open. It must be the only thing trading Wyatt's Alpaca paper account.
 
 | Piece | File | Job |
 |---|---|---|
@@ -21,14 +21,13 @@ every sleeve buy has an 8% stop held at Alpaca · paper URL hard-coded.
 To pause/resume/sell everything, just tell Claude "pause the rules bot" / "resume" / "sell everything".
 
 ## Setup (Wyatt)
-1. **Second paper account:** in Alpaca, open the account menu (top left) → create a new paper
-   account → generate its API keys. Don't reuse the stock team's keys.
-2. GitHub repo → Settings → Secrets and variables → Actions → add `RULES_ALPACA_API_KEY` and
-   `RULES_ALPACA_SECRET_KEY` (the new keys). `DISCORD_WEBHOOK_URL` is already there.
-3. Open Google Colab, paste `research/backtest_v9_rules_first.py` into one cell, Run (~5 min),
+1. GitHub repo → Settings → Secrets and variables → Actions → New repository secret: add
+   `ALPACA_API_KEY` and `ALPACA_SECRET_KEY` (your existing paper account's keys, from Alpaca's
+   dashboard; regenerate them there if you don't have them saved). `DISCORD_WEBHOOK_URL` is already there.
+2. Open Google Colab, paste `research/backtest_v9_rules_first.py` into one cell, Run (~5 min),
    and send Claude the RESULTS TO PASTE block. If everything passes, Claude saves the APPROVED
    JSON as `rules/approved.json`.
-4. Actions tab → **rules-bot** → Run workflow once to test (it does nothing until steps 1–3 are done).
+3. Actions tab → **rules-bot** → Run workflow once to test (it does nothing until steps 1–2 are done).
 
 ## Where to look
 `state/runs.log` (one line per night) · `state/trades.csv` · `state/state.json` · Discord.

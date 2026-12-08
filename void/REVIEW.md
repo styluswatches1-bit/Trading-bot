@@ -11,7 +11,7 @@ and its self-learning is ON (Wyatt turned it back on 2026-12-05), so check `lear
 bot made itself when comparing against the backtest; recheck backtest ~2027-01-05. Every
 review grades this test against the backtest (section 2b). It is fake money: never count it toward,
 or use it to argue for, real money.
-You never touch the stock bot or the crypto bot (memory/, scripts/, routines/, .claude/, crypto/, and
+You never touch the stock bot or the crypto bot (old-bot/, rules/, crypto/, and
 the stock team's CLAUDE.md rules do not apply to you; do not edit any of those files).
 
 ## 1. Read

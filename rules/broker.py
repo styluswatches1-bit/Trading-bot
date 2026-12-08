@@ -1,6 +1,6 @@
 """Alpaca access for the rules bot. PAPER ONLY: the trading URL is fixed and can't be changed by
-settings or environment variables. Uses the SECOND paper account's keys (RULES_ALPACA_API_KEY /
-RULES_ALPACA_SECRET_KEY), never the stock team's account: two bots must never share one account."""
+settings or environment variables. Keys: ALPACA_API_KEY / ALPACA_SECRET_KEY (Wyatt's paper account,
+which only this bot trades since the Claude stock team was retired on Dec 7, 2026)."""
 import datetime as dt
 import os
 
@@ -13,10 +13,10 @@ DATA_URL = "https://data.alpaca.markets"
 
 class Alpaca:
     def __init__(self, key=None, secret=None):
-        self.key = key or os.environ.get("RULES_ALPACA_API_KEY", "")
-        self.secret = secret or os.environ.get("RULES_ALPACA_SECRET_KEY", "")
+        self.key = key or os.environ.get("ALPACA_API_KEY", "")
+        self.secret = secret or os.environ.get("ALPACA_SECRET_KEY", "")
         if not (self.key and self.secret):
-            raise RuntimeError("missing RULES_ALPACA_API_KEY / RULES_ALPACA_SECRET_KEY")
+            raise RuntimeError("missing ALPACA_API_KEY / ALPACA_SECRET_KEY")
         self.h = {"APCA-API-KEY-ID": self.key, "APCA-API-SECRET-KEY": self.secret}
 
     def _req(self, method, url, **kw):

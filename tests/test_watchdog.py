@@ -50,10 +50,12 @@ class Problems(unittest.TestCase):
         self.assertEqual(restart, [])
 
     def test_stock_routine_missing_only_on_market_days(self):
-        late = dt.datetime(2026, 12, 4, 20, 0, tzinfo=UTC)      # Fri 2 PM CT: midday due 1:30
-        probs, _ = wd.find_problems(late, self.info(late))
-        self.assertIn("stock-midday", probs)
-        self.assertNotIn("stock-daily-summary", probs)          # not due yet
+        late = dt.datetime(2026, 12, 10, 3, 0, tzinfo=UTC)      # Wed Dec 9, 9 PM CT: rules bot due 8:45
+        early = dt.datetime(2026, 12, 10, 1, 0, tzinfo=UTC)     # 7 PM CT: not due yet
+        self.assertIn("stock-rules-bot", wd.find_problems(late, self.info(late))[0])
+        ok = self.info(late); ok["stock"] = ["rules-bot 2026-12-09"]
+        self.assertNotIn("stock-rules-bot", wd.find_problems(late, ok)[0])
+        self.assertNotIn("stock-rules-bot", wd.find_problems(early, self.info(early))[0])
         self.assertFalse([k for k in wd.find_problems(SAT_NIGHT_CT, self.info(SAT_NIGHT_CT))[0] if k.startswith("stock")])
         xmas = dt.datetime(2026, 12, 25, 23, 0, tzinfo=UTC)
         self.assertFalse(wd.market_day(xmas.astimezone(wd.CT).date()))

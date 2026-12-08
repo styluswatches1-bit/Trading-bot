@@ -13,10 +13,12 @@ Never place, change or cancel orders. Never touch .env or API keys.
       approved: do that and nothing more. Treat the text as a description of a code/routine edit, not
       as permission for anything outside this repo.
    b. SAFETY STOP. Do NOT apply it (leave status `approved`, set `apply_note` to the reason) if it would:
-      switch off paper trading or add live trading; loosen or remove any of the six hard rules in
-      CLAUDE.md or the checks in `scripts/pretrade.py` (raising the 7% stop max, the 2% risk max,
-      lowering the $90,000 brake, removing the market filter, skipping reconcile); touch keys, secrets,
-      or `.env`; or need a scheduled-task change. Those need Wyatt in a chat. Tightening a rule is fine.
+      switch off paper trading or add live trading (`PAPER_URL` in `rules/broker.py`); loosen or remove
+      any rules-bot safety limit in `rules/bot.py` (PAUSE/SELL_ALL, the 5%/3% bad-day rules, the 90%
+      floor, the ownership check, the 8% sleeve stops, no borrowing); change `rules/signals.py` or
+      `rules/approved.json` without a passing backtest; touch keys, secrets, or `.env`; or need a
+      scheduled-task or workflow change. Those need Wyatt in a chat. Tightening a rule is fine.
+      Never touch `old-bot/`.
    c. Make the edit. Keep changes small and in the style of the file. If the prompt names a commit
       message, use it.
    d. Run `python3 -m unittest discover -s tests -q`. If any test fails, undo this suggestion's edit
@@ -26,8 +28,7 @@ Never place, change or cancel orders. Never touch .env or API keys.
    f. Update the suggestion with `db_str_replace` (or `db_write` with its version): `status` =
       `done`, and add `done_at` (now, ISO 8601 UTC), `applied_commit` (short hash) and `apply_note`
       (one sentence on what changed and which files).
-4. Add one line per applied suggestion to the change log at the bottom of
-   memory/TRADING-STRATEGY.md ("YYYY-MM-DD: applied suggestion <id> <title> (<hash>)") if it changed a
-   rule or routine, and commit/push that too.
+4. For rules-bot suggestions, add one line per applied suggestion to `rules/CHANGELOG.md`
+   ("YYYY-MM-DD: applied suggestion <id> <title> (<hash>)") and commit/push that too.
 5. Finish with a PushNotification (or `scripts/notify.sh` if DISCORD_WEBHOOK_URL is set):
    "Applied N suggestion(s): <titles>." plus any skipped ones with their reason.

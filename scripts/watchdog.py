@@ -4,7 +4,7 @@ Discord when one has stopped. Read-only for trading: it never places, changes or
 - Crypto and meme coin (VOID) bots: alarm if their state hasn't been saved for STALE_MIN minutes and no
   run has started recently, or if their last runs keep failing. A stalled bot is restarted (the same
   thing the workflows' backup timers do). Alarm if the repo is private (both bots pause then).
-- Stock bot: on market days, alarm if a routine's log commit ("pre-market YYYY-MM-DD", ...) is missing
+- Stock (rules) bot: on market days, alarm if its nightly commit ("rules-bot YYYY-MM-DD") is missing
   past its deadline.
 - One alert per problem, a reminder every REMIND_H hours while it lasts, an "all clear" when fixed, and
   a daily status line after 8 PM Central. Alert memory lives in watchdog/state.json.
@@ -28,8 +28,8 @@ REMIND_H = 6
 DAILY_HOUR = 20
 BOTS = {"void": ("void-bot.yml", "void/state", "Meme coin bot"),
         "crypto": ("crypto-bot.yml", "crypto/state", "Crypto bot")}
-STOCK_START = dt.date(2026, 12, 3)
-STOCK_DUE = [("pre-market", 7, 30), ("market-open", 10, 30), ("midday", 13, 30), ("daily-summary", 16, 30)]
+STOCK_START = dt.date(2026, 12, 8)     # rules bot replaced the Claude stock team on Dec 7
+STOCK_DUE = [("rules-bot", 20, 45)]   # rules bot commits "rules-bot YYYY-MM-DD" after its 7:31 PM run
 # NYSE full-day closures (no stock routines expected)
 HOLIDAYS = {"2026-12-25", "2027-01-01", "2027-01-18", "2027-02-15", "2027-03-26", "2027-05-31",
             "2027-06-18", "2027-07-05", "2027-09-06", "2027-11-25", "2027-12-24"}
@@ -127,7 +127,7 @@ def gather(http, token, repo, now):
         b["fails"] = fails
         info["bots"][key] = b
     midnight = now.astimezone(CT).replace(hour=0, minute=0, second=0, microsecond=0)
-    c = _gh(http, token, f"/repos/{repo}/commits", params={"path": "memory", "since": midnight.isoformat(), "per_page": 50})
+    c = _gh(http, token, f"/repos/{repo}/commits", params={"path": "rules/state", "since": midnight.isoformat(), "per_page": 50})
     if c.status_code == 200:
         info["stock"] = [x["commit"]["message"].split("\n")[0] for x in c.json()]
     return info

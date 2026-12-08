@@ -481,7 +481,7 @@ function ingest(k,D){if(!D)return;const prev=DATA[k];DATA[k]=D;
 let sha='',lastOk=0,errMsg='',limitLeft=60,timer=0;
 async function getJSON(u){const r=await fetch(u);if(!r.ok)throw new Error(r.status);return r.json()}
 async function load(s){const base=`https://raw.githubusercontent.com/${OWNER}/${REPO}/${s}/`;
-  const [c,v,st]=await Promise.allSettled([getJSON(base+'warroom/live/crypto.json'),getJSON(base+'warroom/live/void.json'),fetch(base+'memory/TRADE-LOG.md').then(r=>{if(!r.ok)throw 0;return r.text()})]);
+  const [c,v,st]=await Promise.allSettled([getJSON(base+'warroom/live/crypto.json'),getJSON(base+'warroom/live/void.json'),fetch(base+'old-bot/memory/TRADE-LOG.md').then(r=>{if(!r.ok)throw 0;return r.text()})]);
   if(c.status==='fulfilled')ingest('crypto',c.value);if(v.status==='fulfilled')ingest('void',v.value);
   if(st.status==='fulfilled')ingest('stock',parseStock(st.value));
   const wasFirst=firstLoad;firstLoad=false;tape();
