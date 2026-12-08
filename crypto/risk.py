@@ -13,6 +13,8 @@ def can_buy_anything(state, now):
     """(ok, reason) for the whole wallet, before looking at any coin."""
     if config.MODE != "paper":
         return False, f"mode '{config.MODE}' is not supported (paper only)"
+    if state.get("paused"):
+        return False, "paused (crypto/PAUSE): no new memecoin buys"
     if state.get("halted"):
         return False, f"kill switch on: {state['halted']}"
     eq = equity(state)

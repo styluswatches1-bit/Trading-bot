@@ -443,6 +443,27 @@ class DashboardExportTests(Base):
         self.assertEqual(data["checklist"][1]["current"], 1)
 
 
+class PauseTests(unittest.TestCase):
+    """crypto/PAUSE (added 2026-12-08): no new memecoin buys; everything else runs."""
+    def test_paused_state_blocks_buying(self):
+        from crypto import bot as cbot
+        s = cbot.new_state()
+        self.assertTrue(risk.can_buy_anything(s, NOW)[0])
+        s["paused"] = True
+        ok, why = risk.can_buy_anything(s, NOW)
+        self.assertFalse(ok)
+        self.assertIn("paused", why)
+
+    def test_pause_message_only_when_it_changes(self):
+        from crypto import bot as cbot
+        s, sent = cbot.new_state(), []
+        self.assertTrue(cbot.pause_notice(s, True, sent.append))
+        self.assertFalse(cbot.pause_notice(s, True, sent.append))
+        self.assertTrue(cbot.pause_notice(s, False, sent.append))
+        self.assertEqual(len(sent), 2)
+        self.assertFalse(s["paused"])
+
+
 if __name__ == "__main__":
     unittest.main()
 

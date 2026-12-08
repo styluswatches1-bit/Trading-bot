@@ -227,7 +227,18 @@ def watch(clients, state, until, trades_path=None, sleep=time.sleep,
 EVENTS = ("BUY ", "REJECT ", "SKIP ", "stopped:", "no buys:")
 
 
-def cycle(clients, clock=lambda: dt.datetime.now(dt.timezone.utc), sleep=time.sleep):
+def pause_notice(state, paused, notify):
+    """crypto/PAUSE: set the state's pause flag; one Discord message when it is turned on or off."""
+    if paused == bool(state.get("paused")):
+        return False
+    state["paused"] = paused
+    notify("⏸️ Crypto bot: memecoin buying paused. Its rules lost money in backtest c1 and on paper. It still sells "
+           "the coins it holds, and the trend and breakout wallets keep running. Resume = delete crypto/PAUSE."
+           if paused else "▶️ Crypto bot: memecoin buying resumed.")
+    return True
+
+
+def cycle(clients, clock=lambda: dt.datetime.now(dt.timezone.utc), sleep=time.sleep, pause_file=None):
     """One full GitHub run: load state, scout, watch held coins, save, log, refresh the dashboard.
     In nonstop mode (LOOP_MAX_MIN > 0) it keeps scouting every SCOUT_EVERY_SEC and watching held
     coins every WATCH_EVERY_SEC in between, for LOOP_MAX_MIN minutes."""
@@ -235,6 +246,8 @@ def cycle(clients, clock=lambda: dt.datetime.now(dt.timezone.utc), sleep=time.sl
     from warroom.feed import CryptoLive
     start = clock()
     state = load_state()
+    if pause_file is not None:                  # only the real run passes it, so tests never see the real file
+        pause_notice(state, os.path.exists(pause_file), clients.notify)
     live = CryptoLive(STATE_DIR)       # War Room page feed (reporting only; off without GITHUB_TOKEN)
 
     def saved(st):
@@ -290,7 +303,7 @@ def main():
         print(f"CRYPTO_MODE={config.MODE!r}: only 'paper' exists. Live trading is not built. Exiting.")
         return 1
     from crypto.clients import Clients
-    print(cycle(Clients()))
+    print(cycle(Clients(), pause_file=config.PAUSE_FILE))
     return 0
 
 

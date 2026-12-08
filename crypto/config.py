@@ -9,6 +9,10 @@ def _num(name, default):
     return float(v) if v.strip() else default
 
 
+# Pause switch (added 2026-12-08, Wyatt OK'd): while the file crypto/PAUSE exists the main memecoin wallet makes NO new
+# buys (like the kill switch). Selling held coins, watching, the trend wallet and the breakout wallet all keep running.
+PAUSE_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "PAUSE")
+
 # ---- Mode -------------------------------------------------------------------------------
 # "paper" = simulation with fake money and real live prices. Live trading is NOT built yet:
 # the bot refuses to start in any other mode.

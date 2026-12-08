@@ -78,6 +78,12 @@ All numbers are in `config.py`.
 - Going live needs a new Solana wallet, its private key stored as a secret, and live swap code.
   That is a separate step that only the owner decides on.
 
+## Pause switch (added 2026-12-08)
+While the file `crypto/PAUSE` exists the main wallet makes **no new memecoin buys** (it works like the kill switch).
+It still sells the coins it holds, scouts and logs, and the trend and breakout wallets keep running. Discord gets
+one message when it pauses and one when it resumes. To resume, delete `crypto/PAUSE` (or ask Claude).
+**Paused since 2026-12-08** (Wyatt OK'd): the memecoin rules showed no edge in backtest c1 and lost a little on paper.
+
 ## Trend wallet (second paper strategy, added 2026-12-04)
 A separate $30 paper wallet runs next to the memecoin rules: once a day after the 00:00 UTC daily
 close, it holds each of BTC, ETH and SOL ($10 slot each) while the coin closes above its 200-day

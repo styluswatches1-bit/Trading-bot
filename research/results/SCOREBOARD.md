@@ -23,7 +23,8 @@ Every pass bar was written in the script before it ran. Paper only; no bot rule 
 - **Meme coin bot:** paused since Dec 8 (no new buys; still watching for the Friday test). No rule tested has an edge on the coins it really watches. The only honest next test is new
   days: the forward test v6 (every Friday from Dec 11) judges DEEP+WIDE and DEEP+LONG,
   written down in advance, on days after Dec 8 only.
-- **Crypto bot:** the 20-day breakout passed on two never-seen crypto sets of mostly bigger coins (c4, c6), failed on
+- **Crypto bot:** memecoin buying paused since Dec 8 (rules failed c1); the trend and breakout wallets keep running.
+  The 20-day breakout passed on two never-seen crypto sets of mostly bigger coins (c4, c6), failed on
   small fading coins (c9) and on stock/bond ETFs (c7). So it is a crypto effect that needs coins with real, lasting
   trends; the paper wallet's BTC/ETH/SOL fits that. It runs as a $30 paper
   wallet on BTC/ETH/SOL since Dec 8 (judged after 6 months). Weak spots: it needs cheap trades, and on the newest

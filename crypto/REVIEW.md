@@ -81,6 +81,8 @@ Real money checklist: <met>/<4> — <what's missing>
 Trend wallet (BTC/ETH/SOL 200-day rule, separate $30): $X (±Y% since start), holding <coins | cash>
 Breakout wallet (BTC/ETH/SOL 20-day breakout, separate $30, since Dec 8): $X (±Y% since start), holding <coins | cash>
 ```
+If `crypto/PAUSE` exists, the main wallet makes no new memecoin buys: say "main wallet paused (no new buys)" in
+the report, and don't count the missing trades against it.
 The trend and breakout wallets (`crypto/trend.py`, state in `crypto/state/trend_state.json` and
 `crypto/state/breakout_state.json`) are separate paper
 experiments comparing slow strategies with the memecoin rules (see `crypto/BACKTEST.md`). Report their
