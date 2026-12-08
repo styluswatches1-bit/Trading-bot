@@ -21,7 +21,7 @@
     "Ai66LHZG9MCzg1WKdawwqduVAXpNDUuV8M3uyq5ppump": {
       "cost_usd": 2.02,
       "entry_liq": 1237482.33,
-      "last_value": 2.06264,
+      "last_value": 2.0558,
       "opened_at": "2026-12-06T19:31:01.265696+00:00",
       "peak_value": 2.112436,
       "qty_raw": "109498838",
@@ -32,9 +32,9 @@
     "BKGYsKkJ8f3CkvYWYRaP6imVg5tM2yLZHMKcDctq6x7T": {
       "cost_usd": 2.02,
       "entry_liq": 30236.91,
-      "last_value": 1.927035,
+      "last_value": 2.0377,
       "opened_at": "2026-12-08T11:21:15.595218+00:00",
-      "peak_value": 2.02,
+      "peak_value": 2.108618,
       "qty_raw": "16296834106",
       "sell_fails": 0,
       "symbol": "SHRINCS",
@@ -43,7 +43,7 @@
     "Ce2gx9KGXJ6C9Mp5b5x1sn9Mg87JwEbrQby4Zqo3pump": {
       "cost_usd": 2.02,
       "entry_liq": 1146014.19,
-      "last_value": 1.940185,
+      "last_value": 1.945967,
       "opened_at": "2026-12-07T15:41:26.202812+00:00",
       "peak_value": 2.020641,
       "qty_raw": "98999412",
@@ -53,11 +53,14 @@
     }
   },
   "reject_cache": {
+    "3NZ9JMVBmGAqocybic2c7LQCJScmgsAZ6vQqTDzcqmJh": "2026-12-08T11:55:50.851438+00:00",
+    "4CxjZyMNoF1p6eXHXHv1TWpS2X47CuUmLwtGe18spump": "2026-12-08T12:10:26.015060+00:00",
     "6AJ1bDKRAabChS8UkLj2bc2zYdFVUketp6BmYJufpump": "2026-12-08T11:49:09.670999+00:00",
-    "6p6xgHyF7AeE6TZkSmFsko444wqoP15icUSqi2jfGiPN": "2026-12-08T11:36:43.482133+00:00",
-    "CM65K38bqGePYkNQBjGRRDYMhyxgh9xTQg2HPQTFpump": "2026-12-08T11:25:57.061763+00:00",
-    "GM8EysYT8NRSsoULdeYShbRsUdhoUoiB9EN4eW3YETCH": "2026-12-08T11:36:43.482133+00:00",
-    "pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn": "2026-12-08T11:25:57.061763+00:00"
+    "7vfCXTUXx5WJV5JADk17DUJ4ksgau7utNKj4b963voxs": "2026-12-08T11:57:57.306040+00:00",
+    "ANTBTZQ1EUuTxUs3tfeampxdqTWPHmwyJmcWj4xoAyNe": "2026-12-08T12:14:39.445431+00:00",
+    "Dz9mQ9NzkBcCsuGPFJ3r1bS4wgqKMHBPiVuniW8Mbonk": "2026-12-08T12:12:32.618226+00:00",
+    "Xsc9qvGR1efVDFGLrVsmkzv3qi45LTBjeUKSPmx9qEh": "2026-12-08T12:16:44.809578+00:00",
+    "pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn": "2026-12-08T11:57:57.306040+00:00"
   },
   "start_balance": 20.0,
   "started": "2026-12-03",
