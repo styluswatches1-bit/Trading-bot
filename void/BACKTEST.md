@@ -37,3 +37,10 @@ Limits to keep in mind:
 **Decision:** switch the paper bot to the dip rule, rules fixed (learning off). Recheck around
 2027-01-05 on fresh prices; keep the dip rule only if it is still positive after costs on data it never
 saw. Paper only: this never counts toward real money.
+
+## Pending: partial take profit (exit test)
+
+`research/backtest_void_v2_partial_tp.py` (paste into one Google Colab cell). Same dip entries, compares the
+live exits (+40% / -20% / 120 min) with selling half at +15% or +10% (optionally moving the rest's stop to
+break-even) and the YouTube video's +50% / -25%. Pass: profit per trade above 0 and above the live exits,
+in both halves and without the top 3 coins. No rule changes until Wyatt sends the result and approves.
