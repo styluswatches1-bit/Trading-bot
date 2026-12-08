@@ -39,3 +39,11 @@ is open. **Paper only:** a fake $1,000, no wallet, no real trades.
 
 The rules started fresh on 2026-12-04 at the app's defaults; anything the app learned on the
 Chromebook stays there.
+
+
+## Pause switch (added 2026-12-08)
+While the file `void/PAUSE` exists the bot makes **no new buys**, but keeps watching coins, re-checking RugCheck,
+selling anything it holds (stop loss, take profit, max hold, unsafe) and saving its state. Discord gets one message
+when it pauses and one when it resumes; each run's line in `state/runs.log` ends with "PAUSED". To resume, delete
+`void/PAUSE` (or ask Claude). **Paused since 2026-12-08** (Wyatt OK'd): the dip rule lost money in every realistic
+test and on paper; the Friday forward test (`research/backtest_void_v6_forward.py`) decides if a rule earns a comeback.

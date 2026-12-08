@@ -25,6 +25,7 @@ kept for reference only. Never run its routines or scripts, and never trade with
   touch `.env`, keys or secrets. Never print or commit API keys.
 - Never place, change or cancel orders yourself. Wyatt can ask to pause the rules bot (create
   `rules/PAUSE`), resume (delete it) or sell everything (create `rules/SELL_ALL`); commit and push to main.
+  The VOID bot has the same kind of pause switch (`void/PAUSE`: no new buys; it keeps watching and selling).
 - `rules/signals.py` is the single rules file. After editing it, run `python -m rules.sync_signals`
   so the Colab backtest stays identical, then `python3 -m unittest discover -s tests`.
 - `rules/approved.json` changes only from a passing v9 backtest that Wyatt sent, and only when he asks.

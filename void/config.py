@@ -5,6 +5,9 @@ import os
 MODE = os.environ.get("VOID_MODE", "paper").strip().lower()   # only "paper" exists: no wallet, no real money
 
 START_CASH = 1000.0
+# Pause switch (added 2026-12-08, Wyatt OK'd): while the file void/PAUSE exists the bot makes NO new buys, but it keeps
+# watching coins, re-checking RugCheck, selling what it holds and saving its state (the Friday forward test reads it).
+PAUSE_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "PAUSE")
 FEE = 0.01                      # 1% per buy and per sell, as in the app
 STALE_SEC = 45                  # never act on a price older than this
 RUG_RECHECK_SEC = 30 * 60       # re-ask RugCheck about a coin every 30 minutes

@@ -1,0 +1,5 @@
+Paused 2026-12-08 (Wyatt OK'd): no new buys.
+Why: the dip rule lost money in every realistic test (v3-v5, which matched the live trades) and on paper
+(17 dip trades, 5 wins, -$102 by Dec 8). The bot keeps watching coins, re-checking RugCheck, selling what it
+holds and saving its state, so the Friday forward test (research/backtest_void_v6_forward.py) keeps getting data.
+Resume: delete this file (or ask Claude to resume the VOID bot).

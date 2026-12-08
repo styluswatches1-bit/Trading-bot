@@ -223,6 +223,36 @@ class KnifeTests(Base):
         self.assertIn("no falling-knife check", sent[0])
 
 
+class PauseTests(Base):
+    """void/PAUSE (added 2026-12-08): no new buys; selling, watching and saving go on."""
+    def paused_runner(self):
+        return bot.Runner(self.c, self.s, clock=self.clock, sleep=self.clock.sleep, state_path=self.path, paused=True)
+
+    def test_no_buys_while_paused(self):
+        r = self.run_for(1, self.paused_runner())
+        self.assertNotIn(MINT, self.s["pos"])
+        self.assertEqual(self.s["cash"], 1000.0)
+        self.assertGreater(r.skips.get("paused", 0), 0)
+        self.assertTrue(os.path.exists(self.path))          # state is still saved for the forward test
+
+    def test_still_sells_while_paused(self):
+        self.run_for(1)
+        self.assertIn(MINT, self.s["pos"])
+        self.set_price(0.7)
+        self.run_for(1, self.paused_runner())
+        self.assertNotIn(MINT, self.s["pos"])
+        self.assertEqual(next(x for x in self.s["log"] if x["side"] == "SELL")["why"], "Stop loss")
+
+    def test_pause_message_only_when_it_changes(self):
+        sent = []
+        self.assertTrue(bot.pause_notice(self.s, True, sent.append))
+        self.assertFalse(bot.pause_notice(self.s, True, sent.append))
+        self.assertTrue(bot.pause_notice(self.s, False, sent.append))
+        self.assertEqual(len(sent), 2)
+        self.assertIn("paused", sent[0])
+        self.assertIn("resumed", sent[1])
+
+
 class SellingTests(Base):
     def setUp(self):
         super().setUp()

@@ -98,6 +98,10 @@ RugCheck-clean and 1+ day old: 101 coins incl. coins that died since. Live check
   DEEP+LONG. Pass there = profit per trade, 25+ trades, beats random buys (p < 0.05).
 No rule change.
 
+## 2026-12-08: bot paused (no new buys)
+Wyatt OK'd pausing new buys (`void/PAUSE`): the dip rule lost money in v3-v5 and on paper (17 dip trades, 5 wins,
+-$102). The bot keeps watching and saving states for the Friday forward test; it resumes only if a rule passes there.
+
 ## Forward test (v6), ready 2026-12-08
 `research/backtest_void_v6_forward.py` (GitHub: Actions -> void-forward-v6 -> Run workflow) runs v4's live-like test on
 NEW days only (after 2026-12-08 06:00 UTC) and judges the two rules written down on Dec 8 (DEEP+WIDE, DEEP+LONG:

@@ -306,8 +306,9 @@ def knife(c, now_ms, R):
     return None
 
 
-def step(s, coins, rug, now_ms, notify, skips=None, avoid=()):
-    """The app's bot(): sells first, then buys the safest candidates. Only called on fresh data."""
+def step(s, coins, rug, now_ms, notify, skips=None, avoid=(), paused=False):
+    """The app's bot(): sells first, then buys the safest candidates. Only called on fresh data.
+    paused (void/PAUSE): sells and learning still run, but nothing is bought."""
     learn(s, coins, now_ms, notify)
     R = s["rules"]
     for a in list(s["pos"]):
@@ -326,6 +327,10 @@ def step(s, coins, rug, now_ms, notify, skips=None, avoid=()):
             m = sell(s, coins, a, why, now_ms)
             notify("trades", ("✅" if "(+" in m else "🔴") + f" VOID bot ({why}): {m}")
             learn(s, coins, now_ms, notify)
+    if paused:
+        if skips is not None:
+            skips["paused"] = skips.get("paused", 0) + 1
+        return
     cands = []
     for c in coins.values():
         why = skip_reason(s, c, now_ms, avoid)

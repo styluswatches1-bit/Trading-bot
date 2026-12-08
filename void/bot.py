@@ -117,8 +117,9 @@ def run_until(start):
 class Runner:
     """One run of the loop. clock/sleep are swappable so tests run instantly."""
 
-    def __init__(self, clients, state, clock=None, sleep=time.sleep, state_path=STATE_FILE):
+    def __init__(self, clients, state, clock=None, sleep=time.sleep, state_path=STATE_FILE, paused=False):
         self.c, self.s = clients, state
+        self.paused = paused     # void/PAUSE: no new buys (sells, watching and saving go on)
         self.clock = clock or (lambda: dt.datetime.now(dt.timezone.utc))
         self.sleep, self.state_path = sleep, state_path
         self.coins, self.discovered = {}, []
@@ -191,7 +192,7 @@ class Runner:
         for c in self.coins.values():
             engine.score_coin(c, self.s["rug"], now_ms)
         if ok:
-            engine.step(self.s, self.coins, self.s["rug"], now_ms, self.notify, self.skips, self.avoid)
+            engine.step(self.s, self.coins, self.s["rug"], now_ms, self.notify, self.skips, self.avoid, self.paused)
             self.live.sync(self.s)
         self.stale_alerts(now_ms)
         engine.daily(self.s, self.coins, now_ms, self.notify)
@@ -281,6 +282,18 @@ def apply_rule_changes(s, notify, path=OVERRIDES):
     return bool(done)
 
 
+def pause_notice(s, paused, send):
+    """One Discord message when the pause switch (void/PAUSE) is turned on or off, not every run."""
+    if paused == bool(s.get("paused")):
+        return False
+    s["paused"] = paused
+    send("⏸️ VOID bot paused: no new buys. Its dip rule lost money in every realistic test and on paper, so buying "
+         "more teaches nothing new. It keeps watching coins (the Friday forward test needs that) and still sells "
+         "anything it holds. Resume = delete void/PAUSE." if paused else
+         "▶️ VOID bot resumed: new buys are back on.")
+    return True
+
+
 def main():
     if config.MODE != "paper":
         print(f"VOID_MODE={config.MODE!r}: only 'paper' exists. Live trading is not built. Exiting.")
@@ -297,12 +310,16 @@ def main():
     hook_ok = os.environ.get("VOID_DISCORD_WEBHOOK_URL", "").strip().startswith(HOOK)
     engine.switch_strategy(s, start.timestamp() * 1000, lambda kind, text: clients.send(text))
     apply_rule_changes(s, lambda kind, text: clients.send(text))
-    r = Runner(clients, s)
+    paused = os.path.exists(config.PAUSE_FILE)
+    if hook_ok:
+        pause_notice(s, paused, clients.send)
+    r = Runner(clients, s, paused=paused)
     send_outbox(clients, can_send=hook_ok)
     r.run(run_until(start))
     line = (f"{start.isoformat(timespec='minutes')} {r.counts['ticks']} price checks, {r.counts['buys']} buys, "
             f"{r.counts['sells']} sells, {r.counts['fails']} failed updates | equity ${s['equity']:.2f} "
-            f"cash ${s['cash']:.2f} holding {len(s['pos'])} | watching {len(r.discovered)} coins")
+            f"cash ${s['cash']:.2f} holding {len(s['pos'])} | watching {len(r.discovered)} coins"
+            + (" | PAUSED: no new buys (void/PAUSE)" if paused else ""))
     src = getattr(clients, "last_sources", {})
     if src:
         line += " (extra lists: " + ", ".join(f"{k} +{n}" for k, n in src.items()) + ")"
