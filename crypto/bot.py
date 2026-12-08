@@ -95,8 +95,29 @@ def summary(wallets=None):
         else:
             what = ", ".join(held) or "all cash"
         out.append(f"{label}: ${last['equity']:.2f} ({(last['equity'] / start - 1) * 100:+.1f}% since start), {what}")
+    if wallets is None:
+        out.extend(extra_lines())
     out.append("Hold wallet = the just-hold yardstick. Values are at the last daily close.")
     return "\n".join(out)
+
+
+def extra_lines(build=None):
+    """Two more summary lines: each wallet vs just holding, and the coins closest to a buy. Never raises."""
+    try:
+        from crypto import dashboard_export
+        d = (build or dashboard_export.build)(dt.datetime.now(dt.timezone.utc))
+        out = []
+        vs = [f"{w['wallet'].replace(' wallet', '')} {w['vs_hold_pts']:+.1f} pts" for w in d["wallets"]
+              if w.get("vs_hold_pts") is not None]
+        if vs:
+            out.append(f"Vs just holding (since {d['summary'][0]['hold_from']}): " + ", ".join(vs))
+        near = [r for r in d["watch"] if r["to_buy_pct"] is not None][:3]
+        if near:
+            out.append("Closest to a buy: " + ", ".join(
+                f"{r['coin']} ({r['wallet'].replace(' wallet', '')}) needs {r['to_buy_pct']:+.1f}%" for r in near))
+        return out
+    except Exception:
+        return []
 
 
 def run(notify, now=None, state=None, outbox_path=OUTBOX_FILE, wallets=None, daily_all=trend.daily_all):

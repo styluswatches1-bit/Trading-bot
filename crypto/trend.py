@@ -6,7 +6,7 @@ Breakout wallet (since 2026-12-08, Wyatt approved after backtests c3-c6): buy a 
   highest close of the 20 days before; sell when it closes below its lowest close of the 10 days before. BTC/ETH/SOL.
 Hold wallet (since 2026-12-08): buys BTC, ETH and SOL once and never sells. It is the "just hold" yardstick every
   strategy is compared with; if nothing beats it, holding is the answer.
-Breakout basket (since 2026-12-08, research only, no Discord messages): the breakout rule on 20 big coins. Three coins
+Breakout basket (since 2026-12-08, research only; one short Discord message per daily close it trades on): the breakout rule on 20 big coins. Three coins
   trade too rarely to tell within months whether the rule still works live; 20 coins give a surer answer sooner.
 Each wallet has $10 per coin, 0.3% is charged on every buy and sell, and fills are at the daily close decided on.
 Backtests: crypto/BACKTEST.md (c2-c9). PAPER ONLY: nothing is ever traded.
@@ -35,12 +35,13 @@ BREAKOUT_FILE = os.path.join(HERE, "state", "breakout_state.json")
 HOLD_FILE = os.path.join(HERE, "state", "hold_state.json")
 BASKET_FILE = os.path.join(HERE, "state", "basket_state.json")
 RULES = {"sma200": "Trend wallet", "breakout": "Breakout wallet", "hold": "Hold wallet"}
-# loud: buys and sells go to the crypto Discord. strict: wait until every coin has the same latest day.
+# loud: buys and sells go to the crypto Discord ("digest": one message per daily close for all of them). strict: wait until every coin has the same latest day.
 WALLETS = {
     "trend": dict(label="Trend wallet", rule="sma200", coins=COINS, file=STATE_FILE, loud=True, strict=True),
     "breakout": dict(label="Breakout wallet", rule="breakout", coins=COINS, file=BREAKOUT_FILE, loud=True, strict=True),
     "hold": dict(label="Hold wallet", rule="hold", coins=COINS, file=HOLD_FILE, loud=True, strict=True),
-    "basket": dict(label="Breakout basket", rule="breakout", coins=BASKET, file=BASKET_FILE, loud=False, strict=False),
+    "basket": dict(label="Breakout basket", rule="breakout", coins=BASKET, file=BASKET_FILE, loud="digest",
+                   strict=False),
 }
 NEED = {"sma200": SMA_DAYS, "breakout": BRK_HIGH + 1, "hold": 1}
 
@@ -149,6 +150,8 @@ def step(s, closes, notify, rule="sma200", label=None, strict=True):
             buy, sell, level = True, False, {}
             why_buy = "the just-hold yardstick: it buys once and never sells, so every strategy can be compared with it."
             why_sell = ""
+        if level:                                     # how close each coin is to its rule (dashboard, summary)
+            s.setdefault("watch", {})[c] = {"day": day, "close": close, **level}
         if buy and sl["qty"] == 0 and sl["cash"] > 0:
             sl["qty"] = sl["cash"] * (1 - COST) / close
             sl["entry"], sl["since"], sl["cash"] = close, day, 0.0
@@ -174,6 +177,28 @@ def step(s, closes, notify, rule="sma200", label=None, strict=True):
     else:
         held = f"{len(held_list)} of {len(s['slots'])} coins held"
     return f"{label.lower()} {day}: ${eq:.2f} ({held})" + (f"; {', '.join(notes)}" if notes else "")
+
+
+def digest(s, label):
+    """One short Discord message with everything a wallet bought and sold at its last close, or None."""
+    done = [t for t in reversed(s["log"]) if t["day"] == s["last_day"]]   # log is newest first
+    if not done:
+        return None
+    parts = []
+    for side, word in (("BUY", "bought"), ("SELL", "sold")):
+        items = []
+        for t in done:
+            if t["side"] != side:
+                continue
+            pnl = t.get("pnl")
+            extra = f" ({'+' if pnl >= 0 else '-'}${abs(pnl):.2f})" if pnl is not None else ""
+            price = f"{t['price']:,.2f}" if t["price"] >= 1 else f"{t['price']:.4g}"
+            items.append(f"{t['coin']} at ${price}{extra}")
+        if items:
+            parts.append(f"{word} " + ", ".join(items))
+    held = sum(1 for sl in s["slots"].values() if sl["qty"] > 0)
+    return (f"🧺 {label} (paper, research): " + "; ".join(parts) + f". Now holding {held} of {len(s['slots'])} coins."
+            f" (Breakout rule: buy a {BRK_HIGH}-day high, sell a {BRK_LOW}-day low.)")
 
 
 def daily(notify, get=_get, path=STATE_FILE, rule="sma200"):
@@ -238,11 +263,16 @@ def daily_all(notify, get=_get, paths=None, wallets=None, today=None, sleep=None
                 lines.append(f"{w['label'].lower()} started (first decision after the next daily close)")
                 continue
             s = states[k]
-            line = step(s, wc if w["strict"] else avail, notify if w["loud"] else (lambda m: None),
+            quiet = w["loud"] == "digest"
+            line = step(s, wc if w["strict"] else avail, (lambda m: None) if quiet else notify,
                         w["rule"], w["label"], w["strict"])
             if line:
                 save(s, w["file"])
                 lines.append(line)
+                if quiet:
+                    msg = digest(s, w["label"])
+                    if msg:
+                        notify(msg)
         except Exception as e:                        # a wallet must never break the main bot
             lines.append(f"{w['label'].lower()} error: {type(e).__name__}")
     return " | ".join(lines) or None

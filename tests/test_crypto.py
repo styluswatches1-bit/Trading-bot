@@ -91,7 +91,7 @@ class BotTests(unittest.TestCase):
         self.assertTrue(dashboard_export.write(NOON_CT, out, wallets))
         with open(out) as f:
             d = json.load(f)
-        self.assertEqual(set(d), {"summary", "wallets", "wallet", "positions", "trades"})
+        self.assertEqual(set(d), {"summary", "wallets", "wallet", "positions", "trades", "watch"})
         sm = d["summary"][0]
         self.assertEqual(sm["updated_at"], "2026-12-09T18:00+00:00")
         self.assertEqual((sm["total"], sm["start"], sm["held"]), (61.5, 60.0, 1))
@@ -103,6 +103,42 @@ class BotTests(unittest.TestCase):
         self.assertEqual([t["side"] for t in d["trades"]], ["SELL", "BUY"])
         self.assertEqual(d["wallet"], [{"day": "2026-12-08", "wallet": "Trend wallet", "value": 31.5,
                                         "change_pct": 5.0}])
+
+    def test_dashboard_vs_hold_and_watch(self):
+        from crypto import dashboard_export
+        hold = trend.new_state()
+        hold["history"] = [{"day": "2026-12-07", "equity": 30.0, "held": []},
+                           {"day": "2026-12-08", "equity": 27.0, "held": ["BTC", "ETH", "SOL"]}]   # -10%
+        hold_file = os.path.join(self.tmp.name, "hold.json")
+        trend.save(hold, hold_file)
+        s = trend.load(self.trend_file)
+        s["history"] = [{"day": "2026-12-06", "equity": 30.0, "held": []},
+                        {"day": "2026-12-07", "equity": 30.0, "held": []},
+                        {"day": "2026-12-08", "equity": 30.0, "held": []}]              # flat, all cash
+        s["slots"]["BTC"].update(cash=10.0, qty=0.0, entry=None)
+        s["watch"] = {"BTC": {"day": "2026-12-08", "close": 50.0, "sma200": 60.0},
+                      "ETH": {"day": "2026-12-08", "close": 100.0, "sma200": 101.0}}
+        s["log"] = [{"day": "2026-12-08", "coin": "ETH", "side": "SELL", "price": 1.0, "pnl": -1.0},
+                    {"day": "2026-12-05", "coin": "ETH", "side": "SELL", "price": 1.0, "pnl": 2.0}]
+        trend.save(s, self.trend_file)
+        wallets = {"trend": dict(trend.WALLETS["trend"], file=self.trend_file),
+                   "hold": dict(trend.WALLETS["hold"], file=hold_file)}
+        d = dashboard_export.build(NOON_CT, wallets)
+        tw, hw = d["wallets"]
+        self.assertEqual((tw["vs_hold_pts"], hw["vs_hold_pts"]), (10.0, None))   # flat vs -10%
+        self.assertEqual(tw["win_rate"], 50.0)
+        self.assertEqual(d["summary"][0]["hold_from"], "2026-12-07")
+        self.assertEqual([(r["coin"], r["to_buy_pct"]) for r in d["watch"]], [("ETH", 1.0), ("BTC", 20.0)])
+
+    def test_summary_extra_lines(self):
+        fake = lambda now: {"summary": [{"hold_from": "2026-12-07"}],
+                            "wallets": [{"wallet": "Trend wallet", "vs_hold_pts": 10.0},
+                                        {"wallet": "Hold wallet", "vs_hold_pts": None}],
+                            "watch": [{"coin": "ETH", "wallet": "Breakout basket", "to_buy_pct": 1.0},
+                                      {"coin": "BTC", "wallet": "Trend wallet", "to_buy_pct": None}]}
+        self.assertEqual(bot.extra_lines(fake), ["Vs just holding (since 2026-12-07): Trend +10.0 pts",
+                                                 "Closest to a buy: ETH (Breakout basket) needs +1.0%"])
+        self.assertEqual(bot.extra_lines(lambda now: 1 / 0), [])
 
     def test_dashboard_export_never_raises(self):
         from crypto import dashboard_export

@@ -1,7 +1,7 @@
 {
  "summary": [
   {
-   "updated_at": "2026-12-08T17:57+00:00",
+   "updated_at": "2026-12-08T17:59+00:00",
    "mode": "paper",
    "total": 290.0,
    "start": 290.0,
@@ -10,7 +10,8 @@
    "held": 0,
    "coins": 29,
    "trades": 0,
-   "last_close": "2026-12-07"
+   "last_close": "2026-12-07",
+   "hold_from": "2026-12-07"
   }
  ],
  "wallets": [
@@ -30,6 +31,8 @@
    "sells": 0,
    "wins": 0,
    "realized": 0,
+   "win_rate": null,
+   "vs_hold_pts": 0.0,
    "started": true
   },
   {
@@ -48,6 +51,8 @@
    "sells": 0,
    "wins": 0,
    "realized": 0,
+   "win_rate": null,
+   "vs_hold_pts": 0.0,
    "started": true
   },
   {
@@ -66,6 +71,8 @@
    "sells": 0,
    "wins": 0,
    "realized": 0,
+   "win_rate": null,
+   "vs_hold_pts": null,
    "started": true
   },
   {
@@ -84,6 +91,8 @@
    "sells": 0,
    "wins": 0,
    "realized": 0,
+   "win_rate": null,
+   "vs_hold_pts": 0.0,
    "started": true
   }
  ],
@@ -132,5 +141,6 @@
   }
  ],
  "positions": [],
- "trades": []
+ "trades": [],
+ "watch": []
 }

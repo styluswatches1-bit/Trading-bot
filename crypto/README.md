@@ -8,7 +8,7 @@ new close and log one line. There is no live-trading code: it refuses to run in 
 | File | Job |
 |---|---|
 | `bot.py` | The hourly run: wallets, the Friday review report, the 8 PM daily summary, `state/runs.log` |
-| `dashboard_export.py` | Writes `state/dashboard.json` (every wallet's value, history, holdings, trades) after each run, for Wyatt's Crypto Bot Dashboard |
+| `dashboard_export.py` | Writes `state/dashboard.json` after each run for Wyatt's Crypto Bot Dashboard: every wallet's value, history, holdings, trades, result vs the hold wallet, and how close each coin is to a buy or sell |
 | `trend.py` | The four wallets' rules (tested in `tests/test_trend.py`) |
 | `clients.py` | Kraken downloads and Discord |
 | `REVIEW.md` | What the Friday-evening review session does (reports only, changes nothing) |
@@ -25,7 +25,7 @@ Each has $10 per coin, pays 0.3% on every buy and sell, and fills at the daily c
   costs (`BACKTEST.md`), so it runs on paper only, on cheap-to-trade coins. State `state/breakout_state.json`.
 - **Hold wallet** ($30, since 2026-12-08): buys BTC, ETH and SOL once and never sells. It is the yardstick: every
   strategy is judged against it, and if nothing beats it, holding is the answer. State `state/hold_state.json`.
-- **Breakout basket** ($200, research only, no Discord messages): the breakout rule on 20 big coins (BTC, ETH, SOL,
+- **Breakout basket** ($200, research only; one short Discord message on a daily close when it trades): the breakout rule on 20 big coins (BTC, ETH, SOL,
   XRP, ADA, DOGE, LINK, AVAX, DOT, LTC, BCH, XLM, ATOM, UNI, AAVE, NEAR, TRX, ETC, FIL, ALGO). Three coins trade too
   rarely to tell within months whether the rule still works live; 20 coins give a surer answer sooner.
   State `state/basket_state.json`.

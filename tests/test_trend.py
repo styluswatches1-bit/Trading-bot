@@ -195,7 +195,7 @@ class HoldAndBasketTests(unittest.TestCase):
             return {"error": [], "result": {"X": out + [out[-1]], "last": 1}}
         return get, calls
 
-    def test_basket_is_quiet_and_hold_is_loud(self):
+    def test_basket_sends_one_digest_and_hold_is_loud(self):
         sent = []
         with tempfile.TemporaryDirectory() as d:
             w = self.wallets(d)
@@ -206,8 +206,36 @@ class HoldAndBasketTests(unittest.TestCase):
             line = trend.daily_all(sent.append, get=get, wallets=w)
             self.assertIn("breakout basket", line)
             self.assertIn("20 of 20 coins held", line)
-            self.assertTrue(sent and all("Hold wallet" in m for m in sent))   # no basket messages
+            basket = [m for m in sent if "Breakout basket" in m]
+            self.assertEqual(len(basket), 1)                       # 20 buys, one message
+            self.assertIn("bought BTC at $130.00", basket[0])
+            self.assertIn("holding 20 of 20", basket[0])
+            self.assertEqual(len(sent) - 1, 3)                     # plus the hold wallet's 3 buys
             self.assertEqual(len(set(calls)), 20)                  # one download per coin
+            get, calls = self.kraken([100.0] * 20 + [101.0, 130.0, 131.0])
+            sent.clear()
+            trend.daily_all(sent.append, get=get, wallets=w)
+            self.assertEqual(sent, [])                             # no trades: no basket message
+
+    def test_digest_lists_sells_with_result(self):
+        s = trend.new_state({"BTC": "x", "DOGE": "y"})
+        s["last_day"] = "2026-12-10"
+        s["log"] = [{"day": "2026-12-10", "coin": "DOGE", "side": "SELL", "price": 0.1234, "pnl": -0.5},
+                    {"day": "2026-12-09", "coin": "BTC", "side": "BUY", "price": 50000.0}]
+        msg = trend.digest(s, "Breakout basket")
+        self.assertIn("sold DOGE at $0.1234 (-$0.50)", msg)
+        self.assertNotIn("BTC", msg)
+
+    def test_saves_how_close_each_coin_is_to_its_rule(self):
+        s = trend.new_state()
+        trend.step(s, closes([100.0] * 199 + [90.0]), lambda m: None)
+        self.assertEqual(s["watch"]["BTC"], {"day": series([0] * 200)[-1][0], "close": 90.0, "sma200": 99.95})
+        b = trend.new_state()
+        trend.step(b, closes([100.0] * 10 + [120.0] + [100.0] * 9 + [80.0] * 10 + [90.0]), lambda m: None, "breakout")
+        self.assertEqual((b["watch"]["ETH"]["high20"], b["watch"]["ETH"]["low10"]), (120.0, 80.0))
+        h = trend.new_state()
+        trend.step(h, closes([100.0]), lambda m: None, "hold")
+        self.assertNotIn("watch", h)
 
     def test_no_download_once_every_wallet_decided_yesterday(self):
         import datetime as dt

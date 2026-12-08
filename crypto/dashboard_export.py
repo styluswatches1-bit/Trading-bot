@@ -8,6 +8,7 @@ Tables (each a list of rows):
   wallet     value history: one row per wallet per daily close
   positions  coins held now: wallet, coin, entry price, since
   trades     the wallets' buys and sells, newest first
+  watch      how close each coin is to its wallet's buy or sell level, at the last daily close
 """
 import datetime as dt
 import json
@@ -26,13 +27,49 @@ NOTES = {
 MAX_TRADES = 300
 
 
+def _value_on(history, day):
+    """A wallet's value at the first daily close on or after day, or None."""
+    for h in history:
+        if h["day"] >= day:
+            return h["equity"]
+    return None
+
+
+def watch_rows(label, s):
+    """How far each coin is from its rule, at the last daily close. to_buy_pct: rise needed to buy (coins not held);
+    to_sell_pct: fall that would sell (coins held). Breakout levels are the ones that day's decision used."""
+    out = []
+    for c, wt in (s.get("watch") or {}).items():
+        sl = s["slots"].get(c)
+        if not sl or not wt.get("close"):
+            continue
+        close, held = wt["close"], sl["qty"] > 0
+        buy_at = wt.get("sma200", wt.get("high20"))
+        sell_at = wt.get("sma200", wt.get("low10"))
+        out.append({"wallet": label, "coin": c, "day": wt["day"], "held": "yes" if held else "no", "close": close,
+                    "rule": "200-day average" if "sma200" in wt else "20-day high / 10-day low",
+                    "buy_at": buy_at, "sell_at": sell_at,
+                    "to_buy_pct": None if held or not buy_at else round((buy_at / close - 1) * 100, 2),
+                    "to_sell_pct": None if not held or not sell_at else round((sell_at / close - 1) * 100, 2)})
+    return out
+
+
 def build(now, wallets=None):
     wallets = wallets or trend.WALLETS
-    rows, history, positions, trades = [], [], [], []
+    rows, history, positions, trades, watch = [], [], [], [], []
+    states = {}
+    for key, w in wallets.items():
+        started = os.path.exists(w["file"])
+        states[key] = (trend.load(w["file"], w["coins"]) if started else trend.new_state(w["coins"]), started)
+    hold = states.get("hold")
+    hold_from = hold[0]["history"][0]["day"] if hold and hold[0]["history"] else None
+    hold_change = None
+    if hold_from:
+        hs = hold[0]
+        hold_change = hs["history"][-1]["equity"] / (trend.SLOT * len(hs["slots"])) - 1
     for key, w in wallets.items():
         start = trend.SLOT * len(w["coins"])
-        started = os.path.exists(w["file"])
-        s = trend.load(w["file"], w["coins"]) if started else trend.new_state(w["coins"])
+        s, started = states[key]
         last = s["history"][-1] if s["history"] else None
         value = last["equity"] if last else start
         held = [c for c, sl in s["slots"].items() if sl["qty"] > 0]
@@ -49,8 +86,15 @@ def build(now, wallets=None):
             "sells": len(sells),
             "wins": sum(1 for t in sells if (t.get("pnl") or 0) > 0),
             "realized": round(sum(t.get("pnl") or 0 for t in sells), 2),
+            "win_rate": round(100 * sum(1 for t in sells if (t.get("pnl") or 0) > 0) / len(sells), 1) if sells else None,
+            "vs_hold_pts": None,
             "started": started,
         })
+        if hold_change is not None and key != "hold":
+            base = _value_on(s["history"], hold_from)
+            if base:
+                rows[-1]["vs_hold_pts"] = round((value / base - 1 - hold_change) * 100, 2)
+        watch.extend(watch_rows(w["label"], s))
         for h in s["history"]:
             history.append({"day": h["day"], "wallet": w["label"], "value": round(h["equity"], 2),
                             "change_pct": round((h["equity"] / start - 1) * 100, 2)})
@@ -72,9 +116,11 @@ def build(now, wallets=None):
         "change_pct": round((total / total_start - 1) * 100, 2) if total_start else 0.0,
         "wallets": len(rows), "held": sum(r["held"] for r in rows), "coins": sum(r["coins"] for r in rows),
         "trades": len(trades), "last_close": max(closes) if closes else "",
+        "hold_from": hold_from or "",
     }
+    watch.sort(key=lambda r: (r["to_buy_pct"] is None, r["to_buy_pct"] if r["to_buy_pct"] is not None else 0))
     return {"summary": [summary], "wallets": rows, "wallet": history, "positions": positions,
-            "trades": trades[:MAX_TRADES]}
+            "trades": trades[:MAX_TRADES], "watch": watch}
 
 
 def write(now=None, path=OUT_FILE, wallets=None):
