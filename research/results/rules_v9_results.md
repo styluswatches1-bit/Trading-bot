@@ -1,4 +1,4 @@
-# v9 rules backtest, run 2026-12-08 08:54 Central
+# v9 rules backtest, run 2026-12-08 14:07 Central
 
 Research only. rules/approved.json is NOT changed by this run.
 
@@ -78,8 +78,8 @@ video setup (AAPL 20/50 cross, 8% stop): tune 32 trades, win 50%, PF 3.21, +234%
 crossover candidates that fit: ['TLT-cross', 'IEF-cross', 'EEM-cross', 'AAPL-cross'] | passed to locked test: ['TLT-cross', 'IEF-cross', 'AAPL-cross']
 
 --- LOCKED TEST (sleeves, run once) ---
-  QQQ-dip        tune 240 trades PF 1.37 | locked 45 trades, +1.4% total -> PASS
-  XLK-dip        tune 249 trades PF 1.38 | locked 41 trades, -15.3% total -> FAIL
+  QQQ-dip        tune 240 trades PF 1.36 | locked 45 trades, +1.4% total -> PASS
+  XLK-dip        tune 249 trades PF 1.34 | locked 41 trades, -15.3% total -> FAIL
   XLI-dip        tune 239 trades PF 1.42 | locked 45 trades, +24.0% total -> PASS
   XLC-dip        tune  64 trades PF 1.82 | locked 34 trades, -8.8% total -> FAIL
   SMH-dip        tune 224 trades PF 1.36 | locked 38 trades, -7.7% total -> FAIL
