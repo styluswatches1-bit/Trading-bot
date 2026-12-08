@@ -1,12 +1,12 @@
 {
  "summary": [
   {
-   "updated_at": "2026-12-08T08:05+00:00",
+   "updated_at": "2026-12-08T08:29+00:00",
    "mode": "paper",
-   "wallet": 19.4906,
+   "wallet": 19.4933,
    "cash": 15.531,
    "start": 20.0,
-   "change_pct": -2.55,
+   "change_pct": -2.53,
    "realized": -0.429,
    "trades": 12,
    "wins": 5,
@@ -1478,14 +1478,20 @@
    "wallet": 19.4906,
    "cash": 15.531,
    "holding": 2
+  },
+  {
+   "time": "2026-12-08T08:29+00:00",
+   "wallet": 19.4933,
+   "cash": 15.531,
+   "holding": 2
   }
  ],
  "positions": [
   {
    "symbol": "CATE",
    "cost": 2.02,
-   "value": 2.0396,
-   "pnl_pct": 0.97,
+   "value": 2.0338,
+   "pnl_pct": 0.68,
    "best_pct": 4.58,
    "opened": "2026-12-06T19:31+00:00",
    "url": "https://dexscreener.com/solana/hmzvseemtzhhvznw9uwbag85hctmfnkbhzux16cy7ca3"
@@ -1493,8 +1499,8 @@
   {
    "symbol": "neet",
    "cost": 2.02,
-   "value": 1.92,
-   "pnl_pct": -4.95,
+   "value": 1.9285,
+   "pnl_pct": -4.53,
    "best_pct": 0.03,
    "opened": "2026-12-07T15:41+00:00",
    "url": "https://dexscreener.com/solana/5wnu5qhdprgrl37ffcd6tmmqzugqgxwafgz477rshthy"
@@ -4485,6 +4491,20 @@
    "stage": "rug_checker",
    "category": "top 10 wallets hold 38.5%",
    "reason": "top 10 wallets hold 38.5%"
+  },
+  {
+   "time": "2026-12-08T08:20+00:00",
+   "symbol": "STONK",
+   "stage": "rug_checker",
+   "category": "insider wallet network detected",
+   "reason": "insider wallet network detected (8752 wallets)"
+  },
+  {
+   "time": "2026-12-08T08:24+00:00",
+   "symbol": "ANSEM",
+   "stage": "rug_checker",
+   "category": "RugCheck danger: Single holder ownership",
+   "reason": "RugCheck danger: Single holder ownership; insider wallet network detected (52 wallets); one wallet holds 49.2%; top 10 wallets hold 58.0%"
   }
  ],
  "funnel": [
@@ -4501,7 +4521,7 @@
   {
    "step": 3,
    "stage": "Blocked by Rug Checker / News",
-   "coins": 143
+   "coins": 137
   },
   {
    "step": 4,
@@ -4512,19 +4532,19 @@
  "skips": [
   {
    "reason": "pool too small",
-   "count": 2126
+   "count": 2119
   },
   {
    "reason": "not rising",
-   "count": 1603
+   "count": 1607
   },
   {
    "reason": "sellers winning",
-   "count": 1325
+   "count": 1331
   },
   {
    "reason": "low volume",
-   "count": 940
+   "count": 944
   }
  ],
  "checklist": [

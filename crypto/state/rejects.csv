@@ -388,3 +388,5 @@ time,symbol,mint,price,liquidity,stage,reason
 2026-12-08T07:42:21.071740+00:00,Pois,CM65K38bqGePYkNQBjGRRDYMhyxgh9xTQg2HPQTFpump,0.001651,114456.66,rug_checker,insider wallet network detected (721 wallets)
 2026-12-08T07:46:30.115659+00:00,JOB,9Pq7aLAbhDG2tTnS22cm6kuysZVcZpLFE368HWuypump,0.004002,221204.58,rug_checker,insider wallet network detected (385 wallets)
 2026-12-08T08:05:17.369928+00:00,USELESS,Dz9mQ9NzkBcCsuGPFJ3r1bS4wgqKMHBPiVuniW8Mbonk,0.08224,2293984.15,rug_checker,top 10 wallets hold 38.5%
+2026-12-08T08:20:35.613948+00:00,STONK,6GmAFSYs4gk3FDao5FzzySQpPZaWsa4rUJHacpMpUNgx,0.05250,513235.14,rug_checker,insider wallet network detected (8752 wallets)
+2026-12-08T08:24:42.107406+00:00,ANSEM,9cRCn9rGT8V2imeM2BaKs13yhMEais3ruM3rPvTGpump,0.02145,756231.24,rug_checker,RugCheck danger: Single holder ownership; insider wallet network detected (52 wallets); one wallet holds 49.2%; top 10 wallets hold 58.0%
