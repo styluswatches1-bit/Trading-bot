@@ -38,9 +38,20 @@ Limits to keep in mind:
 2027-01-05 on fresh prices; keep the dip rule only if it is still positive after costs on data it never
 saw. Paper only: this never counts toward real money.
 
-## Pending: partial take profit (exit test)
+## 2026-12-07: partial take profit (exit test, Wyatt, Google Colab)
 
-`research/backtest_void_v2_partial_tp.py` (paste into one Google Colab cell). Same dip entries, compares the
-live exits (+40% / -20% / 120 min) with selling half at +15% or +10% (optionally moving the rest's stop to
-break-even) and the YouTube video's +50% / -25%. Pass: profit per trade above 0 and above the live exits,
-in both halves and without the top 3 coins. No rule changes until Wyatt sends the result and approves.
+`research/backtest_void_v2_partial_tp.py`. Same dip entries (-10% to -25%), 32 coins, Nov 17 - Dec 8 2026,
+5-minute bars, $50 trades, fees and price impact included. Idea from a YouTube video (sell in stages).
+
+| Exits | Trades | Avg/trade | Win rate | 1st half | 2nd half | Without top 3 coins | Verdict |
+|---|---|---|---|---|---|---|---|
+| **Live: +40% / -20% / 120 min** | 231 | **+3.93%** | 47% | +3.64% | +4.08% | +1.62% | baseline, kept |
+| Sell half at +15% | 231 | +2.43% | 51% | +2.09% | +2.60% | +0.46% | FAIL |
+| Sell half at +15%, rest to break-even | 239 | +1.91% | 55% | +2.57% | +1.58% | -0.11% | FAIL |
+| Sell half at +10% | 231 | +2.12% | 53% | +1.90% | +2.24% | +0.36% | FAIL |
+| Video: +50% / -25% / 120 min | 224 | +4.21% | 48% | +4.79% | +3.92% | +1.39% | FAIL (better overall, worse in 2nd half and without top 3) |
+
+**Decision:** keep the live exits. Selling half early wins more often but cuts the big winners that make
+the profit. The dip entry is still positive on these new dates (+3.93%, close to the first backtest's +3.52%).
+Live trades so far are much worse (13 dip trades, 5 wins, -$54.82, no take profit reached, stops landing at
+-23% to -36%), so the gap between backtest and live is the thing to watch at the ~2027-01-05 recheck.
