@@ -13,7 +13,8 @@
 #      Neighbors (100/150/250-day, EMA, 50/200 cross) must also make money; double-cost test.
 #   4. Sleeves: dip buys on "snaps back" ETFs, breakouts on "keeps going" ETFs, through the funnel:
 #      fits asset -> profit after costs -> enough trades -> profit factor >= 1.3 -> neighbors ->
-#      check years -> locked test (run ONCE).
+#      check years -> locked test (run ONCE). Since Dec 8, 2026 also a 20/50-day moving-average
+#      CROSSOVER on "keeps going" ETFs and on AAPL (the Ray Fu video's setup), through the same funnel.
 #   5. Account: core 70% + up to 3 sleeve slots of 10% (no borrowing). Adds sleeves one at a time while
 #      return-per-drawdown improves; tests half-size sleeves on volatile days; then ONE locked test.
 #
@@ -47,10 +48,11 @@ CASH = "BIL"                          # T-bill fund stands in for cash
 SLEEVE_TICKERS = ["SPY", "QQQ", "IWM", "DIA", "XLK", "XLF", "XLV", "XLE", "XLI", "XLY", "XLP", "XLU",
                   "XLB", "XLRE", "XLC", "SMH", "GLD", "SLV", "TLT", "IEF", "EFA", "EEM"]
 CORE_W, SLEEVE_W, MAX_SLEEVES = 0.70, 0.10, 3
-MIN_TRADES = {"dip": 15, "breakout": 6}
+MIN_TRADES = {"dip": 15, "breakout": 6, "cross": 10}
+CROSS_ONLY = ["AAPL"]                 # the video's stock: tested with the crossover only
 MIN_PF = 1.3
 MAX_CORR = 0.7
-ALL = sorted(set(ENGINE_CANDS + SAFE_CANDS + [CASH] + SLEEVE_TICKERS))
+ALL = sorted(set(ENGINE_CANDS + SAFE_CANDS + [CASH] + SLEEVE_TICKERS + CROSS_ONLY))
 
 # === SIGNALS START ===
 def sma(c, n):
@@ -85,6 +87,14 @@ def core_in_engine(c, n=200, kind="sma"):
 
 def entry_signal(kind, c, p):
     """True on days whose close says 'buy at the next open'."""
+    if kind == "cross":
+        # Moving-average crossover (Ray Fu video, Dec 8 2026): the fast average crosses ABOVE the slow
+        # one between yesterday and today. Optional trend filter: trend=0 means none (the video's version).
+        f, s = sma(c, p.get("fast", 20)), sma(c, p.get("slow", 50))
+        sig = (f > s) & (f.shift(1) <= s.shift(1))
+        if p.get("trend"):
+            sig &= c > sma(c, p["trend"])
+        return sig
     up = c > sma(c, p.get("trend", 200))
     if kind == "dip":
         return (rsi(c, p.get("rsi_n", 2)) < p.get("rsi_max", 10)) & up
@@ -95,6 +105,9 @@ def entry_signal(kind, c, p):
 
 def exit_signal(kind, c, p):
     """True on days whose close says 'sell at the next open' (the stop and time limit are separate)."""
+    if kind == "cross":
+        # Out when the fast average is below the slow one (the cross down, or any later day if a night was missed).
+        return sma(c, p.get("fast", 20)) < sma(c, p.get("slow", 50))
     if kind == "dip":
         return c > sma(c, p.get("exit_ma", 5))
     if kind == "breakout":
@@ -106,6 +119,7 @@ def exit_signal(kind, c, p):
 SLEEVE_DEFAULTS = {
     "dip": {"rsi_n": 2, "rsi_max": 10, "trend": 200, "exit_ma": 5, "max_days": 10, "stop": 0.08},
     "breakout": {"high_n": 50, "low_n": 20, "trend": 200, "max_days": 0, "stop": 0.08},
+    "cross": {"fast": 20, "slow": 50, "trend": 0, "max_days": 0, "stop": 0.08},
 }
 
 
@@ -301,9 +315,11 @@ real_ok = all(lookahead_guard(f, spy_c) for f in (
     lambda c: entry_signal("dip", c, sleeve_params("dip")).astype(float),
     lambda c: entry_signal("breakout", c, sleeve_params("breakout")).astype(float),
     lambda c: exit_signal("dip", c, sleeve_params("dip")).astype(float),
-    lambda c: exit_signal("breakout", c, sleeve_params("breakout")).astype(float)))
+    lambda c: exit_signal("breakout", c, sleeve_params("breakout")).astype(float),
+    lambda c: entry_signal("cross", c, sleeve_params("cross")).astype(float),
+    lambda c: exit_signal("cross", c, sleeve_params("cross")).astype(float)))
 checks["real rules pass guard"] = real_ok
-print("real rules (core switch, dip, breakout, exits) on SPY: no look-ahead ->", "PASS" if real_ok else "FAIL")
+print("real rules (core switch, dip, breakout, cross, exits) on SPY: no look-ahead ->", "PASS" if real_ok else "FAIL")
 BACKTESTER_OK = all(checks.values())
 if not BACKTESTER_OK:
     print("\n!!! The backtester failed a self-check. Results below can't be trusted. Send this to Claude.")
@@ -313,7 +329,7 @@ if not BACKTESTER_OK:
 # 4. Asset study (TUNE window only)
 print("\n=== STEP 2: ASSET STUDY (2012-2022) ===")
 study = {}
-for t in SLEEVE_TICKERS + [x for x in SAFE_CANDS + [CASH] if x not in SLEEVE_TICKERS]:
+for t in SLEEVE_TICKERS + CROSS_ONLY + [x for x in SAFE_CANDS + [CASH] if x not in SLEEVE_TICKERS]:
     c = C[t].dropna()
     if len(win(c, TUNE)) < 500:
         study[t] = None
@@ -393,11 +409,14 @@ print(f"  core switches {switches} times since {C.index[0].year} (~{switches / (
 # 6. Sleeves: the funnel
 print("\n=== STEP 4: SLEEVE FUNNEL ===")
 NEIGHBORS = {"dip": [{"rsi_max": 5}, {"rsi_max": 15}, {"exit_ma": 3}, {"exit_ma": 10}],
-             "breakout": [{"high_n": 20}, {"high_n": 100}, {"low_n": 10}, {"low_n": 40}]}
+             "breakout": [{"high_n": 20}, {"high_n": 100}, {"low_n": 10}, {"low_n": 40}],
+             "cross": [{"fast": 10}, {"fast": 30}, {"slow": 40}, {"slow": 100}]}
 funnel = {"ideas": 0, "fit": 0, "profit": 0, "trades": 0, "pf": 0, "neighbors": 0, "check": 0, "locked": 0}
 passed, sleeve_rows = [], []
-for t in SLEEVE_TICKERS:
-    for kind in ("dip", "breakout"):
+for t in SLEEVE_TICKERS + CROSS_ONLY:
+    for kind in ("dip", "breakout", "cross"):
+        if t in CROSS_ONLY and kind != "cross":
+            continue
         funnel["ideas"] += 1
         s = study.get(t)
         if not s or not s["snaps_back" if kind == "dip" else "keeps_going"]:
@@ -425,6 +444,21 @@ for t in SLEEVE_TICKERS:
         passed.append(row)
 print("ideas -> fit -> profit -> enough trades -> PF>=1.3 -> neighbors -> check years:",
       " -> ".join(str(funnel[k]) for k in ("ideas", "fit", "profit", "trades", "pf", "neighbors", "check")))
+
+# The video's exact setup, reported for Wyatt (report only: it still has to pass the funnel above to trade)
+def _video_line():
+    t, p = "AAPL", sleeve_params("cross")
+    tr, _ = simulate_sleeve(O[t], H[t], L[t], C[t], "cross", p)
+    out = []
+    for name, w in (("tune", TUNE), ("check", CHECK), ("locked", LOCKED)):
+        ts, hold = trade_stats(in_window(tr, w)), win(C[t].dropna(), w)
+        bh = float(hold.iloc[-1] / hold.iloc[0] - 1) if len(hold) > 1 else 0.0
+        out.append(f"{name} {ts['n']} trades, win {ts['win']:.0%}, PF {ts['pf']:.2f}, {np.expm1(ts['sum']):+.0%} vs hold {bh:+.0%}")
+    return " | ".join(out)
+VIDEO = _video_line()
+print("video setup (AAPL 20/50 cross, 8% stop):", VIDEO)
+cross_ids = [r["id"] for r in sleeve_rows if r["kind"] == "cross"]
+print("crossover candidates that fit:", cross_ids, "| passed to locked test:", [r["id"] for r in passed if r["kind"] == "cross"])
 
 # Locked test for sleeves: run ONCE, report, never tweak
 print("\n--- LOCKED TEST (sleeves, run once) ---")
@@ -507,6 +541,7 @@ print("v9 rules-first |", "SYNTHETIC TEST DATA" if SYNTHETIC else f"real data to
 print("backtester self-checks:", {k: ("PASS" if v else "FAIL") for k, v in checks.items()})
 print(f"core: {engine} above 200-day else {safe}; neighbors + double cost {'PASS' if core_ok else 'FAIL'}")
 print("funnel:", funnel)
+print("video setup (AAPL 20/50 cross):", VIDEO)
 print("bench (passed locked):", [r["id"] for r in bench])
 print("picked:", [r["id"] for r in picked], "| half size on volatile days:", half)
 print(f"LOCKED: account {lk['cagr']:+.1%}/yr, max drop {lk['mdd']:.1%} | SPY {lk_spy['cagr']:+.1%}/yr, max drop {lk_spy['mdd']:.1%}")

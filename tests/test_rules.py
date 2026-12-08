@@ -107,6 +107,29 @@ class RulesTests(unittest.TestCase):
             for d in c.index[300::37]:
                 self.assertEqual(bool(full.loc[d]), bool(fn(c.loc[:d]).loc[d]))
 
+    def test_cross_never_looks_ahead(self):
+        c = bars(600)["C"]["QQQ"]
+        cp = sg.sleeve_params("cross")
+        for fn in (lambda x: sg.entry_signal("cross", x, cp), lambda x: sg.exit_signal("cross", x, cp)):
+            full = fn(c)
+            for d in c.index[300::37]:
+                self.assertEqual(bool(full.loc[d]), bool(fn(c.loc[:d]).loc[d]))
+
+    def test_cross_buys_only_on_the_cross_day_and_sells_on_cross_down(self):
+        # Falls for 60 days, rises for 60, then falls again: one buy (cross up), then a sell (cross down).
+        px = np.r_[np.linspace(150, 100, 60), np.linspace(100, 160, 60), np.linspace(160, 100, 60)]
+        c = pd.Series(px, index=pd.bdate_range("2020-01-01", periods=len(px)))
+        p = sg.sleeve_params("cross")
+        ent, ex = sg.entry_signal("cross", c, p), sg.exit_signal("cross", c, p)
+        self.assertEqual(int(ent.sum()), 1)
+        d = ent[ent].index[0]
+        f, s = sg.sma(c, 20), sg.sma(c, 50)
+        self.assertTrue(f.loc[d] > s.loc[d] and f.shift(1).loc[d] <= s.shift(1).loc[d])
+        self.assertTrue(ex[ex.index > d].any())
+        tr, _ = sg.simulate_sleeve(c, c * 1.001, c * 0.999, c, "cross", dict(p, stop=0))
+        self.assertEqual(len(tr), 1)
+        self.assertEqual(tr[0]["why"], "rule")
+
     def test_stop_exits_trade(self):
         idx = pd.bdate_range("2020-01-01", periods=5)
         C = pd.Series([100, 100, 100, 100, 100.0], index=idx)

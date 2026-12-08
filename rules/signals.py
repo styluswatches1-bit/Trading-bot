@@ -43,6 +43,14 @@ def core_in_engine(c, n=200, kind="sma"):
 
 def entry_signal(kind, c, p):
     """True on days whose close says 'buy at the next open'."""
+    if kind == "cross":
+        # Moving-average crossover (Ray Fu video, Dec 8 2026): the fast average crosses ABOVE the slow
+        # one between yesterday and today. Optional trend filter: trend=0 means none (the video's version).
+        f, s = sma(c, p.get("fast", 20)), sma(c, p.get("slow", 50))
+        sig = (f > s) & (f.shift(1) <= s.shift(1))
+        if p.get("trend"):
+            sig &= c > sma(c, p["trend"])
+        return sig
     up = c > sma(c, p.get("trend", 200))
     if kind == "dip":
         return (rsi(c, p.get("rsi_n", 2)) < p.get("rsi_max", 10)) & up
@@ -53,6 +61,9 @@ def entry_signal(kind, c, p):
 
 def exit_signal(kind, c, p):
     """True on days whose close says 'sell at the next open' (the stop and time limit are separate)."""
+    if kind == "cross":
+        # Out when the fast average is below the slow one (the cross down, or any later day if a night was missed).
+        return sma(c, p.get("fast", 20)) < sma(c, p.get("slow", 50))
     if kind == "dip":
         return c > sma(c, p.get("exit_ma", 5))
     if kind == "breakout":
@@ -64,6 +75,7 @@ def exit_signal(kind, c, p):
 SLEEVE_DEFAULTS = {
     "dip": {"rsi_n": 2, "rsi_max": 10, "trend": 200, "exit_ma": 5, "max_days": 10, "stop": 0.08},
     "breakout": {"high_n": 50, "low_n": 20, "trend": 200, "max_days": 0, "stop": 0.08},
+    "cross": {"fast": 20, "slow": 50, "trend": 0, "max_days": 0, "stop": 0.08},
 }
 
 
