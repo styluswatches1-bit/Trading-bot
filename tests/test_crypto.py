@@ -538,7 +538,8 @@ class NonstopLoopTests(unittest.TestCase):
         from crypto import dashboard_export, trend
         for target, attr, new in ((bot, "run", fake_run), (bot, "load_state", lambda *a: self.state),
                                   (bot, "save_state", lambda *a, **k: None), (bot, "append_run_log", lambda *a, **k: None),
-                                  (trend, "daily", lambda *a, **k: ""), (dashboard_export, "write", lambda *a, **k: None)):
+                                  (trend, "daily", lambda *a, **k: ""), (trend, "daily_all", lambda *a, **k: ""),
+                                  (dashboard_export, "write", lambda *a, **k: None)):
             p = mock.patch.object(target, attr, new)
             p.start()
             self.addCleanup(p.stop)
