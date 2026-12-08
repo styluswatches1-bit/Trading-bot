@@ -6,10 +6,11 @@ through), paper only, and no bot's rules change without Wyatt's OK.
 
 | # | Test | Bot | What it asked | Verdict |
 |---|---|---|---|---|
-| 1 | v4 point-in-time (`void_v4_results.md`) | Meme coin (VOID) | Does any of 60 buy/sell combos make money on the coins the bot really watched since Dec 4, incl. ones that died? | running |
+| 1 | v4 point-in-time (`void_v4_results.md`) | Meme coin (VOID) | Does any of 60 buy/sell combos make money on the coins the bot really watched since Dec 4, incl. ones that died? | FAIL (nothing passed) |
 | 2 | c3 trend on many coins (`crypto_c3_results.md`) | Crypto | Does the 200-day trend rule beat holding across 62 big coins (incl. faded/crashed ones), 2022-now? | FAIL |
 | 3 | c4 breakout on unseen years (`crypto_c4_results.md`) | Crypto | c3's best reference rule (20-day breakout) on 2018-2019 and 2020-2021, which c3 never judged | **PASS** |
 | 4 | c5 breakout robustness (`crypto_c5_results.md`) | Crypto | Does the breakout still work with 1% costs, trades a day later, and nearby settings (10/5, 30/15, 55/20)? | NOT robust |
+| 5 | v5 young coins (`void_v5_results.md`) | Meme coin (VOID) | Same 55 rules on the coins the bot watched while 1 hour to 1 day old (none tested before); must pass BOTH ways and beat random at p < 0.01 | running |
 
 ## 2. c3 in plain English
 The 200-day trend rule did what trend rules do: it lost far less than holding (2022-2023: -12% vs -61%; beat
@@ -53,3 +54,15 @@ But it is NOT robust: at 1% trading costs or a faster setting it stops making mo
 sure winner. Worth a paper test in the crypto bot only with cheap trades (big coins, about 0.3% or less per trade),
 and only if Wyatt wants it. More backtests on the same 2018-now prices would just be fishing; the honest next check
 is a forward paper test.
+
+## 1. v4 in plain English (meme coin bot)
+101 coins the bot really watched (Dec 4-8) while they were RugCheck-clean and 1+ day old, including coins that died
+since. The test again matched the live bot (replaying its 13 trades: test -8.1%/trade, live -8.4%/trade).
+- The current rule lost 8.9% per trade (53 trades, 25% wins), worse than buying at random times (p 0.92). A $1,000
+  wallet would be at $778.
+- Nothing made money on either half with 25+ trades, so there was nothing to judge: **nothing passed**.
+- Almost all 60 combinations lost money. The one exception, deep dips only (DEEP: a 15-35% drop in 5 minutes), made
+  +5% to +16% a trade but on only 26-27 trades, lost money on the first half, and lost 20-31% a trade on coins that
+  are still alive today. Too few and too mixed to mean anything. Written down now as a hypothesis for a future
+  re-run on days after Dec 8 (no peeking).
+- No sign that buying dips (or jumps, breakouts or trends) in these coins has an edge right now.

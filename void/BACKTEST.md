@@ -86,7 +86,19 @@ entry rules but lost to it on the train days for all 9.
 **Decision:** no rule change (nothing passed). Use this v3 script for the ~2027-01-05 recheck, on days it has
 never seen. Paper only: nothing here supports real money.
 
-## Running: v4 point-in-time test (on GitHub, started 2026-12-08 ~05:00 UTC)
+## 2026-12-08: v4 point-in-time (GitHub Actions; `research/results/void_v4_results.md`)
+Coins the live bot actually watched Dec 4-8 (from every saved state), only at minutes it watched them while
+RugCheck-clean and 1+ day old: 101 coins incl. coins that died since. Live check: replaying the 13 live trades gave
+-8.13%/trade vs live -8.44%.
+- Current rule (dip-v2, +40/-20/2h): 53 trades, -8.89%/trade, win 25%, random-buy p 0.92; $1,000 wallet -> $778.
+- Nothing made money on either half with 25+ trades: **nothing passed**. Almost all 60 combinations lost money.
+- Only DEEP (5m drop 15-35% + knife check) was positive overall (+5% to +16%/trade, 26-27 trades), but negative on
+  the first half and -20% to -31% on coins still alive today.
+- **Pre-registered for the next re-run on days after 2026-12-08 05:00 UTC (not looked at yet):** DEEP+WIDE and
+  DEEP+LONG. Pass there = profit per trade, 25+ trades, beats random buys (p < 0.05).
+No rule change.
+
+## v4 design notes
 
 `research/backtest_void_v4_point_in_time.py`, run by `.github/workflows/void-backtest-v4.yml` (no Colab needed).
 Uses the coins the live bot actually watched (every saved `void/state/state.json` since 2026-12-04), including

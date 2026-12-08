@@ -10,8 +10,9 @@ Claude builds, tests and reviews them, and changes rules only with Wyatt's appro
 | VOID memecoin bot | `void/` | `void-bot.yml` | See `void/README.md` |
 | Watchdog | `scripts/watchdog.py` | `watchdog.yml` | Alerts on Discord when a bot stops |
 
-Research backtests may also run on GitHub: `.github/workflows/void-backtest-v4.yml` runs
-`research/backtest_void_v4_point_in_time.py` when that file changes (never trades, posts results).
+Research backtests may also run on GitHub: `.github/workflows/void-backtest-v4.yml` / `-v5.yml` run
+`research/backtest_void_v4_point_in_time.py` / `research/backtest_void_v5_young_coins.py` when that file changes
+(never trade, post results).
 `crypto-backtest-c3.yml` / `-c4.yml` / `-c5.yml` do the same for the c3 / c4 / c5 crypto scripts. Overnight log:
 `research/results/OVERNIGHT.md`.
 
