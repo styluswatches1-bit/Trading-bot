@@ -1,12 +1,12 @@
 {
  "summary": [
   {
-   "updated_at": "2026-12-08T14:38+00:00",
+   "updated_at": "2026-12-08T15:02+00:00",
    "mode": "paper",
-   "wallet": 18.6549,
+   "wallet": 18.5159,
    "cash": 14.5227,
    "start": 20.0,
-   "change_pct": -6.73,
+   "change_pct": -7.42,
    "realized": -1.4373,
    "trades": 15,
    "wins": 5,
@@ -1574,23 +1574,29 @@
    "wallet": 18.6549,
    "cash": 14.5227,
    "holding": 2
+  },
+  {
+   "time": "2026-12-08T15:02+00:00",
+   "wallet": 18.5159,
+   "cash": 14.5227,
+   "holding": 2
   }
  ],
  "positions": [
   {
    "symbol": "CATE",
    "cost": 2.02,
-   "value": 2.2025,
-   "pnl_pct": 9.03,
-   "best_pct": 9.03,
+   "value": 2.1254,
+   "pnl_pct": 5.22,
+   "best_pct": 9.1,
    "opened": "2026-12-06T19:31+00:00",
    "url": "https://dexscreener.com/solana/hmzvseemtzhhvznw9uwbag85hctmfnkbhzux16cy7ca3"
   },
   {
    "symbol": "neet",
    "cost": 2.02,
-   "value": 1.9297,
-   "pnl_pct": -4.47,
+   "value": 1.8678,
+   "pnl_pct": -7.54,
    "best_pct": 0.03,
    "opened": "2026-12-07T15:41+00:00",
    "url": "https://dexscreener.com/solana/5wnu5qhdprgrl37ffcd6tmmqzugqgxwafgz477rshthy"
@@ -5098,7 +5104,7 @@
   {
    "step": 3,
    "stage": "Blocked by Rug Checker / News",
-   "coins": 140
+   "coins": 133
   },
   {
    "step": 4,
@@ -5109,19 +5115,19 @@
  "skips": [
   {
    "reason": "pool too small",
-   "count": 2060
+   "count": 2004
   },
   {
    "reason": "not rising",
-   "count": 1527
+   "count": 1480
   },
   {
    "reason": "sellers winning",
-   "count": 1246
+   "count": 1213
   },
   {
    "reason": "low volume",
-   "count": 952
+   "count": 928
   }
  ],
  "checklist": [

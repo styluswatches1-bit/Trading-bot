@@ -20,13 +20,14 @@
   "last_summary": "2026-12-07",
   "last_weekly": "2026-12-04",
   "outbox_sent": "84ed5b7eb3f7dc29",
+  "paused": true,
   "positions": {
     "Ai66LHZG9MCzg1WKdawwqduVAXpNDUuV8M3uyq5ppump": {
       "cost_usd": 2.02,
       "entry_liq": 1237482.33,
-      "last_value": 2.202489,
+      "last_value": 2.125426,
       "opened_at": "2026-12-06T19:31:01.265696+00:00",
-      "peak_value": 2.202489,
+      "peak_value": 2.203839,
       "qty_raw": "109498838",
       "sell_fails": 0,
       "symbol": "CATE",
@@ -35,7 +36,7 @@
     "Ce2gx9KGXJ6C9Mp5b5x1sn9Mg87JwEbrQby4Zqo3pump": {
       "cost_usd": 2.02,
       "entry_liq": 1146014.19,
-      "last_value": 1.929747,
+      "last_value": 1.867755,
       "opened_at": "2026-12-07T15:41:26.202812+00:00",
       "peak_value": 2.020641,
       "qty_raw": "98999412",
@@ -45,12 +46,8 @@
     }
   },
   "reject_cache": {
-    "43YakhC3TcSuTgSXnxFgw8uKL8VkuLuFa4M6Bninpump": "2026-12-08T14:56:11.281714+00:00",
     "6AJ1bDKRAabChS8UkLj2bc2zYdFVUketp6BmYJufpump": "2026-12-08T15:02:30.659910+00:00",
-    "6GmAFSYs4gk3FDao5FzzySQpPZaWsa4rUJHacpMpUNgx": "2026-12-08T14:54:06.108538+00:00",
     "9Pq7aLAbhDG2tTnS22cm6kuysZVcZpLFE368HWuypump": "2026-12-08T15:04:37.993561+00:00",
-    "BJL6UgRceGFc5JVtX7EPrVQdCbertqNtyVdAFWyHETCH": "2026-12-08T15:00:23.628716+00:00",
-    "DEW9dSN6QpWyNthphCpMmAbZP1Q4cEKR9xQXAri98WDP": "2026-12-08T14:56:11.281714+00:00",
     "GM8EysYT8NRSsoULdeYShbRsUdhoUoiB9EN4eW3YETCH": "2026-12-08T15:06:46.800408+00:00"
   },
   "start_balance": 20.0,
