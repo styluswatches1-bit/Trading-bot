@@ -118,3 +118,17 @@ Periods 2007-09 / 2010-14 / 2015-19 / 2020-22 / 2023-now: BRK +4% / +3% / +4% / 
 +35% / +11% / +65%; drops always far smaller; coin flip p 0.091 / 1.000 / 0.931 / 0.028 / 0.998.
 Verdict: **FAIL** (timing beat random in only 1 of 5). The S&P-trend fix also failed. So the breakout's edge is
 specific to crypto, which trends much harder than stocks; don't use it for the stock bot.
+
+## c9, run 2026-12-08 (research/backtest_c9_breakout_third_set.py)
+A third never-used set: 58 smaller coins (DCR, KMD, HIVE, NEXO, HNT, JASMY, CFX, ...). Bar fixed in advance (as c6).
+| Period | Coins | BRK | Holding | BRK drop | Hold drop | p | BRK-VOL | VOL drop | VOL p |
+|---|---|---|---|---|---|---|---|---|---|
+| 2018-2019 | 18 | -27% | -93% | -49% | -96% | 0.074 | -10% | -32% | 0.028 |
+| 2020-2021 | 36 | +919% | +1425% | -32% | -64% | 0.000 | +368% | -15% | 0.000 |
+| 2022-2023 | 56 | -5% | -42% | -51% | -80% | 0.778 | -2% | -39% | 0.086 |
+| 2024-now | 58 | -13% | -85% | -55% | -92% | 0.165 | -1% | -38% | 0.002 |
+
+Verdict: **BRK FAILED** on these coins (made money only in the 2020-21 bull) although it lost far less than holding.
+Volatility sizing (trade size = 60% / the coin's 30-day volatility, at most a full position) cut losses and drops in
+every period and beat random timing in 3 of 4, but still made money in only 1 of 4, so it did not pass. Takeaway:
+the breakout needs coins with real, lasting trends (bigger coins); on small fading coins it only loses less.

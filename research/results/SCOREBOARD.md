@@ -15,11 +15,14 @@ Every pass bar was written in the script before it ran. Paper only; no bot rule 
 | Dec 8 | c6: breakout on 63 never-used coins | yes | **PASS**: same bar as the original coins | **yes, replicated** |
 | Dec 8 | c6: Bitcoin-trend fix for down years | yes | FAIL: big help in 2022-now, hurt 2018-19 | no |
 | Dec 8 | c7: breakout on 50 stock/bond/gold ETFs since 2007 | yes | FAIL: small profits, smaller drops, but timing no better than random in 4 of 5 periods; S&P-trend fix failed too | no: the edge is crypto-specific |
+| Dec 8 | c9: breakout on a third set of 58 smaller coins | yes | FAIL: lost far less than holding (holding -93%/-42%/-85% in 3 periods) but made money only in the 2020-21 bull | no: works on bigger coins, not small fading ones |
+| Dec 8 | c9: sizing trades by volatility | yes | FAIL (pre-set bar): cut losses in every period and drops by a third, but still made money in only 1 of 4 | partly: safer, not profitable on weak coins |
 
 ## Where things stand
 - **Meme coin bot:** no rule tested has an edge on the coins it really watches. The only honest next test is new
   days: re-run v4 on days after Dec 8 (DEEP+WIDE and DEEP+LONG written down in advance).
-- **Crypto bot:** the 20-day breakout has now passed on two separate sets of never-seen crypto data (it does not
-  work on stock/bond ETFs, so it is a crypto effect: crypto trends harder). It runs as a $30 paper
+- **Crypto bot:** the 20-day breakout passed on two never-seen crypto sets of mostly bigger coins (c4, c6), failed on
+  small fading coins (c9) and on stock/bond ETFs (c7). So it is a crypto effect that needs coins with real, lasting
+  trends; the paper wallet's BTC/ETH/SOL fits that. It runs as a $30 paper
   wallet on BTC/ETH/SOL since Dec 8 (judged after 6 months). Weak spots: it needs cheap trades, and on the newest
   period (2024-now) it lost money on smaller coins.
