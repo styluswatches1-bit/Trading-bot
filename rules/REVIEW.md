@@ -20,7 +20,7 @@ under 1.0 after 10+ trades, and OUT (propose retiring it) if its live loss is wo
 backtest's worst drop. Report which sleeves are fine, on watch, or out.
 
 ## Quarterly (first Friday of Jan/Apr/Jul/Oct)
-Ask Wyatt to re-run `research/backtest_v9_rules_first.py` in Colab and paste the results. Then
-propose: keep the core; swap the worst live sleeve for the best new sleeve on the bench ONLY if it
+Re-run the v9 backtest on GitHub (`gh workflow run rules-backtest-v9.yml -R styluswatches1-bit/Trading-bot`,
+wait for it, then read `research/results/rules_v9_results.md`). Then propose: keep the core; swap the worst live sleeve for the best new sleeve on the bench ONLY if it
 improves the account's return per drawdown. Wyatt approves by asking Claude to update
 `rules/approved.json` with the new APPROVED JSON.
