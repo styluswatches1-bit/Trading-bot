@@ -1,12 +1,12 @@
 {
  "summary": [
   {
-   "updated_at": "2026-12-08T06:03+00:00",
+   "updated_at": "2026-12-08T06:26+00:00",
    "mode": "paper",
-   "wallet": 19.934,
+   "wallet": 19.9381,
    "cash": 13.7787,
    "start": 20.0,
-   "change_pct": -0.33,
+   "change_pct": -0.31,
    "realized": -0.1613,
    "trades": 10,
    "wins": 4,
@@ -1448,14 +1448,20 @@
    "wallet": 19.934,
    "cash": 13.7787,
    "holding": 3
+  },
+  {
+   "time": "2026-12-08T06:26+00:00",
+   "wallet": 19.9381,
+   "cash": 13.7787,
+   "holding": 3
   }
  ],
  "positions": [
   {
    "symbol": "Fartcoin ",
    "cost": 2.02,
-   "value": 2.1362,
-   "pnl_pct": 5.75,
+   "value": 2.1385,
+   "pnl_pct": 5.87,
    "best_pct": 11.53,
    "opened": "2026-12-06T06:58+00:00",
    "url": "https://dexscreener.com/solana/bzc9nzfmqkxr6fz1dbph7bdf9broyef6pnzesp7v5iiw"
@@ -1463,8 +1469,8 @@
   {
    "symbol": "CATE",
    "cost": 2.02,
-   "value": 2.0661,
-   "pnl_pct": 2.28,
+   "value": 2.0679,
+   "pnl_pct": 2.37,
    "best_pct": 4.58,
    "opened": "2026-12-06T19:31+00:00",
    "url": "https://dexscreener.com/solana/hmzvseemtzhhvznw9uwbag85hctmfnkbhzux16cy7ca3"
@@ -4357,6 +4363,13 @@
    "stage": "rug_checker",
    "category": "mint authority active",
    "reason": "mint authority active (creator can print more coins); RugCheck danger: Mint Authority still enabled"
+  },
+  {
+   "time": "2026-12-08T06:22+00:00",
+   "symbol": "PUMP",
+   "stage": "rug_checker",
+   "category": "one wallet holds 28.0%",
+   "reason": "one wallet holds 28.0%; top 10 wallets hold 59.7%"
   }
  ],
  "funnel": [
@@ -4373,7 +4386,7 @@
   {
    "step": 3,
    "stage": "Blocked by Rug Checker / News",
-   "coins": 162
+   "coins": 156
   },
   {
    "step": 4,
@@ -4384,19 +4397,19 @@
  "skips": [
   {
    "reason": "pool too small",
-   "count": 2131
+   "count": 2134
   },
   {
    "reason": "not rising",
-   "count": 1583
+   "count": 1580
   },
   {
    "reason": "sellers winning",
-   "count": 1328
+   "count": 1324
   },
   {
    "reason": "low volume",
-   "count": 921
+   "count": 920
   }
  ],
  "checklist": [

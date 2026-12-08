@@ -377,3 +377,4 @@ time,symbol,mint,price,liquidity,stage,reason
 2026-12-08T05:23:58.786085+00:00,WBTC,3NZ9JMVBmGAqocybic2c7LQCJScmgsAZ6vQqTDzcqmJh,47513.96,1268533.9,rug_checker,mint authority active (creator can print more coins); RugCheck danger: Mint Authority still enabled; RugCheck danger: Single holder ownership
 2026-12-08T05:50:26.380998+00:00,Pois,CM65K38bqGePYkNQBjGRRDYMhyxgh9xTQg2HPQTFpump,0.001831,120961.84,rug_checker,insider wallet network detected (721 wallets)
 2026-12-08T06:01:12.661667+00:00,ZEC,A7bdiYdS5GjqGFtxf17ppRHtDKPkkRqbKtR27dxvQXaS,775.70,2867242.55,rug_checker,mint authority active (creator can print more coins); RugCheck danger: Mint Authority still enabled
+2026-12-08T06:22:21.916022+00:00,PUMP,pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn,0.002356,17509476.49,rug_checker,one wallet holds 28.0%; top 10 wallets hold 59.7%
