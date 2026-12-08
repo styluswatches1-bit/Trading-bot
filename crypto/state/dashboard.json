@@ -1,9 +1,9 @@
 {
  "summary": [
   {
-   "updated_at": "2026-12-08T03:34+00:00",
+   "updated_at": "2026-12-08T03:59+00:00",
    "mode": "paper",
-   "wallet": 19.9118,
+   "wallet": 19.913,
    "cash": 13.7787,
    "start": 20.0,
    "change_pct": -0.44,
@@ -1412,14 +1412,20 @@
    "wallet": 19.9118,
    "cash": 13.7787,
    "holding": 3
+  },
+  {
+   "time": "2026-12-08T03:59+00:00",
+   "wallet": 19.913,
+   "cash": 13.7787,
+   "holding": 3
   }
  ],
  "positions": [
   {
    "symbol": "Fartcoin ",
    "cost": 2.02,
-   "value": 2.1155,
-   "pnl_pct": 4.73,
+   "value": 2.1111,
+   "pnl_pct": 4.51,
    "best_pct": 11.53,
    "opened": "2026-12-06T06:58+00:00",
    "url": "https://dexscreener.com/solana/bzc9nzfmqkxr6fz1dbph7bdf9broyef6pnzesp7v5iiw"
@@ -1427,17 +1433,17 @@
   {
    "symbol": "CATE",
    "cost": 2.02,
-   "value": 2.0818,
-   "pnl_pct": 3.06,
-   "best_pct": 3.3,
+   "value": 2.0953,
+   "pnl_pct": 3.73,
+   "best_pct": 4.58,
    "opened": "2026-12-06T19:31+00:00",
    "url": "https://dexscreener.com/solana/hmzvseemtzhhvznw9uwbag85hctmfnkbhzux16cy7ca3"
   },
   {
    "symbol": "neet",
    "cost": 2.02,
-   "value": 1.9358,
-   "pnl_pct": -4.17,
+   "value": 1.9278,
+   "pnl_pct": -4.56,
    "best_pct": 0.03,
    "opened": "2026-12-07T15:41+00:00",
    "url": "https://dexscreener.com/solana/5wnu5qhdprgrl37ffcd6tmmqzugqgxwafgz477rshthy"
@@ -4188,6 +4194,34 @@
    "stage": "rug_checker",
    "category": "mint authority active",
    "reason": "mint authority active (creator can print more coins); RugCheck danger: Mint Authority still enabled; insider wallet network detected (1784 wallets)"
+  },
+  {
+   "time": "2026-12-08T03:43+00:00",
+   "symbol": "BP",
+   "stage": "rug_checker",
+   "category": "mint authority active",
+   "reason": "mint authority active (creator can print more coins); freeze authority active (creator can freeze your coins); RugCheck danger: Mint Authority still enabled; RugCheck danger: Freeze Authority still en"
+  },
+  {
+   "time": "2026-12-08T03:52+00:00",
+   "symbol": "ZEC",
+   "stage": "rug_checker",
+   "category": "mint authority active",
+   "reason": "mint authority active (creator can print more coins); RugCheck danger: Mint Authority still enabled"
+  },
+  {
+   "time": "2026-12-08T03:54+00:00",
+   "symbol": "MASK",
+   "stage": "rug_checker",
+   "category": "RugCheck report unavailable",
+   "reason": "RugCheck report unavailable"
+  },
+  {
+   "time": "2026-12-08T03:57+00:00",
+   "symbol": "Squirrel",
+   "stage": "rug_checker",
+   "category": "RugCheck danger: Creator history of rugged tokens",
+   "reason": "RugCheck danger: Creator history of rugged tokens"
   }
  ],
  "funnel": [
@@ -4204,7 +4238,7 @@
   {
    "step": 3,
    "stage": "Blocked by Rug Checker / News",
-   "coins": 177
+   "coins": 176
   },
   {
    "step": 4,
@@ -4215,19 +4249,19 @@
  "skips": [
   {
    "reason": "pool too small",
-   "count": 2200
+   "count": 2198
   },
   {
    "reason": "not rising",
-   "count": 1631
+   "count": 1634
   },
   {
    "reason": "sellers winning",
-   "count": 1352
+   "count": 1363
   },
   {
    "reason": "low volume",
-   "count": 930
+   "count": 936
   }
  ],
  "checklist": [
