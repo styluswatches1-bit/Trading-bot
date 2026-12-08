@@ -98,6 +98,12 @@ RugCheck-clean and 1+ day old: 101 coins incl. coins that died since. Live check
   DEEP+LONG. Pass there = profit per trade, 25+ trades, beats random buys (p < 0.05).
 No rule change.
 
+## Forward test (v6), ready 2026-12-08
+`research/backtest_void_v6_forward.py` (GitHub: Actions -> void-forward-v6 -> Run workflow) runs v4's live-like test on
+NEW days only (after 2026-12-08 06:00 UTC) and judges the two rules written down on Dec 8 (DEEP+WIDE, DEEP+LONG:
+25+ trades, profit per trade, better than random buys p < 0.05; "waiting" until 25 trades). One line per run in
+`research/results/void_forward_log.md`. Meant to run once a week; a weekly schedule only with Wyatt's OK.
+
 ## 2026-12-08: v5 young coins (GitHub Actions; `research/results/void_v5_results.md`)
 Same simulator and rules as v4 (minus OLDCOIN) on coins the bot watched while RugCheck-clean and 1 hour to 1 day old:
 312 coins with prices (only 2 still have $50k+ pools today). Stricter bar: pass both ways, random-buy p < 0.01.
