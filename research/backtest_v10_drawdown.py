@@ -94,15 +94,18 @@ def vol_scale(n=VOL_N, med=VOL_MED, on=None):
     return np.where(on > 0.5, out[ENG], out[SAFE])
 
 
-def run(on, scale=None, brake=None, cw=CW, cost=COST):
+def run(on, scale=None, brake=None, cw=CW, cost=COST, band=0.0, count=None):
     """Account daily returns. Weights decided at close t are held from open t+1 (v9's convention: day t's return
     is open t -> open t+1 with the weights decided at close t-1). The brake looks at the account only through the
-    return that ended at today's open, so it never uses tomorrow's price."""
+    return that ended at today's open, so it never uses tomorrow's price. band > 0: the core is only resized when
+    its target moves by at least `band` of the account (a switch between engine and safe asset always trades).
+    count: optional list that gets the number of core trades."""
     n = len(idx)
     r = np.zeros(n)
     w_prev = np.zeros(2)
     eq, peak, braked = 1.0, 1.0, False
     w_dec = np.zeros(2)                                   # weights decided at the previous close
+    k_held, on_held, trades = None, None, 0
     for t in range(n):
         held = w_dec
         r[t] = held[0] * oo_e[t] + held[1] * oo_s[t] - cost * np.abs(held - w_prev).sum() + sleeve_r[t]
@@ -119,7 +122,13 @@ def run(on, scale=None, brake=None, cw=CW, cost=COST):
                 braked = False
             if braked:
                 k *= BRAKE_W
-        w_dec = np.array([k * on[t], k * (1 - on[t])])
+        if k_held is None or on[t] != on_held or abs(k - k_held) >= band:
+            if k_held is not None and (on[t] != on_held or abs(k - k_held) > 1e-12):
+                trades += 1
+            k_held, on_held = k, on[t]
+        w_dec = np.array([k_held * on[t], k_held * (1 - on[t])])
+    if count is not None:
+        count.append(trades)
     return pd.Series(r, index=idx)
 
 
@@ -218,4 +227,26 @@ print(f"REAL-MONEY SIZE: put at most {share:.0%} of the money you'd trade into t
       f"REAL-MONEY SIZE: the pick's worst 2012-2024 drop is already within {LIMIT:.0%}.")
 if not OK:
     print("NOT TRUSTED: a self-check failed. Don't act on these numbers.")
-print("NOTE: research only. rules/ is unchanged; any change to the bot needs Wyatt's OK and its own paper trial.")
+
+# ---------------- 6. Realistic resizing (added Dec 8 after the first run; bands and pass rules fixed before this ran) ----
+# The live bot can't resize the core by tiny amounts every day. It resizes only when the target moves by BAND of the
+# account or more. The banded volatility control must pass the SAME 3 rules against the bot as is, and so must the
+# 5% and 15% neighbor bands.
+BAND, NEIGH_BANDS = 0.10, (0.05, 0.15)
+cnt_base, cnt_daily, cnt_band = [], [], []
+run(ON, count=cnt_base)
+run(ON, scale=VS, count=cnt_daily)
+RB = run(ON, scale=VS, band=BAND, count=cnt_band)
+yrs = len(idx) / 252
+bt, bc = stats(win(RB, TUNE))["rdd"], stats(win(RB, CHECK))["rdd"]
+nbs = [stats(win(run(ON, scale=VS, band=b), TUNE))["rdd"] for b in NEIGH_BANDS]
+okb = [bt >= HELP_TUNE * base_t, bc > base_c, all(x > base_t for x in nbs)]
+BAND_PASS = all(okb) and OK
+print("\n=== REALISTIC RESIZING (core resized only when its target moves 10%+ of the account) ===")
+print(row("vol banded", RB))
+print(f"  core trades per year: bot as is {cnt_base[0] / yrs:.1f}, vol daily {cnt_daily[0] / yrs:.1f}, vol banded {cnt_band[0] / yrs:.1f}")
+print(f"  tune r/d {bt:.2f} vs {base_t:.2f} x{HELP_TUNE} {'PASS' if okb[0] else 'FAIL'} | check {bc:.2f} vs {base_c:.2f} "
+      f"{'PASS' if okb[1] else 'FAIL'} | neighbor bands 5%/15% {nbs[0]:.2f}/{nbs[1]:.2f} {'PASS' if okb[2] else 'FAIL'}")
+print("BANDED VOLATILITY CONTROL:", "PASS -> OK to build into the live bot (Wyatt said go on Dec 8)" if BAND_PASS
+      else "FAIL -> don't build it")
+print("NOTE: research only. rules/ is unchanged by this script; any change to the bot needs Wyatt's OK.")
