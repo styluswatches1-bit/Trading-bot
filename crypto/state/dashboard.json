@@ -1,12 +1,12 @@
 {
  "summary": [
   {
-   "updated_at": "2026-12-08T13:01+00:00",
+   "updated_at": "2026-12-08T13:26+00:00",
    "mode": "paper",
-   "wallet": 18.7937,
+   "wallet": 18.8556,
    "cash": 12.8428,
    "start": 20.0,
-   "change_pct": -6.03,
+   "change_pct": -5.72,
    "realized": -1.0972,
    "trades": 14,
    "wins": 5,
@@ -1550,35 +1550,41 @@
    "wallet": 18.7937,
    "cash": 12.8428,
    "holding": 3
+  },
+  {
+   "time": "2026-12-08T13:26+00:00",
+   "wallet": 18.8556,
+   "cash": 12.8428,
+   "holding": 3
   }
  ],
  "positions": [
   {
+   "symbol": "PINO",
+   "cost": 2.02,
+   "value": 1.9683,
+   "pnl_pct": -2.56,
+   "best_pct": 0.0,
+   "opened": "2026-12-08T12:48+00:00",
+   "url": "https://dexscreener.com/solana/bhkyty1uddxswakhkefn8zwnqzjfqrmc672d2uw874dd"
+  },
+  {
    "symbol": "CATE",
    "cost": 2.02,
-   "value": 2.0841,
-   "pnl_pct": 3.17,
-   "best_pct": 4.58,
+   "value": 2.1185,
+   "pnl_pct": 4.88,
+   "best_pct": 5.79,
    "opened": "2026-12-06T19:31+00:00",
    "url": "https://dexscreener.com/solana/hmzvseemtzhhvznw9uwbag85hctmfnkbhzux16cy7ca3"
   },
   {
    "symbol": "neet",
    "cost": 2.02,
-   "value": 1.9466,
-   "pnl_pct": -3.63,
+   "value": 1.926,
+   "pnl_pct": -4.65,
    "best_pct": 0.03,
    "opened": "2026-12-07T15:41+00:00",
    "url": "https://dexscreener.com/solana/5wnu5qhdprgrl37ffcd6tmmqzugqgxwafgz477rshthy"
-  },
-  {
-   "symbol": "PINO",
-   "cost": 2.02,
-   "value": 1.9202,
-   "pnl_pct": -4.94,
-   "best_pct": 0.0,
-   "opened": "2026-12-08T12:48+00:00",
-   "url": "https://dexscreener.com/solana/bhkyty1uddxswakhkefn8zwnqzjfqrmc672d2uw874dd"
   }
  ],
  "trades": [
@@ -4945,6 +4951,27 @@
    "stage": "rug_checker",
    "category": "insider wallet network detected",
    "reason": "insider wallet network detected (73 wallets)"
+  },
+  {
+   "time": "2026-12-08T13:03+00:00",
+   "symbol": "QRL",
+   "stage": "rug_checker",
+   "category": "RugCheck danger: Large Amount of LP Unlocked",
+   "reason": "RugCheck danger: Large Amount of LP Unlocked; liquidity not locked/burned (best 0%)"
+  },
+  {
+   "time": "2026-12-08T13:03+00:00",
+   "symbol": "MIM",
+   "stage": "rug_checker",
+   "category": "RugCheck danger: Creator history of rugged tokens",
+   "reason": "RugCheck danger: Creator history of rugged tokens"
+  },
+  {
+   "time": "2026-12-08T13:22+00:00",
+   "symbol": "JOB",
+   "stage": "rug_checker",
+   "category": "insider wallet network detected",
+   "reason": "insider wallet network detected (385 wallets)"
   }
  ],
  "funnel": [
@@ -4972,19 +4999,19 @@
  "skips": [
   {
    "reason": "pool too small",
-   "count": 2085
+   "count": 2077
   },
   {
    "reason": "not rising",
-   "count": 1560
+   "count": 1550
   },
   {
    "reason": "sellers winning",
-   "count": 1245
+   "count": 1242
   },
   {
    "reason": "low volume",
-   "count": 961
+   "count": 959
   }
  ],
  "checklist": [

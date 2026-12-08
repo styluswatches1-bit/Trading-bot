@@ -435,3 +435,6 @@ time,symbol,mint,price,liquidity,stage,reason
 2026-12-08T12:56:58.748568+00:00,Blip,2V1VcRwbu9qpdfApnZ8iMwX8dTjZJK8eRy55jR5Upump,0.0001940,40906.71,rug_checker,insider wallet network detected (42 wallets)
 2026-12-08T13:01:05.670662+00:00,$WIF,EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm,0.1247,3461606.35,rug_checker,one wallet holds 15.4%; top 10 wallets hold 41.8%
 2026-12-08T13:01:05.670662+00:00,BITCOINER,CiYjMv6g6QvsAExDtdpcHPraCcZPRNu28Fad4ekEETCH,0.0001497,36696.23,rug_checker,insider wallet network detected (73 wallets)
+2026-12-08T13:03:26.987840+00:00,QRL,374WpWvUAR7a4FNvQQg1VsjtK8rAacekPubvzixSjwQW,0.0001051,177743.09,rug_checker,RugCheck danger: Large Amount of LP Unlocked; liquidity not locked/burned (best 0%)
+2026-12-08T13:03:26.987840+00:00,MIM,6AJ1bDKRAabChS8UkLj2bc2zYdFVUketp6BmYJufpump,0.0002115,31216.28,rug_checker,RugCheck danger: Creator history of rugged tokens
+2026-12-08T13:22:12.714895+00:00,JOB,9Pq7aLAbhDG2tTnS22cm6kuysZVcZpLFE368HWuypump,0.003945,220555.35,rug_checker,insider wallet network detected (385 wallets)
