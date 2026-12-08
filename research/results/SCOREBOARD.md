@@ -14,10 +14,12 @@ Every pass bar was written in the script before it ran. Paper only; no bot rule 
 | Dec 8 | c5: breakout stress test (costs, delay, settings) | no | NOT robust at 1% cost or 10/5, 55/20 | found weak spots |
 | Dec 8 | c6: breakout on 63 never-used coins | yes | **PASS**: same bar as the original coins | **yes, replicated** |
 | Dec 8 | c6: Bitcoin-trend fix for down years | yes | FAIL: big help in 2022-now, hurt 2018-19 | no |
+| Dec 8 | c7: breakout on 50 stock/bond/gold ETFs since 2007 | yes | FAIL: small profits, smaller drops, but timing no better than random in 4 of 5 periods; S&P-trend fix failed too | no: the edge is crypto-specific |
 
 ## Where things stand
 - **Meme coin bot:** no rule tested has an edge on the coins it really watches. The only honest next test is new
   days: re-run v4 on days after Dec 8 (DEEP+WIDE and DEEP+LONG written down in advance).
-- **Crypto bot:** the 20-day breakout has now passed on two separate sets of never-seen data. It runs as a $30 paper
+- **Crypto bot:** the 20-day breakout has now passed on two separate sets of never-seen crypto data (it does not
+  work on stock/bond ETFs, so it is a crypto effect: crypto trends harder). It runs as a $30 paper
   wallet on BTC/ETH/SOL since Dec 8 (judged after 6 months). Weak spots: it needs cheap trades, and on the newest
   period (2024-now) it lost money on smaller coins.

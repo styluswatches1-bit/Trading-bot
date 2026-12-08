@@ -111,3 +111,10 @@ made in 3+ of 4, coin flip p < 0.05 in 3+ of 4; the original coins met this bar 
 Verdict: **BRK PASSED on never-used coins** (second independent pass after c4). The Bitcoin-trend fix (new buys only
 while BTC is above its 200-day average) did NOT pass its pre-set test (worse than BRK in 2018-2019; made money in
 only 2 of 4), although it helped a lot from 2022 on (also on the original coins, reference only: +28% and +56%).
+
+## c7, run 2026-12-08 (research/backtest_c7_breakout_other_markets.py)
+BRK 20/10 on 50 stock, bond, gold, oil and currency ETFs, 2007-now, 0.1% per buy/sell (bar fixed in advance).
+Periods 2007-09 / 2010-14 / 2015-19 / 2020-22 / 2023-now: BRK +4% / +3% / +4% / +11% / +11% vs holding -2% / +49% /
++35% / +11% / +65%; drops always far smaller; coin flip p 0.091 / 1.000 / 0.931 / 0.028 / 0.998.
+Verdict: **FAIL** (timing beat random in only 1 of 5). The S&P-trend fix also failed. So the breakout's edge is
+specific to crypto, which trends much harder than stocks; don't use it for the stock bot.
