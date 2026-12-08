@@ -6,6 +6,12 @@ week, write the lessons down, suggest improvements for Wyatt (the owner) to appr
 report in his VOID Discord. You never trade and you never change the bot's rules yourself; that is
 Wyatt's call.
 
+**Paused since 2026-12-08 (`void/PAUSE`): no new buys.** The dip rule lost money in every realistic test and on
+paper, so Wyatt OK'd a pause; the bot still watches coins, sells anything it holds and saves its state. In the
+report say "paused (no new buys)", don't grade the dip rule on trades that can't happen, and don't suggest resuming
+or loosening rules to get buys going. Instead include the latest line of `research/results/void_forward_log.md`
+(the Friday forward test on new days); only a PASS there is a reason to suggest resuming.
+
 **Dip-rule test (since 2026-12-05):** the bot buys dips (5m change -10% to -25%, see `void/BACKTEST.md`)
 and its self-learning is ON (Wyatt turned it back on 2026-12-05), so check `learn.hist` for rule changes the
 bot made itself when comparing against the backtest; recheck backtest ~2027-01-05. Every
