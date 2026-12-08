@@ -1,0 +1,136 @@
+{
+ "summary": [
+  {
+   "updated_at": "2026-12-08T17:46+00:00",
+   "mode": "paper",
+   "total": 290.0,
+   "start": 290.0,
+   "change_pct": 0.0,
+   "wallets": 4,
+   "held": 0,
+   "coins": 29,
+   "trades": 0,
+   "last_close": "2026-12-07"
+  }
+ ],
+ "wallets": [
+  {
+   "wallet": "Trend wallet",
+   "key": "trend",
+   "rule": "Holds a coin while it closes above its 200-day average",
+   "value": 30.0,
+   "start": 30.0,
+   "change_pct": 0.0,
+   "held": 0,
+   "coins": 3,
+   "held_list": "",
+   "since": "2026-12-04",
+   "last_close": "2026-12-07",
+   "buys": 0,
+   "sells": 0,
+   "wins": 0,
+   "realized": 0,
+   "started": true
+  },
+  {
+   "wallet": "Breakout wallet",
+   "key": "breakout",
+   "rule": "Buys a 20-day high, sells a 10-day low",
+   "value": 30.0,
+   "start": 30.0,
+   "change_pct": 0.0,
+   "held": 0,
+   "coins": 3,
+   "held_list": "",
+   "since": "2026-12-07",
+   "last_close": "2026-12-07",
+   "buys": 0,
+   "sells": 0,
+   "wins": 0,
+   "realized": 0,
+   "started": true
+  },
+  {
+   "wallet": "Hold wallet",
+   "key": "hold",
+   "rule": "Buys once, never sells: the yardstick",
+   "value": 30.0,
+   "start": 30.0,
+   "change_pct": 0.0,
+   "held": 0,
+   "coins": 3,
+   "held_list": "",
+   "since": "2026-12-07",
+   "last_close": "2026-12-07",
+   "buys": 0,
+   "sells": 0,
+   "wins": 0,
+   "realized": 0,
+   "started": true
+  },
+  {
+   "wallet": "Breakout basket",
+   "key": "basket",
+   "rule": "Breakout rule on 20 big coins (research)",
+   "value": 200.0,
+   "start": 200.0,
+   "change_pct": 0.0,
+   "held": 0,
+   "coins": 20,
+   "held_list": "0 of 20",
+   "since": "2026-12-07",
+   "last_close": "2026-12-07",
+   "buys": 0,
+   "sells": 0,
+   "wins": 0,
+   "realized": 0,
+   "started": true
+  }
+ ],
+ "wallet": [
+  {
+   "day": "2026-12-04",
+   "wallet": "Trend wallet",
+   "value": 30.0,
+   "change_pct": 0.0
+  },
+  {
+   "day": "2026-12-05",
+   "wallet": "Trend wallet",
+   "value": 30.0,
+   "change_pct": 0.0
+  },
+  {
+   "day": "2026-12-06",
+   "wallet": "Trend wallet",
+   "value": 30.0,
+   "change_pct": 0.0
+  },
+  {
+   "day": "2026-12-07",
+   "wallet": "Trend wallet",
+   "value": 30.0,
+   "change_pct": 0.0
+  },
+  {
+   "day": "2026-12-07",
+   "wallet": "Breakout wallet",
+   "value": 30.0,
+   "change_pct": 0.0
+  },
+  {
+   "day": "2026-12-07",
+   "wallet": "Hold wallet",
+   "value": 30.0,
+   "change_pct": 0.0
+  },
+  {
+   "day": "2026-12-07",
+   "wallet": "Breakout basket",
+   "value": 200.0,
+   "change_pct": 0.0
+  }
+ ],
+ "positions": [],
+ "trades": []
+}

@@ -9,6 +9,7 @@ Each run:
   2. Sends crypto/outbox.md once, if the Friday review wrote a new report.
   3. After 8 PM Central, once a day: a short Discord summary of every wallet.
   4. Appends one line to crypto/state/runs.log (the watchdog's sign of life).
+  5. Writes crypto/state/dashboard.json for Wyatt's Crypto Bot Dashboard (crypto/dashboard_export.py).
 
 The memecoin wallet (Solana coin scouting, rug checks, $20 wallet) was removed on 2026-12-08 at Wyatt's request,
 after its rules lost money in backtest c1 and on paper. Its code is in git history before that date.
@@ -126,6 +127,9 @@ def main():
     line = run(notify, state=state)
     save_state(state)
     append_run_log(line)
+    from crypto import dashboard_export
+    if not dashboard_export.write():
+        print("dashboard.json was not written")
     print(line)
     return 0
 

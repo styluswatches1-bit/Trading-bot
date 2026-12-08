@@ -6,6 +6,7 @@ The wallets' own rules are tested in tests/test_trend.py. The memecoin wallet's 
 Run:  python3 -m unittest discover -s tests -v
 """
 import datetime as dt
+import json
 import os
 import sys
 import tempfile
@@ -77,6 +78,35 @@ class BotTests(unittest.TestCase):
         path = os.path.join(self.tmp.name, "s.json")
         bot.save_state({"outbox_sent": "abc", "last_summary": "2026-12-09"}, path)
         self.assertEqual(bot.load_state(path), {"outbox_sent": "abc", "last_summary": "2026-12-09"})
+
+    def test_dashboard_export(self):
+        from crypto import dashboard_export
+        s = trend.load(self.trend_file)
+        s["log"].insert(0, {"day": "2026-12-08", "coin": "BTC", "side": "BUY", "price": 50_000.0})
+        s["log"].insert(0, {"day": "2026-12-09", "coin": "ETH", "side": "SELL", "price": 3_000.0, "pnl": 0.5})
+        trend.save(s, self.trend_file)
+        wallets = {"trend": dict(trend.WALLETS["trend"], file=self.trend_file),
+                   "hold": dict(trend.WALLETS["hold"], file=os.path.join(self.tmp.name, "missing.json"))}
+        out = os.path.join(self.tmp.name, "dashboard.json")
+        self.assertTrue(dashboard_export.write(NOON_CT, out, wallets))
+        with open(out) as f:
+            d = json.load(f)
+        self.assertEqual(set(d), {"summary", "wallets", "wallet", "positions", "trades"})
+        sm = d["summary"][0]
+        self.assertEqual(sm["updated_at"], "2026-12-09T18:00+00:00")
+        self.assertEqual((sm["total"], sm["start"], sm["held"]), (61.5, 60.0, 1))
+        tw, hw = d["wallets"]
+        self.assertEqual((tw["value"], tw["change_pct"], tw["held_list"], tw["realized"]), (31.5, 5.0, "BTC", 0.5))
+        self.assertEqual((hw["value"], hw["started"]), (30.0, False))
+        self.assertEqual(d["positions"], [{"wallet": "Trend wallet", "coin": "BTC", "entry": 50_000.0,
+                                           "since": "", "qty": 0.0002}])
+        self.assertEqual([t["side"] for t in d["trades"]], ["SELL", "BUY"])
+        self.assertEqual(d["wallet"], [{"day": "2026-12-08", "wallet": "Trend wallet", "value": 31.5,
+                                        "change_pct": 5.0}])
+
+    def test_dashboard_export_never_raises(self):
+        from crypto import dashboard_export
+        self.assertFalse(dashboard_export.write(NOON_CT, os.path.join(self.tmp.name, "d.json"), {"x": {}}))
 
     def test_no_memecoin_code_left(self):
         for name in ("scout", "rug_checker", "executor", "risk", "news", "learning", "config"):

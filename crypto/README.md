@@ -8,6 +8,7 @@ new close and log one line. There is no live-trading code: it refuses to run in 
 | File | Job |
 |---|---|
 | `bot.py` | The hourly run: wallets, the Friday review report, the 8 PM daily summary, `state/runs.log` |
+| `dashboard_export.py` | Writes `state/dashboard.json` (every wallet's value, history, holdings, trades) after each run, for Wyatt's Crypto Bot Dashboard |
 | `trend.py` | The four wallets' rules (tested in `tests/test_trend.py`) |
 | `clients.py` | Kraken downloads and Discord |
 | `REVIEW.md` | What the Friday-evening review session does (reports only, changes nothing) |
