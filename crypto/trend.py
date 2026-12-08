@@ -14,6 +14,7 @@ Backtests: crypto/BACKTEST.md (c2-c9). PAPER ONLY: nothing is ever traded.
 import datetime as dt
 import json
 import os
+import time
 
 from crypto.clients import _get
 
@@ -26,6 +27,8 @@ SLOT = 10.0
 COST = 0.003
 SMA_DAYS = 200
 BRK_HIGH, BRK_LOW = 20, 10                            # breakout: 20-day high to buy, 10-day low to sell
+PAUSE = 1.0                                           # seconds between Kraken calls (Kraken: ~1 public call/second)
+FETCH_BUDGET = 90                                     # seconds: never hold up the end of a bot run longer than this
 HERE = os.path.dirname(os.path.abspath(__file__))
 STATE_FILE = os.path.join(HERE, "state", "trend_state.json")
 BREAKOUT_FILE = os.path.join(HERE, "state", "breakout_state.json")
@@ -78,6 +81,26 @@ def kraken_closes(pair, get=_get):
     for r in rows[:-1]:
         day = dt.datetime.fromtimestamp(int(r[0]), dt.timezone.utc).date().isoformat()
         out.append((day, float(r[4])))
+    return out
+
+
+def fetch_closes(pairs, get=_get, sleep=time.sleep, clock=time.monotonic):
+    """Completed daily closes for each coin ({coin: Kraken pair}), about one Kraken call per second. If the first
+    coin (BTC) gets no answer, Kraken is down: nothing else is asked this run. Coins whose answer failed are asked
+    once more; coins not reached within FETCH_BUDGET seconds are missing this run (a bot run has a 35-minute
+    limit, and its state is only saved after this). Returns {coin: closes or None}."""
+    out, start = {}, clock()
+    for attempt in range(2):
+        for i, (c, pair) in enumerate(pairs.items()):
+            if out.get(c):
+                continue
+            if clock() - start > FETCH_BUDGET:
+                return out
+            if out:
+                sleep(PAUSE if attempt == 0 else 3 * PAUSE)
+            out[c] = kraken_closes(pair, get)
+            if i == 0 and not out[c]:
+                return out
     return out
 
 
@@ -171,11 +194,13 @@ def daily(notify, get=_get, path=STATE_FILE, rule="sma200"):
         return f"{RULES[rule].lower()} error: {type(e).__name__}"
 
 
-def daily_all(notify, get=_get, paths=None, wallets=None, today=None):
+def daily_all(notify, get=_get, paths=None, wallets=None, today=None, sleep=None):
     """Called by every crypto bot run: all wallets from one Kraken download, only when a new daily close is ready.
     A wallet with no saved state yet starts quietly at the latest completed day (no trade at an old close), so its
-    first decision is at the next daily close. paths ({"sma200"|"breakout": file}) limits it to those wallets on
-    BTC/ETH/SOL (tests). Never raises."""
+    first decision is at the next daily close. A non-strict wallet (the basket) waits for the next run if more
+    than a quarter of its coins have no prices. paths ({"sma200"|"breakout": file}) limits it to those wallets on
+    BTC/ETH/SOL (tests). Real downloads are paced (fetch_closes); tests' fake ones are not. Never raises."""
+    sleep = sleep or (time.sleep if get is _get else (lambda s: None))
     if wallets is None:
         if paths:
             wallets = {("trend" if r == "sma200" else r): dict(WALLETS["trend" if r == "sma200" else r], file=p)
@@ -194,7 +219,7 @@ def daily_all(notify, get=_get, paths=None, wallets=None, today=None):
     for w in wallets.values():
         pairs.update(w["coins"])
     try:
-        closes = {c: kraken_closes(pair, get) for c, pair in pairs.items()}
+        closes = fetch_closes(pairs, get, sleep=sleep)
     except Exception as e:
         return f"trend wallets error: {type(e).__name__}"
     lines = []
@@ -202,7 +227,7 @@ def daily_all(notify, get=_get, paths=None, wallets=None, today=None):
         try:
             wc = {c: closes.get(c) for c in w["coins"]}
             avail = {c: v for c, v in wc.items() if v}
-            if not avail or (w["strict"] and len(avail) != len(wc)):
+            if not avail or len(avail) < (len(wc) if w["strict"] else 0.75 * len(wc)):
                 continue                                  # prices missing: try again next run
             if k not in states:
                 s = new_state(w["coins"])

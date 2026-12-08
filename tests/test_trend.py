@@ -223,5 +223,61 @@ class HoldAndBasketTests(unittest.TestCase):
             self.assertEqual(calls2, [])                           # nothing new to decide: no Kraken calls
 
 
+class KrakenPacingTests(unittest.TestCase):
+    """Kraken asks for about one public call per second, and a bot run must never be held up for long."""
+    def answer(self, prices=(100.0, 101.0)):
+        out = [[1767225600 + i * 86400, "1", "1", "1", str(p), "1", "1", 1] for i, p in enumerate(prices)]
+        return {"error": [], "result": {"X": out + [out[-1]], "last": 1}}
+
+    def test_calls_are_paced_and_failed_coins_asked_again(self):
+        calls, sleeps, busy = [], [], {"ETHUSD"}
+        def get(url, params):
+            calls.append(params["pair"])
+            if params["pair"] in busy:
+                busy.discard(params["pair"])
+                return {"error": ["EGeneral:Too many requests"]}
+            return self.answer()
+        out = trend.fetch_closes(trend.COINS, get, sleep=sleeps.append)
+        self.assertTrue(all(out.values()))                     # ETH came back on the second ask
+        self.assertEqual(calls, ["XBTUSD", "ETHUSD", "SOLUSD", "ETHUSD"])
+        self.assertEqual(len(sleeps), 3)                       # a pause before every call after the first
+        self.assertTrue(all(x >= trend.PAUSE for x in sleeps))
+
+    def test_stops_when_kraken_does_not_answer(self):
+        calls = []
+        def get(url, params):
+            calls.append(params["pair"])
+            return None
+        out = trend.fetch_closes(trend.BASKET, get, sleep=lambda s: None)
+        self.assertEqual(calls, ["XBTUSD"])                    # BTC failed: nothing else is asked this run
+        self.assertFalse(any(out.values()))
+
+    def test_never_holds_up_the_run_for_long(self):
+        t = [0.0]
+        def get(url, params):
+            t[0] += 30.0                                       # every answer takes 30 seconds
+            return self.answer()
+        out = trend.fetch_closes(trend.BASKET, get, sleep=lambda s: None, clock=lambda: t[0])
+        self.assertTrue(out["BTC"] and out["ETH"] and out["SOL"])   # the 3-coin wallets' coins come first
+        self.assertLessEqual(len([v for v in out.values() if v]), trend.FETCH_BUDGET // 30 + 1)
+
+    def test_basket_waits_when_many_prices_are_missing(self):
+        with tempfile.TemporaryDirectory() as d:
+            w = {"basket": dict(trend.WALLETS["basket"], file=os.path.join(d, "k.json"))}
+            ok = {"XBTUSD", "ETHUSD", "SOLUSD", "XRPUSD", "ADAUSD"}          # only 5 of 20 answer
+            def get(url, params):
+                return self.answer() if params["pair"] in ok else {"error": ["EGeneral:Too many requests"]}
+            self.assertIsNone(trend.daily_all(lambda m: None, get=get, wallets=w))
+            self.assertFalse(os.path.exists(w["basket"]["file"]))           # not even started: next run
+
+    def test_tests_fake_downloads_are_not_paced(self):
+        import time
+        with tempfile.TemporaryDirectory() as d:
+            w = {"basket": dict(trend.WALLETS["basket"], file=os.path.join(d, "k.json"))}
+            t0 = time.monotonic()
+            trend.daily_all(lambda m: None, get=lambda u, p: self.answer(), wallets=w)
+            self.assertLess(time.monotonic() - t0, 2)
+
+
 if __name__ == "__main__":
     unittest.main()

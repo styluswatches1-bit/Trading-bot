@@ -108,7 +108,9 @@ trend wallet (`crypto/trend.py`, `tests/test_trend.py`), state `crypto/state/bre
   XRP, ADA, DOGE, LINK, AVAX, DOT, LTC, BCH, XLM, ATOM, UNI, AAVE, NEAR, TRX, ETC, FIL, ALGO; Kraken prices). Three
   coins trade too rarely to tell within months whether the rule still works live; 20 coins give a surer answer sooner.
 Same code as the other wallets (`crypto/trend.py`); state `crypto/state/hold_state.json` and `basket_state.json`.
-Kraken is only asked for prices once a day, when a new daily close is ready.
+Kraken is only asked for prices once a day, when a new daily close is ready, about one call per second;
+if BTC gets no answer, nothing else is asked that run, and the download never holds up a run for more than 90 s.
+The basket waits for the next run if more than 5 of its 20 coins have no price.
 
 ## Second opinion (GoPlus, free)
 After the Rug Checker passes a coin, `crypto/news.py` asks GoPlus Security's free Solana scam scan
