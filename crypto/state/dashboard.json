@@ -1,12 +1,12 @@
 {
  "summary": [
   {
-   "updated_at": "2026-12-08T15:51+00:00",
+   "updated_at": "2026-12-08T16:16+00:00",
    "mode": "paper",
-   "wallet": 18.4819,
+   "wallet": 18.5341,
    "cash": 14.5227,
    "start": 20.0,
-   "change_pct": -7.59,
+   "change_pct": -7.33,
    "realized": -1.4373,
    "trades": 15,
    "wins": 5,
@@ -1592,14 +1592,20 @@
    "wallet": 18.4819,
    "cash": 14.5227,
    "holding": 2
+  },
+  {
+   "time": "2026-12-08T16:16+00:00",
+   "wallet": 18.5341,
+   "cash": 14.5227,
+   "holding": 2
   }
  ],
  "positions": [
   {
    "symbol": "CATE",
    "cost": 2.02,
-   "value": 2.0831,
-   "pnl_pct": 3.12,
+   "value": 2.1309,
+   "pnl_pct": 5.49,
    "best_pct": 9.1,
    "opened": "2026-12-06T19:31+00:00",
    "url": "https://dexscreener.com/solana/hmzvseemtzhhvznw9uwbag85hctmfnkbhzux16cy7ca3"
@@ -1607,8 +1613,8 @@
   {
    "symbol": "neet",
    "cost": 2.02,
-   "value": 1.8761,
-   "pnl_pct": -7.12,
+   "value": 1.8806,
+   "pnl_pct": -6.9,
    "best_pct": 0.03,
    "opened": "2026-12-07T15:41+00:00",
    "url": "https://dexscreener.com/solana/5wnu5qhdprgrl37ffcd6tmmqzugqgxwafgz477rshthy"
