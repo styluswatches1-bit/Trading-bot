@@ -1,0 +1,133 @@
+{
+ "slots": {
+  "BTC": {
+   "cash": 10.0,
+   "qty": 0.0,
+   "entry": null,
+   "since": null
+  },
+  "ETH": {
+   "cash": 10.0,
+   "qty": 0.0,
+   "entry": null,
+   "since": null
+  },
+  "SOL": {
+   "cash": 10.0,
+   "qty": 0.0,
+   "entry": null,
+   "since": null
+  },
+  "XRP": {
+   "cash": 10.0,
+   "qty": 0.0,
+   "entry": null,
+   "since": null
+  },
+  "ADA": {
+   "cash": 10.0,
+   "qty": 0.0,
+   "entry": null,
+   "since": null
+  },
+  "DOGE": {
+   "cash": 10.0,
+   "qty": 0.0,
+   "entry": null,
+   "since": null
+  },
+  "LINK": {
+   "cash": 10.0,
+   "qty": 0.0,
+   "entry": null,
+   "since": null
+  },
+  "AVAX": {
+   "cash": 10.0,
+   "qty": 0.0,
+   "entry": null,
+   "since": null
+  },
+  "DOT": {
+   "cash": 10.0,
+   "qty": 0.0,
+   "entry": null,
+   "since": null
+  },
+  "LTC": {
+   "cash": 10.0,
+   "qty": 0.0,
+   "entry": null,
+   "since": null
+  },
+  "BCH": {
+   "cash": 10.0,
+   "qty": 0.0,
+   "entry": null,
+   "since": null
+  },
+  "XLM": {
+   "cash": 10.0,
+   "qty": 0.0,
+   "entry": null,
+   "since": null
+  },
+  "ATOM": {
+   "cash": 10.0,
+   "qty": 0.0,
+   "entry": null,
+   "since": null
+  },
+  "UNI": {
+   "cash": 10.0,
+   "qty": 0.0,
+   "entry": null,
+   "since": null
+  },
+  "AAVE": {
+   "cash": 10.0,
+   "qty": 0.0,
+   "entry": null,
+   "since": null
+  },
+  "NEAR": {
+   "cash": 10.0,
+   "qty": 0.0,
+   "entry": null,
+   "since": null
+  },
+  "TRX": {
+   "cash": 10.0,
+   "qty": 0.0,
+   "entry": null,
+   "since": null
+  },
+  "ETC": {
+   "cash": 10.0,
+   "qty": 0.0,
+   "entry": null,
+   "since": null
+  },
+  "FIL": {
+   "cash": 10.0,
+   "qty": 0.0,
+   "entry": null,
+   "since": null
+  },
+  "ALGO": {
+   "cash": 10.0,
+   "qty": 0.0,
+   "entry": null,
+   "since": null
+  }
+ },
+ "last_day": "2026-12-07",
+ "log": [],
+ "history": [
+  {
+   "day": "2026-12-07",
+   "equity": 200.0,
+   "held": []
+  }
+ ]
+}
