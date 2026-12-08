@@ -70,3 +70,20 @@ smaller worst drop than holding, coin flip p < 0.05, in BOTH periods.
 Verdict: **PASS** in both unseen periods. With c3 (2022-2023 -2% vs -61%; 2024-now +34% vs -18%), BRK made money
 or nearly broke even with far smaller drops in all four periods since 2018. c5 checks robustness (costs, delay,
 nearby settings) and Solana-tradable coins. No change to the crypto bot without Wyatt's OK.
+
+## c5, run 2026-12-08 on GitHub (research/backtest_c5_breakout_robust.py)
+Robustness of BRK 20/10 (checks fixed in advance; each needs money made in 3+ of 4 periods and coin flip p < 0.10 in
+3+ of 4). First run accidentally dropped 2018-2019 (60-day history rule); corrected run uses 30 days as c4.
+
+| Version | 2018-2019 | 2020-2021 | 2022-2023 | 2024-now | Check |
+|---|---|---|---|---|---|
+| Holding | -72% | +2313% | -61% | -17% | |
+| Base 20/10, 0.3% | +23% | +1118% | -2% | +34% | (c4 PASS) |
+| A. 20/10, 1% cost | +3% | +890% | -18% | -0% | FAIL |
+| B. 20/10, 2-day delay | +2% | +1043% | -6% | +39% | ok |
+| C. 10/5 | +70% | +1001% | -24% | -12% | FAIL |
+| C. 30/15 | +14% | +1711% | -3% | +75% | ok |
+| C. 55/20 | -20% | +1255% | +11% | +23% | FAIL (timing p 0.38 / 0.17) |
+
+Verdict: NOT robust (A and C fail). Solana coins, information only: 2024-now +63% vs holding -55%; 2025-now -32% vs
+holding -83%. Candidate for a paper test only with cheap trades and only with Wyatt's OK.

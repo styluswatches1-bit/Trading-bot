@@ -9,7 +9,7 @@ through), paper only, and no bot's rules change without Wyatt's OK.
 | 1 | v4 point-in-time (`void_v4_results.md`) | Meme coin (VOID) | Does any of 60 buy/sell combos make money on the coins the bot really watched since Dec 4, incl. ones that died? | running |
 | 2 | c3 trend on many coins (`crypto_c3_results.md`) | Crypto | Does the 200-day trend rule beat holding across 62 big coins (incl. faded/crashed ones), 2022-now? | FAIL |
 | 3 | c4 breakout on unseen years (`crypto_c4_results.md`) | Crypto | c3's best reference rule (20-day breakout) on 2018-2019 and 2020-2021, which c3 never judged | **PASS** |
-| 4 | c5 breakout robustness (`crypto_c5_results.md`) | Crypto | Does the breakout still work with 1% costs, trades a day later, and nearby settings (10/5, 30/15, 55/20)? | running |
+| 4 | c5 breakout robustness (`crypto_c5_results.md`) | Crypto | Does the breakout still work with 1% costs, trades a day later, and nearby settings (10/5, 30/15, 55/20)? | NOT robust |
 
 ## 2. c3 in plain English
 The 200-day trend rule did what trend rules do: it lost far less than holding (2022-2023: -12% vs -61%; beat
@@ -35,3 +35,21 @@ The first c5 run required 60 days of prices before each period, which left 2018-
 "3 of 4 periods" check became "3 of 3". Re-run with 30 days (as c4), checks unchanged. First-run numbers, for the
 record (2020-2021 / 2022-2023 / 2024-now): 1% cost +890% / -18% / -0%; 2-day delay +1043% / -6% / +39%;
 10/5 +1001% / -24% / -12%; 30/15 +1711% / -3% / +75%; 55/20 +1255% / +11% / +23%.
+
+## 4. c5 (corrected run) in plain English
+Periods 2018-2019 / 2020-2021 / 2022-2023 / 2024-now (holding: -72% / +2313% / -61% / -17%):
+- Breakout 20/10, 0.3% cost: +23% / +1118% / -2% / +34%, better than random timing in all 4.
+- Same with 1% cost: +3% / +890% / -18% / -0% -> FAIL (costs eat the profit in down years).
+- Trading a day later: +2% / +1043% / -6% / +39% -> ok.
+- 10/5 (faster): +70% / +1001% / -24% / -12% -> FAIL (whipsawed in down years).
+- 30/15: +14% / +1711% / -3% / +75% -> ok.
+- 55/20 (slower): -20% / +1255% / +11% / +23%, random-timing check passed only twice -> FAIL.
+- Solana coins (SOL, wrapped BTC/ETH, JUP, BONK, WIF, RAY, JTO, PYTH, RENDER, HNT, ORCA, POPCAT, W, MEW, TRUMP,
+  FARTCOIN; information only): 2024-now +63% vs holding -55%; 2025-now -32% vs holding -83%.
+
+**Crypto conclusion:** breakout trend-following is the best thing found tonight. In every period and version it lost
+far less than holding, and the 20-30 day versions made money in 3 of 4 periods with better-than-random timing.
+But it is NOT robust: at 1% trading costs or a faster setting it stops making money in down years, so it is not a
+sure winner. Worth a paper test in the crypto bot only with cheap trades (big coins, about 0.3% or less per trade),
+and only if Wyatt wants it. More backtests on the same 2018-now prices would just be fishing; the honest next check
+is a forward paper test.
