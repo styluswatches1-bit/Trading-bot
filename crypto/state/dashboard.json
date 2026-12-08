@@ -1,12 +1,12 @@
 {
  "summary": [
   {
-   "updated_at": "2026-12-08T13:26+00:00",
+   "updated_at": "2026-12-08T13:51+00:00",
    "mode": "paper",
-   "wallet": 18.8556,
+   "wallet": 18.8088,
    "cash": 12.8428,
    "start": 20.0,
-   "change_pct": -5.72,
+   "change_pct": -5.96,
    "realized": -1.0972,
    "trades": 14,
    "wins": 5,
@@ -1556,14 +1556,20 @@
    "wallet": 18.8556,
    "cash": 12.8428,
    "holding": 3
+  },
+  {
+   "time": "2026-12-08T13:51+00:00",
+   "wallet": 18.8088,
+   "cash": 12.8428,
+   "holding": 3
   }
  ],
  "positions": [
   {
    "symbol": "PINO",
    "cost": 2.02,
-   "value": 1.9683,
-   "pnl_pct": -2.56,
+   "value": 1.9154,
+   "pnl_pct": -5.18,
    "best_pct": 0.0,
    "opened": "2026-12-08T12:48+00:00",
    "url": "https://dexscreener.com/solana/bhkyty1uddxswakhkefn8zwnqzjfqrmc672d2uw874dd"
@@ -1571,8 +1577,8 @@
   {
    "symbol": "CATE",
    "cost": 2.02,
-   "value": 2.1185,
-   "pnl_pct": 4.88,
+   "value": 2.1194,
+   "pnl_pct": 4.92,
    "best_pct": 5.79,
    "opened": "2026-12-06T19:31+00:00",
    "url": "https://dexscreener.com/solana/hmzvseemtzhhvznw9uwbag85hctmfnkbhzux16cy7ca3"
@@ -1580,8 +1586,8 @@
   {
    "symbol": "neet",
    "cost": 2.02,
-   "value": 1.926,
-   "pnl_pct": -4.65,
+   "value": 1.9311,
+   "pnl_pct": -4.4,
    "best_pct": 0.03,
    "opened": "2026-12-07T15:41+00:00",
    "url": "https://dexscreener.com/solana/5wnu5qhdprgrl37ffcd6tmmqzugqgxwafgz477rshthy"
@@ -4972,6 +4978,20 @@
    "stage": "rug_checker",
    "category": "insider wallet network detected",
    "reason": "insider wallet network detected (385 wallets)"
+  },
+  {
+   "time": "2026-12-08T13:28+00:00",
+   "symbol": "Blip",
+   "stage": "rug_checker",
+   "category": "insider wallet network detected",
+   "reason": "insider wallet network detected (42 wallets)"
+  },
+  {
+   "time": "2026-12-08T13:34+00:00",
+   "symbol": "QRL",
+   "stage": "rug_checker",
+   "category": "RugCheck danger: Large Amount of LP Unlocked",
+   "reason": "RugCheck danger: Large Amount of LP Unlocked; liquidity not locked/burned (best 0%)"
   }
  ],
  "funnel": [
@@ -4999,19 +5019,19 @@
  "skips": [
   {
    "reason": "pool too small",
-   "count": 2077
+   "count": 2069
   },
   {
    "reason": "not rising",
-   "count": 1550
+   "count": 1544
   },
   {
    "reason": "sellers winning",
-   "count": 1242
+   "count": 1245
   },
   {
    "reason": "low volume",
-   "count": 959
+   "count": 955
   }
  ],
  "checklist": [

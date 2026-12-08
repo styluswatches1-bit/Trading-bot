@@ -438,3 +438,5 @@ time,symbol,mint,price,liquidity,stage,reason
 2026-12-08T13:03:26.987840+00:00,QRL,374WpWvUAR7a4FNvQQg1VsjtK8rAacekPubvzixSjwQW,0.0001051,177743.09,rug_checker,RugCheck danger: Large Amount of LP Unlocked; liquidity not locked/burned (best 0%)
 2026-12-08T13:03:26.987840+00:00,MIM,6AJ1bDKRAabChS8UkLj2bc2zYdFVUketp6BmYJufpump,0.0002115,31216.28,rug_checker,RugCheck danger: Creator history of rugged tokens
 2026-12-08T13:22:12.714895+00:00,JOB,9Pq7aLAbhDG2tTnS22cm6kuysZVcZpLFE368HWuypump,0.003945,220555.35,rug_checker,insider wallet network detected (385 wallets)
+2026-12-08T13:28:44.417489+00:00,Blip,2V1VcRwbu9qpdfApnZ8iMwX8dTjZJK8eRy55jR5Upump,0.0001947,40899.88,rug_checker,insider wallet network detected (42 wallets)
+2026-12-08T13:34:58.295234+00:00,QRL,374WpWvUAR7a4FNvQQg1VsjtK8rAacekPubvzixSjwQW,0.0001151,155090.22,rug_checker,RugCheck danger: Large Amount of LP Unlocked; liquidity not locked/burned (best 0%)
