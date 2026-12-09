@@ -1,5 +1,5 @@
-# Checks all three bots every 30 minutes and posts to Discord if one has stopped (scripts/watchdog.py).
-# Restarts a stalled crypto or meme coin bot. Never touches trades.
+# Checks both bots (crypto + stock) every 30 minutes and posts to Discord if one has stopped (scripts/watchdog.py).
+# Restarts a stalled crypto bot. Never touches trades.
 # Uses the crypto bot's Discord webhook secret (DISCORD_WEBHOOK_URL).
 name: watchdog
 

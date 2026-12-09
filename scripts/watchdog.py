@@ -1,4 +1,4 @@
-"""WATCHDOG: checks all three bots every 30 minutes (.github/workflows/watchdog.yml) and tells the owner on
+"""WATCHDOG: checks both bots (crypto + stock) every 30 minutes (.github/workflows/watchdog.yml) and tells the owner on
 Discord when one has stopped. Read-only for trading: it never places, changes or skips a trade.
 
 - Crypto bot: alarm if their state hasn't been saved for STALE_MIN minutes and no
@@ -7,7 +7,7 @@ Discord when one has stopped. Read-only for trading: it never places, changes or
 - Stock (rules) bot: on market days, alarm if its nightly commit ("rules-bot YYYY-MM-DD") is missing
   past its deadline.
 - One alert per problem, a reminder every REMIND_H hours while it lasts, an "all clear" when fixed, and
-  a daily status line after 8 PM Central. Alert memory lives in watchdog/state.json.
+  a daily status line after 11 PM Central (after the stock bot's deadline, so it reports the real result). Alert memory lives in watchdog/state.json.
 
     python scripts/watchdog.py          (needs GITHUB_TOKEN, GITHUB_REPOSITORY; DISCORD_WEBHOOK_URL optional)
 """
@@ -25,10 +25,11 @@ STALE_MIN = 150                # the crypto bot runs hourly (GitHub's timer can 
 RECENT_START_MIN = 15          # a run that started this recently may still be going (runs time out at 10)
 FAILS = 2                      # this many failed runs in a row = problem
 REMIND_H = 6
-DAILY_HOUR = 20
+DAILY_HOUR = 23                # after the stock bot's deadline below, so the daily line is accurate
 BOTS = {"crypto": ("crypto-bot.yml", "crypto/state", "Crypto bot")}
 STOCK_START = dt.date(2026, 12, 8)     # rules bot replaced the Claude stock team on Dec 7
-STOCK_DUE = [("rules-bot", 20, 45)]   # rules bot commits "rules-bot YYYY-MM-DD" after its 7:31 PM run
+STOCK_DUE = [("rules-bot", 22, 30)]   # rules bot commits "rules-bot YYYY-MM-DD" after its 7:31 PM run;
+                                      # GitHub's timer often starts it an hour+ late (Dec 7: 8:40 PM), so allow until 10:30
 # NYSE full-day closures (no stock routines expected)
 HOLIDAYS = {"2026-12-25", "2027-01-01", "2027-01-18", "2027-02-15", "2027-03-26", "2027-05-31",
             "2027-06-18", "2027-07-05", "2027-09-06", "2027-11-25", "2027-12-24"}
@@ -85,7 +86,7 @@ def plan_messages(now, probs, state, status_line):
     local = now.astimezone(CT)
     if local.hour >= DAILY_HOUR and state["daily"] != local.date().isoformat():
         state["daily"] = local.date().isoformat()
-        head = "✅ Watchdog daily check: all 3 bots are running." if not probs else \
+        head = "✅ Watchdog daily check: both bots are running." if not probs else \
                f"⚠️ Watchdog daily check: {len(probs)} problem(s) open."
         out.append(head + "\n" + status_line)
     return out, state
@@ -140,7 +141,7 @@ def status_line(now, info):
     local = now.astimezone(CT)
     if market_day(local.date()):
         done = [r for r, _, _ in STOCK_DUE if any(m.startswith(f"{r} {local.date()}") for m in info["stock"])]
-        parts.append(f"Stock bot: {len(done)}/{len(STOCK_DUE)} routines logged today")
+        parts.append("Stock bot: ran tonight" if len(done) == len(STOCK_DUE) else "Stock bot: no run logged tonight")
     else:
         parts.append("Stock bot: market closed today")
     return " · ".join(parts)

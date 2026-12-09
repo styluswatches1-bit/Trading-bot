@@ -9,7 +9,7 @@ spec.loader.exec_module(wd)
 
 UTC = dt.timezone.utc
 FRI_NOON_CT = dt.datetime(2026, 12, 4, 18, 0, tzinfo=UTC)      # Fri 12:00 PM Central
-SAT_NIGHT_CT = dt.datetime(2026, 12, 6, 3, 0, tzinfo=UTC)      # Sat 9:00 PM Central
+SAT_NIGHT_CT = dt.datetime(2026, 12, 6, 5, 30, tzinfo=UTC)     # Sat 11:30 PM Central (after the daily check hour)
 
 
 def bot(now, quiet_min=10, started_min=12, running=True, fails=0):
@@ -50,8 +50,8 @@ class Problems(unittest.TestCase):
         self.assertEqual(restart, [])
 
     def test_stock_routine_missing_only_on_market_days(self):
-        late = dt.datetime(2026, 12, 10, 3, 0, tzinfo=UTC)      # Wed Dec 9, 9 PM CT: rules bot due 8:45
-        early = dt.datetime(2026, 12, 10, 1, 0, tzinfo=UTC)     # 7 PM CT: not due yet
+        late = dt.datetime(2026, 12, 10, 5, 0, tzinfo=UTC)      # Wed Dec 9, 11 PM CT: rules bot due 10:30
+        early = dt.datetime(2026, 12, 10, 3, 0, tzinfo=UTC)     # 9 PM CT: not due yet (GitHub often runs it late)
         self.assertIn("stock-rules-bot", wd.find_problems(late, self.info(late))[0])
         ok = self.info(late); ok["stock"] = ["rules-bot 2026-12-09"]
         self.assertNotIn("stock-rules-bot", wd.find_problems(late, ok)[0])
@@ -63,7 +63,7 @@ class Problems(unittest.TestCase):
 
 class Messages(unittest.TestCase):
     def test_alert_once_remind_then_clear(self):
-        t = SAT_NIGHT_CT - dt.timedelta(hours=4)                 # 5 PM CT, before the daily check
+        t = SAT_NIGHT_CT - dt.timedelta(hours=6, minutes=30)     # 5 PM CT, before the daily check
         msgs, st = wd.plan_messages(t, {"crypto-stale": "x"}, {}, "s")
         self.assertEqual(len(msgs), 1)
         msgs, st = wd.plan_messages(t + dt.timedelta(minutes=30), {"crypto-stale": "x"}, st, "s")
@@ -75,7 +75,7 @@ class Messages(unittest.TestCase):
     def test_fixed_and_daily_once(self):
         msgs, st = wd.plan_messages(SAT_NIGHT_CT, {}, {"open": {"crypto-stale": {"since": "2026-12-06T01:00+00:00", "alerted": "2026-12-06T01:00+00:00"}}}, "status")
         self.assertTrue(any(m.startswith("✅ Watchdog: fixed") for m in msgs))
-        self.assertTrue(any("all 3 bots are running" in m for m in msgs))
+        self.assertTrue(any("both bots are running" in m for m in msgs))
         msgs, st = wd.plan_messages(SAT_NIGHT_CT + dt.timedelta(minutes=30), {}, st, "status")
         self.assertEqual(msgs, [])
 
