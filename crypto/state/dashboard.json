@@ -1,16 +1,16 @@
 {
  "summary": [
   {
-   "updated_at": "2026-12-08T23:30+00:00",
+   "updated_at": "2026-12-09T00:00+00:00",
    "mode": "paper",
-   "total": 290.0,
+   "total": 289.91,
    "start": 290.0,
-   "change_pct": 0.0,
+   "change_pct": -0.03,
    "wallets": 4,
-   "held": 0,
+   "held": 3,
    "coins": 29,
-   "trades": 0,
-   "last_close": "2026-12-07",
+   "trades": 3,
+   "last_close": "2026-12-08",
    "hold_from": "2026-12-07"
   }
  ],
@@ -26,13 +26,13 @@
    "coins": 3,
    "held_list": "",
    "since": "2026-12-04",
-   "last_close": "2026-12-07",
+   "last_close": "2026-12-08",
    "buys": 0,
    "sells": 0,
    "wins": 0,
    "realized": 0,
    "win_rate": null,
-   "vs_hold_pts": 0.0,
+   "vs_hold_pts": 0.3,
    "started": true
   },
   {
@@ -46,28 +46,28 @@
    "coins": 3,
    "held_list": "",
    "since": "2026-12-07",
-   "last_close": "2026-12-07",
+   "last_close": "2026-12-08",
    "buys": 0,
    "sells": 0,
    "wins": 0,
    "realized": 0,
    "win_rate": null,
-   "vs_hold_pts": 0.0,
+   "vs_hold_pts": 0.3,
    "started": true
   },
   {
    "wallet": "Hold wallet",
    "key": "hold",
    "rule": "Buys once, never sells: the yardstick",
-   "value": 30.0,
+   "value": 29.91,
    "start": 30.0,
-   "change_pct": 0.0,
-   "held": 0,
+   "change_pct": -0.3,
+   "held": 3,
    "coins": 3,
-   "held_list": "",
+   "held_list": "BTC, ETH, SOL",
    "since": "2026-12-07",
-   "last_close": "2026-12-07",
-   "buys": 0,
+   "last_close": "2026-12-08",
+   "buys": 3,
    "sells": 0,
    "wins": 0,
    "realized": 0,
@@ -86,13 +86,13 @@
    "coins": 20,
    "held_list": "0 of 20",
    "since": "2026-12-07",
-   "last_close": "2026-12-07",
+   "last_close": "2026-12-08",
    "buys": 0,
    "sells": 0,
    "wins": 0,
    "realized": 0,
    "win_rate": null,
-   "vs_hold_pts": 0.0,
+   "vs_hold_pts": 0.3,
    "started": true
   }
  ],
@@ -122,7 +122,19 @@
    "change_pct": 0.0
   },
   {
+   "day": "2026-12-08",
+   "wallet": "Trend wallet",
+   "value": 30.0,
+   "change_pct": 0.0
+  },
+  {
    "day": "2026-12-07",
+   "wallet": "Breakout wallet",
+   "value": 30.0,
+   "change_pct": 0.0
+  },
+  {
+   "day": "2026-12-08",
    "wallet": "Breakout wallet",
    "value": 30.0,
    "change_pct": 0.0
@@ -134,13 +146,385 @@
    "change_pct": 0.0
   },
   {
+   "day": "2026-12-08",
+   "wallet": "Hold wallet",
+   "value": 29.91,
+   "change_pct": -0.3
+  },
+  {
    "day": "2026-12-07",
+   "wallet": "Breakout basket",
+   "value": 200.0,
+   "change_pct": 0.0
+  },
+  {
+   "day": "2026-12-08",
    "wallet": "Breakout basket",
    "value": 200.0,
    "change_pct": 0.0
   }
  ],
- "positions": [],
- "trades": [],
- "watch": []
+ "positions": [
+  {
+   "wallet": "Hold wallet",
+   "coin": "BTC",
+   "entry": 47285.0,
+   "since": "2026-12-08",
+   "qty": 0.00021084910648197104
+  },
+  {
+   "wallet": "Hold wallet",
+   "coin": "ETH",
+   "entry": 1428.13,
+   "since": "2026-12-08",
+   "qty": 0.006981157177567868
+  },
+  {
+   "wallet": "Hold wallet",
+   "coin": "SOL",
+   "entry": 59.68,
+   "since": "2026-12-08",
+   "qty": 0.16705764075067026
+  }
+ ],
+ "trades": [
+  {
+   "wallet": "Hold wallet",
+   "day": "2026-12-08",
+   "coin": "SOL",
+   "side": "BUY",
+   "price": 59.68,
+   "pnl": null
+  },
+  {
+   "wallet": "Hold wallet",
+   "day": "2026-12-08",
+   "coin": "ETH",
+   "side": "BUY",
+   "price": 1428.13,
+   "pnl": null
+  },
+  {
+   "wallet": "Hold wallet",
+   "day": "2026-12-08",
+   "coin": "BTC",
+   "side": "BUY",
+   "price": 47285.0,
+   "pnl": null
+  }
+ ],
+ "watch": [
+  {
+   "wallet": "Breakout basket",
+   "coin": "BCH",
+   "day": "2026-12-08",
+   "held": "no",
+   "close": 187.13,
+   "rule": "20-day high / 10-day low",
+   "buy_at": 213.25,
+   "sell_at": 157.72,
+   "to_buy_pct": 13.96,
+   "to_sell_pct": null
+  },
+  {
+   "wallet": "Breakout basket",
+   "coin": "TRX",
+   "day": "2026-12-08",
+   "held": "no",
+   "close": 0.269133,
+   "rule": "20-day high / 10-day low",
+   "buy_at": 0.31,
+   "sell_at": 0.25,
+   "to_buy_pct": 15.18,
+   "to_sell_pct": null
+  },
+  {
+   "wallet": "Breakout basket",
+   "coin": "XLM",
+   "day": "2026-12-08",
+   "held": "no",
+   "close": 0.121262,
+   "rule": "20-day high / 10-day low",
+   "buy_at": 0.14,
+   "sell_at": 0.1,
+   "to_buy_pct": 15.45,
+   "to_sell_pct": null
+  },
+  {
+   "wallet": "Breakout basket",
+   "coin": "ADA",
+   "day": "2026-12-08",
+   "held": "no",
+   "close": 0.127561,
+   "rule": "20-day high / 10-day low",
+   "buy_at": 0.15,
+   "sell_at": 0.12,
+   "to_buy_pct": 17.59,
+   "to_sell_pct": null
+  },
+  {
+   "wallet": "Breakout basket",
+   "coin": "NEAR",
+   "day": "2026-12-08",
+   "held": "no",
+   "close": 2.9325,
+   "rule": "20-day high / 10-day low",
+   "buy_at": 3.48,
+   "sell_at": 2.82,
+   "to_buy_pct": 18.67,
+   "to_sell_pct": null
+  },
+  {
+   "wallet": "Breakout basket",
+   "coin": "XRP",
+   "day": "2026-12-08",
+   "held": "no",
+   "close": 0.78881,
+   "rule": "20-day high / 10-day low",
+   "buy_at": 0.97,
+   "sell_at": 0.73,
+   "to_buy_pct": 22.97,
+   "to_sell_pct": null
+  },
+  {
+   "wallet": "Breakout wallet",
+   "coin": "SOL",
+   "day": "2026-12-08",
+   "held": "no",
+   "close": 59.68,
+   "rule": "20-day high / 10-day low",
+   "buy_at": 73.55,
+   "sell_at": 56.56,
+   "to_buy_pct": 23.24,
+   "to_sell_pct": null
+  },
+  {
+   "wallet": "Breakout basket",
+   "coin": "SOL",
+   "day": "2026-12-08",
+   "held": "no",
+   "close": 59.68,
+   "rule": "20-day high / 10-day low",
+   "buy_at": 73.55,
+   "sell_at": 56.56,
+   "to_buy_pct": 23.24,
+   "to_sell_pct": null
+  },
+  {
+   "wallet": "Breakout basket",
+   "coin": "AAVE",
+   "day": "2026-12-08",
+   "held": "no",
+   "close": 88.49,
+   "rule": "20-day high / 10-day low",
+   "buy_at": 109.27,
+   "sell_at": 76.35,
+   "to_buy_pct": 23.48,
+   "to_sell_pct": null
+  },
+  {
+   "wallet": "Breakout basket",
+   "coin": "DOGE",
+   "day": "2026-12-08",
+   "held": "no",
+   "close": 0.0485164,
+   "rule": "20-day high / 10-day low",
+   "buy_at": 0.06,
+   "sell_at": 0.04,
+   "to_buy_pct": 23.67,
+   "to_sell_pct": null
+  },
+  {
+   "wallet": "Breakout basket",
+   "coin": "AVAX",
+   "day": "2026-12-08",
+   "held": "no",
+   "close": 5.676,
+   "rule": "20-day high / 10-day low",
+   "buy_at": 7.02,
+   "sell_at": 5.35,
+   "to_buy_pct": 23.68,
+   "to_sell_pct": null
+  },
+  {
+   "wallet": "Breakout wallet",
+   "coin": "ETH",
+   "day": "2026-12-08",
+   "held": "no",
+   "close": 1428.13,
+   "rule": "20-day high / 10-day low",
+   "buy_at": 1774.77,
+   "sell_at": 1328.03,
+   "to_buy_pct": 24.27,
+   "to_sell_pct": null
+  },
+  {
+   "wallet": "Breakout basket",
+   "coin": "ETH",
+   "day": "2026-12-08",
+   "held": "no",
+   "close": 1428.13,
+   "rule": "20-day high / 10-day low",
+   "buy_at": 1774.77,
+   "sell_at": 1328.03,
+   "to_buy_pct": 24.27,
+   "to_sell_pct": null
+  },
+  {
+   "wallet": "Breakout basket",
+   "coin": "ETC",
+   "day": "2026-12-08",
+   "held": "no",
+   "close": 4.658,
+   "rule": "20-day high / 10-day low",
+   "buy_at": 5.93,
+   "sell_at": 4.31,
+   "to_buy_pct": 27.31,
+   "to_sell_pct": null
+  },
+  {
+   "wallet": "Breakout basket",
+   "coin": "ATOM",
+   "day": "2026-12-08",
+   "held": "no",
+   "close": 1.0106,
+   "rule": "20-day high / 10-day low",
+   "buy_at": 1.3,
+   "sell_at": 0.94,
+   "to_buy_pct": 28.64,
+   "to_sell_pct": null
+  },
+  {
+   "wallet": "Breakout basket",
+   "coin": "LINK",
+   "day": "2026-12-08",
+   "held": "no",
+   "close": 7.26598,
+   "rule": "20-day high / 10-day low",
+   "buy_at": 9.37,
+   "sell_at": 7.27,
+   "to_buy_pct": 28.96,
+   "to_sell_pct": null
+  },
+  {
+   "wallet": "Breakout basket",
+   "coin": "LTC",
+   "day": "2026-12-08",
+   "held": "no",
+   "close": 34.95,
+   "rule": "20-day high / 10-day low",
+   "buy_at": 45.16,
+   "sell_at": 32.24,
+   "to_buy_pct": 29.21,
+   "to_sell_pct": null
+  },
+  {
+   "wallet": "Breakout wallet",
+   "coin": "BTC",
+   "day": "2026-12-08",
+   "held": "no",
+   "close": 47285.0,
+   "rule": "20-day high / 10-day low",
+   "buy_at": 62984.6,
+   "sell_at": 43027.7,
+   "to_buy_pct": 33.2,
+   "to_sell_pct": null
+  },
+  {
+   "wallet": "Breakout basket",
+   "coin": "BTC",
+   "day": "2026-12-08",
+   "held": "no",
+   "close": 47285.0,
+   "rule": "20-day high / 10-day low",
+   "buy_at": 62984.6,
+   "sell_at": 43027.7,
+   "to_buy_pct": 33.2,
+   "to_sell_pct": null
+  },
+  {
+   "wallet": "Breakout basket",
+   "coin": "ALGO",
+   "day": "2026-12-08",
+   "held": "no",
+   "close": 0.09738,
+   "rule": "20-day high / 10-day low",
+   "buy_at": 0.13,
+   "sell_at": 0.08,
+   "to_buy_pct": 33.5,
+   "to_sell_pct": null
+  },
+  {
+   "wallet": "Breakout basket",
+   "coin": "UNI",
+   "day": "2026-12-08",
+   "held": "no",
+   "close": 3.8518,
+   "rule": "20-day high / 10-day low",
+   "buy_at": 5.18,
+   "sell_at": 3.72,
+   "to_buy_pct": 34.48,
+   "to_sell_pct": null
+  },
+  {
+   "wallet": "Breakout basket",
+   "coin": "DOT",
+   "day": "2026-12-08",
+   "held": "no",
+   "close": 0.5249,
+   "rule": "20-day high / 10-day low",
+   "buy_at": 0.72,
+   "sell_at": 0.51,
+   "to_buy_pct": 37.17,
+   "to_sell_pct": null
+  },
+  {
+   "wallet": "Trend wallet",
+   "coin": "SOL",
+   "day": "2026-12-08",
+   "held": "no",
+   "close": 59.68,
+   "rule": "200-day average",
+   "buy_at": 86.53,
+   "sell_at": 86.53,
+   "to_buy_pct": 44.99,
+   "to_sell_pct": null
+  },
+  {
+   "wallet": "Trend wallet",
+   "coin": "ETH",
+   "day": "2026-12-08",
+   "held": "no",
+   "close": 1428.13,
+   "rule": "200-day average",
+   "buy_at": 2071.3,
+   "sell_at": 2071.3,
+   "to_buy_pct": 45.04,
+   "to_sell_pct": null
+  },
+  {
+   "wallet": "Breakout basket",
+   "coin": "FIL",
+   "day": "2026-12-08",
+   "held": "no",
+   "close": 0.3922,
+   "rule": "20-day high / 10-day low",
+   "buy_at": 0.57,
+   "sell_at": 0.4,
+   "to_buy_pct": 45.33,
+   "to_sell_pct": null
+  },
+  {
+   "wallet": "Trend wallet",
+   "coin": "BTC",
+   "day": "2026-12-08",
+   "held": "no",
+   "close": 47285.0,
+   "rule": "200-day average",
+   "buy_at": 70410.71,
+   "sell_at": 70410.71,
+   "to_buy_pct": 48.91,
+   "to_sell_pct": null
+  }
+ ]
 }

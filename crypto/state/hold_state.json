@@ -1,31 +1,59 @@
 {
  "slots": {
   "BTC": {
-   "cash": 10.0,
-   "qty": 0.0,
-   "entry": null,
-   "since": null
+   "cash": 0.0,
+   "qty": 0.00021084910648197104,
+   "entry": 47285.0,
+   "since": "2026-12-08"
   },
   "ETH": {
-   "cash": 10.0,
-   "qty": 0.0,
-   "entry": null,
-   "since": null
+   "cash": 0.0,
+   "qty": 0.006981157177567868,
+   "entry": 1428.13,
+   "since": "2026-12-08"
   },
   "SOL": {
-   "cash": 10.0,
-   "qty": 0.0,
-   "entry": null,
-   "since": null
+   "cash": 0.0,
+   "qty": 0.16705764075067026,
+   "entry": 59.68,
+   "since": "2026-12-08"
   }
  },
- "last_day": "2026-12-07",
- "log": [],
+ "last_day": "2026-12-08",
+ "log": [
+  {
+   "day": "2026-12-08",
+   "coin": "SOL",
+   "side": "BUY",
+   "price": 59.68
+  },
+  {
+   "day": "2026-12-08",
+   "coin": "ETH",
+   "side": "BUY",
+   "price": 1428.13
+  },
+  {
+   "day": "2026-12-08",
+   "coin": "BTC",
+   "side": "BUY",
+   "price": 47285.0
+  }
+ ],
  "history": [
   {
    "day": "2026-12-07",
    "equity": 30.0,
    "held": []
+  },
+  {
+   "day": "2026-12-08",
+   "equity": 29.91,
+   "held": [
+    "BTC",
+    "ETH",
+    "SOL"
+   ]
   }
  ]
 }
