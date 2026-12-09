@@ -356,10 +356,12 @@ def discord(msg):
     url = os.environ.get("DISCORD_WEBHOOK_URL")
     if url:
         try:
-            requests.post(url, json={"content": msg[:1900]}, timeout=15)
-            return
-        except requests.RequestException:
-            pass
+            r = requests.post(url, json={"content": msg[:1900]}, timeout=15)
+            print(f"[discord] status {r.status_code}" + ("" if r.ok else f": {r.text[:200]}"))
+            if r.ok:
+                return
+        except requests.RequestException as e:
+            print(f"[discord] failed: {type(e).__name__}")
     with (STATE_DIR / "outbox.md").open("a") as fh:
         fh.write(f"- {dt.datetime.utcnow():%Y-%m-%dT%H:%MZ} {msg}\n")
 

@@ -37,6 +37,7 @@ def notify(message):
         return
     for i in range(0, len(message), 1900):
         try:
-            requests.post(url, json={"content": message[i:i + 1900]}, timeout=TIMEOUT)
-        except requests.RequestException:
-            pass
+            r = requests.post(url, json={"content": message[i:i + 1900]}, timeout=TIMEOUT)
+            print(f"[discord] status {r.status_code}" + ("" if r.ok else f": {r.text[:200]}"))
+        except requests.RequestException as e:
+            print(f"[discord] failed: {type(e).__name__}")
