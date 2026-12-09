@@ -2,7 +2,7 @@
 # orders that fill at the next open. It is the only thing that trades Wyatt's Alpaca paper account.
 # Secrets (repo Settings -> Secrets and variables -> Actions):
 #   ALPACA_API_KEY, ALPACA_SECRET_KEY  - the paper account's keys (required)
-#   DISCORD_WEBHOOK_URL                - optional, same webhook as the other bots
+#   STOCK_DISCORD_WEBHOOK_URL          - optional, stock bot channel (falls back to DISCORD_WEBHOOK_URL)
 # Without the keys, or without a passing rules/approved.json, it does nothing.
 name: rules-bot
 
@@ -36,7 +36,7 @@ jobs:
         env:
           ALPACA_API_KEY: ${{ secrets.ALPACA_API_KEY }}
           ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
-          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          DISCORD_WEBHOOK_URL: ${{ secrets.STOCK_DISCORD_WEBHOOK_URL || secrets.DISCORD_WEBHOOK_URL }}
         run: python -m rules.bot
       - name: Flow screen data (reporting only, never stops the bot)
         run: python -m rules.dashboard_export || true
