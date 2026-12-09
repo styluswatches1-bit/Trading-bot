@@ -1,23 +1,24 @@
 {
  "core": {
-  "symbol": null,
-  "qty": 0
+  "symbol": "GLD",
+  "qty": 202
  },
  "sleeves": {},
  "pending": [
   {
-   "oid": "c97ce028-882b-4b47-af4d-5535f390989e",
-   "date": "2026-12-07",
+   "oid": "a26a99aa-4b07-42f2-bcae-0ff3e3086c38",
+   "date": "2026-12-08",
    "role": "core",
-   "side": "buy",
+   "side": "sell",
    "symbol": "GLD",
-   "qty": 202,
-   "why": "core switch"
+   "qty": 32,
+   "why": "core resize"
   }
  ],
  "not_approved_said": "2026-12-07",
- "last_run": "2026-12-07",
+ "last_run": "2026-12-08",
  "last_status": "ok",
  "start_equity": 100000.0,
- "peak": 100000.0
+ "peak": 100000.0,
+ "worst_drop": -0.008940200000000065
 }

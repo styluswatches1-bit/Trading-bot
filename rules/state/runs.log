@@ -1,3 +1,4 @@
 2026-12-07 not approved | No approved rules yet (rules/approved.json missing or from a failed/synthetic backtest). Not trading.
 2026-12-07 not approved | Alpaca keys work (paper equity $100,000).
 2026-12-07 ok | Equity $100,000 (+0.00% today, +0.00% since start). | Core: BUY 202 GLD at the open (QQQ below its 200-day).
+2026-12-08 ok | Filled: buy 202 GLD at $346.78 (core). | Equity $99,106 (-0.89% today, -0.89% since start). | Core: SELL 32 GLD at the open (GLD jumpier than usual; core at 84% of full size). | Scorecard: 0/50 closed trades, 0 wins, worst drop from peak -0.9%.
