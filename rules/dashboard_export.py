@@ -9,6 +9,9 @@ Tables:
   holdings   what the bot holds now, plus orders waiting for the open
   watch      what the bot checks each night (core engine/safe asset, each approved sleeve) and what it said last
   last_run   the last run's messages, split into lines
+  bench      [date, value] of the starting money held in plain SPY (the yardstick, added 2026-12-10)
+  summary also carries spy_* fields (yardstick value, change, worst drop, bot minus SPY) and backtest
+  (the locked backtest's yearly return and worst drop, bot vs SPY, from research/results/rules_<version>_results.md)
 """
 import csv
 import datetime as dt
@@ -38,7 +41,39 @@ def parse_runs(text):
     return out
 
 
-def build(state_dir=STATE_DIR, approved_path=ROOT / "approved.json", pause_path=ROOT / "PAUSE", now=None):
+def spy_bench(state, start):
+    """[[date, value]] of `start` dollars held in SPY from the bot's start (state["bench"], saved by rules/bot.py)."""
+    closes = (state.get("bench") or {}).get("closes") or {}
+    if not closes or not start:
+        return []
+    days = sorted(closes)
+    c0 = closes[days[0]]
+    return [[d, round(start * closes[d] / c0, 2)] for d in days]
+
+
+def worst_drop(series):
+    peak, worst = None, 0.0
+    for _, v in series:
+        peak = v if peak is None else max(peak, v)
+        worst = min(worst, v / peak - 1)
+    return worst
+
+
+def backtest_numbers(version, results_dir=ROOT.parent / "research" / "results"):
+    """The locked backtest line: 'LOCKED: account +12.2%/yr, max drop -18.9% | SPY +12.3%/yr, max drop -19.8%'."""
+    try:
+        text = (pathlib.Path(results_dir) / f"rules_{version}_results.md").read_text()
+    except (OSError, TypeError):
+        return None
+    hit = re.search(r"LOCKED: account ([+-]?[\d.]+)%/yr, max drop ([+-]?[\d.]+)% \| SPY ([+-]?[\d.]+)%/yr, max drop ([+-]?[\d.]+)%", text)
+    if not hit:
+        return None
+    a, ad, sp, sd = map(float, hit.groups())
+    return {"version": version, "bot_yearly": a, "bot_worst_drop": ad, "spy_yearly": sp, "spy_worst_drop": sd}
+
+
+def build(state_dir=STATE_DIR, approved_path=ROOT / "approved.json", pause_path=ROOT / "PAUSE", now=None,
+          results_dir=ROOT.parent / "research" / "results"):
     state_dir = pathlib.Path(state_dir)
     state = _load(state_dir / "state.json", {})
     ap = _load(approved_path, {}) or {}
@@ -106,8 +141,15 @@ def build(state_dir=STATE_DIR, approved_path=ROOT / "approved.json", pause_path=
         "approved": bool(ap and not ap.get("synthetic") and ap.get("backtester_ok") and ap.get("core_ok")),
         "fingerprint": ap.get("fingerprint", ""),
     }
+    bench = spy_bench(state, start)
+    if bench:
+        spy_eq = bench[-1][1]
+        summary.update({"spy_equity": spy_eq, "spy_change_pct": round((spy_eq / start - 1) * 100, 2),
+                        "vs_spy_pts": round(summary["change_pct"] - (spy_eq / start - 1) * 100, 2),
+                        "spy_worst_drop": worst_drop(bench), "bench_since": bench[0][0]})
+    summary["backtest"] = backtest_numbers(ap.get("version"), results_dir) if ap else None
     return {"summary": summary, "equity": [[d, v] for d, v in equity], "trades": trades[:300], "holdings": holdings,
-            "watch": watch, "last_run": last}
+            "watch": watch, "last_run": last, "bench": bench}
 
 
 def write(path=STATE_DIR / "dashboard.json", **kw):

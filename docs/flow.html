@@ -199,21 +199,24 @@ function beam(name,color){const n=M.nodes[name];if(!n)return;n.dot.setAttribute(
 /* charts: equity line (one series) and monthly P&L columns, on separate axes (never a dual axis) */
 function nice(v){const p=Math.pow(10,Math.floor(Math.log10(Math.max(Math.abs(v),1))));return Math.ceil(Math.abs(v)/p)*p}
 function kfmt(v){const a=Math.abs(v);return (v<0?'-':'')+'$'+(a>=1e6?(a/1e6).toFixed(1)+'M':a>=1e4?Math.round(a/1e3)+'K':a>=1e3?(a/1e3).toFixed(1)+'K':Math.round(a))}
-function drawCharts(eq,upto,label){$('eqlabel').textContent=label||'Equity';const s=$('eqc'),m=$('moc');s.innerHTML='';m.innerHTML='';const W=560,H=150,P={l:54,r:8,t:8,b:20};
+function drawCharts(eq,upto,label,bench){$('eqlabel').textContent=label||'Equity';const s=$('eqc'),m=$('moc');s.innerHTML='';m.innerHTML='';const W=560,H=150,P={l:54,r:8,t:8,b:20};
   if(!eq||eq.length<2){const t=el('text',{x:W/2,y:H/2,'text-anchor':'middle',fill:'#8b98ad','font-size':14},s);t.textContent=eq&&eq.length?`One point so far: ${kfmt(eq[0][1])} on ${eq[0][0]}`:'No history yet';$('motbl').innerHTML='';return}
   const n=upto==null?eq.length:Math.max(1,Math.min(eq.length,upto+1)),vals=eq.map(e=>e[1]);
-  let lo=Math.min(...vals),hi=Math.max(...vals);if(hi-lo<1){hi+=50;lo-=50}const pad=(hi-lo)*.08;lo-=pad;hi+=pad;
+  const bmap={};(bench||[]).forEach(b=>bmap[b[0]]=b[1]);const bv=eq.map(e=>bmap[e[0]]??null);  // SPY yardstick, same axis (same dollars)
+  let lo=Math.min(...vals,...bv.filter(v=>v!=null)),hi=Math.max(...vals,...bv.filter(v=>v!=null));if(hi-lo<1){hi+=50;lo-=50}const pad=(hi-lo)*.08;lo-=pad;hi+=pad;
   const X=i=>P.l+(W-P.l-P.r)*i/(eq.length-1),Y=v=>P.t+(H-P.t-P.b)*(1-(v-lo)/(hi-lo));
   for(let k=0;k<=3;k++){const v=lo+(hi-lo)*k/3;el('line',{x1:P.l,x2:W-P.r,y1:Y(v),y2:Y(v),stroke:'#1b2436','stroke-width':1},s);const t=el('text',{x:P.l-6,y:Y(v)+4,'text-anchor':'end','font-size':12,fill:'#8b98ad'},s);t.textContent=kfmt(v)}
   [0,eq.length-1].forEach((i,j)=>{const t=el('text',{x:X(i),y:H-2,'text-anchor':j?'end':'start','font-size':12,fill:'#8b98ad'},s);t.textContent=eq[i][0].slice(0,7)});
   let d='';for(let i=0;i<n;i++)d+=(i?'L':'M')+X(i).toFixed(1)+' '+Y(vals[i]).toFixed(1);
   el('path',{d:d+`L${X(n-1).toFixed(1)} ${H-P.b} L${X(0)} ${H-P.b} Z`,fill:'#1aafb8',opacity:.1},s);
+  let bd='';for(let i=0;i<n;i++)if(bv[i]!=null)bd+=(bd?'L':'M')+X(i).toFixed(1)+' '+Y(bv[i]).toFixed(1);
+  if(bd)el('path',{d:bd,fill:'none',stroke:'#8b98ad','stroke-width':1.5,'stroke-dasharray':'5 4','stroke-linejoin':'round'},s);
   el('path',{d,fill:'none',stroke:'#1aafb8','stroke-width':2,'stroke-linejoin':'round','stroke-linecap':'round'},s);
   el('circle',{cx:X(n-1),cy:Y(vals[n-1]),r:4.5,fill:'#1aafb8',stroke:'#0d1320','stroke-width':2},s);
   const cross=el('line',{y1:P.t,y2:H-P.b,stroke:'#4b5870','stroke-width':1,opacity:0},s);
   const hit=el('rect',{x:P.l,y:0,width:W-P.l-P.r,height:H,fill:'transparent'},s);
   hit.addEventListener('pointermove',e=>{const b=s.getBoundingClientRect(),x=(e.clientX-b.left)*W/b.width,i=Math.max(0,Math.min(n-1,Math.round((x-P.l)/(W-P.l-P.r)*(eq.length-1))));
-    cross.setAttribute('x1',X(i));cross.setAttribute('x2',X(i));cross.setAttribute('opacity',1);tip(e,`${eq[i][0]} · ${kfmt(vals[i])}`)});
+    cross.setAttribute('x1',X(i));cross.setAttribute('x2',X(i));cross.setAttribute('opacity',1);tip(e,`${eq[i][0]} · bot ${kfmt(vals[i])}${bv[i]!=null?` · SPY ${kfmt(bv[i])}`:''}`)});
   hit.addEventListener('pointerleave',()=>{cross.setAttribute('opacity',0);tip()});
   // monthly P&L from month-end values
   const months=[];let prevEnd=vals[0];
@@ -288,12 +291,14 @@ function stockView(){pause();const S=D.stock;$('sub').textContent='// stock bot'
     {on:true,txt:s.paused?'PAUSED':/HALTED/.test(last.status||'')?'HALTED':'ok'},{on:true,txt:(/Core: (BUY|SELL|holding) [^ ]*( [A-Z]+)?/.exec(msgs)||['–'])[0].replace('Core: ','')},
     {on:sleeveBuys>0,txt:sleeveBuys?sleeveBuys+' signal(s)':'no signal'},{on:pend>0,txt:pend?pend+' waiting':'none'},{on:sells>0,txt:sells?sells+' exit(s)':'none'}]);
   setHero(s.pnl||0,null,s.closed||0,s.wins||0,s.losses||0);
-  $('prog').style.width=Math.min(100,100*(s.closed||0)/50)+'%';$('proglabel').textContent=`${s.closed||0}/50 closed trades before real money is even discussed · worst drop ${((s.worst_drop||0)*100).toFixed(1)}%`;
-  $('ccount').textContent=`${(S.equity||[]).length} nightly runs`;drawCharts(S.equity);
+  $('prog').style.width=Math.min(100,100*(s.closed||0)/50)+'%';const pct=v=>(v>=0?'+':'')+v.toFixed(2)+'%',hasB=s.spy_equity!=null;
+  $('proglabel').textContent=`${s.closed||0}/50 closed trades · worst drop: bot ${((s.worst_drop||0)*100).toFixed(1)}%${hasB?` vs SPY ${((s.spy_worst_drop||0)*100).toFixed(1)}%`:''}${hasB?` · ${Math.abs(s.vs_spy_pts).toFixed(2)} pts ${s.vs_spy_pts>=0?'ahead of':'behind'} SPY`:''}`;
+  $('ccount').textContent=`${(S.equity||[]).length} nightly runs`;drawCharts(S.equity,null,hasB?'Equity · bot (solid) vs same money in plain SPY (dashed)':'Equity',S.bench);
   tapeRows((S.trades||[]).map(t=>({d:t.date,t:t.symbol,k:`${t.side} ${t.qty??''} · ${t.why||t.role}`,ret:t.ret,pnl:t.ret!=null&&t.qty&&t.price?t.ret/(1+t.ret)*t.qty*t.price:null,why:(t.why||'').toUpperCase().includes('STOP')?'STOP':(t.side||'').toUpperCase()})));
   setTape((S.trades||[]).filter(t=>t.ret!=null).map(t=>({t:t.symbol,v:t.ret})));
   $('mindcount').textContent=`${watch.length} checks a night`;
-  $('note').innerHTML=`The stock bot checks once each weekday evening after the close; orders fill at the next open. Holding / waiting: ${(S.holdings||[]).map(h=>esc(`${h.symbol} x${h.qty} (${h.role})`)).join(', ')||'nothing'}. Updated ${esc(s.updated_at)}.`}
+  const bt=s.backtest,goal=`<b>Goal: smaller drops than the market, not a bigger profit.</b> ${bt?`In the backtest it made ${bt.bot_yearly}%/yr vs SPY ${bt.spy_yearly}%/yr, with a worst drop of ${bt.bot_worst_drop}% vs SPY ${bt.spy_worst_drop}%. `:''}${hasB?`Live since ${esc(s.bench_since)}: bot ${pct(s.change_pct||0)} vs SPY ${pct(s.spy_change_pct)}; worst drop bot ${((s.worst_drop||0)*100).toFixed(1)}% vs SPY ${(s.spy_worst_drop*100).toFixed(1)}%. `:'The SPY yardstick starts filling in after tonight\'s run. '}`;
+  $('note').innerHTML=goal+`The stock bot checks once each weekday evening after the close; orders fill at the next open. Holding / waiting: ${(S.holdings||[]).map(h=>esc(`${h.symbol} x${h.qty} (${h.role})`)).join(', ')||'nothing'}. Updated ${esc(s.updated_at)}.`}
 function cryptoView(){pause();const C=D.crypto;$('sub').textContent='// crypto bot';$('mode').className='pill live';$('mode').innerHTML='<i></i>LIVE · PAPER';$('verdict').innerHTML='';$('ctrl').innerHTML='';
   $('mindtitle').textContent='Mindstream · every coin → wallet rules';
   if(!C){drawMind(['BTC','ETH','SOL'],'RULES');drawPipe(PIPES.crypto,[]);setHero(0,null,0,0,0);drawCharts(null);tapeRows([]);$('term').textContent='> no data yet';$('note').textContent='';return}

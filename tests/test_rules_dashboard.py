@@ -49,6 +49,29 @@ class TestDashboard(unittest.TestCase):
         self.assertEqual(self.build()["trades"][0]["why"], "stop")
         self.assertFalse(de.write(path=self.tmp / "x" / "d.json", state_dir=object()))   # bad input -> False, no crash
 
+    def test_spy_yardstick_and_backtest(self):
+        st = json.loads((self.tmp / "state.json").read_text())
+        st["bench"] = {"symbol": "SPY", "start_date": "2026-12-07",
+                       "closes": {"2026-12-07": 500.0, "2026-12-08": 490.0, "2026-12-09": 505.0}}
+        (self.tmp / "state.json").write_text(json.dumps(st))
+        res = self.tmp / "results"
+        res.mkdir()
+        (res / "rules_v9_results.md").write_text("LOCKED: account +12.2%/yr, max drop -18.9% | SPY +12.3%/yr, max drop -19.8%\n")
+        (self.tmp / "approved.json").write_text(json.dumps({**APPROVED, "version": "v9"}))
+        d = de.build(state_dir=self.tmp, approved_path=self.tmp / "approved.json", pause_path=self.tmp / "PAUSE", results_dir=res)
+        self.assertEqual(d["bench"], [["2026-12-07", 100000.0], ["2026-12-08", 98000.0], ["2026-12-09", 101000.0]])
+        s = d["summary"]
+        self.assertEqual((s["spy_equity"], s["spy_change_pct"]), (101000.0, 1.0))
+        self.assertAlmostEqual(s["vs_spy_pts"], 0.41 - 1.0)
+        self.assertAlmostEqual(s["spy_worst_drop"], -0.02)
+        self.assertEqual(s["backtest"], {"version": "v9", "bot_yearly": 12.2, "bot_worst_drop": -18.9,
+                                         "spy_yearly": 12.3, "spy_worst_drop": -19.8})
+
+    def test_no_bench_yet_is_fine(self):
+        d = self.build()
+        self.assertEqual(d["bench"], [])
+        self.assertNotIn("spy_equity", d["summary"])
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -208,6 +208,20 @@ class RulesTests(unittest.TestCase):
         b.run()
         self.assertTrue(any("Scorecard:" in m for m in self.sent))
 
+    def test_spy_yardstick_is_reporting_only(self):
+        b = bars(trend=0.002)
+        fb = FakeBroker(b)
+        self.bot(fb).run()
+        orders_before = len(fb.orders)
+        st = json.loads((self.tmp / "state" / "state.json").read_text())
+        self.assertEqual(st["bench"]["start_date"], "2026-12-07")
+        self.assertEqual(list(st["bench"]["closes"]), ["2026-12-07"])
+        self.assertTrue(any(m.startswith("SPY yardstick: $100,000") for m in self.sent[-1].splitlines()))
+        bot = self.bot(fb)
+        bad = {k: v.drop(columns=["SPY"]) for k, v in b.items()}
+        self.assertIsNone(bot.spy_yardstick(bad["C"], 100_000))       # missing data -> no line, no crash
+        self.assertEqual(len(fb.orders), orders_before)
+
     def test_holiday_or_stale_data_skips(self):
         fb = FakeBroker(bars(end="2026-12-04"))
         self.assertTrue(self.bot(fb).run().startswith("skipped"))

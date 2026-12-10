@@ -127,6 +127,9 @@ class Bot:
         day = equity / last - 1 if last else 0.0
         self.state["worst_drop"] = min(self.state.get("worst_drop", 0.0), equity / self.state["peak"] - 1)
         self.say(f"Equity ${equity:,.0f} ({day:+.2%} today, {equity / self.state['start_equity'] - 1:+.2%} since start).")
+        yard = self.spy_yardstick(C, equity)
+        if yard:
+            self.say(yard)
 
         if not self.reconcile():
             return self.finish("HALTED: positions don't match the bot's records")
@@ -150,6 +153,37 @@ class Bot:
         self.do_sleeves(ap, sleeves, bars, equity, paused or day <= BAD_DAY_SKIP)
         self.say(self.scorecard())
         return self.finish("ok" if not self.alerts else "warning")
+
+    def first_equity_date(self):
+        """Date of the first runs.log line that reported equity (when the bot's money started), or None."""
+        f = self.dir / "runs.log"
+        if f.exists():
+            for line in f.read_text().splitlines():
+                if " | Equity $" in line or line[11:].startswith("ok | Equity $"):
+                    return line[:10]
+        return None
+
+    def spy_yardstick(self, C, equity):
+        """REPORTING ONLY (added 2026-12-10, Wyatt said go): what the starting money would be worth sitting in plain
+        SPY since the bot started. Saves SPY's close for each night since the start in state["bench"] (read by
+        rules/dashboard_export.py). Changes no trade and no rule; any problem just skips the line."""
+        try:
+            b = self.state.setdefault("bench", {"symbol": "SPY", "closes": {}})
+            b.setdefault("closes", {})
+            b.setdefault("start_date", self.first_equity_date() or str(self.today))
+            for d, px in C["SPY"].dropna().items():
+                if str(d.date()) >= b["start_date"]:
+                    b["closes"][str(d.date())] = round(float(px), 4)
+            closes = b["closes"]
+            if not closes:
+                return None
+            start = self.state["start_equity"]
+            spy = start * closes[max(closes)] / closes[min(closes)]
+            gap = (equity / start - spy / start) * 100
+            side = "ahead of" if gap >= 0 else "behind"
+            return f"SPY yardstick: ${spy:,.0f} ({spy / start - 1:+.2%} since start); bot is {abs(gap):.2f} pts {side} SPY."
+        except Exception:  # noqa: BLE001 - reporting must never break a run
+            return None
 
     def scorecard(self):
         """Track record of closed sleeve trades (reporting only; changes no trade). Added 2026-12-08 from
