@@ -64,6 +64,7 @@ class Bot:
         self.state.setdefault("sleeves", {})
         self.state.setdefault("pending", [])
         self.bars = None     # today's daily bars, set in run(); used by the fill check
+        self.chart_text = None   # tonight's chart read (info only), sent at the end of the Discord message
 
     # ---------- helpers ----------
     def say(self, m):
@@ -93,6 +94,8 @@ class Bot:
         if self.alerts or self.msgs:
             head = f"Rules bot {self.today}: {status}"
             body = "\n".join([head] + ["ALERT: " + a for a in self.alerts] + self.msgs)
+            if self.chart_text:                              # info only; kept out of runs.log
+                body += "\n\n" + self.chart_text
             self.notify_fn(body)
         return status
 
@@ -121,6 +124,7 @@ class Bot:
         C = bars["C"]
         if C.empty or C.index[-1].date() != self.today:
             return self.finish("skipped: no completed bar for today (holiday or data not ready)")
+        self.chart_text = self.chart_read(bars, [core["engine"], core["safe"]] + [s["ticker"] for s in sleeves] + ["SPY"])
 
         self.check_pending()
         self.check_stops()
@@ -228,9 +232,34 @@ class Bot:
             return []
         return out
 
+    def chart_read(self, bars, symbols):
+        """REPORTING ONLY (added 2026-12-10; Wyatt: "add everything you see fit"): the AI trading course's chart read
+        (chartread/: swing trend daily and weekly, support/resistance zones, MACD 3/10/16, 50-day average) for each
+        asset the bot trades, plus SPY. Saved in state["chart_read"] for the Flow screen and in chart_reads.csv;
+        returned as the text block that ends tonight's Discord message. No rule reads it. Never raises."""
+        try:
+            import chartread
+            reads = []
+            for sym in dict.fromkeys(symbols):
+                c = bars["C"][sym].dropna()
+                if c.empty:
+                    continue
+                h, lo = bars["H"][sym].reindex(c.index).fillna(c), bars["L"][sym].reindex(c.index).fillna(c)
+                r = chartread.read(sym, [str(d.date()) for d in c.index], h.tolist(), lo.tolist(), c.tolist())
+                if r:
+                    reads.append(r)
+            if not reads:
+                return None
+            self.state["chart_read"] = {"day": str(self.today), "rows": reads}
+            chartread.append_history(self.dir / "chart_reads.csv", reads)
+            return chartread.block(reads)
+        except Exception:  # noqa: BLE001 - reporting must never break a run
+            return None
+
     def scorecard(self):
         """Track record of closed sleeve trades (reporting only; changes no trade). Added 2026-12-08 from
-        TJR's video: prove it on paper before real money."""
+        TJR's video: prove it on paper before real money. Win rate and expectancy (the average trade) added
+        2026-12-10 from the AI trading course's backtest numbers."""
         rets = []
         f = self.dir / "trades.csv"
         if f.exists():
@@ -241,11 +270,14 @@ class Bot:
                     except (KeyError, TypeError, ValueError):
                         continue
         wins, losses = [r for r in rets if r > 0], [r for r in rets if r <= 0]
-        parts = [f"{len(rets)}/{SCORECARD_MIN_TRADES} closed trades", f"{len(wins)} wins"]
+        parts = [f"{len(rets)}/{SCORECARD_MIN_TRADES} closed trades", f"{len(wins)} wins"
+                 + (f" ({len(wins) / len(rets):.0%})" if rets else "")]
         if wins:
             parts.append(f"avg win {sum(wins) / len(wins):+.1%}")
         if losses:
             parts.append(f"avg loss {sum(losses) / len(losses):+.1%}")
+        if rets:
+            parts.append(f"expectancy {sum(rets) / len(rets):+.1%} a trade")
         parts.append(f"worst drop from peak {self.state.get('worst_drop', 0.0):.1%}")
         ready = len(rets) >= SCORECARD_MIN_TRADES and sum(rets) > 0
         return "Scorecard: " + ", ".join(parts) + (" -> READY to talk about real money." if ready else ".")
@@ -491,16 +523,42 @@ class Bot:
         self.alert("SELL_ALL: every position queued to sell at the open; bot paused.")
 
 
+def chunks(msg, size=1900):
+    """Splits a message into Discord-sized pieces at line breaks (a single line longer than `size` is cut)."""
+    out, cur = [], ""
+    for line in msg.split("\n"):
+        while len(line) > size:
+            if cur:
+                out.append(cur)
+                cur = ""
+            out.append(line[:size])
+            line = line[size:]
+        if cur and len(cur) + 1 + len(line) > size:
+            out.append(cur)
+            cur = line
+        else:
+            cur = f"{cur}\n{line}" if cur else line
+    if cur:
+        out.append(cur)
+    return out
+
+
 def discord(msg):
+    """Posts to Discord in pieces of up to 1,900 characters (since 2026-12-10; before, longer messages were cut).
+    Without a webhook, or if a piece fails, the whole message goes to state/outbox.md."""
     url = os.environ.get("DISCORD_WEBHOOK_URL")
     if url:
-        try:
-            r = requests.post(url, json={"content": msg[:1900]}, timeout=15)
-            print(f"[discord] status {r.status_code}" + ("" if r.ok else f": {r.text[:200]}"))
-            if r.ok:
-                return
-        except requests.RequestException as e:
-            print(f"[discord] failed: {type(e).__name__}")
+        ok = True
+        for part in chunks(msg):
+            try:
+                r = requests.post(url, json={"content": part}, timeout=15)
+                print(f"[discord] status {r.status_code}" + ("" if r.ok else f": {r.text[:200]}"))
+                ok = ok and r.ok
+            except requests.RequestException as e:
+                print(f"[discord] failed: {type(e).__name__}")
+                ok = False
+        if ok:
+            return
     with (STATE_DIR / "outbox.md").open("a") as fh:
         fh.write(f"- {dt.datetime.utcnow():%Y-%m-%dT%H:%MZ} {msg}\n")
 

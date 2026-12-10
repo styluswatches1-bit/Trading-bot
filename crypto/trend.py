@@ -8,6 +8,10 @@ Hold wallet (since 2026-12-08): buys BTC, ETH and SOL once and never sells. It i
   strategy is compared with; if nothing beats it, holding is the answer.
 Breakout basket (since 2026-12-08, research only; one short Discord message per daily close it trades on): the breakout rule on 20 big coins. Three coins
   trade too rarely to tell within months whether the rule still works live; 20 coins give a surer answer sooner.
+50-day wallet (added 2026-12-10, Wyatt: "add everything you see fit"; first decision at the 2026-12-11 00:00 UTC close):
+  the rule from the Mind Math Money "AI trading with Claude + TradingView" course: hold a coin while its daily close is
+  above its 50-day average, cash when it closes below. A side-by-side live test of the course's claim; backtests c2/c3
+  ran it as T50 (crypto/BACKTEST.md). It changes nothing in the other wallets.
 Each wallet has $10 per coin, 0.8% is charged on every buy and sell (0.3% before 2026-12-10), and fills are at the daily close decided on.
 Backtests: crypto/BACKTEST.md (c2-c9). PAPER ONLY: nothing is ever traded.
 """
@@ -30,6 +34,7 @@ COST = 0.008      # per buy and per sell. Kraken Pro's starting tier (under $2.5
                   # slot["fee"], so positions bought at 0.3% are still valued correctly when sold.
 OLD_COST = 0.003  # what buys made before 2026-12-10 paid
 SMA_DAYS = 200
+SMA50_DAYS = 50                                       # the AI trading course's average (50-day wallet)
 BRK_HIGH, BRK_LOW = 20, 10                            # breakout: 20-day high to buy, 10-day low to sell
 PAUSE = 1.0                                           # seconds between Kraken calls (Kraken: ~1 public call/second)
 FETCH_BUDGET = 90                                     # seconds: never hold up the end of a bot run longer than this
@@ -38,16 +43,19 @@ STATE_FILE = os.path.join(HERE, "state", "trend_state.json")
 BREAKOUT_FILE = os.path.join(HERE, "state", "breakout_state.json")
 HOLD_FILE = os.path.join(HERE, "state", "hold_state.json")
 BASKET_FILE = os.path.join(HERE, "state", "basket_state.json")
-RULES = {"sma200": "Trend wallet", "breakout": "Breakout wallet", "hold": "Hold wallet"}
+SMA50_FILE = os.path.join(HERE, "state", "sma50_state.json")
+RULES = {"sma200": "Trend wallet", "breakout": "Breakout wallet", "hold": "Hold wallet", "sma50": "50-day wallet"}
 # loud: buys and sells go to the crypto Discord ("digest": one message per daily close for all of them). strict: wait until every coin has the same latest day.
 WALLETS = {
     "trend": dict(label="Trend wallet", rule="sma200", coins=COINS, file=STATE_FILE, loud=True, strict=True),
     "breakout": dict(label="Breakout wallet", rule="breakout", coins=COINS, file=BREAKOUT_FILE, loud=True, strict=True),
+    "sma50": dict(label="50-day wallet", rule="sma50", coins=COINS, file=SMA50_FILE, loud=True, strict=True),
     "hold": dict(label="Hold wallet", rule="hold", coins=COINS, file=HOLD_FILE, loud=True, strict=True),
     "basket": dict(label="Breakout basket", rule="breakout", coins=BASKET, file=BASKET_FILE, loud="digest",
                    strict=False),
 }
-NEED = {"sma200": SMA_DAYS, "breakout": BRK_HIGH + 1, "hold": 1}
+NEED = {"sma200": SMA_DAYS, "sma50": SMA50_DAYS, "breakout": BRK_HIGH + 1, "hold": 1}
+OHLC = {}   # {Kraken pair: [(day, high, low, close)]} from this run's download, for the chart read (no extra calls)
 
 
 def new_state(coins=COINS):
@@ -86,6 +94,10 @@ def kraken_closes(pair, get=_get):
     for r in rows[:-1]:
         day = dt.datetime.fromtimestamp(int(r[0]), dt.timezone.utc).date().isoformat()
         out.append((day, float(r[4])))
+    try:                                              # highs and lows for the chart read (info only)
+        OHLC[pair] = [(d, float(r[2]), float(r[3]), c) for (d, c), r in zip(out, rows[:-1])]
+    except (TypeError, ValueError, IndexError):
+        OHLC.pop(pair, None)
     return out
 
 
@@ -138,11 +150,13 @@ def step(s, closes, notify, rule="sma200", label=None, strict=True):
         close = series[-1][1]
         prices[c] = close
         sl = s["slots"].setdefault(c, {"cash": SLOT, "qty": 0.0, "entry": None, "since": None})
-        if rule == "sma200":
-            sma = sum(x[1] for x in series[-SMA_DAYS:]) / SMA_DAYS
-            buy, sell, level = close > sma, close <= sma, {"sma200": round(sma, 2)}
-            why_buy = f"its close is above the 200-day average (${sma:,.2f})."
-            why_sell = f"it closed below the 200-day average (${sma:,.2f}). Holding cash until it is back above."
+        if rule in ("sma200", "sma50"):
+            n = SMA_DAYS if rule == "sma200" else SMA50_DAYS
+            sma = sum(x[1] for x in series[-n:]) / n
+            buy, sell, level = close > sma, close <= sma, {rule: round(sma, 2)}
+            why_buy = f"its close is above the {n}-day average (${sma:,.2f})." + (
+                " That is the AI trading course's rule." if rule == "sma50" else "")
+            why_sell = f"it closed below the {n}-day average (${sma:,.2f}). Holding cash until it is back above."
         elif rule == "breakout":
             hi = max(x[1] for x in series[-BRK_HIGH - 1:-1])
             lo = min(x[1] for x in series[-BRK_LOW - 1:-1])

@@ -275,6 +275,56 @@ class RulesTests(unittest.TestCase):
         self.assertNotIn("ALPACA_ENDPOINT", src)
         self.assertNotIn("ALLOW_LIVE", src)
 
+    # ---- chart read (info only, added 2026-12-10) ----
+    def orders_of(self, fb):
+        return sorted((o["side"], o["symbol"], int(o["qty"])) for o in fb.orders.values())
+
+    def test_chart_read_ends_the_message_and_changes_no_trade(self):
+        from unittest import mock
+        b = bars(trend=0.002)
+        fb = FakeBroker(b)
+        self.bot(fb).run()
+        msg = self.sent[-1]
+        self.assertIn("📐 Chart read (info only", msg)
+        self.assertTrue(msg.index("Scorecard:") < msg.index("📐 Chart read"))       # after the bot's own report
+        for sym in ("QQQ", "GLD", "XLF", "SPY"):
+            self.assertIn(f"\n{sym} $", msg)
+        self.assertNotIn("Chart read", (self.tmp / "state" / "runs.log").read_text())   # kept out of runs.log
+        st = json.loads((self.tmp / "state" / "state.json").read_text())
+        self.assertEqual([r["asset"] for r in st["chart_read"]["rows"]], ["QQQ", "GLD", "XLF", "SPY"])
+        self.assertEqual(st["chart_read"]["day"], "2026-12-07")
+        self.assertEqual(len((self.tmp / "state" / "chart_reads.csv").read_text().splitlines()), 5)
+        with_read = self.orders_of(fb)
+        # the same night with the chart read broken: same orders, no chart text, run still ok
+        other = pathlib.Path(tempfile.mkdtemp())
+        fb2 = FakeBroker(b)
+        sent2 = []
+        with mock.patch("chartread.read", side_effect=RuntimeError("boom")):
+            st2 = Bot(fb2, state_dir=other / "state", approved_path=self.ap, pause_path=other / "PAUSE",
+                      sell_all_path=other / "SELL_ALL", today=pd.Timestamp("2026-12-07").date(), notify=sent2.append).run()
+        self.assertEqual(st2, "ok")
+        self.assertNotIn("Chart read", sent2[-1])
+        self.assertEqual(self.orders_of(fb2), with_read)
+
+    def test_scorecard_win_rate_and_expectancy(self):
+        b = self.bot(FakeBroker(bars()))
+        b.dir.mkdir(parents=True, exist_ok=True)
+        for ret in ("0.06", "-0.02", "-0.01"):
+            b.log_trade(date="2026-12-01", role="sleeve", side="sell", symbol="XLF", ret=ret)
+        text = b.scorecard()
+        self.assertIn("3/50 closed trades, 1 wins (33%)", text)
+        self.assertIn("expectancy +1.0% a trade", text)
+
+    def test_long_discord_messages_are_split_at_lines(self):
+        from rules.bot import chunks
+        msg = "\n".join(f"line {i} " + "x" * 90 for i in range(60))
+        parts = chunks(msg)
+        self.assertGreater(len(parts), 1)
+        self.assertTrue(all(len(p) <= 1900 for p in parts))
+        self.assertEqual("\n".join(parts), msg)
+        self.assertEqual(chunks("short"), ["short"])
+        self.assertTrue(all(len(p) <= 1900 for p in chunks("y" * 5000)))
+
 
 def jumpy(n=400, end="2026-12-07", jump=0.04):
     """Rising prices whose last 20 days are 4x jumpier than usual (for the core volatility control)."""

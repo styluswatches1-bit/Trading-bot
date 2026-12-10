@@ -91,7 +91,8 @@ class BotTests(unittest.TestCase):
         self.assertTrue(dashboard_export.write(NOON_CT, out, wallets))
         with open(out) as f:
             d = json.load(f)
-        self.assertEqual(set(d), {"summary", "wallets", "wallet", "positions", "trades", "watch", "review"})
+        self.assertEqual(set(d), {"summary", "wallets", "wallet", "positions", "trades", "watch", "review",
+                                  "chart_read"})
         sm = d["summary"][0]
         self.assertEqual(sm["updated_at"], "2026-12-09T18:00+00:00")
         self.assertEqual((sm["total"], sm["start"], sm["held"]), (61.5, 60.0, 1))
@@ -147,6 +148,101 @@ class BotTests(unittest.TestCase):
     def test_no_memecoin_code_left(self):
         for name in ("scout", "rug_checker", "executor", "risk", "news", "learning", "config"):
             self.assertFalse(os.path.exists(os.path.join(ROOT, "crypto", name + ".py")), name)
+
+
+def sawtooth_ohlc(cycles=20, step=2.0, start="2025-01-01"):
+    """[(day, high, low, close)] rising in a zigzag (up 14 days, down 6), like a coin in an uptrend."""
+    out, base, d0 = [], 100.0, dt.date.fromisoformat(start)
+    closes = []
+    for _ in range(cycles):
+        closes += [base + 10 * i / 14 for i in range(14)] + [base + 10 - 8 * i / 6 for i in range(6)]
+        base += step
+    for i, c in enumerate(closes):
+        out.append(((d0 + dt.timedelta(days=i)).isoformat(), c * 1.01, c * 0.99, c))
+    return out
+
+
+class ChartReadAndScorecardTests(unittest.TestCase):
+    """Chart read (info only) and the closed-trade scorecard, added 2026-12-10 from the AI trading course."""
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.json = os.path.join(self.tmp.name, "chart_read.json")
+        self.csv = os.path.join(self.tmp.name, "chart_reads.csv")
+        self.ohlc = {pair: sawtooth_ohlc() for pair in trend.COINS.values()}
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def test_chart_update_saves_once_per_daily_close(self):
+        note = bot.chart_update(self.json, self.csv, self.ohlc)
+        last_day = self.ohlc["XBTUSD"][-1][0]
+        self.assertEqual(note, f"chart read {last_day}")
+        with open(self.json) as f:
+            saved = json.load(f)
+        self.assertEqual([r["asset"] for r in saved["rows"]], ["BTC", "ETH", "SOL"])
+        self.assertIsNone(bot.chart_update(self.json, self.csv, self.ohlc))       # same close: nothing new
+        with open(self.csv) as f:
+            self.assertEqual(len(f.read().splitlines()), 4)                        # header + 3 coins, no repeats
+        lines = bot.chart_lines(self.json)
+        self.assertTrue(lines[0].startswith("📐 Chart read (info only"))
+        self.assertEqual([ln.split(" ")[0] for ln in lines[1:]], ["BTC", "ETH", "SOL"])
+
+    def test_chart_update_never_raises_and_skips_without_prices(self):
+        self.assertIsNone(bot.chart_update(self.json, self.csv, {}))
+        self.assertIsNone(bot.chart_update(self.json, self.csv, {"XBTUSD": [("bad",)]}))
+        self.assertEqual(bot.chart_lines(os.path.join(self.tmp.name, "missing.json")), [])
+        self.assertFalse(os.path.exists(self.json))
+
+    def test_run_logs_the_chart_note_and_trades_nothing_more(self):
+        msgs = []
+        line = bot.run(msgs.append, now=NOON_CT, state={}, outbox_path=os.path.join(self.tmp.name, "o.md"),
+                       wallets=[], daily_all=lambda notify: None, chart=lambda: "chart read 2026-12-09")
+        self.assertIn("chart read 2026-12-09", line)
+        self.assertEqual(msgs, [])
+
+    def test_trade_stats_from_the_log(self):
+        from crypto import dashboard_export as de
+        log = [{"day": "2026-12-20", "coin": "BTC", "side": "SELL", "price": 90.0, "pnl": -1.0},
+               {"day": "2026-12-15", "coin": "BTC", "side": "BUY", "price": 100.0},
+               {"day": "2026-12-12", "coin": "ETH", "side": "SELL", "price": 120.0, "pnl": 2.0},
+               {"day": "2026-12-11", "coin": "ETH", "side": "BUY", "price": 100.0}]   # newest first
+        fee = (1 - trend.COST) ** 2
+        rets = de.closed_returns(log)
+        self.assertEqual(len(rets), 2)
+        self.assertAlmostEqual(rets[0], 1.2 * fee - 1)
+        self.assertAlmostEqual(rets[1], 0.9 * fee - 1)
+        st = de.trade_stats(log)
+        self.assertAlmostEqual(st["expectancy_pct"], round(100 * (rets[0] + rets[1]) / 2, 2))
+        self.assertEqual(de.trade_stats([])["expectancy_pct"], None)
+        old = [{"day": "2026-12-09", "coin": "SOL", "side": "SELL", "price": 110.0, "pnl": 1.0},
+               {"day": "2026-12-05", "coin": "SOL", "side": "BUY", "price": 100.0}]
+        self.assertAlmostEqual(de.closed_returns(old)[0], 1.1 * (1 - trend.OLD_COST) ** 2 - 1)  # before the fee change
+
+    def test_summary_scorecard_line(self):
+        fake = lambda now: {"summary": [{"hold_from": "2026-12-08"}], "watch": [],
+                            "wallets": [{"wallet": "Trend wallet", "key": "trend", "sells": 0, "wins": 0,
+                                         "expectancy_pct": None, "vs_hold_pts": None},
+                                        {"wallet": "50-day wallet", "key": "sma50", "sells": 3, "wins": 1,
+                                         "expectancy_pct": -0.84, "vs_hold_pts": None},
+                                        {"wallet": "Hold wallet", "key": "hold", "sells": 0, "wins": 0,
+                                         "expectancy_pct": None, "vs_hold_pts": None}]}
+        self.assertEqual(bot.extra_lines(fake), ["Closed trades (30 before real money is discussed): Trend 0, "
+                                                 "50-day 3 (1 won, avg trade -0.8%)"])
+
+    def test_watch_rows_for_the_50_day_wallet(self):
+        from crypto import dashboard_export as de
+        s = trend.new_state()
+        s["watch"] = {"BTC": {"day": "2026-12-11", "close": 100.0, "sma50": 104.0}}
+        rows = de.watch_rows("50-day wallet", s)
+        self.assertEqual((rows[0]["rule"], rows[0]["buy_at"], rows[0]["to_buy_pct"]), ("50-day average", 104.0, 4.0))
+
+    def test_long_messages_split_at_line_breaks(self):
+        from crypto.clients import pieces
+        msg = "\n".join("z" * 120 for _ in range(40))
+        parts = pieces(msg)
+        self.assertGreater(len(parts), 1)
+        self.assertTrue(all(len(p) <= 1900 for p in parts))
+        self.assertEqual("\n".join(parts), msg)
 
 
 class ReviewTests(unittest.TestCase):

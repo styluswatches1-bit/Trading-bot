@@ -10,6 +10,8 @@ Tables:
   watch      what the bot checks each night (core engine/safe asset, each approved sleeve) and what it said last
   last_run   the last run's messages, split into lines
   bench      [date, value] of the starting money held in plain SPY (the yardstick, added 2026-12-10)
+  chart_read the last night's chart read (info only, added 2026-12-10): {day, rows} from state["chart_read"], one row
+             per asset (trend daily/weekly, support, resistance, MACD 3/10/16, 50-day average, text), or None
   summary also carries spy_* fields (yardstick value, change, worst drop, bot minus SPY) and backtest
   (the locked backtest's yearly return and worst drop, bot vs SPY, from research/results/rules_<version>_results.md)
 """
@@ -190,7 +192,8 @@ def build(state_dir=STATE_DIR, approved_path=ROOT / "approved.json", pause_path=
     summary["checkpoints"] = cps
     summary["backtest"] = backtest_numbers(ap.get("version"), results_dir) if ap else None
     return {"summary": summary, "equity": [[d, v] for d, v in equity], "trades": trades[:300], "holdings": holdings,
-            "watch": watch, "last_run": last, "bench": bench, "review": latest_review(state_dir)}
+            "watch": watch, "last_run": last, "bench": bench, "review": latest_review(state_dir),
+            "chart_read": state.get("chart_read")}
 
 
 def write(path=STATE_DIR / "dashboard.json", **kw):

@@ -35,3 +35,19 @@
   If fills keep landing more than 0.05% worse than the open, the backtest is too optimistic. Note: the bot's bars are
   IEX prices, so the "open" can differ slightly from the official one. No trade or rule changed.
 - 2026-12-10: RULE FREEZE until the first bot-vs-SPY check on 2027-03-08 (Wyatt said "do all"). See README.
+- 2026-12-10: AI TRADING COURSE ADDITIONS (reporting only; Wyatt sent the Mind Math Money course "AI trading with
+  Claude + TradingView" and said "add everything you see fit regardless if it messes with code"). No trade, rule or
+  approved.json changed:
+  - CHART READ (`chartread/`, shared with the crypto bot): for QQQ, GLD, AAPL, IEF, XLI and SPY each night, the
+    course's chart analysis with fixed definitions: trend from the last two swing highs and lows (5 bars each side) on
+    daily and weekly bars, break of structure / possible turn, the nearest support and resistance zones tested 2+
+    times in the last year, MACD 3/10/16 (TradingView's MACD with Linda Raschke's lengths) and the 50-day average. It
+    ends the Discord message, is saved in state["chart_read"] for the Flow screen, and one row per asset per night goes
+    to state/chart_reads.csv. Kept out of runs.log. Any error just skips it.
+  - SCORECARD: adds the win rate and the expectancy (the average closed trade), as in the course's backtest numbers.
+  - Discord messages longer than 1,900 characters are now sent in pieces at line breaks (they used to be cut off).
+  - TradingView indicator (`tradingview/bot_rules.pine`) that draws the bot's own buy/sell points; info only.
+  Not added as rules, because the course's rule ideas were already tested or can't be tested without tuning: its
+  50-day average strategy is the c2/c3 "T50" (on the stock core even a 100-day line did worse than the 200-day, v10),
+  day/1-hour/5-minute entries failed in v5 and c8, and support/resistance and MACD 3/10/16 are chart reading for a
+  person deciding each trade.

@@ -1,6 +1,6 @@
 # Crypto bot (paper only)
 
-A separate bot from the stock bot. Four small **paper** wallets trade BTC, ETH and SOL (plus a 20-coin research
+A separate bot from the stock bot. Five small **paper** wallets trade BTC, ETH and SOL (plus a 20-coin research
 basket) with fake money and real Kraken daily prices. Each decides once a day, on the first run after the
 00:00 UTC daily close. GitHub runs the bot every hour (`.github/workflows/crypto-bot.yml`); most runs just find no
 new close and log one line. There is no live-trading code: it refuses to run in any mode except `paper`.
@@ -8,8 +8,9 @@ new close and log one line. There is no live-trading code: it refuses to run in 
 | File | Job |
 |---|---|
 | `bot.py` | The hourly run: wallets, the Friday review report, the 8 PM daily summary, `state/runs.log` |
-| `dashboard_export.py` | Writes `state/dashboard.json` after each run for Wyatt's Crypto Bot Dashboard: every wallet's value, history, holdings, trades, result vs the hold wallet, and how close each coin is to a buy or sell |
-| `trend.py` | The four wallets' rules (tested in `tests/test_trend.py`) |
+| `dashboard_export.py` | Writes `state/dashboard.json` after each run for Wyatt's Crypto Bot Dashboard: every wallet's value, history, holdings, trades (win rate, average win and loss, expectancy), result vs the hold wallet, how close each coin is to a buy or sell, and the last chart read |
+| `trend.py` | The wallets' rules (tested in `tests/test_trend.py`) |
+| `../chartread/` | The chart read (info only, added 2026-12-10): computed on each new daily close from the same Kraken download, saved to `state/chart_read.json` and `state/chart_reads.csv`. No wallet reads it |
 | `clients.py` | Kraken downloads and Discord |
 | `REVIEW.md` | What the Friday-evening review session does (reports only, changes nothing) |
 | `BACKTEST.md` | The backtests (c1-c9) behind these rules |
@@ -30,6 +31,13 @@ a low-fee exchange, never an app's instant-buy button.
   the 20 days before, sells when it closes below its lowest close of the 10 days before. In backtests c3-c5 this made
   money in 3 of 4 periods since 2018 with far smaller drops than holding, but it was not robust to high trading
   costs (`BACKTEST.md`), so it runs on paper only, on cheap-to-trade coins. State `state/breakout_state.json`.
+- **50-day wallet** ($30, added 2026-12-10, first decision at the 2026-12-11 00:00 UTC close; Wyatt: "add everything
+  you see fit"): the rule from the Mind Math Money "AI trading with Claude + TradingView" course: hold each of BTC,
+  ETH and SOL while it closes above its 50-day average, cash when it closes below. A live side-by-side test of the
+  course's claim (its Bitcoin backtest beat holding about 1.8 times, with a worst drop near 50%). In backtests c2/c3
+  (as "T50") it did well on Bitcoin alone but lost money across 62 coins in 2022-now, and it trades about twice as often
+  as the 200-day rule, so the 0.8% fee costs it more. Judged with the others; see `BACKTEST.md`. State
+  `state/sma50_state.json`.
 - **Hold wallet** ($30, since 2026-12-08): buys BTC, ETH and SOL once and never sells. It is the yardstick: every
   strategy is judged against it, and if nothing beats it, holding is the answer. State `state/hold_state.json`.
 - **Breakout basket** ($200, research only; one short Discord message on a daily close when it trades): the breakout rule on 20 big coins (BTC, ETH, SOL,
@@ -42,7 +50,10 @@ nothing else is asked that run, and the download never holds up a run for more t
 next run if more than 5 of its 20 coins have no price.
 
 ## Discord
-Trend, breakout and hold wallet buys and sells as they happen · a daily summary of every wallet after 8 PM Central ·
+Trend, breakout, 50-day and hold wallet buys and sells as they happen · a daily summary of every wallet after 8 PM Central
+(with each wallet vs just holding, the coins closest to a buy, closed trades so far with wins and the average trade, and
+the chart read for BTC/ETH/SOL: trend from swing highs and lows daily and weekly, support and resistance, MACD 3/10/16,
+the 50-day average; info only) ·
 the Friday review's report card. A manual "Run workflow" with "send a test summary" ticked sends a summary at once.
 
 ## Before any real money

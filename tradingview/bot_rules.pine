@@ -1,0 +1,173 @@
+//@version=6
+// Wyatt's paper bots, drawn on a TradingView chart. INFO ONLY: it changes nothing in the bots.
+// Same rules as github.com/styluswatches1-bit/Trading-bot (added 2026-12-10):
+//   stock bot  rules/signals.py + rules/approved.json: core QQQ above its 200-day average, else gold (GLD);
+//              sleeves AAPL and IEF (20/50 crossover, 8% stop), XLI (dip buy: RSI(2) under 10 above the 200-day,
+//              sell on a close above the 5-day average or after 10 days, 8% stop)
+//   crypto bot crypto/trend.py: trend wallet (200-day), breakout wallet (20-day high / 10-day low),
+//              50-day wallet (the AI trading course's rule)
+// Use the DAILY (1D) chart. Every signal is decided at the daily close: the stock bot buys or sells at the next
+// open, the crypto wallets fill at that close. TradingView's prices come from other feeds than the bots' (Alpaca IEX
+// for stocks, Kraken for crypto), so now and then a marker can land a day away from the bot's real trade.
+// The stock bot also sizes its core by volatility and halves sleeve buys on jumpy days; sizes are not drawn here.
+indicator("Wyatt's bots: buy/sell points", shorttitle="Bot rules", overlay=true, max_labels_count=500)
+
+// ---------- what to show ----------
+const string AUTO = "Auto (by symbol)"
+const string CORE = "Stock: core switch (QQQ vs gold)"
+const string CROSS = "Stock: 20/50 crossover sleeve"
+const string DIP = "Stock: dip-buy sleeve (RSI 2)"
+const string CALL = "Crypto: all three wallets"
+const string CTREND = "Crypto: trend wallet (200-day)"
+const string CBRK = "Crypto: breakout wallet (20/10)"
+const string C50 = "Crypto: 50-day wallet (course rule)"
+const string NONE = "None"
+string pick = input.string(AUTO, "Show", options=[AUTO, CORE, CROSS, DIP, CALL, CTREND, CBRK, C50])
+bool showLines = input.bool(true, "Draw the rule's lines")
+bool showBox = input.bool(true, "Show the status box")
+
+string tk = syminfo.ticker
+bool isCrypto = syminfo.type == "crypto"
+string autoMode = isCrypto ? CALL : (tk == "QQQ" or tk == "GLD") ? CORE : (tk == "AAPL" or tk == "IEF") ? CROSS : tk == "XLI" ? DIP : NONE
+string mode = pick == AUTO ? autoMode : pick
+bool onCore = mode == CORE
+bool onCross = mode == CROSS
+bool onDip = mode == DIP
+bool onTrend = mode == CALL or mode == CTREND
+bool onBrk = mode == CALL or mode == CBRK
+bool on50 = mode == CALL or mode == C50
+
+// ---------- the bots' numbers (all from completed daily bars) ----------
+float sma200 = ta.sma(close, 200)
+float sma50 = ta.sma(close, 50)
+float sma20 = ta.sma(close, 20)
+float sma5 = ta.sma(close, 5)
+float chg = close - close[1]
+float up2 = ta.sma(math.max(chg, 0), 2)
+float dn2 = ta.sma(math.max(-chg, 0), 2)
+float rsi2 = dn2 == 0 ? 100.0 : 100.0 - 100.0 / (1.0 + up2 / dn2)   // rules/signals.py rsi(): simple averages, not Wilder's
+float hi20 = ta.highest(close[1], 20)                                 // highest close of the 20 days before
+float lo10 = ta.lowest(close[1], 10)                                  // lowest close of the 10 days before
+float nextHi = ta.highest(close, 20)                                  // the levels for the NEXT daily close
+float nextLo = ta.lowest(close, 10)
+
+// core switch: decided on QQQ itself, so it also works on a GLD chart
+[qqqClose, qqqSma] = request.security("NASDAQ:QQQ", "1D", [close, ta.sma(close, 200)])
+bool coreOn = qqqClose > qqqSma
+bool coreReady = not na(qqqSma[1])
+bool toQQQ = coreReady and coreOn and not coreOn[1]
+bool toGold = coreReady and not coreOn and coreOn[1]
+
+// ---------- sleeve: the same steps as rules/bot.py ----------
+// Signal at the close -> buy at the next open, with a stop `stopPct` below that close (the live bot's order).
+// Exit signal or time limit at the close -> sell at the next open. Stop -> out on the day the low reaches it.
+sleeve(bool entry, bool exitSig, int maxDays, float stopPct) =>
+    var bool inPos = false
+    var float stopPx = na
+    var int entryBar = na
+    var bool pendBuy = false
+    var bool pendSell = false
+    var float pendStop = na
+    bool buyMark = false
+    bool sellMark = false
+    bool stopMark = false
+    if pendBuy and not inPos
+        inPos := true
+        stopPx := pendStop
+        entryBar := bar_index
+    else if pendSell and inPos
+        inPos := false
+    pendBuy := false
+    pendSell := false
+    if inPos and low <= stopPx
+        inPos := false
+        stopMark := true
+    if inPos
+        int days = bar_index - entryBar + 1
+        if exitSig or (maxDays > 0 and days >= maxDays)
+            pendSell := true
+            sellMark := true
+    else if entry                                  // like the live bot, it may buy again the evening a stop hit
+        pendBuy := true
+        pendStop := close * (1 - stopPct)
+        buyMark := true
+    [buyMark, sellMark, stopMark, inPos]
+
+bool crossIn = sma20 > sma50 and sma20[1] <= sma50[1]
+bool crossOut = sma20 < sma50
+[xBuy, xSell, xStop, xIn] = sleeve(crossIn, crossOut, 0, 0.08)
+bool dipIn = rsi2 < 10 and close > sma200
+bool dipOut = close > sma5
+[dBuy, dSell, dStop, dIn] = sleeve(dipIn, dipOut, 10, 0.08)
+
+// ---------- crypto wallets: the same steps as crypto/trend.py (fill at the deciding close) ----------
+var bool tIn = false
+bool tBuy = false
+bool tSell = false
+if not tIn and close > sma200
+    tIn := true
+    tBuy := true
+else if tIn and close <= sma200
+    tIn := false
+    tSell := true
+
+var bool bIn = false
+bool bBuy = false
+bool bSell = false
+if not bIn and close > hi20
+    bIn := true
+    bBuy := true
+else if bIn and close < lo10
+    bIn := false
+    bSell := true
+
+var bool fIn = false
+bool fBuy = false
+bool fSell = false
+if not fIn and close > sma50
+    fIn := true
+    fBuy := true
+else if fIn and close <= sma50
+    fIn := false
+    fSell := true
+
+// ---------- lines ----------
+plot(showLines and ((onCore and tk == "QQQ") or onDip or onTrend) ? sma200 : na, title="200-day average", color=color.orange, linewidth=2)
+plot(showLines and (onCross or on50) ? sma50 : na, title="50-day average", color=color.blue, linewidth=2)
+plot(showLines and onCross ? sma20 : na, title="20-day average", color=color.aqua, linewidth=1)
+plot(showLines and onDip ? sma5 : na, title="5-day average", color=color.gray, linewidth=1)
+plot(showLines and onBrk ? hi20 : na, title="Breakout buy line (20-day high)", color=color.new(color.green, 30), linewidth=1, style=plot.style_stepline)
+plot(showLines and onBrk ? lo10 : na, title="Breakout sell line (10-day low)", color=color.new(color.red, 30), linewidth=1, style=plot.style_stepline)
+bgcolor(onCore and coreReady ? (coreOn ? color.new(color.green, 93) : color.new(color.orange, 90)) : na, title="Core holds QQQ (green) or gold (orange)")
+
+// ---------- markers: green below a candle = buy, red/orange above = sell ----------
+plotshape(onCore and toQQQ, title="Core switches to QQQ", style=shape.labelup, location=location.belowbar, color=color.green, text="QQQ", textcolor=color.white, size=size.tiny)
+plotshape(onCore and toGold, title="Core switches to gold", style=shape.labeldown, location=location.abovebar, color=color.orange, text="GLD", textcolor=color.white, size=size.tiny)
+plotshape(onCross and xBuy, title="Crossover sleeve: buy", style=shape.labelup, location=location.belowbar, color=color.green, text="BUY", textcolor=color.white, size=size.tiny)
+plotshape(onCross and xSell, title="Crossover sleeve: sell", style=shape.labeldown, location=location.abovebar, color=color.orange, text="SELL", textcolor=color.white, size=size.tiny)
+plotshape(onCross and xStop, title="Crossover sleeve: stop hit", style=shape.labeldown, location=location.abovebar, color=color.red, text="STOP", textcolor=color.white, size=size.tiny)
+plotshape(onDip and dBuy, title="Dip sleeve: buy", style=shape.labelup, location=location.belowbar, color=color.green, text="BUY", textcolor=color.white, size=size.tiny)
+plotshape(onDip and dSell, title="Dip sleeve: sell", style=shape.labeldown, location=location.abovebar, color=color.orange, text="SELL", textcolor=color.white, size=size.tiny)
+plotshape(onDip and dStop, title="Dip sleeve: stop hit", style=shape.labeldown, location=location.abovebar, color=color.red, text="STOP", textcolor=color.white, size=size.tiny)
+plotshape(onTrend and tBuy, title="Trend wallet: buy", style=shape.labelup, location=location.belowbar, color=color.green, text="T", textcolor=color.white, size=size.tiny)
+plotshape(onTrend and tSell, title="Trend wallet: sell", style=shape.labeldown, location=location.abovebar, color=color.red, text="T", textcolor=color.white, size=size.tiny)
+plotshape(onBrk and bBuy, title="Breakout wallet: buy", style=shape.labelup, location=location.belowbar, color=color.green, text="B", textcolor=color.white, size=size.tiny)
+plotshape(onBrk and bSell, title="Breakout wallet: sell", style=shape.labeldown, location=location.abovebar, color=color.red, text="B", textcolor=color.white, size=size.tiny)
+plotshape(on50 and fBuy, title="50-day wallet: buy", style=shape.labelup, location=location.belowbar, color=color.green, text="50", textcolor=color.white, size=size.tiny)
+plotshape(on50 and fSell, title="50-day wallet: sell", style=shape.labeldown, location=location.abovebar, color=color.red, text="50", textcolor=color.white, size=size.tiny)
+
+// ---------- status box ----------
+var table box = table.new(position.top_right, 1, 3, bgcolor=color.new(color.black, 25), border_width=1)
+if showBox and barstate.islast
+    bool daily = timeframe.isdaily and timeframe.multiplier == 1
+    string state = mode == NONE ? "The bots don't trade this symbol. Pick a rule under Show (settings)." :
+         onCore ? (coreOn ? "Core holds QQQ: QQQ is above its 200-day average" : "Core holds gold: QQQ is below its 200-day average") :
+         onCross ? (xIn ? "Sleeve holds it until the 20-day drops below the 50-day (8% stop)" : "Sleeve in cash: buys when the 20-day crosses above the 50-day") :
+         onDip ? (dIn ? "Sleeve holds it: sells on a close above the 5-day average, after 10 days, or at the 8% stop" : "Waiting for RSI(2) under 10 above the 200-day (RSI(2) now " + str.tostring(rsi2, "#.0") + ")") :
+         mode == CALL ? "Trend " + (tIn ? "holds" : "cash") + " · Breakout " + (bIn ? "holds" : "cash") + " · 50-day " + (fIn ? "holds" : "cash") :
+         onTrend ? (tIn ? "Trend wallet holds it (above the 200-day)" : "Trend wallet in cash (below the 200-day)") :
+         onBrk ? (bIn ? "Breakout wallet holds it; sells on a close below " + str.tostring(nextLo, format.mintick) : "Breakout wallet in cash; buys on a close above " + str.tostring(nextHi, format.mintick)) :
+         (fIn ? "50-day wallet holds it (above the 50-day)" : "50-day wallet in cash (below the 50-day)")
+    table.cell(box, 0, 0, mode == NONE ? "Wyatt's bots" : mode, text_color=color.white, text_size=size.small)
+    table.cell(box, 0, 1, state, text_color=color.white, text_size=size.small)
+    table.cell(box, 0, 2, daily ? "Info only. Green below a candle = buy, red/orange above = sell. Decided at the daily close." : "Switch to the 1D (daily) chart: the bots use daily bars.", text_color=daily ? color.silver : color.yellow, text_size=size.tiny)

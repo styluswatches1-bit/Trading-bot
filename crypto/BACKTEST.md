@@ -149,3 +149,20 @@ Side note: on Coinbase-listed (bigger, vetted) coins the daily breakout made mon
   months (about 2027-06-08) the rule counts as still working live if the basket made money OR lost clearly less than
   holding its 20 coins equally, with a smaller worst drop. It trades ~7x more often than the 3-coin wallet, so this
   verdict is much surer than the 3-coin wallet's alone.
+
+## Paper test added 2026-12-10 (Wyatt: "add everything you see fit"): 50-day wallet
+The rule from the Mind Math Money "AI trading with Claude + TradingView" course: hold a coin while its daily close is
+above its 50-day average, cash when it closes below (always long or flat; the course decides on candle closes). The
+course's TradingView backtest ran it on Bitcoin from May 2015 and reported about 1.8x the buy-and-hold result after
+fees, with a worst drop near 50% (holding: about 83%) and about 70% losing trades. Our own tests already ran it as
+T50: c2 (BTC/ETH/SOL, 0.3%) BTC +13% in 2022-2023 and +83% in 2024-now vs holding -11% and +0%, but no version
+passed the coin-flip check; c3 (62 coins, reference only) -2% and -8% vs holding -61% and -18%, about twice the
+trades of T200. No new backtest was run for it: these coins' prices have been used many times (see SCOREBOARD), so
+the honest test is forward. $10 per coin on BTC/ETH/SOL, 0.8% per buy and sell, first decision at the 2026-12-11
+00:00 UTC close (`crypto/trend.py`, wallet "sma50"). Written down before any live result:
+- Judge it on 2027-06-08 with the breakout wallet, over the same days as the trend, breakout and hold wallets.
+- It counts as working if it made money OR lost clearly less than the hold wallet, with a smaller worst drop than
+  the hold wallet (the breakout wallet's bar). It backs up the course's claim only if it also beat the hold wallet's
+  return.
+- With fewer than about 10 closed trades by then, the verdict is "not enough data", not a pass.
+- It is not a real-money candidate by itself: c3 found the same rule lost money across many coins.

@@ -72,6 +72,9 @@ main{max-width:600px;margin:0 auto;padding:14px 12px 40px}
 .sug{margin:0;padding-left:18px;font-size:12px;line-height:1.5}.sug li{margin:3px 0}
 .revfoot{font-size:10.5px;color:var(--dim);margin-top:8px}
 .empty{color:var(--dim);font-size:12px;padding:16px 4px;text-align:center}
+.cr{border-top:1px solid #131b2b;padding:7px 2px}.cr:first-child{border-top:0;padding-top:2px}
+.cr .t1{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 10px;font-size:12px}.cr .t1 b{font-weight:800}
+.cr .t2{font-size:11px;color:var(--dim);margin-top:2px;overflow-wrap:anywhere}
 footer{font-size:11px;color:var(--faint);text-align:center;margin-top:16px}
 @media (max-width:560px){.pipe{grid-template-columns:repeat(3,1fr)}}@media (max-width:420px){.stats{gap:4px 14px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -123,6 +126,14 @@ footer{font-size:11px;color:var(--faint);text-align:center;margin-top:16px}
     <table class="tbl" id="motbl" hidden></table>
   </section>
 
+  <section class="card" id="crcard">
+    <div class="h"><span>Chart read · info only</span><span id="crday"></span></div>
+    <div id="crrows"></div>
+    <div class="revfoot">From the AI trading course: trend from swing highs and lows on the daily (D) and weekly (W) chart,
+      the nearest support and resistance price tested 2+ times, MACD 3/10/16 and the 50-day average.
+      The bots' rules never use it.</div>
+  </section>
+
   <section class="card">
     <div class="h"><span>Trade tape · every print</span><span class="tailf">tail -f</span></div>
     <table class="tbl" id="tapeTbl"></table>
@@ -163,7 +174,7 @@ async function load(){const b=await base();
   lastOk=Date.now();return changed}
 
 /* ---------------- common view pieces ---------------- */
-const PIPES={flow:['SCANNER','GRADER','FILTER','SIZER','EXECUTOR','EXIT MGR'],stock:['DATA','SAFETY','CORE','SLEEVES','ORDERS','EXITS'],crypto:['PRICES','TREND','BREAKOUT','HOLD','BASKET','TRADES']};
+const PIPES={flow:['SCANNER','GRADER','FILTER','SIZER','EXECUTOR','EXIT MGR'],stock:['DATA','SAFETY','CORE','SLEEVES','ORDERS','EXITS'],crypto:['PRICES','TREND','BREAKOUT','50-DAY','HOLD','BASKET']};
 function drawPipe(names,states){$('pipe').innerHTML=names.map((n,i)=>`<div class="st ${states[i]&&states[i].on?'on':''}" id="st${i}"><b><i></i>${esc(n)}</b><span>${esc(states[i]?states[i].txt:'IDLE')}</span></div>`).join('')}
 function hot(i,ms=320){const e=$('st'+i);if(!e)return;e.classList.add('hot');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('hot'),ms)}
 function setPipeText(i,txt,on=true){const e=$('st'+i);if(!e)return;e.querySelector('span').textContent=txt;e.classList.toggle('on',on)}
@@ -286,13 +297,22 @@ function step(){if(R.i>=R.days.length){pause();return}const d=R.days[R.i],F=D.fl
   R.alerts=(R.alerts||0)+(R.dec[d]||[]).length;$('mindcount').textContent=`${R.alerts} alerts graded`;R.i++}
 
 /* ---------------- live paper bots ---------------- */
+/* chart read card (info only, added 2026-12-10): the AI trading course's chart analysis for each asset */
+function pxs(p){return p>=1000?'$'+Math.round(p).toLocaleString('en-US'):p>=1?'$'+p.toFixed(2):'$'+Number(p).toPrecision(4)}
+function showChartRead(c,when){const rows=(c&&c.rows)||[];$('crday').textContent=c&&c.day?'close '+c.day:'';
+  if(!rows.length){$('crrows').innerHTML=`<div class="empty">The first chart read comes ${esc(when)}.</div>`;return}
+  const tw={up:'▲ up',down:'▼ down',sideways:'◆ sideways',unclear:'· unclear'},cls=t=>t==='up'?'up':t==='down'?'down':'dim';
+  const z=v=>{if(!v)return '';const x=[v.touches>1?v.touches+' touches':'',v.note?esc(v.note):''].filter(Boolean);
+    return `${pxs(v.lo)}${v.hi>v.lo*1.001?'–'+pxs(v.hi):''}${x.length?` (${x.join(', ')})`:''}`};
+  $('crrows').innerHTML=rows.map(r=>`<div class="cr"><div class="t1"><span><b>${esc(r.asset)}</b> ${pxs(r.close)}</span><span><span class="${cls(r.trend)}">D ${tw[r.trend]||esc(r.trend)}</span> · <span class="${cls(r.weekly)}">W ${tw[r.weekly]||esc(r.weekly)}</span> · <span class="${r.macd==='up'?'up':'down'}">MACD ${esc(r.macd)}${r.macd_cross?' (crossed today)':''}</span></span></div>`
+    +`<div class="t2">${r.note?esc(r.note)+' · ':''}${r.testing?`testing ${z(r.testing)} · `:''}support ${r.support?z(r.support):'none (52-wk low)'} · resistance ${r.resistance?z(r.resistance):'none (52-wk high)'} · ${r.above_sma50?'above':'below'} 50-day avg</div></div>`).join('')}
 /* weekly review card (bottom of each bot tab) */
 function showReview(r,when){$('revdate').textContent=r&&r.date?r.date:'';
   $('revtext').textContent=r?r.text||'(no text)':`No weekly review yet. The next one is written ${when}.`;
   const sg=r?r.suggestions||[]:[];$('revsug').innerHTML=sg.length?sg.map(x=>`<li>${esc(x)}</li>`).join(''):`<li class="dim">${r?'None in this review.':'They come with the weekly review.'}</li>`}
 function stockView(){pause();const S=D.stock;$('sub').textContent='// stock bot';$('mode').className='pill live';$('mode').innerHTML='<i></i>LIVE · PAPER';$('verdict').innerHTML='';$('ctrl').innerHTML='';
   $('mindtitle').textContent='Mindstream · every check → rules';
-  if(!S){drawMind(['QQQ','GLD','SPY'],'RULES');drawPipe(PIPES.stock,[]);setHero(0,null,0,0,0);drawCharts(null);tapeRows([]);$('term').textContent='> no data yet (written after each nightly run)';$('note').textContent='';showReview(null,'Friday afternoon (about 4:45 PM) and shows here after that night\'s run (about 7:30 PM)');return}
+  if(!S){drawMind(['QQQ','GLD','SPY'],'RULES');drawPipe(PIPES.stock,[]);setHero(0,null,0,0,0);drawCharts(null);tapeRows([]);$('term').textContent='> no data yet (written after each nightly run)';$('note').textContent='';showReview(null,'Friday afternoon (about 4:45 PM) and shows here after that night\'s run (about 7:30 PM)');showChartRead(null,'with tonight\'s run (about 7:30 PM Central)');return}
   const s=S.summary,watch=S.watch||[];
   drawMind([...new Set(watch.map(w=>w.symbol).filter(Boolean))],'RULES');
   M.rows=watch.filter(w=>w.role!=='market check').slice(0,5).map(w=>{const act=/BUY|SELL/.exec(w.said||'');return {t:w.symbol,g:act?0.9:0.5,badge:w.role.startsWith('core')?'CORE':'SLV',res:act?0:null,txt:act?act[0]:(w.said&&!w.said.startsWith('Core')?'no signal':(w.said?'core':'no signal'))}});
@@ -312,11 +332,11 @@ function stockView(){pause();const S=D.stock;$('sub').textContent='// stock bot'
   setTape((S.trades||[]).filter(t=>t.ret!=null).map(t=>({t:t.symbol,v:t.ret})));
   $('mindcount').textContent=`${watch.length} checks a night`;
   const bt=s.backtest,goal=`<b>Goal: smaller drops than the market, not a bigger profit.</b> ${bt?`In the backtest it made ${bt.bot_yearly}%/yr vs SPY ${bt.spy_yearly}%/yr, with a worst drop of ${bt.bot_worst_drop}% vs SPY ${bt.spy_worst_drop}%. `:''}${hasB?`${cps.filter(c=>c.result).map(c=>`<b>${esc(c.name)} check: goal ${c.result.goal_met?'MET':'NOT met'}</b> (bot ${(c.result.bot_return*100).toFixed(1)}% vs SPY ${(c.result.spy_return*100).toFixed(1)}%). `).join('')}Live since ${esc(s.bench_since)}: bot ${pct(s.change_pct||0)} vs SPY ${pct(s.spy_change_pct)}; worst drop bot ${((s.worst_drop||0)*100).toFixed(1)}% vs SPY ${(s.spy_worst_drop*100).toFixed(1)}%. `:'The SPY yardstick starts filling in after tonight\'s run. '}`;
-  showReview(S.review,'Friday afternoon (about 4:45 PM) and shows here after that night\'s run (about 7:30 PM)');
+  showReview(S.review,'Friday afternoon (about 4:45 PM) and shows here after that night\'s run (about 7:30 PM)');showChartRead(S.chart_read,'with tonight\'s run (about 7:30 PM Central)');
   $('note').innerHTML=goal+`The stock bot checks once each weekday evening after the close; orders fill at the next open. Holding / waiting: ${(S.holdings||[]).map(h=>esc(`${h.symbol} x${h.qty} (${h.role})`)).join(', ')||'nothing'}. Updated ${esc(s.updated_at)}.`}
 function cryptoView(){pause();const C=D.crypto;$('sub').textContent='// crypto bot';$('mode').className='pill live';$('mode').innerHTML='<i></i>LIVE · PAPER';$('verdict').innerHTML='';$('ctrl').innerHTML='';
   $('mindtitle').textContent='Mindstream · every coin → wallet rules';
-  if(!C){drawMind(['BTC','ETH','SOL'],'RULES');drawPipe(PIPES.crypto,[]);setHero(0,null,0,0,0);drawCharts(null);tapeRows([]);$('term').textContent='> no data yet';$('note').textContent='';showReview(null,'Friday evening (about 6:25 PM)');return}
+  if(!C){drawMind(['BTC','ETH','SOL'],'RULES');drawPipe(PIPES.crypto,[]);setHero(0,null,0,0,0);drawCharts(null);tapeRows([]);$('term').textContent='> no data yet';$('note').textContent='';showReview(null,'Friday evening (about 6:25 PM)');showChartRead(null,'after the next daily close (about 6 PM Central)');return}
   const s=(C.summary||[{}])[0],ws=C.wallets||[],watch=C.watch||[];
   const coins=[...new Set([...watch.map(w=>w.coin),...(C.trades||[]).map(t=>t.coin),'BTC','ETH','SOL'])].slice(0,24);
   drawMind(coins,'RULES');
@@ -324,7 +344,7 @@ function cryptoView(){pause();const C=D.crypto;$('sub').textContent='// crypto b
   coins.slice(0,3).forEach((c,i)=>setTimeout(()=>beam(c,'#38bdf8'),i*250));
   const sells=ws.reduce((a,w)=>a+(w.sells||0),0),wins=ws.reduce((a,w)=>a+(w.wins||0),0);
   setHero((s.total||0)-(s.start||0),null,sells,wins,sells-wins);
-  drawPipe(PIPES.crypto,[{on:true,txt:'close '+(s.last_close||'?')}].concat(['trend','breakout','hold','basket'].map(k=>{const w=ws.find(x=>x.key===k);return {on:!!(w&&w.held),txt:w?`${w.held}/${w.coins} held`:'–'}}),[{on:(s.trades||0)>0,txt:(s.trades||0)+' total'}]));
+  drawPipe(PIPES.crypto,[{on:true,txt:'close '+(s.last_close||'?')}].concat(['trend','breakout','sma50','hold','basket'].map(k=>{const w=ws.find(x=>x.key===k);return {on:!!(w&&w.held),txt:w?`${w.held}/${w.coins} held`:'–'}})));
   const startOf={};for(const w of ws)startOf[w.wallet]=w.start;
   const byDay={};for(const h of C.wallet||[])byDay[h.day]=(byDay[h.day]||0)+(h.value-(startOf[h.wallet]??h.value));
   const eq=Object.entries(byDay).sort();drawCharts(eq,null,'P&L');$('ccount').textContent=`$${s.start} of paper money in ${s.wallets} wallets`;
@@ -332,8 +352,8 @@ function cryptoView(){pause();const C=D.crypto;$('sub').textContent='// crypto b
   $('prog').style.width='0%';$('proglabel').textContent=`judged after 6 months · last daily close ${s.last_close||'?'}`;
   $('term').textContent=`> ${s.updated_at||''} · ${s.held||0} of ${s.coins||0} coins held · ${s.trades||0} trades so far`;
   $('mindcount').textContent=`${s.coins||0} coins`;setTape((C.trades||[]).filter(t=>t.pnl!=null).map(t=>({t:t.coin,v:t.pnl/10})));
-  showReview(C.review,'Friday evening (about 6:25 PM)');
-  $('note').textContent='The crypto wallets decide once a day after the 00:00 UTC close (tiny $10-a-coin paper wallets).'}
+  showReview(C.review,'Friday evening (about 6:25 PM)');showChartRead(C.chart_read,'after the next daily close (about 6 PM Central)');
+  $('note').textContent='The crypto wallets decide once a day after the 00:00 UTC close (tiny $10-a-coin paper wallets). The 50-day wallet runs the AI trading course\'s rule next to the others, as a live test of it.'}
 
 /* ---------------- tabs, refresh ---------------- */
 let cur=null;

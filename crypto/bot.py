@@ -4,12 +4,15 @@
     python -m crypto.bot
 
 Each run:
-  1. trend.daily_all: the trend, breakout, hold and basket wallets act on a new daily close, if one is ready
+  1. trend.daily_all: the trend, breakout, 50-day, hold and basket wallets act on a new daily close, if one is ready
      (otherwise nothing happens; buys and sells go to the crypto Discord).
-  2. Sends crypto/outbox.md once, if the Friday review wrote a new report.
-  3. After 8 PM Central, once a day: a short Discord summary of every wallet.
-  4. Appends one line to crypto/state/runs.log (the watchdog's sign of life).
-  5. Writes crypto/state/dashboard.json for Wyatt's Crypto Bot Dashboard (crypto/dashboard_export.py).
+  2. On a new daily close, the chart read for BTC/ETH/SOL (info only, chartread/; added 2026-12-10) from the same
+     download: crypto/state/chart_read.json and chart_reads.csv. No wallet reads it.
+  3. Sends crypto/outbox.md once, if the Friday review wrote a new report.
+  4. After 8 PM Central, once a day: a short Discord summary of every wallet, the closed-trade scorecard and the
+     chart read.
+  5. Appends one line to crypto/state/runs.log (the watchdog's sign of life).
+  6. Writes crypto/state/dashboard.json for Wyatt's Crypto Bot Dashboard (crypto/dashboard_export.py).
 
 The memecoin wallet (Solana coin scouting, rug checks, $20 wallet) was removed on 2026-12-08 at Wyatt's request,
 after its rules lost money in backtest c1 and on paper. Its code is in git history before that date.
@@ -29,6 +32,8 @@ STATE_DIR = os.path.join(HERE, "state")
 STATE_FILE = os.path.join(STATE_DIR, "bot_state.json")
 RUN_LOG = os.path.join(STATE_DIR, "runs.log")
 OUTBOX_FILE = os.path.join(HERE, "outbox.md")
+CHART_FILE = os.path.join(STATE_DIR, "chart_read.json")
+CHART_CSV = os.path.join(STATE_DIR, "chart_reads.csv")
 CENTRAL = ZoneInfo("America/Chicago")
 SUMMARY_HOUR_CENTRAL = 20
 WALLET_FILES = [(w["label"], w["file"], w["coins"]) for w in trend.WALLETS.values()]
@@ -97,12 +102,18 @@ def summary(wallets=None):
         out.append(f"{label}: ${last['equity']:.2f} ({(last['equity'] / start - 1) * 100:+.1f}% since start), {what}")
     if wallets is None:
         out.extend(extra_lines())
-    out.append("Hold wallet = the just-hold yardstick. Values are at the last daily close.")
+    out.append("Hold wallet = the just-hold yardstick. 50-day wallet = the AI trading course's rule, as a side-by-side "
+               "test. Values are at the last daily close.")
+    if wallets is None:
+        chart = chart_lines()
+        if chart:
+            out += [""] + chart
     return "\n".join(out)
 
 
 def extra_lines(build=None):
-    """Two more summary lines: each wallet vs just holding, and the coins closest to a buy. Never raises."""
+    """More summary lines: each wallet vs just holding, the coins closest to a buy, and the closed-trade scorecard
+    (win count and the average trade, from the AI trading course's backtest numbers). Never raises."""
     try:
         from crypto import dashboard_export
         d = (build or dashboard_export.build)(dt.datetime.now(dt.timezone.utc))
@@ -115,19 +126,84 @@ def extra_lines(build=None):
         if near:
             out.append("Closest to a buy: " + ", ".join(
                 f"{r['coin']} ({r['wallet'].replace(' wallet', '')}) needs {r['to_buy_pct']:+.1f}%" for r in near))
+        card = []
+        for w in d["wallets"]:
+            if w.get("key") == "hold" or w.get("sells") is None:
+                continue
+            name = w["wallet"].replace(" wallet", "").replace("Breakout basket", "Basket")
+            n = w["sells"]
+            card.append(f"{name} {n}" + (f" ({w.get('wins', 0)} won, avg trade {w['expectancy_pct']:+.1f}%)"
+                                         if n and w.get("expectancy_pct") is not None else ""))
+        if card:
+            out.append("Closed trades (30 before real money is discussed): " + ", ".join(card))
         return out
     except Exception:
         return []
 
 
-def run(notify, now=None, state=None, outbox_path=OUTBOX_FILE, wallets=None, daily_all=trend.daily_all):
+def chart_update(path=None, csv_path=None, ohlc=None):
+    """REPORTING ONLY (added 2026-12-10; Wyatt: "add everything you see fit"): the AI trading course's chart read
+    (chartread/: swing trend daily and weekly, support/resistance zones, MACD 3/10/16, 50-day average) for BTC, ETH
+    and SOL, from the daily prices the wallets downloaded this run, so no extra Kraken calls. Saves `path` (for the
+    daily summary and the Flow screen) and adds rows to `csv_path`. No wallet reads it. Returns a runs.log note or
+    None. Never raises."""
+    try:
+        import chartread
+        path, csv_path = path or CHART_FILE, csv_path or CHART_CSV
+        ohlc = trend.OHLC if ohlc is None else ohlc
+        reads = []
+        for coin, pair in trend.COINS.items():
+            data = ohlc.get(pair)
+            if not data:
+                continue
+            days, highs, lows, closes = (list(x) for x in zip(*data))
+            r = chartread.read(coin, days, highs, lows, closes, lookback=365)
+            if r:
+                reads.append(r)
+        if not reads:
+            return None
+        day = max(r["day"] for r in reads)
+        try:
+            with open(path) as f:
+                old = json.load(f)
+        except (OSError, ValueError):
+            old = {}
+        if old.get("day") == day and len(old.get("rows") or []) >= len(reads):
+            return None
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        with open(path + ".tmp", "w") as f:
+            json.dump({"day": day, "rows": reads}, f, indent=1)
+        os.replace(path + ".tmp", path)
+        chartread.append_history(csv_path, reads)
+        return f"chart read {day}"
+    except Exception:
+        return None
+
+
+def chart_lines(path=None):
+    """The saved chart read as summary lines (a title, then one line per coin), or []. Never raises."""
+    try:
+        import chartread
+        with open(path or CHART_FILE) as f:
+            text = chartread.block(json.load(f).get("rows") or [])
+        return text.splitlines() if text else []
+    except Exception:
+        return []
+
+
+def run(notify, now=None, state=None, outbox_path=OUTBOX_FILE, wallets=None, daily_all=trend.daily_all,
+        chart=chart_update):
     """One run. Returns the runs.log line."""
     now = now or dt.datetime.now(dt.timezone.utc)
     state = state if state is not None else {}
     today = now.astimezone(CENTRAL).date().isoformat()
     parts = []
+    trend.OHLC.clear()                                # the chart read only uses prices downloaded by this run
     line = daily_all(notify)
     parts.append(line or "no new daily close")
+    note = chart()
+    if note:
+        parts.append(note)
     if send_outbox(state, notify, outbox_path):
         parts.append("sent the weekly review report")
     if os.environ.get("CRYPTO_FORCE_SUMMARY") == "true":

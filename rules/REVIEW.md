@@ -11,6 +11,8 @@ OK. Every proposal goes to Wyatt (notify + the report file); approved changes ar
    Alpaca bars. List any gap over 0.3% (slippage) and the total cost.
 4. Fix only plumbing bugs (crashes, wrong file paths) with a commit and a test. Never change
    `rules/signals.py`, `rules/approved.json` or any risk number.
+   The chart read (`rules/state/chart_reads.csv`, added 2026-12-10) is info only: you may say what it showed, but
+   never suggest a rule from it without a backtest.
 5. Write `rules/state/review-<YYYY-MM-DD>.md` and notify: "Rules bot week: <equity>, <P&L>, <alerts>".
    End the file with a `## Suggestions` section (the Flow dashboard shows it under the review): one `- ` line per
    suggestion you add to the monitor app this week (its title and the one-sentence change), or

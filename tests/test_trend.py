@@ -265,6 +265,68 @@ class HoldAndBasketTests(unittest.TestCase):
             self.assertEqual(calls2, [])                           # nothing new to decide: no Kraken calls
 
 
+class FiftyDayWalletTests(unittest.TestCase):
+    """The 50-day wallet (added 2026-12-10): the AI trading course's rule, run next to the other wallets."""
+    def test_buys_above_and_sells_below_the_50_day_average(self):
+        s, sent = trend.new_state(), []
+        up = [100.0] * 49 + [120.0]
+        line = trend.step(s, closes(up), sent.append, "sma50")
+        self.assertTrue(line.startswith("50-day wallet"))
+        self.assertIn("bought BTC", line)
+        self.assertTrue(all(m.startswith("📈 50-day wallet (paper)") for m in sent))
+        self.assertIn("50-day average ($100.40)", sent[0])
+        self.assertIn("AI trading course", sent[0])
+        self.assertEqual(s["watch"]["BTC"]["sma50"], 100.4)
+        line = trend.step(s, closes(up + [90.0]), sent.append, "sma50")
+        self.assertIn("sold BTC", line)
+        self.assertEqual(s["slots"]["BTC"]["qty"], 0)
+        self.assertAlmostEqual(s["slots"]["BTC"]["cash"], 10 * (1 - trend.COST) / 120 * 90 * (1 - trend.COST))
+
+    def test_needs_50_days(self):
+        s = trend.new_state()
+        line = trend.step(s, closes([100.0] * 30 + [120.0]), lambda m: None, "sma50")
+        self.assertIn("not enough history", line)
+        self.assertEqual(s["slots"]["BTC"]["qty"], 0)
+
+    def test_added_next_to_the_other_wallets_without_changing_them(self):
+        self.assertEqual(list(trend.WALLETS), ["trend", "breakout", "sma50", "hold", "basket"])
+        self.assertEqual({k: (w["rule"], w["label"]) for k, w in trend.WALLETS.items() if k != "sma50"},
+                         {"trend": ("sma200", "Trend wallet"), "breakout": ("breakout", "Breakout wallet"),
+                          "hold": ("hold", "Hold wallet"), "basket": ("breakout", "Breakout basket")})
+        self.assertEqual((trend.SMA_DAYS, trend.BRK_HIGH, trend.BRK_LOW), (200, 20, 10))
+        w = trend.WALLETS["sma50"]
+        self.assertEqual((w["coins"], w["strict"], w["loud"]), (trend.COINS, True, True))
+        self.assertNotEqual(w["file"], trend.WALLETS["trend"]["file"])
+
+    def test_starts_quietly_then_trades_at_the_next_close(self):
+        sent = []
+        with tempfile.TemporaryDirectory() as d:
+            paths = {"sma50": os.path.join(d, "f.json")}
+            def kraken(n):
+                def get(url, params):
+                    out = [[1767225600 + i * 86400, "1", "1", "1", str(p), "1", "1", 1] for i, p in enumerate(n)]
+                    return {"error": [], "result": {"X": out + [out[-1]], "last": 1}}
+                return get
+            rows = [100.0] * 60
+            self.assertIn("50-day wallet started", trend.daily_all(sent.append, get=kraken(rows), paths=paths))
+            self.assertEqual(sent, [])                         # no trade at an old close
+            line = trend.daily_all(sent.append, get=kraken(rows + [130.0]), paths=paths)
+            self.assertIn("bought BTC", line)
+            self.assertEqual(len(sent), 3)
+
+    def test_kraken_download_keeps_highs_and_lows_for_the_chart_read(self):
+        trend.OHLC.clear()
+        rows = [[1767225600 + i * 86400, "9", str(110 + i), str(90 + i), str(100 + i), "1", "1", 1] for i in range(3)]
+        got = trend.kraken_closes("XBTUSD", lambda u, p: {"error": [], "result": {"X": rows, "last": 1}})
+        self.assertEqual([c for _, c in got], [100.0, 101.0])            # the unfinished last candle is dropped
+        self.assertEqual(trend.OHLC["XBTUSD"], [(got[0][0], 110.0, 90.0, 100.0), (got[1][0], 111.0, 91.0, 101.0)])
+        bad = [[1767225600, "9", None, "x", "100", "1", "1", 1], [1767312000, "9", "1", "1", "101", "1", "1", 1]]
+        got = trend.kraken_closes("ETHUSD", lambda u, p: {"error": [], "result": {"X": bad, "last": 1}})
+        self.assertEqual([c for _, c in got], [100.0])                    # bad highs/lows never block the wallets
+        self.assertNotIn("ETHUSD", trend.OHLC)
+        trend.OHLC.clear()
+
+
 class KrakenPacingTests(unittest.TestCase):
     """Kraken asks for about one public call per second, and a bot run must never be held up for long."""
     def answer(self, prices=(100.0, 101.0)):

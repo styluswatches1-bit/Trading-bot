@@ -1,14 +1,16 @@
-"""Writes crypto/state/dashboard.json for Wyatt's Crypto Bot Dashboard: the trend, breakout, hold and basket wallets.
-Called at the end of every bot run. Only reads the wallets' own state files: no network, no keys. Values are at each
-wallet's last daily close (the wallets only price coins once a day). PAPER ONLY.
+"""Writes crypto/state/dashboard.json for Wyatt's Crypto Bot Dashboard: the trend, breakout, 50-day, hold and basket
+wallets. Called at the end of every bot run. Only reads the bot's own state files: no network, no keys. Values are at
+each wallet's last daily close (the wallets only price coins once a day). PAPER ONLY.
 
 Tables (each a list of rows):
   summary    one row: all wallets together, and when this file was written
-  wallets    one row per wallet: value, change since start, coins held
+  wallets    one row per wallet: value, change since start, coins held, closed trades (win rate, average win and
+             loss, expectancy = the average closed trade, in %)
   wallet     value history: one row per wallet per daily close
   positions  coins held now: wallet, coin, entry price, since
   trades     the wallets' buys and sells, newest first
   watch      how close each coin is to its wallet's buy or sell level, at the last daily close
+  chart_read the last chart read for BTC/ETH/SOL (info only, added 2026-12-10; crypto/state/chart_read.json) or None
 """
 import datetime as dt
 import json
@@ -19,13 +21,48 @@ from crypto import trend
 
 STATE_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "state")
 OUT_FILE = os.path.join(STATE_DIR, "dashboard.json")
+CHART_FILE = os.path.join(STATE_DIR, "chart_read.json")
 NOTES = {
     "trend": "Holds a coin while it closes above its 200-day average",
     "breakout": "Buys a 20-day high, sells a 10-day low",
+    "sma50": "Holds a coin while it closes above its 50-day average (the AI trading course's rule)",
     "hold": "Buys once, never sells: the yardstick",
     "basket": "Breakout rule on 20 big coins (research)",
 }
 MAX_TRADES = 300
+FEE_CHANGE_DAY = "2026-12-10"   # trades decided on daily closes before this day paid trend.OLD_COST, later ones trend.COST
+
+
+def closed_returns(log):
+    """% return of each closed trade (sell vs the coin's buy before it, after the fee each side paid), oldest first.
+    The log is newest first, as the wallets keep it."""
+    fee = lambda day: trend.OLD_COST if day < FEE_CHANGE_DAY else trend.COST   # noqa: E731
+    open_buy, out = {}, []
+    for t in reversed(log):
+        if t.get("side") == "BUY":
+            open_buy[t["coin"]] = t
+        elif t.get("side") == "SELL" and t["coin"] in open_buy:
+            b = open_buy.pop(t["coin"])
+            if b.get("price"):
+                out.append((t["price"] / b["price"]) * (1 - fee(b["day"])) * (1 - fee(t["day"])) - 1)
+    return out
+
+
+def trade_stats(log):
+    """Average win, average loss and expectancy (the average closed trade), in %, or None when there is none."""
+    rets = closed_returns(log)
+    wins, losses = [r for r in rets if r > 0], [r for r in rets if r <= 0]
+    pct = lambda xs: round(100 * sum(xs) / len(xs), 2) if xs else None   # noqa: E731
+    return {"avg_win_pct": pct(wins), "avg_loss_pct": pct(losses), "expectancy_pct": pct(rets)}
+
+
+def chart_read(path=None):
+    """The last chart read ({day, rows}) saved by crypto/bot.py, or None."""
+    try:
+        with open(path or CHART_FILE) as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return None
 
 
 def _value_on(history, day):
@@ -45,10 +82,12 @@ def watch_rows(label, s):
         if not sl or not wt.get("close"):
             continue
         close, held = wt["close"], sl["qty"] > 0
-        buy_at = wt.get("sma200", wt.get("high20"))
-        sell_at = wt.get("sma200", wt.get("low10"))
+        avg = wt.get("sma200", wt.get("sma50"))
+        buy_at = avg if avg is not None else wt.get("high20")
+        sell_at = avg if avg is not None else wt.get("low10")
+        rule = "200-day average" if "sma200" in wt else "50-day average" if "sma50" in wt else "20-day high / 10-day low"
         out.append({"wallet": label, "coin": c, "day": wt["day"], "held": "yes" if held else "no", "close": close,
-                    "rule": "200-day average" if "sma200" in wt else "20-day high / 10-day low",
+                    "rule": rule,
                     "buy_at": buy_at, "sell_at": sell_at,
                     "to_buy_pct": None if held or not buy_at else round((buy_at / close - 1) * 100, 2),
                     "to_sell_pct": None if not held or not sell_at else round((sell_at / close - 1) * 100, 2)})
@@ -126,6 +165,7 @@ def build(now, wallets=None):
             "wins": sum(1 for t in sells if (t.get("pnl") or 0) > 0),
             "realized": round(sum(t.get("pnl") or 0 for t in sells), 2),
             "win_rate": round(100 * sum(1 for t in sells if (t.get("pnl") or 0) > 0) / len(sells), 1) if sells else None,
+            **trade_stats(s["log"]),
             "vs_hold_pts": None,
             "started": started,
         })
@@ -159,7 +199,7 @@ def build(now, wallets=None):
     }
     watch.sort(key=lambda r: (r["to_buy_pct"] is None, r["to_buy_pct"] if r["to_buy_pct"] is not None else 0))
     return {"summary": [summary], "wallets": rows, "wallet": history, "positions": positions,
-            "trades": trades[:MAX_TRADES], "watch": watch, "review": latest_review()}
+            "trades": trades[:MAX_TRADES], "watch": watch, "review": latest_review(), "chart_read": chart_read()}
 
 
 def write(now=None, path=OUT_FILE, wallets=None):

@@ -19,8 +19,13 @@ Orders fill at the next morning's open. It must be the only thing trading Wyatt'
 equity under $90k-equivalent (10% below start) = PAUSE · positions it didn't place = it stops trading ·
 every sleeve buy has an 8% stop held at Alpaca (10% sleeve x 8% stop = under 1% of the account at risk per trade) ·
 paper URL hard-coded.
-Each nightly message ends with a **scorecard** (added 2026-12-08, reporting only): closed trades out of 50, wins,
-average win vs. average loss, worst drop from the peak. Real money isn't discussed before 50 closed trades with a net gain.
+Each nightly message has a **scorecard** (added 2026-12-08, reporting only): closed trades out of 50, wins and win rate,
+average win vs. average loss, expectancy (the average closed trade, added 2026-12-10), worst drop from the peak.
+Real money isn't discussed before 50 closed trades with a net gain.
+Below it comes the **chart read** (added 2026-12-10, info only, `chartread/`): for QQQ, GLD, each sleeve's stock and SPY,
+the AI trading course's reading of the daily chart: trend from swing highs and lows (daily and weekly), the nearest
+support and resistance price tested 2+ times, MACD 3/10/16 and the 50-day average. No rule uses it; it is saved in
+`state/state.json` (Flow screen) and `state/chart_reads.csv` so a review can later check it against what happened.
 To pause/resume/sell everything, just tell Claude "pause the rules bot" / "resume" / "sell everything".
 
 ## Rule freeze (until 2027-03-08)
@@ -28,6 +33,8 @@ Agreed 2026-12-10: no new rules, rule tweaks or new `approved.json` for the stoc
 bot-vs-SPY check on **March 8, 2027**. Every change restarts the evidence (50 closed trades here, 30 for crypto), so
 changing things every few days means never finding out if anything works. Still allowed: bug fixes, safety fixes
 (pause, sell everything), reports and dashboards that don't change trades. Wyatt can lift the freeze any time by saying so.
+Dec 10 additions from the AI trading course (chart read, scorecard numbers, TradingView indicator) are reporting only;
+the stock bot's rules and `approved.json` did not change.
 
 ## Setup (Wyatt)
 1. GitHub repo → Settings → Secrets and variables → Actions → New repository secret: add

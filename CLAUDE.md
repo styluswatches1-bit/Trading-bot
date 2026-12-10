@@ -6,8 +6,10 @@ Claude builds, tests and reviews them, and changes rules only with Wyatt's appro
 | Bot | Folder | Runs | Notes |
 |---|---|---|---|
 | Stock (rules) bot | `rules/` | `.github/workflows/rules-bot.yml`, weekdays 7:31 PM Central | See `rules/README.md`. Rules in `rules/signals.py`, what it trades in `rules/approved.json` |
-| Crypto bot | `crypto/` | `crypto-bot.yml`, hourly | BTC/ETH/SOL paper wallets (trend, breakout, hold, 20-coin basket). See `crypto/README.md` |
+| Crypto bot | `crypto/` | `crypto-bot.yml`, hourly | BTC/ETH/SOL paper wallets (trend, breakout, 50-day, hold, 20-coin basket). See `crypto/README.md` |
 | Watchdog | `scripts/watchdog.py` | `watchdog.yml` | Alerts on Discord when a bot stops |
+| Chart read (INFO ONLY, NOT a rule) | `chartread/` | called by both bots | The AI trading course's chart analysis (swing trend daily/weekly, support/resistance zones, MACD 3/10/16, 50-day average), added 2026-12-10. Shown in Discord and on the Flow screen, logged to `*/state/chart_reads.csv`. No rule reads it; pure Python (the crypto job only installs requests) |
+| TradingView indicator (INFO ONLY) | `tradingview/` | Wyatt pastes it into TradingView | Draws the bots' own buy/sell points. `tests/test_tradingview.py` checks its numbers against the live rules: update the .pine file whenever a rule changes |
 | Options-flow research (NOT a bot) | `flow/` | not scheduled (its GitHub job was removed Dec 10) | Homemade "Flow Bot" idea from Wyatt's TikTok, Dec 8. Rules in `flow/signals.py`; backtest `research/backtest_f1_options_flow.py`; results `research/results/flow_f1_results.md`. **f1 FAILED Dec 8** (lost money, no better than random calls): no options bot. No trading code exists; don't re-tune f1 after seeing results |
 
 Flow screen (Flow Bot-style dashboard, Dec 8): `docs/flow.html` (GitHub Pages, linked from the War Room). Since Dec 10 it shows
@@ -38,4 +40,7 @@ kept for reference only. Never run its routines or scripts, and never trade with
 - RULE FREEZE until 2027-03-08 (Wyatt, 2026-12-10): no new or tweaked trading rules, wallets or `approved.json`
   for either bot. Bug fixes, safety fixes and reporting-only changes are fine. If Wyatt asks for a rule change, remind
   him of the freeze in one line; if he still wants it, he's lifting it, so go ahead.
+  One exception so far (2026-12-10, after the reminder Wyatt said "add everything you see fit regardless if it messes
+  with code"): the crypto bot's 50-day wallet, a separate side-by-side test of the AI trading course's rule. It changes
+  no existing wallet or stock rule, so their evidence keeps counting. The freeze still holds for everything else.
 - Work on `main`; push with `git pull --rebase origin main && git push origin HEAD:main`.

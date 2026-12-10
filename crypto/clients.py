@@ -29,15 +29,36 @@ def _get(url, params=None, headers=None, tries=2):
     return None
 
 
+def pieces(message, size=1900):
+    """Splits a message into Discord-sized pieces at line breaks (a single line longer than `size` is cut).
+    Since 2026-12-10; before, long messages were cut every 1900 characters, mid-line."""
+    out, cur = [], ""
+    for line in message.split("\n"):
+        while len(line) > size:
+            if cur:
+                out.append(cur)
+                cur = ""
+            out.append(line[:size])
+            line = line[size:]
+        if cur and len(cur) + 1 + len(line) > size:
+            out.append(cur)
+            cur = line
+        else:
+            cur = f"{cur}\n{line}" if cur else line
+    if cur:
+        out.append(cur)
+    return out
+
+
 def notify(message):
     """Posts to the crypto Discord (DISCORD_WEBHOOK_URL). Without a webhook it just prints."""
     url = os.environ.get("DISCORD_WEBHOOK_URL", "").strip()
     if not url:
         print("[discord off] " + message)
         return
-    for i in range(0, len(message), 1900):
+    for part in pieces(message):
         try:
-            r = requests.post(url, json={"content": message[i:i + 1900]}, timeout=TIMEOUT)
+            r = requests.post(url, json={"content": part}, timeout=TIMEOUT)
             print(f"[discord] status {r.status_code}" + ("" if r.ok else f": {r.text[:200]}"))
         except requests.RequestException as e:
             print(f"[discord] failed: {type(e).__name__}")
