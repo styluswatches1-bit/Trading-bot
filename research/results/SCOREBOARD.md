@@ -21,6 +21,7 @@ Every pass bar was written in the script before it ran. Paper only; no bot rule 
 | Dec 8 | f1: homemade options flow (the "Flow Bot" TikTok idea): buy calls the morning after unusual call buying, 30 big stocks, Alpaca option data Mar 2024-Dec 2025 | yes (check window) | FAIL: lost money in tune (614 trades, 32% wins, -4.0% a trade, PF 0.85) and check (388 trades, 33% wins, -1.3%, PF 0.95); no better than random calls on the same stocks; 2026 locked test not run | no: unusual volume carried no edge in daily data |
 | Dec 8 | v10: stock bot drop controls on the approved bot (volatility, account brake, both, 100-day switch) | partly (2023-24 check; 2025-now already seen) | **volatility control PASSED** all 3 pre-set rules: worst drop 22.5% -> 17.5% (2012-22) and 11.4% -> 8.9% (2023-24) for ~1.2-1.7 pts/yr less return; brake, both and 100-day FAILED. Nothing alone gets under 10%: real money should be at most ~55% in the bot | yes: first drop fix that passed |
 | Dec 8 | v11 (idea #1): core spread over 7 assets (SPY, EFA, EEM, IEF, VNQ, DBC, GLD), each while above its 200-day | partly (2023-24 check) | FAIL: drops halved (2012-22 -8.0% vs -16.1%) but returns fell ~2/3 (+4.1%/yr vs +11.1%), so less return per unit of drop than the live bot; a per-asset volatility version was worse. Putting ~55% of the money into the current bot beats it | no: keep the QQQ/gold core |
+| Dec 10 | c10: at the real 0.8% fee, slower breakouts (30/15, 55/20) or the 200-day trend vs the live 20/10, on the 63 c6 coins | yes (30/15, 55/20, T200 never run there) | FAIL: nothing passed. 30/15 came closest (beat 20/10 in 3 of 4 periods, but random-beating timing in only 2 of 4). Limit orders (0.4%) instead of market orders lifted the live 20/10 in every period (BTC/ETH/SOL 2024-now +19% vs +0%) | no new rule; the fee matters more than the rule |
 
 ## Where things stand
 - **Stock bot drops (v10, Dec 8):** the live bot's worst drops were 22.5% (2012-22) and 18.9% (2025-now) vs Wyatt's 10% real-money limit. Shrinking the core when its asset is unusually jumpy passed (smaller drops per unit of return, neighbors too). NOT switched on: it needs Wyatt's yes and a re-test with realistic (banded) rebalancing first. Real money: at most ~55% in the bot.
@@ -40,9 +41,8 @@ Every pass bar was written in the script before it ran. Paper only; no bot rule 
   in c5, so expect smaller paper gains; this is the honest number for a small account.
 - Stock bot now reports how its fills compare with the open the backtest assumes (allowance 0.05% a trade).
 - Rule freeze for both bots until the first bot-vs-SPY check on 2027-03-08.
-- c10 queued (research only): at the real 0.8% fee, do slower breakouts (30/15, 55/20) or the 200-day trend keep more
-  money than the live 20/10? Judged on the 68 c6 coins (only 20/10 ever run there). A pass = candidate paper wallet
-  for the March 8 review, nothing changes live before then.
+- c10 (research only): at the real 0.8% fee, no slower breakout or the 200-day trend beat the live 20/10 on the c6
+  coins. Keep the live wallets. The biggest lever is the fee itself: limit orders (0.4%) instead of market orders.
 
 ## Guarding against the known risks (Dec 8)
 - One hot week fooling the meme coin test: made stricter (profit in 2+ separate weeks), then cancelled the same day
