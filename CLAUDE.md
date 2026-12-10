@@ -8,7 +8,7 @@ Claude builds, tests and reviews them, and changes rules only with Wyatt's appro
 | Stock (rules) bot | `rules/` | `.github/workflows/rules-bot.yml`, weekdays 7:31 PM Central | See `rules/README.md`. Rules in `rules/signals.py`, what it trades in `rules/approved.json` |
 | Crypto bot | `crypto/` | `crypto-bot.yml`, hourly | BTC/ETH/SOL paper wallets (trend, breakout, hold, 20-coin basket). See `crypto/README.md` |
 | Watchdog | `scripts/watchdog.py` | `watchdog.yml` | Alerts on Discord when a bot stops |
-| Options-flow research (NOT a bot) | `flow/` | `flow-backtest-f1.yml` (on push) | Homemade "Flow Bot" idea from Wyatt's TikTok, Dec 8. Rules in `flow/signals.py`; backtest `research/backtest_f1_options_flow.py`; results `research/results/flow_f1_results.md`. **f1 FAILED Dec 8** (lost money, no better than random calls): no options bot. No trading code exists; don't re-tune f1 after seeing results |
+| Options-flow research (NOT a bot) | `flow/` | not scheduled (its GitHub job was removed Dec 10) | Homemade "Flow Bot" idea from Wyatt's TikTok, Dec 8. Rules in `flow/signals.py`; backtest `research/backtest_f1_options_flow.py`; results `research/results/flow_f1_results.md`. **f1 FAILED Dec 8** (lost money, no better than random calls): no options bot. No trading code exists; don't re-tune f1 after seeing results |
 
 Flow screen (Flow Bot-style dashboard, Dec 8): `docs/flow.html` (GitHub Pages, linked from the War Room; reads `rules/state/dashboard.json` written by
 `rules/dashboard_export.py`, `crypto/state/dashboard.json`, and the f1 replay `research/results/flow_f1_replay.json`).
@@ -17,9 +17,9 @@ Local test: serve the repo root, open `/docs/flow.html?src=local` (add `&replay=
 The VOID meme coin bot was DELETED on 2026-12-08 at Wyatt's request (every rule tested lost money); its code is in
 git history before that date. Don't rebuild it unless he asks. The crypto bot's own memecoin wallet (Solana coin
 scouting, rug checks) was removed the same day for the same reason; it is in git history too.
-Research backtests may also run on GitHub (never trade, post results): `crypto-backtest-c3.yml` ... `-c9.yml` run
-the c3 ... c9 scripts when that file changes. `rules-backtest-v9.yml` runs the stock bot's
-v9 backtest the same way (results `research/results/rules_v9_results.md`; never changes `rules/approved.json`). Progress: `research/results/SCOREBOARD.md`. Overnight log:
+The finished research backtests' GitHub jobs (crypto c3–c9, flow f1, rules v9–v11) were removed on 2026-12-10 to tidy
+the repo; the scripts are still in `research/` and the old workflow files are in git history if one needs re-running.
+Results: `research/results/` (stock v9 in `rules_v9_results.md`; never changes `rules/approved.json`). Progress: `research/results/SCOREBOARD.md`. Overnight log:
 `research/results/OVERNIGHT.md`.
 
 `old-bot/` is the retired Claude agent stock bot (Leader/Researcher/Skeptic/Trader, Dec 2–7, 2026),
