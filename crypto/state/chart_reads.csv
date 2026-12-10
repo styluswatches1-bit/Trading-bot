@@ -1,0 +1,4 @@
+day,asset,close,trend,weekly,note,testing_lo,testing_hi,support_lo,support_hi,support_touches,resistance_lo,resistance_hi,resistance_touches,macd,macd_cross,sma50,above_sma50
+2026-12-09,BTC,50430.0,down,up,pushing to new lows,,,40702.6,40702.6,1,57740.0,59070.6,3,up,up,67099.438,False
+2026-12-09,ETH,1510.03,down,up,pushing to new lows,1505.75,1536.0,1240.01,1240.01,1,1744.56,1792.8,2,up,,1931.549,False
+2026-12-09,SOL,62.34,down,up,pushing to new lows,,,60.12,60.12,1,63.72,64.79,2,up,up,80.6552,False

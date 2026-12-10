@@ -1,14 +1,14 @@
 {
  "summary": [
   {
-   "updated_at": "2026-12-10T17:00+00:00",
+   "updated_at": "2026-12-10T17:30+00:00",
    "mode": "paper",
-   "total": 291.59,
-   "start": 290.0,
-   "change_pct": 0.55,
-   "wallets": 4,
+   "total": 321.59,
+   "start": 320.0,
+   "change_pct": 0.5,
+   "wallets": 5,
    "held": 3,
-   "coins": 29,
+   "coins": 32,
    "trades": 3,
    "last_close": "2026-12-09",
    "hold_from": "2026-12-07"
@@ -32,6 +32,9 @@
    "wins": 0,
    "realized": 0,
    "win_rate": null,
+   "avg_win_pct": null,
+   "avg_loss_pct": null,
+   "expectancy_pct": null,
    "vs_hold_pts": -5.3,
    "started": true
   },
@@ -52,6 +55,32 @@
    "wins": 0,
    "realized": 0,
    "win_rate": null,
+   "avg_win_pct": null,
+   "avg_loss_pct": null,
+   "expectancy_pct": null,
+   "vs_hold_pts": -5.3,
+   "started": true
+  },
+  {
+   "wallet": "50-day wallet",
+   "key": "sma50",
+   "rule": "Holds a coin while it closes above its 50-day average (the AI trading course's rule)",
+   "value": 30.0,
+   "start": 30.0,
+   "change_pct": 0.0,
+   "held": 0,
+   "coins": 3,
+   "held_list": "",
+   "since": "2026-12-09",
+   "last_close": "2026-12-09",
+   "buys": 0,
+   "sells": 0,
+   "wins": 0,
+   "realized": 0,
+   "win_rate": null,
+   "avg_win_pct": null,
+   "avg_loss_pct": null,
+   "expectancy_pct": null,
    "vs_hold_pts": -5.3,
    "started": true
   },
@@ -72,6 +101,9 @@
    "wins": 0,
    "realized": 0,
    "win_rate": null,
+   "avg_win_pct": null,
+   "avg_loss_pct": null,
+   "expectancy_pct": null,
    "vs_hold_pts": null,
    "started": true
   },
@@ -92,6 +124,9 @@
    "wins": 0,
    "realized": 0,
    "win_rate": null,
+   "avg_win_pct": null,
+   "avg_loss_pct": null,
+   "expectancy_pct": null,
    "vs_hold_pts": -5.3,
    "started": true
   }
@@ -148,6 +183,12 @@
   {
    "day": "2026-12-09",
    "wallet": "Breakout wallet",
+   "value": 30.0,
+   "change_pct": 0.0
+  },
+  {
+   "day": "2026-12-09",
+   "wallet": "50-day wallet",
    "value": 30.0,
    "change_pct": 0.0
   },
@@ -551,5 +592,97 @@
    "to_sell_pct": null
   }
  ],
- "review": null
+ "review": null,
+ "chart_read": {
+  "day": "2026-12-09",
+  "rows": [
+   {
+    "asset": "BTC",
+    "day": "2026-12-09",
+    "close": 50430.0,
+    "trend": "down",
+    "weekly": "up",
+    "note": "pushing to new lows",
+    "swing_high": 81179.6,
+    "swing_low": 55100.0,
+    "support": {
+     "lo": 40702.6,
+     "hi": 40702.6,
+     "touches": 1,
+     "note": "52-wk low"
+    },
+    "resistance": {
+     "lo": 57740.0,
+     "hi": 59070.6,
+     "touches": 3
+    },
+    "testing": null,
+    "macd": "up",
+    "macd_cross": "up",
+    "sma50": 67099.438,
+    "above_sma50": false,
+    "agree": false,
+    "text": "BTC $50,430: downtrend, weekly up, pushing to new lows \u00b7 support $40,703 (52-wk low) \u00b7 resistance $57,740-$59,071 (3 touches) \u00b7 MACD 3/10/16 up (crossed up today) \u00b7 below 50-day avg"
+   },
+   {
+    "asset": "ETH",
+    "day": "2026-12-09",
+    "close": 1510.03,
+    "trend": "down",
+    "weekly": "up",
+    "note": "pushing to new lows",
+    "swing_high": 1843.93,
+    "swing_low": 1536.0,
+    "support": {
+     "lo": 1240.01,
+     "hi": 1240.01,
+     "touches": 1,
+     "note": "52-wk low"
+    },
+    "resistance": {
+     "lo": 1744.56,
+     "hi": 1792.8,
+     "touches": 2
+    },
+    "testing": {
+     "lo": 1505.75,
+     "hi": 1536.0,
+     "touches": 3
+    },
+    "macd": "up",
+    "macd_cross": "",
+    "sma50": 1931.549,
+    "above_sma50": false,
+    "agree": false,
+    "text": "ETH $1,510: downtrend, weekly up, pushing to new lows \u00b7 testing $1,506-$1,536 (3 touches) \u00b7 support $1,240 (52-wk low) \u00b7 resistance $1,745-$1,793 (2 touches) \u00b7 MACD 3/10/16 up \u00b7 below 50-day avg"
+   },
+   {
+    "asset": "SOL",
+    "day": "2026-12-09",
+    "close": 62.34,
+    "trend": "down",
+    "weekly": "up",
+    "note": "pushing to new lows",
+    "swing_high": 74.17,
+    "swing_low": 64.79,
+    "support": {
+     "lo": 60.12,
+     "hi": 60.12,
+     "touches": 1
+    },
+    "resistance": {
+     "lo": 63.72,
+     "hi": 64.79,
+     "touches": 2
+    },
+    "testing": null,
+    "macd": "up",
+    "macd_cross": "up",
+    "sma50": 80.6552,
+    "above_sma50": false,
+    "agree": false,
+    "text": "SOL $62.34: downtrend, weekly up, pushing to new lows \u00b7 support $60.12 \u00b7 resistance $63.72-$64.79 (2 touches) \u00b7 MACD 3/10/16 up (crossed up today) \u00b7 below 50-day avg"
+   }
+  ]
+ }
 }
