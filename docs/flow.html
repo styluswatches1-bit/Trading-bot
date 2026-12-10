@@ -78,11 +78,10 @@ footer{font-size:11px;color:var(--faint);text-align:center;margin-top:16px}
 <div class="tape" aria-hidden="true"><div id="tape"></div></div>
 <main>
   <div class="top">
-    <div class="brand">FLOW SCREEN<small id="sub">// options flow</small></div>
+    <div class="brand">FLOW SCREEN<small id="sub">// stock bot</small></div>
     <span class="pill" id="mode"><i></i>LOADING</span>
   </div>
   <div class="tabs" role="tablist" id="tabs">
-    <button role="tab" data-b="flow"><b>Options flow</b><small>backtest replay</small></button>
     <button role="tab" data-b="stock"><b>Stock bot</b><small>live paper</small></button>
     <button role="tab" data-b="crypto"><b>Crypto bot</b><small>live paper</small></button>
   </div>
@@ -148,7 +147,7 @@ async function base(){if(LOCAL)return '../';
     if(r.ok){sha=(await r.text()).trim();}}catch(e){}
   return `https://raw.githubusercontent.com/${OWNER}/${REPO}/${sha||'main'}/`}
 async function load(){const b=await base();
-  const [f,s,c]=await Promise.allSettled([getJSON(Q.get('replay')||b+'research/results/flow_f1_replay.json'),getJSON(b+'rules/state/dashboard.json'),getJSON(b+'crypto/state/dashboard.json')]);
+  const [f,s,c]=await Promise.allSettled([(Q.get('replay')?getJSON(Q.get('replay')):Promise.resolve(null)),getJSON(b+'rules/state/dashboard.json'),getJSON(b+'crypto/state/dashboard.json')]);
   const changed={};
   for(const [k,res] of [['flow',f],['stock',s],['crypto',c]]){if(res.status==='fulfilled'){changed[k]=JSON.stringify(res.value).length!==(D[k+'_len']||0);D[k]=res.value;D[k+'_len']=JSON.stringify(res.value).length}}
   lastOk=Date.now();return changed}
@@ -325,8 +324,8 @@ let cur=null;
 function show(b){cur=b;document.querySelectorAll('#tabs button').forEach(x=>x.setAttribute('aria-selected',x.dataset.b===b));radar();
   ({flow:flowView,stock:stockView,crypto:cryptoView})[b]()}
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)location.hash=b.dataset.b});
-addEventListener('hashchange',()=>show(['flow','stock','crypto'].includes(location.hash.slice(1))?location.hash.slice(1):'flow'));
-(async()=>{try{await load()}catch(e){}show(['flow','stock','crypto'].includes(location.hash.slice(1))?location.hash.slice(1):'flow');
+addEventListener('hashchange',()=>show(['stock','crypto'].includes(location.hash.slice(1))?location.hash.slice(1):'stock'));
+(async()=>{try{await load()}catch(e){}show(['stock','crypto'].includes(location.hash.slice(1))?location.hash.slice(1):'stock');
   setInterval(async()=>{try{const ch=await load();if(cur&&ch[cur]&&!(cur==='flow'&&R.playing))show(cur)}catch(e){}},90000)})();
 </script>
 </body>
