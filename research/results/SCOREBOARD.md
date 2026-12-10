@@ -40,6 +40,9 @@ Every pass bar was written in the script before it ran. Paper only; no bot rule 
   in c5, so expect smaller paper gains; this is the honest number for a small account.
 - Stock bot now reports how its fills compare with the open the backtest assumes (allowance 0.05% a trade).
 - Rule freeze for both bots until the first bot-vs-SPY check on 2027-03-08.
+- c10 queued (research only): at the real 0.8% fee, do slower breakouts (30/15, 55/20) or the 200-day trend keep more
+  money than the live 20/10? Judged on the 68 c6 coins (only 20/10 ever run there). A pass = candidate paper wallet
+  for the March 8 review, nothing changes live before then.
 
 ## Guarding against the known risks (Dec 8)
 - One hot week fooling the meme coin test: made stricter (profit in 2+ separate weeks), then cancelled the same day
