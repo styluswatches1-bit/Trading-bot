@@ -23,3 +23,6 @@
   -22.5%); 2023-24 +24.2%/yr, -9.9% (was +25.9%, -11.4%); 2025-now (already seen) +10.7%/yr, -16.3% (was +12.2%, -18.9%).
   About 12 core trades a year (was ~5). Lives in signals.py (CORE_VOL; None = off); approved.json unchanged.
   Still above the 10% real-money limit: put at most ~55% of real money in the bot.
+- 2026-12-10: SPY yardstick (reporting only, Wyatt said go). Each night the bot saves SPY's close and its Discord
+  message says what the starting $100k would be worth in plain SPY since Dec 7. Flow screen stock tab: dashed SPY
+  line, worst drop bot vs SPY, and the goal (smaller drops than the market, not more profit). No trade or rule changed.
