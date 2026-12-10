@@ -36,6 +36,7 @@ ET = zoneinfo.ZoneInfo("America/New_York")
 BAD_DAY_PAUSE = -0.05
 BAD_DAY_SKIP = -0.03
 FLOOR = 0.90
+CHECKPOINTS = [("3-month", 91), ("6-month", 182), ("12-month", 365)]   # reporting only: bot vs SPY verdicts
 SCORECARD_MIN_TRADES = 50   # closed paper trades (with a net gain) before real money is even discussed
 
 
@@ -130,6 +131,8 @@ class Bot:
         yard = self.spy_yardstick(C, equity)
         if yard:
             self.say(yard)
+        for m in self.checkpoints(equity):
+            self.say(m)
 
         if not self.reconcile():
             return self.finish("HALTED: positions don't match the bot's records")
@@ -184,6 +187,40 @@ class Bot:
             return f"SPY yardstick: ${spy:,.0f} ({spy / start - 1:+.2%} since start); bot is {abs(gap):.2f} pts {side} SPY."
         except Exception:  # noqa: BLE001 - reporting must never break a run
             return None
+
+    def checkpoints(self, equity):
+        """REPORTING ONLY (added 2026-12-10, Wyatt said go): at 3, 6 and 12 months after the start, one verdict each:
+        the bot's return and worst drop vs plain SPY over the same time. The bot's goal is smaller drops than SPY,
+        so 'goal met' = its worst drop was smaller. Each verdict is said once and saved in state["checkpoints"].
+        Changes no trade and no rule; any problem just skips it."""
+        out = []
+        try:
+            b = self.state.get("bench") or {}
+            closes, start_date = b.get("closes") or {}, b.get("start_date")
+            if not closes or not start_date:
+                return out
+            done = self.state.setdefault("checkpoints", {})
+            start = self.state["start_equity"]
+            c0 = closes[min(closes)]
+            peak, spy_worst = None, 0.0
+            for d in sorted(closes):
+                v = closes[d]
+                peak = v if peak is None else max(peak, v)
+                spy_worst = min(spy_worst, v / peak - 1)
+            bot_ret, spy_ret = equity / start - 1, closes[max(closes)] / c0 - 1
+            bot_worst = self.state.get("worst_drop", 0.0)
+            for name, days in CHECKPOINTS:
+                due = dt.date.fromisoformat(start_date) + dt.timedelta(days=days)
+                if name in done or self.today < due:
+                    continue
+                met = bot_worst > spy_worst
+                done[name] = {"date": str(self.today), "bot_return": round(bot_ret, 4), "spy_return": round(spy_ret, 4),
+                              "bot_worst_drop": round(bot_worst, 4), "spy_worst_drop": round(spy_worst, 4), "goal_met": met}
+                out.append(f"{name.upper()} CHECK: bot {bot_ret:+.1%} vs SPY {spy_ret:+.1%}; worst drop bot {bot_worst:.1%} "
+                           f"vs SPY {spy_worst:.1%} -> goal (smaller drops than SPY) {'MET' if met else 'NOT met'}.")
+        except Exception:  # noqa: BLE001 - reporting must never break a run
+            return []
+        return out
 
     def scorecard(self):
         """Track record of closed sleeve trades (reporting only; changes no trade). Added 2026-12-08 from

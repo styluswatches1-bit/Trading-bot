@@ -64,6 +64,7 @@ class TestDashboard(unittest.TestCase):
         self.assertEqual((s["spy_equity"], s["spy_change_pct"]), (101000.0, 1.0))
         self.assertAlmostEqual(s["vs_spy_pts"], 0.41 - 1.0)
         self.assertAlmostEqual(s["spy_worst_drop"], -0.02)
+        self.assertEqual([c["due"] for c in s["checkpoints"]], ["2027-03-08", "2027-06-07", "2027-12-07"])
         self.assertEqual(s["backtest"], {"version": "v9", "bot_yearly": 12.2, "bot_worst_drop": -18.9,
                                          "spy_yearly": 12.3, "spy_worst_drop": -19.8})
 

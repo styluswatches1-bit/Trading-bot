@@ -222,6 +222,23 @@ class RulesTests(unittest.TestCase):
         self.assertIsNone(bot.spy_yardstick(bad["C"], 100_000))       # missing data -> no line, no crash
         self.assertEqual(len(fb.orders), orders_before)
 
+    def test_checkpoints_said_once_and_never_trade(self):
+        b = bars(trend=0.002, end="2027-03-09")
+        fb = FakeBroker(b)
+        st = self.tmp / "state"
+        st.mkdir()
+        (st / "state.json").write_text(json.dumps({"start_equity": 100000.0, "worst_drop": -0.03,
+                                                     "bench": {"symbol": "SPY", "start_date": "2026-12-07", "closes": {}}}))
+        bot = self.bot(fb, day="2027-03-09")
+        bot.state["bench"]["closes"] = {"2026-12-07": 100.0, "2027-01-15": 90.0, "2027-03-09": 105.0}
+        msgs = bot.checkpoints(102_000)
+        self.assertEqual(len(msgs), 1)
+        self.assertIn("3-MONTH CHECK: bot +2.0% vs SPY +5.0%", msgs[0])
+        self.assertIn("MET", msgs[0])
+        self.assertTrue(bot.state["checkpoints"]["3-month"]["goal_met"])
+        self.assertEqual(bot.checkpoints(102_000), [])                 # said once
+        self.assertEqual(fb.orders, {})
+
     def test_holiday_or_stale_data_skips(self):
         fb = FakeBroker(bars(end="2026-12-04"))
         self.assertTrue(self.bot(fb).run().startswith("skipped"))

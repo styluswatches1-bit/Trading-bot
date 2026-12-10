@@ -26,3 +26,6 @@
 - 2026-12-10: SPY yardstick (reporting only, Wyatt said go). Each night the bot saves SPY's close and its Discord
   message says what the starting $100k would be worth in plain SPY since Dec 7. Flow screen stock tab: dashed SPY
   line, worst drop bot vs SPY, and the goal (smaller drops than the market, not more profit). No trade or rule changed.
+- 2026-12-10: bot-vs-SPY checkpoints (reporting only, Wyatt said go) at 3, 6 and 12 months after Dec 7 (first one
+  Mar 8, 2027). Each says once on Discord: return and worst drop, bot vs SPY, and whether the goal (smaller drops than
+  SPY) was met. Flow screen progress bar now counts days to the next check. No trade or rule changed.

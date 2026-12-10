@@ -21,6 +21,7 @@ import re
 
 ROOT = pathlib.Path(__file__).resolve().parent
 STATE_DIR = ROOT / "state"
+CHECKPOINTS = [("3-month", 91), ("6-month", 182), ("12-month", 365)]   # same as rules/bot.py (kept here: no network imports)
 
 
 def _load(path, default):
@@ -147,6 +148,13 @@ def build(state_dir=STATE_DIR, approved_path=ROOT / "approved.json", pause_path=
         summary.update({"spy_equity": spy_eq, "spy_change_pct": round((spy_eq / start - 1) * 100, 2),
                         "vs_spy_pts": round(summary["change_pct"] - (spy_eq / start - 1) * 100, 2),
                         "spy_worst_drop": worst_drop(bench), "bench_since": bench[0][0]})
+    cps, done = [], state.get("checkpoints") or {}
+    sd = (state.get("bench") or {}).get("start_date")
+    if sd:
+        for name, days in CHECKPOINTS:
+            cps.append({"name": name, "due": (dt.date.fromisoformat(sd) + dt.timedelta(days=days)).isoformat(),
+                        "days": days, **({"result": done[name]} if name in done else {})})
+    summary["checkpoints"] = cps
     summary["backtest"] = backtest_numbers(ap.get("version"), results_dir) if ap else None
     return {"summary": summary, "equity": [[d, v] for d, v in equity], "trades": trades[:300], "holdings": holdings,
             "watch": watch, "last_run": last, "bench": bench}
