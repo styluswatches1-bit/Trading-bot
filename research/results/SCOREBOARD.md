@@ -22,6 +22,7 @@ Every pass bar was written in the script before it ran. Paper only; no bot rule 
 | Dec 8 | v10: stock bot drop controls on the approved bot (volatility, account brake, both, 100-day switch) | partly (2023-24 check; 2025-now already seen) | **volatility control PASSED** all 3 pre-set rules: worst drop 22.5% -> 17.5% (2012-22) and 11.4% -> 8.9% (2023-24) for ~1.2-1.7 pts/yr less return; brake, both and 100-day FAILED. Nothing alone gets under 10%: real money should be at most ~55% in the bot | yes: first drop fix that passed |
 | Dec 8 | v11 (idea #1): core spread over 7 assets (SPY, EFA, EEM, IEF, VNQ, DBC, GLD), each while above its 200-day | partly (2023-24 check) | FAIL: drops halved (2012-22 -8.0% vs -16.1%) but returns fell ~2/3 (+4.1%/yr vs +11.1%), so less return per unit of drop than the live bot; a per-asset volatility version was worse. Putting ~55% of the money into the current bot beats it | no: keep the QQQ/gold core |
 | Dec 10 | c10: at the real 0.8% fee, slower breakouts (30/15, 55/20) or the 200-day trend vs the live 20/10, on the 63 c6 coins | yes (30/15, 55/20, T200 never run there) | FAIL: nothing passed. 30/15 came closest (beat 20/10 in 3 of 4 periods, but random-beating timing in only 2 of 4). Limit orders (0.4%) instead of market orders lifted the live 20/10 in every period (BTC/ETH/SOL 2024-now +19% vs +0%) | no new rule; the fee matters more than the rule |
+| Dec 10 | c11: volatility sizing for the live breakout on the 63 c6 coins at 0.8% | yes (sizing never run there) | FAIL (pre-set bar): more return per unit of drop in only 2 of 4 periods. It did cut every drop (e.g. 2024-now -48% vs -68%) and lost less in both down periods (2022-23 +10% vs -8%; 2024-now -13% vs -37%), with random-beating timing in 4 of 4, but gave up most of the bull run (2020-21 +542% vs +1865%) | no: a safety dial (smaller drops, smaller gains), not more profit |
 
 ## Where things stand
 - **Stock bot drops (v10, Dec 8):** the live bot's worst drops were 22.5% (2012-22) and 18.9% (2025-now) vs Wyatt's 10% real-money limit. Shrinking the core when its asset is unusually jumpy passed (smaller drops per unit of return, neighbors too). NOT switched on: it needs Wyatt's yes and a re-test with realistic (banded) rebalancing first. Real money: at most ~55% in the bot.
@@ -43,6 +44,10 @@ Every pass bar was written in the script before it ran. Paper only; no bot rule 
 - Rule freeze for both bots until the first bot-vs-SPY check on 2027-03-08.
 - c10 (research only): at the real 0.8% fee, no slower breakout or the 200-day trend beat the live 20/10 on the c6
   coins. Keep the live wallets. The biggest lever is the fee itself: limit orders (0.4%) instead of market orders.
+- c11 (research only): volatility sizing failed its bar on bigger coins too. It trades profit for smaller drops; worth
+  knowing for March 8 if drops matter more to Wyatt than bull-run gains, but not a pass.
+- Stopping new crypto tests on these coin sets here: c6's coins have now been used three times (c6, c10, c11), and
+  each extra test on the same prices raises the odds of a lucky pass. Next real evidence = the live paper wallets.
 
 ## Guarding against the known risks (Dec 8)
 - One hot week fooling the meme coin test: made stricter (profit in 2+ separate weeks), then cancelled the same day
