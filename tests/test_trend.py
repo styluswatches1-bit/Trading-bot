@@ -37,6 +37,20 @@ class TrendTests(unittest.TestCase):
         self.assertEqual(self.s["slots"]["BTC"]["qty"], 0)
         self.assertEqual(self.sent, [])
 
+    def test_old_position_bought_at_old_fee_is_valued_with_that_fee(self):
+        up = [100.0] * 199 + [120.0]
+        trend.step(self.s, closes(up), self.notify)
+        sl = self.s["slots"]["BTC"]
+        self.assertEqual(sl["fee"], trend.COST)
+        sl.pop("fee")                                   # like a buy made before 2026-12-10 (paid 0.3%)
+        sl["qty"] = 10 * (1 - trend.OLD_COST) / 120
+        trend.step(self.s, closes(up + [80.0]), self.notify)
+        cash = self.s["slots"]["BTC"]["cash"]
+        self.assertAlmostEqual(cash, 10 * (1 - trend.OLD_COST) / 120 * 80 * (1 - trend.COST))
+        btc = next(x for x in self.s["log"] if x["coin"] == "BTC" and x["side"] == "SELL")
+        self.assertAlmostEqual(btc["pnl"], round(cash - 10, 4), places=3)  # basis = the $10 actually spent
+        self.assertNotIn("fee", self.s["slots"]["BTC"])
+
     def test_sells_when_it_drops_below(self):
         up = [100.0] * 199 + [120.0]
         trend.step(self.s, closes(up), self.notify)
@@ -45,7 +59,7 @@ class TrendTests(unittest.TestCase):
         self.assertIn("sold BTC", line)
         sl = self.s["slots"]["BTC"]
         self.assertEqual(sl["qty"], 0)
-        self.assertAlmostEqual(sl["cash"], 10 * (1 - 0.003) / 120 * 80 * (1 - 0.003))
+        self.assertAlmostEqual(sl["cash"], 10 * (1 - trend.COST) / 120 * 80 * (1 - trend.COST))
         self.assertTrue(any("sold BTC" in m and "-$" in m for m in self.sent))
 
     def test_decides_once_per_day(self):
@@ -117,7 +131,7 @@ class BreakoutTests(unittest.TestCase):
         self.assertIn("sold BTC", line)
         sl = self.s["slots"]["BTC"]
         self.assertEqual(sl["qty"], 0)
-        self.assertAlmostEqual(sl["cash"], 10 * (1 - 0.003) / 110 * 104 * (1 - 0.003))
+        self.assertAlmostEqual(sl["cash"], 10 * (1 - trend.COST) / 110 * 104 * (1 - trend.COST))
         self.assertEqual(self.s["log"][0]["low10"], 105.0)
 
     def test_not_enough_history(self):

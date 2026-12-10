@@ -15,7 +15,14 @@ new close and log one line. There is no live-trading code: it refuses to run in 
 | `BACKTEST.md` | The backtests (c1-c9) behind these rules |
 
 ## The wallets
-Each has $10 per coin, pays 0.3% on every buy and sell, and fills at the daily close it decided on.
+Each has $10 per coin, pays 0.8% on every buy and sell, and fills at the daily close it decided on.
+
+**Fees (changed 2026-12-10, Wyatt approved):** the paper fee went from 0.3% to 0.8%, what Kraken Pro's starting tier
+(under $2,500 traded a month) charges for a market order. A resting limit order there costs 0.40%; the Kraken app's
+instant buy costs 1%. Backtest c5 found the breakout rule weak at 1% a trade (it still lost far less than holding, but
+made about 0% in 2024-now), so the paper results now show what a small real account would actually keep. Buys made
+before Dec 10 were charged 0.3% and are still valued that way when sold. Before any real money: use limit orders on
+a low-fee exchange, never an app's instant-buy button.
 
 - **Trend wallet** ($30, since 2026-12-04): holds each of BTC, ETH and SOL while the coin closes above its 200-day
   average, and sits in cash otherwise (the same idea the stock bot uses). State `state/trend_state.json`.

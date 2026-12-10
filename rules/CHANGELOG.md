@@ -29,3 +29,9 @@
 - 2026-12-10: bot-vs-SPY checkpoints (reporting only, Wyatt said go) at 3, 6 and 12 months after Dec 7 (first one
   Mar 8, 2027). Each says once on Discord: return and worst drop, bot vs SPY, and whether the goal (smaller drops than
   SPY) was met. Flow screen progress bar now counts days to the next check. No trade or rule changed.
+- 2026-12-10: FILL CHECK (reporting only, Wyatt said "do all"). Each order saves the close the bot decided on; when it
+  fills, the nightly message says how far the fill landed from that day's opening price (what the v9 backtest assumes,
+  plus 0.05% a trade) and from the decision close (the overnight gap), and keeps running totals in state["fill_check"].
+  If fills keep landing more than 0.05% worse than the open, the backtest is too optimistic. Note: the bot's bars are
+  IEX prices, so the "open" can differ slightly from the official one. No trade or rule changed.
+- 2026-12-10: RULE FREEZE until the first bot-vs-SPY check on 2027-03-08 (Wyatt said "do all"). See README.

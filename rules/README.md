@@ -23,6 +23,12 @@ Each nightly message ends with a **scorecard** (added 2026-12-08, reporting only
 average win vs. average loss, worst drop from the peak. Real money isn't discussed before 50 closed trades with a net gain.
 To pause/resume/sell everything, just tell Claude "pause the rules bot" / "resume" / "sell everything".
 
+## Rule freeze (until 2027-03-08)
+Agreed 2026-12-10: no new rules, rule tweaks or new `approved.json` for the stock bot or the crypto bot before the first
+bot-vs-SPY check on **March 8, 2027**. Every change restarts the evidence (50 closed trades here, 30 for crypto), so
+changing things every few days means never finding out if anything works. Still allowed: bug fixes, safety fixes
+(pause, sell everything), reports and dashboards that don't change trades. Wyatt can lift the freeze any time by saying so.
+
 ## Setup (Wyatt)
 1. GitHub repo → Settings → Secrets and variables → Actions → New repository secret: add
    `ALPACA_API_KEY` and `ALPACA_SECRET_KEY` (your existing paper account's keys, from Alpaca's

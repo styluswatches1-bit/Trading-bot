@@ -35,6 +35,12 @@ Every pass bar was written in the script before it ran. Paper only; no bot rule 
   wallet on BTC/ETH/SOL since Dec 8 (judged after 6 months). Weak spots: it needs cheap trades, and on the newest
   period (2024-now) it lost money on smaller coins.
 
+## Dec 10: fees, fill check, freeze
+- Crypto paper fee raised from 0.3% to 0.8% (Kraken Pro starting-tier market order). The breakout rule was weak at 1%
+  in c5, so expect smaller paper gains; this is the honest number for a small account.
+- Stock bot now reports how its fills compare with the open the backtest assumes (allowance 0.05% a trade).
+- Rule freeze for both bots until the first bot-vs-SPY check on 2027-03-08.
+
 ## Guarding against the known risks (Dec 8)
 - One hot week fooling the meme coin test: made stricter (profit in 2+ separate weeks), then cancelled the same day
   when Wyatt had the meme coin bot deleted.

@@ -35,4 +35,7 @@ kept for reference only. Never run its routines or scripts, and never trade with
 - `rules/signals.py` is the single rules file. After editing it, run `python -m rules.sync_signals`
   so the Colab backtest stays identical, then `python3 -m unittest discover -s tests`.
 - `rules/approved.json` changes only from a passing v9 backtest that Wyatt sent, and only when he asks.
+- RULE FREEZE until 2027-03-08 (Wyatt, 2026-12-10): no new or tweaked trading rules, wallets or `approved.json`
+  for either bot. Bug fixes, safety fixes and reporting-only changes are fine. If Wyatt asks for a rule change, remind
+  him of the freeze in one line; if he still wants it, he's lifting it, so go ahead.
 - Work on `main`; push with `git pull --rebase origin main && git push origin HEAD:main`.

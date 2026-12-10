@@ -8,7 +8,7 @@ Hold wallet (since 2026-12-08): buys BTC, ETH and SOL once and never sells. It i
   strategy is compared with; if nothing beats it, holding is the answer.
 Breakout basket (since 2026-12-08, research only; one short Discord message per daily close it trades on): the breakout rule on 20 big coins. Three coins
   trade too rarely to tell within months whether the rule still works live; 20 coins give a surer answer sooner.
-Each wallet has $10 per coin, 0.3% is charged on every buy and sell, and fills are at the daily close decided on.
+Each wallet has $10 per coin, 0.8% is charged on every buy and sell (0.3% before 2026-12-10), and fills are at the daily close decided on.
 Backtests: crypto/BACKTEST.md (c2-c9). PAPER ONLY: nothing is ever traded.
 """
 import datetime as dt
@@ -24,7 +24,11 @@ BASKET = {"BTC": "XBTUSD", "ETH": "ETHUSD", "SOL": "SOLUSD", "XRP": "XRPUSD", "A
           "ATOM": "ATOMUSD", "UNI": "UNIUSD", "AAVE": "AAVEUSD", "NEAR": "NEARUSD", "TRX": "TRXUSD", "ETC": "ETCUSD",
           "FIL": "FILUSD", "ALGO": "ALGOUSD"}
 SLOT = 10.0
-COST = 0.003
+COST = 0.008      # per buy and per sell. Kraken Pro's starting tier (under $2.5K a month) charges 0.80% for a
+                  # market order (taker) and 0.40% for a resting limit order (maker); the Kraken app's instant buy is 1%.
+                  # Was 0.3% until 2026-12-10 (too cheap for a small account). Each buy saves the fee it paid in
+                  # slot["fee"], so positions bought at 0.3% are still valued correctly when sold.
+OLD_COST = 0.003  # what buys made before 2026-12-10 paid
 SMA_DAYS = 200
 BRK_HIGH, BRK_LOW = 20, 10                            # breakout: 20-day high to buy, 10-day low to sell
 PAUSE = 1.0                                           # seconds between Kraken calls (Kraken: ~1 public call/second)
@@ -154,17 +158,18 @@ def step(s, closes, notify, rule="sma200", label=None, strict=True):
             s.setdefault("watch", {})[c] = {"day": day, "close": close, **level}
         if buy and sl["qty"] == 0 and sl["cash"] > 0:
             sl["qty"] = sl["cash"] * (1 - COST) / close
-            sl["entry"], sl["since"], sl["cash"] = close, day, 0.0
+            sl["entry"], sl["since"], sl["cash"], sl["fee"] = close, day, 0.0, COST
             s["log"].insert(0, {"day": day, "coin": c, "side": "BUY", "price": close, **level})
             notify(f"📈 {label} (paper): bought {c} at ${close:,.2f}, {why_buy}")
             notes.append(f"bought {c}")
         elif sell and sl["qty"] > 0:
             out = sl["qty"] * close * (1 - COST)
-            pnl = out - sl["qty"] * sl["entry"] / (1 - COST)
+            pnl = out - sl["qty"] * sl["entry"] / (1 - sl.get("fee", OLD_COST))
             s["log"].insert(0, {"day": day, "coin": c, "side": "SELL", "price": close, **level, "pnl": round(pnl, 4)})
             notify(f"📉 {label} (paper): sold {c} at ${close:,.2f} ({'+' if pnl >= 0 else '-'}${abs(pnl):.2f}); "
                    f"{why_sell}")
             sl["cash"], sl["qty"], sl["entry"], sl["since"] = out, 0.0, None, None
+            sl.pop("fee", None)
             notes.append(f"sold {c}")
     del s["log"][300:]
     s["last_day"] = day

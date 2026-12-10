@@ -38,6 +38,7 @@ BAD_DAY_SKIP = -0.03
 FLOOR = 0.90
 CHECKPOINTS = [("3-month", 91), ("6-month", 182), ("12-month", 365)]   # reporting only: bot vs SPY verdicts
 SCORECARD_MIN_TRADES = 50   # closed paper trades (with a net gain) before real money is even discussed
+BACKTEST_COST = 0.0005    # the v9 backtest charges 0.05% a trade on top of the open price (fill check compares to this)
 
 
 def load_json(path, default):
@@ -62,6 +63,7 @@ class Bot:
         self.state.setdefault("core", {"symbol": None, "qty": 0})
         self.state.setdefault("sleeves", {})
         self.state.setdefault("pending", [])
+        self.bars = None     # today's daily bars, set in run(); used by the fill check
 
     # ---------- helpers ----------
     def say(self, m):
@@ -115,6 +117,7 @@ class Bot:
                       | {r["symbol"] for r in self.state["sleeves"].values()}
                       | ({self.state["core"]["symbol"]} if self.state["core"]["symbol"] else set()))
         bars = self.b.daily_bars(syms)
+        self.bars = bars
         C = bars["C"]
         if C.empty or C.index[-1].date() != self.today:
             return self.finish("skipped: no completed bar for today (holiday or data not ready)")
@@ -155,6 +158,9 @@ class Bot:
         self.do_core(core, C, equity, paused)
         self.do_sleeves(ap, sleeves, bars, equity, paused or day <= BAD_DAY_SKIP)
         self.say(self.scorecard())
+        fs = self.fill_summary()
+        if fs:
+            self.say(fs)
         return self.finish("ok" if not self.alerts else "warning")
 
     def first_equity_date(self):
@@ -246,7 +252,66 @@ class Bot:
 
     # ---------- order bookkeeping ----------
     def pend(self, order, **info):
-        self.state["pending"].append({"oid": order["id"], "date": str(self.today), **info})
+        rec = {"oid": order["id"], "date": str(self.today), **info}
+        px = self.bar_px("C", info.get("symbol"), self.today)
+        if px:
+            rec["decide_px"] = round(px, 4)          # the close the bot decided on (for the fill check)
+        self.state["pending"].append(rec)
+
+    def bar_px(self, field, sym, day):
+        """One price from today's bars (field "O" or "C"), or None if it isn't there."""
+        try:
+            col = self.bars[field][sym].dropna()
+            hit = col[col.index.date == (dt.date.fromisoformat(str(day)[:10]))]
+            return float(hit.iloc[-1]) if len(hit) else None
+        except Exception:                           # noqa: BLE001 - reporting only, never stops the bot
+            return None
+
+    def fill_check(self, p, qty, px, o):
+        """Reporting only (added 2026-12-10): how far a fill landed from the opening price the backtest
+        assumes (it allows 0.05% a trade), and from the close the bot decided on (the overnight gap).
+        Positive cost = the fill was worse for us. Running totals live in state["fill_check"]."""
+        try:
+            if not qty or not px:
+                return None
+            sign = 1 if p["side"] == "buy" else -1
+            fill_day = (o.get("filled_at") or "")[:10] or str(self.today)
+            opn, close = self.bar_px("O", p["symbol"], fill_day), p.get("decide_px")
+            fc = self.state.setdefault("fill_check", {"fills": 0, "vs_open_usd": 0.0, "vs_open_pct_sum": 0.0,
+                                                      "vs_close_usd": 0.0, "vs_close_pct_sum": 0.0})
+            parts = []
+            if opn:
+                pct = sign * (px / opn - 1)
+                fc["vs_open_usd"] += sign * (px - opn) * qty
+                fc["vs_open_pct_sum"] += pct
+                fc["vs_open_fills"] = fc.get("vs_open_fills", 0) + 1
+                parts.append(f"vs the open ${opn:.2f}: {pct:+.2%} ({'within' if pct <= BACKTEST_COST else 'OVER'} "
+                             f"the {BACKTEST_COST:.2%} the backtest allows)")
+            if close:
+                pct = sign * (px / close - 1)
+                fc["vs_close_usd"] += sign * (px - close) * qty
+                fc["vs_close_pct_sum"] += pct
+                fc["vs_close_fills"] = fc.get("vs_close_fills", 0) + 1
+                parts.append(f"vs the close it decided on ${close:.2f}: {pct:+.2%} (overnight gap)")
+            if not parts:
+                return None
+            fc["fills"] += 1
+            return "Fill check: " + "; ".join(parts) + "."
+        except Exception:                           # noqa: BLE001 - reporting only
+            return None
+
+    def fill_summary(self):
+        fc = self.state.get("fill_check")
+        if not fc or not fc.get("fills"):
+            return None
+        out = [f"Fill check so far: {fc['fills']} fills"]
+        if fc.get("vs_open_fills"):
+            out.append(f"vs the open avg {fc['vs_open_pct_sum'] / fc['vs_open_fills']:+.2%} "
+                       f"(${fc['vs_open_usd']:+,.0f} total; backtest allows {BACKTEST_COST:.2%})")
+        if fc.get("vs_close_fills"):
+            out.append(f"overnight gaps avg {fc['vs_close_pct_sum'] / fc['vs_close_fills']:+.2%} "
+                       f"(${fc['vs_close_usd']:+,.0f} total)")
+        return ", ".join(out) + ". Positive = cost us money."
 
     def check_pending(self):
         keep = []
@@ -266,6 +331,9 @@ class Bot:
         self.state["pending"] = keep
 
     def apply_fill(self, p, qty, px, o):
+        note = self.fill_check(p, qty, px, o)
+        if note:
+            self.say(note)
         core = self.state["core"]
         if p["role"] == "core":
             if p["side"] == "buy":

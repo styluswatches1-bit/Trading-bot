@@ -89,7 +89,7 @@ Verdict: NOT robust (A and C fail). Solana coins, information only: 2024-now +63
 holding -83%. Candidate for a paper test only with cheap trades and only with Wyatt's OK.
 
 ## Paper test started 2026-12-08 (Wyatt approved): breakout wallet
-BRK 20/10 on BTC, ETH and SOL, $10 per coin, 0.3% per buy/sell, decided and filled at the 00:00 UTC daily close
+BRK 20/10 on BTC, ETH and SOL, $10 per coin, 0.3% per buy/sell (the live paper wallets charge 0.8% since 2026-12-10, see README), decided and filled at the 00:00 UTC daily close
 (`crypto/trend.py`, next to the 200-day trend wallet). Written down in advance, before any live result:
 - Judge after 6 months (about 2027-06-08), not before: these rules trade a few times a year per coin, so weeks
   of results mean little.

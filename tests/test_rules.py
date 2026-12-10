@@ -163,6 +163,32 @@ class RulesTests(unittest.TestCase):
         s = json.loads((self.tmp / "state" / "state.json").read_text())
         self.assertEqual(s["core"]["symbol"], "QQQ")
 
+    def test_fill_check_reports_gap_vs_open_and_close_without_trading(self):
+        fb = FakeBroker(bars(trend=0.002))
+        self.bot(fb).run()
+        s = json.loads((self.tmp / "state" / "state.json").read_text())
+        self.assertTrue(all("decide_px" in p for p in s["pending"]))   # the close it decided on is saved
+        fb.fill_all()
+        b2 = bars(trend=0.002, end="2026-12-08")
+        fb.b = b2
+        n_orders = len(fb.orders)
+        self.bot(fb, "2026-12-08").run()
+        msg = self.sent[-1]
+        self.assertIn("Fill check: vs the open", msg)
+        self.assertIn("overnight gap", msg)
+        self.assertIn("Fill check so far: 1 fills", msg)
+        s = json.loads((self.tmp / "state" / "state.json").read_text())
+        opn = float(b2["O"]["QQQ"].iloc[-1])
+        qty = s["core"]["qty"]
+        self.assertAlmostEqual(s["fill_check"]["vs_open_usd"], (100 - opn) * qty, places=2)  # fake fills at $100
+        self.assertEqual(len(fb.orders), n_orders)                       # reporting only: no extra orders
+
+    def test_fill_check_never_breaks_a_fill(self):
+        fb = FakeBroker(bars())
+        b = self.bot(fb)
+        self.assertIsNone(b.fill_check({"side": "buy", "symbol": "QQQ"}, 5, 100.0, {}))  # no bars loaded
+        self.assertIsNone(b.fill_summary())
+
     def test_core_holds_safe_in_downtrend(self):
         fb = FakeBroker(bars(trend=-0.002, seed=3))
         self.bot(fb).run()
