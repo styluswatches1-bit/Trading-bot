@@ -37,7 +37,10 @@ Breakout wallet: $X (±Y% since start, ±Z% this week), holding <coins | cash>, 
 Hold wallet (the yardstick): $X (±Y% since start, ±Z% this week)
 Breakout basket (20 coins, research): $X (±Y% since start; holding those 20 coins equally: ±Z%), N of 20 held
 Verdict: <1-2 lines: who is ahead of just holding, and whether there is enough data to say>
+Suggestions:
+- <one line each: the same suggestions you put on the monitor app this week, or "None this week: <why>">
 ```
+The Flow dashboard shows this report at the bottom of the crypto tab, with the Suggestions lines listed separately.
 If `crypto/state/runs.log`'s last line is more than 3 hours old, the bot may not be running: put
 "⚠️ The bot hasn't run since <time>" at the top, and if the Gmail connector is available, also email the
 report to wyattboening@gmail.com (subject "Crypto bot weekly review <date>").

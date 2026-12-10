@@ -42,6 +42,39 @@ def parse_runs(text):
     return out
 
 
+def parse_review(text):
+    """Splits a weekly review into (body, suggestions). Suggestions are the '- ' lines under a 'Suggestions' heading
+    (e.g. '## Suggestions' or 'Suggestions:'); text after the colon on that heading line counts as one too."""
+    lines, body, sugg, inside = (text or "").strip().splitlines(), [], [], False
+    for line in lines:
+        bare = line.strip().lstrip("#").strip()
+        if re.match(r"(?i)suggestions\b", bare):
+            inside = True
+            rest = bare.split(":", 1)[1].strip() if ":" in bare else ""
+            if rest:
+                sugg.append(rest)
+            continue
+        if inside:
+            if line.strip().startswith("#"):
+                inside = False
+            else:
+                item = re.sub(r"^\s*(?:[-*\u2022]|\d+[.)])\s*", "", line).strip()
+                if item:
+                    sugg.append(item)
+                continue
+        body.append(line)
+    return "\n".join(body).strip(), sugg
+
+
+def latest_review(state_dir):
+    """Newest rules/state/review-YYYY-MM-DD.md, written by the Friday review: {date, text, suggestions} or None."""
+    files = sorted(pathlib.Path(state_dir).glob("review-*.md"))
+    if not files:
+        return None
+    body, sugg = parse_review(files[-1].read_text())
+    return {"date": files[-1].stem[len("review-"):], "text": body[:4000], "suggestions": sugg[:6]}
+
+
 def spy_bench(state, start):
     """[[date, value]] of `start` dollars held in SPY from the bot's start (state["bench"], saved by rules/bot.py)."""
     closes = (state.get("bench") or {}).get("closes") or {}
@@ -157,7 +190,7 @@ def build(state_dir=STATE_DIR, approved_path=ROOT / "approved.json", pause_path=
     summary["checkpoints"] = cps
     summary["backtest"] = backtest_numbers(ap.get("version"), results_dir) if ap else None
     return {"summary": summary, "equity": [[d, v] for d, v in equity], "trades": trades[:300], "holdings": holdings,
-            "watch": watch, "last_run": last, "bench": bench}
+            "watch": watch, "last_run": last, "bench": bench, "review": latest_review(state_dir)}
 
 
 def write(path=STATE_DIR / "dashboard.json", **kw):

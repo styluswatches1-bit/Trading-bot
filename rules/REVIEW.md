@@ -12,6 +12,9 @@ OK. Every proposal goes to Wyatt (notify + the report file); approved changes ar
 4. Fix only plumbing bugs (crashes, wrong file paths) with a commit and a test. Never change
    `rules/signals.py`, `rules/approved.json` or any risk number.
 5. Write `rules/state/review-<YYYY-MM-DD>.md` and notify: "Rules bot week: <equity>, <P&L>, <alerts>".
+   End the file with a `## Suggestions` section (the Flow dashboard shows it under the review): one `- ` line per
+   suggestion you add to the monitor app this week (its title and the one-sentence change), or
+   `- None this week: <why>`. Keep the rest of the review short and readable for a beginner.
 
 ## Monthly (first Friday of the month)
 For each live sleeve: live trades so far, win rate, profit factor, and its worst losing streak,

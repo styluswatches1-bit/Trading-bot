@@ -73,6 +73,21 @@ class TestDashboard(unittest.TestCase):
         self.assertEqual(d["bench"], [])
         self.assertNotIn("spy_equity", d["summary"])
 
+    def test_weekly_review_and_suggestions(self):
+        self.assertIsNone(self.build()["review"])
+        (self.tmp / "review-2026-12-04.md").write_text("old")
+        (self.tmp / "review-2026-12-11.md").write_text(
+            "# Rules bot week 2026-12-11\nEquity $100,200.\n\n## Suggestions\n- Rules bot: tighten X\n- Rules bot: watch Y\n")
+        r = self.build()["review"]
+        self.assertEqual(r["date"], "2026-12-11")
+        self.assertEqual(r["text"], "# Rules bot week 2026-12-11\nEquity $100,200.")
+        self.assertEqual(r["suggestions"], ["Rules bot: tighten X", "Rules bot: watch Y"])
+
+    def test_parse_review_inline_and_next_heading(self):
+        body, sugg = de.parse_review("Top\nSuggestions for Wyatt: change A\n- change B\n## Monthly\nmore")
+        self.assertEqual(sugg, ["change A", "change B"])
+        self.assertEqual(body, "Top\n## Monthly\nmore")
+
 
 if __name__ == "__main__":
     unittest.main()

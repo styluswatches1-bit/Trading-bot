@@ -13,6 +13,7 @@ Tables (each a list of rows):
 import datetime as dt
 import json
 import os
+import re
 
 from crypto import trend
 
@@ -52,6 +53,44 @@ def watch_rows(label, s):
                     "to_buy_pct": None if held or not buy_at else round((buy_at / close - 1) * 100, 2),
                     "to_sell_pct": None if not held or not sell_at else round((sell_at / close - 1) * 100, 2)})
     return out
+
+
+def parse_review(text):
+    """Splits a weekly review into (body, suggestions). Suggestions are the '- ' lines under a 'Suggestions' heading
+    (e.g. '## Suggestions' or 'Suggestions:'); text after the colon on that heading line counts as one too."""
+    lines, body, sugg, inside = (text or "").strip().splitlines(), [], [], False
+    for line in lines:
+        bare = line.strip().lstrip("#").strip()
+        if re.match(r"(?i)suggestions\b", bare):
+            inside = True
+            rest = bare.split(":", 1)[1].strip() if ":" in bare else ""
+            if rest:
+                sugg.append(rest)
+            continue
+        if inside:
+            if line.strip().startswith("#"):
+                inside = False
+            else:
+                item = re.sub(r"^\s*(?:[-*\u2022]|\d+[.)])\s*", "", line).strip()
+                if item:
+                    sugg.append(item)
+                continue
+        body.append(line)
+    return "\n".join(body).strip(), sugg
+
+
+def latest_review(path=os.path.join(os.path.dirname(os.path.abspath(__file__)), "outbox.md")):
+    """This week's review (crypto/outbox.md, written by the Friday review): {date, text, suggestions} or None."""
+    try:
+        with open(path) as f:
+            text = f.read().strip()
+    except OSError:
+        return None
+    if not text:
+        return None
+    body, sugg = parse_review(text)
+    hit = re.search(r"\d{4}-\d{2}-\d{2}", text.splitlines()[0])
+    return {"date": hit.group(0) if hit else "", "text": body[:4000], "suggestions": sugg[:6]}
 
 
 def build(now, wallets=None):
@@ -120,7 +159,7 @@ def build(now, wallets=None):
     }
     watch.sort(key=lambda r: (r["to_buy_pct"] is None, r["to_buy_pct"] if r["to_buy_pct"] is not None else 0))
     return {"summary": [summary], "wallets": rows, "wallet": history, "positions": positions,
-            "trades": trades[:MAX_TRADES], "watch": watch}
+            "trades": trades[:MAX_TRADES], "watch": watch, "review": latest_review()}
 
 
 def write(now=None, path=OUT_FILE, wallets=None):

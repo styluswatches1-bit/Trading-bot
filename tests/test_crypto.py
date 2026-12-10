@@ -91,7 +91,7 @@ class BotTests(unittest.TestCase):
         self.assertTrue(dashboard_export.write(NOON_CT, out, wallets))
         with open(out) as f:
             d = json.load(f)
-        self.assertEqual(set(d), {"summary", "wallets", "wallet", "positions", "trades", "watch"})
+        self.assertEqual(set(d), {"summary", "wallets", "wallet", "positions", "trades", "watch", "review"})
         sm = d["summary"][0]
         self.assertEqual(sm["updated_at"], "2026-12-09T18:00+00:00")
         self.assertEqual((sm["total"], sm["start"], sm["held"]), (61.5, 60.0, 1))
@@ -147,6 +147,21 @@ class BotTests(unittest.TestCase):
     def test_no_memecoin_code_left(self):
         for name in ("scout", "rug_checker", "executor", "risk", "news", "learning", "config"):
             self.assertFalse(os.path.exists(os.path.join(ROOT, "crypto", name + ".py")), name)
+
+
+class ReviewTests(unittest.TestCase):
+    def test_outbox_review_on_dashboard(self):
+        import tempfile as tf
+        from crypto import dashboard_export as de
+        with tf.TemporaryDirectory() as d:
+            p = os.path.join(d, "outbox.md")
+            self.assertIsNone(de.latest_review(p))
+            with open(p, "w") as f:
+                f.write("📘 Crypto weekly review: 2026-12-11\nTrend wallet: $30.00\nVerdict: too early.\nSuggestions:\n- None this week: no trades yet\n")
+            r = de.latest_review(p)
+            self.assertEqual(r["date"], "2026-12-11")
+            self.assertTrue(r["text"].endswith("Verdict: too early."))
+            self.assertEqual(r["suggestions"], ["None this week: no trades yet"])
 
 
 if __name__ == "__main__":
