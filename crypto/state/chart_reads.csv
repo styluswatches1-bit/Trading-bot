@@ -2,3 +2,6 @@ day,asset,close,trend,weekly,note,testing_lo,testing_hi,support_lo,support_hi,su
 2026-12-09,BTC,50430.0,down,up,pushing to new lows,,,40702.6,40702.6,1,57740.0,59070.6,3,up,up,67099.438,False
 2026-12-09,ETH,1510.03,down,up,pushing to new lows,1505.75,1536.0,1240.01,1240.01,1,1744.56,1792.8,2,up,,1931.549,False
 2026-12-09,SOL,62.34,down,up,pushing to new lows,,,60.12,60.12,1,63.72,64.79,2,up,up,80.6552,False
+2026-12-10,BTC,46866.6,down,up,,,,40702.6,40702.6,1,57740.0,59070.6,3,up,,66356.32,False
+2026-12-10,ETH,1447.88,down,up,,,,1240.01,1240.01,1,1505.75,1536.0,3,up,,1911.0726,False
+2026-12-10,SOL,57.94,down,up,,,,52.99,52.99,1,63.72,64.79,2,up,,79.6764,False
