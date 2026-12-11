@@ -89,7 +89,7 @@ Verdict: NOT robust (A and C fail). Solana coins, information only: 2024-now +63
 holding -83%. Candidate for a paper test only with cheap trades and only with Wyatt's OK.
 
 ## Paper test started 2026-12-08 (Wyatt approved): breakout wallet
-BRK 20/10 on BTC, ETH and SOL, $10 per coin, 0.3% per buy/sell (the live paper wallets charge 0.8% since 2026-12-10, see README), decided and filled at the 00:00 UTC daily close
+BRK 20/10 on BTC, ETH and SOL, $10 per coin, 0.3% per buy/sell (the live paper wallets charge 0.5% since the 2026-12-11 close, limit orders per c12; see README), decided and filled at the 00:00 UTC daily close
 (`crypto/trend.py`, next to the 200-day trend wallet). Written down in advance, before any live result:
 - Judge after 6 months (about 2027-06-08), not before: these rules trade a few times a year per coin, so weeks
   of results mean little.
@@ -159,7 +159,9 @@ T50: c2 (BTC/ETH/SOL, 0.3%) BTC +13% in 2022-2023 and +83% in 2024-now vs holdin
 passed the coin-flip check; c3 (62 coins, reference only) -2% and -8% vs holding -61% and -18%, about twice the
 trades of T200. No new backtest was run for it: these coins' prices have been used many times (see SCOREBOARD), so
 the honest test is forward. $10 per coin on BTC/ETH/SOL, 0.8% per buy and sell, first decision at the 2026-12-11
-00:00 UTC close (`crypto/trend.py`, wallet "sma50"). Written down before any live result:
+00:00 UTC close (`crypto/trend.py`, wallet "sma50"). [Dec 11 note: the fee for every wallet became 0.5% from the
+next close, after backtest c12 (limit orders); at that point this wallet had made one decision, stay in cash, and no
+trade. The bar below is unchanged.] Written down before any live result:
 - Judge it on 2027-06-08 with the breakout wallet, over the same days as the trend, breakout and hold wallets.
 - It counts as working if it made money OR lost clearly less than the hold wallet, with a smaller worst drop than
   the hold wallet (the breakout wallet's bar). It backs up the course's claim only if it also beat the hold wallet's

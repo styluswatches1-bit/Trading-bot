@@ -31,6 +31,8 @@ NOTES = {
 }
 MAX_TRADES = 300
 FEE_CHANGE_DAY = "2026-12-10"   # trades decided on daily closes before this day paid trend.OLD_COST, later ones trend.COST
+                                # (0.8% on the 2026-12-10 close, 0.5% after; no wallet traded on that close, so every
+                                # trade from this day on is at trend.COST)
 
 
 def closed_returns(log):

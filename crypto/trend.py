@@ -12,7 +12,8 @@ Breakout basket (since 2026-12-08, research only; one short Discord message per 
   the rule from the Mind Math Money "AI trading with Claude + TradingView" course: hold a coin while its daily close is
   above its 50-day average, cash when it closes below. A side-by-side live test of the course's claim; backtests c2/c3
   ran it as T50 (crypto/BACKTEST.md). It changes nothing in the other wallets.
-Each wallet has $10 per coin, 0.8% is charged on every buy and sell (0.3% before 2026-12-10), and fills are at the daily close decided on.
+Each wallet has $10 per coin, 0.5% is charged on every buy and sell (limit orders, backtest c12; 0.8% for the
+2026-12-10 close, when no wallet traded; 0.3% before), and fills are at the daily close decided on.
 Backtests: crypto/BACKTEST.md (c2-c9). PAPER ONLY: nothing is ever traded.
 """
 import datetime as dt
@@ -28,10 +29,14 @@ BASKET = {"BTC": "XBTUSD", "ETH": "ETHUSD", "SOL": "SOLUSD", "XRP": "XRPUSD", "A
           "ATOM": "ATOMUSD", "UNI": "UNIUSD", "AAVE": "AAVEUSD", "NEAR": "NEARUSD", "TRX": "TRXUSD", "ETC": "ETCUSD",
           "FIL": "FILUSD", "ALGO": "ALGOUSD"}
 SLOT = 10.0
-COST = 0.008      # per buy and per sell. Kraken Pro's starting tier (under $2.5K a month) charges 0.80% for a
-                  # market order (taker) and 0.40% for a resting limit order (maker); the Kraken app's instant buy is 1%.
-                  # Was 0.3% until 2026-12-10 (too cheap for a small account). Each buy saves the fee it paid in
-                  # slot["fee"], so positions bought at 0.3% are still valued correctly when sold.
+COST = 0.005      # per buy and per sell, all-in (fee + price difference). Kraken Pro's starting tier (under $2.5K a
+                  # month) charges 0.40% for a resting limit order (maker) and 0.80% for a market order (taker); the
+                  # Kraken app's instant buy is 1%. Backtest c12 (2026-12-11): a limit order posted at the close
+                  # filled ~97% of the time within 6 hours; counting the misses (market order after 6 hours, at a
+                  # worse price) it cost 0.46-0.49% a trade on average, so 0.5% assumes a real-money version places
+                  # limit orders. History: 0.3% until 2026-12-10 (too cheap for a small account), 0.8% for the
+                  # 2026-12-10 close only (no wallet traded on it), 0.5% from the 2026-12-11 close. Each buy saves the
+                  # fee it paid in slot["fee"], so positions are valued correctly when sold.
 OLD_COST = 0.003  # what buys made before 2026-12-10 paid
 SMA_DAYS = 200
 SMA50_DAYS = 50                                       # the AI trading course's average (50-day wallet)

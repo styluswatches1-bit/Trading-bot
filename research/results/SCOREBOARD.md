@@ -50,6 +50,12 @@ Every pass bar was written in the script before it ran. Paper only; no bot rule 
 - Stopping new crypto tests on these coin sets here: c6's coins have now been used three times (c6, c10, c11), and
   each extra test on the same prices raises the odds of a lucky pass. Next real evidence = the live paper wallets.
 
+## Dec 11: limit orders (c12)
+- c12 PASSED: limit orders posted at the close cost 0.46-0.49% a trade after counting missed fills, vs 0.80% for
+  market orders, and left more money in every period. Crypto paper fee lowered from 0.8% to 0.5% for every wallet from
+  the 2026-12-11 close (Wyatt: "whatever you think is best"). No wallet had traded at 0.8%. This assumes a real-money
+  version places limit orders the way c12 tested (`crypto/README.md`); with market orders, count 0.8%. No rule changed.
+
 ## Dec 10: the AI trading course (Mind Math Money, "AI trading with Claude + TradingView")
 No new backtest. Its one rule, holding while above the 50-day average, is T50 from c2/c3 (BTC alone did well; 62 coins
 lost money in 2022-now; twice the trades of T200), and its other workflows (swing structure, support/resistance, MACD

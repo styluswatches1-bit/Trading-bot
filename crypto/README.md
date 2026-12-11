@@ -16,14 +16,19 @@ new close and log one line. There is no live-trading code: it refuses to run in 
 | `BACKTEST.md` | The backtests (c1-c9) behind these rules |
 
 ## The wallets
-Each has $10 per coin, pays 0.8% on every buy and sell, and fills at the daily close it decided on.
+Each has $10 per coin, pays 0.5% on every buy and sell, and fills at the daily close it decided on.
 
-**Fees (changed 2026-12-10, Wyatt approved):** the paper fee went from 0.3% to 0.8%, what Kraken Pro's starting tier
-(under $2,500 traded a month) charges for a market order. A resting limit order there costs 0.40%; the Kraken app's
-instant buy costs 1%. Backtest c5 found the breakout rule weak at 1% a trade (it still lost far less than holding, but
-made about 0% in 2024-now), so the paper results now show what a small real account would actually keep. Buys made
-before Dec 10 were charged 0.3% and are still valued that way when sold. Before any real money: use limit orders on
-a low-fee exchange, never an app's instant-buy button.
+**Fees (changed 2026-12-11, Wyatt: "whatever you think is best"):** 0.5% a trade, the real cost of LIMIT orders on
+Kraken Pro's starting tier (under $2,500 traded a month: 0.40% for a resting limit order, 0.80% for a market order;
+the Kraken app's instant buy costs 1%). Backtest c12 (`../research/results/crypto_c12_results.md`) checked limit
+orders against hourly prices since 2019: one posted at the close price filled about 97% of the time within 6 hours,
+and counting the misses (a market order after 6 hours, usually at a worse price) the average cost was 0.46-0.49% a
+trade, vs 0.80% for market orders, with more money left in every period. History: 0.3% until Dec 10; 0.8% (market
+orders) for the Dec 10 close only, when no wallet traded; 0.5% from the Dec 11 close. Buys keep the fee they paid
+(the hold wallet's Dec 8 buys: 0.3%).
+**Before any real money:** the 0.5% only holds if the real-money version places limit orders the way c12 tested:
+post a limit order at the daily close price right after 00:00 UTC, and if it hasn't filled after 6 hours, cancel it
+and send a market order. Never an app's instant-buy button (1%). With market orders, count 0.8%.
 
 - **Trend wallet** ($30, since 2026-12-04): holds each of BTC, ETH and SOL while the coin closes above its 200-day
   average, and sits in cash otherwise (the same idea the stock bot uses). State `state/trend_state.json`.
@@ -36,7 +41,7 @@ a low-fee exchange, never an app's instant-buy button.
   ETH and SOL while it closes above its 50-day average, cash when it closes below. A live side-by-side test of the
   course's claim (its Bitcoin backtest beat holding about 1.8 times, with a worst drop near 50%). In backtests c2/c3
   (as "T50") it did well on Bitcoin alone but lost money across 62 coins in 2022-now, and it trades about twice as often
-  as the 200-day rule, so the 0.8% fee costs it more. Judged with the others; see `BACKTEST.md`. State
+  as the 200-day rule, so the fee costs it more. Judged with the others; see `BACKTEST.md`. State
   `state/sma50_state.json`.
 - **Hold wallet** ($30, since 2026-12-08): buys BTC, ETH and SOL once and never sells. It is the yardstick: every
   strategy is judged against it, and if nothing beats it, holding is the answer. State `state/hold_state.json`.
