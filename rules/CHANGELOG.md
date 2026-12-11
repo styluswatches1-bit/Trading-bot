@@ -72,3 +72,13 @@
     nightly run GitHub dropped, once; it alerts when a run fails; the daily check is sent on the next watchdog run when
     GitHub skipped the 11 PM one.
   - state.json is written atomically (a half-written file can't happen).
+- 2026-12-11: ACCOUNT VALUED AT THE CLOSE (bug fix; Wyatt asked why Alpaca and the bot's numbers differ, then "fix
+  everything"). The nightly run read Alpaca's live equity at ~8:30-10:30 PM Eastern, which prices positions at
+  after-hours trades. On Dec 8-10 that was 0.5-1% below the close: Alpaca's own close values (from its last_equity)
+  were about $99,567 (Dec 8) and $101,026 (Dec 9) vs the bot's $99,106 and $99,945, and Dec 10 read -3.18% for the day
+  (past the -3% bad-day line, which blocks new sleeve buys) vs about -2.4% close to close. Now the bot values the
+  account as cash + shares x the session's closing price from its own daily bars (the backtests, the SPY yardstick,
+  the sizing and the bad-day rules all mean the close), says "at the close" in the message, and measures "today" from
+  its own value at the previous close (state["closes"]; Alpaca's last_equity until it has one). If a closing price
+  or the cash is missing it falls back to Alpaca's live value, as before. The Dec 7-10 lines in runs.log, and the
+  peak and worst drop so far (-2.2%), were read after hours and are left as they were. No rule or trade changed.

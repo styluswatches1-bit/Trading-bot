@@ -174,12 +174,21 @@ class Bot:
         self.check_pending()
         self.check_stops()
         acct = self.b.account()
-        equity, last = float(acct["equity"]), float(acct.get("last_equity") or acct["equity"])
+        last = float(acct.get("last_equity") or acct["equity"])
+        equity, at_close = self.close_equity(acct, C)
+        closes = self.state.setdefault("closes", {})
+        if at_close:                                 # "today" from the bot's own value at the last close, if it has it
+            prev = str(C.index[-2].date()) if len(C.index) > 1 else None
+            last = closes.get(prev) or last
+            closes[str(self.today)] = round(equity, 2)
+            for d in sorted(closes)[:-10]:
+                del closes[d]
         self.state.setdefault("start_equity", equity)
         self.state["peak"] = max(self.state.get("peak", equity), equity)
         day = equity / last - 1 if last else 0.0
         self.state["worst_drop"] = min(self.state.get("worst_drop", 0.0), equity / self.state["peak"] - 1)
-        self.say(f"Equity ${equity:,.0f} ({day:+.2%} today, {equity / self.state['start_equity'] - 1:+.2%} since start).")
+        self.say(f"Equity ${equity:,.0f}{' at the close' if at_close else ''} ({day:+.2%} today, "
+                 f"{equity / self.state['start_equity'] - 1:+.2%} since start).")
         yard = self.spy_yardstick(C, equity)
         if yard:
             self.say(yard)
@@ -232,6 +241,25 @@ class Bot:
         if early and last == before:
             return last
         return None
+
+    def close_equity(self, acct, C):
+        """(the account's value at this session's close, True): cash + shares x the session's closing price, from the
+        same daily bars the rules use. If Alpaca sent no cash or a held symbol has no bar for the session, it falls
+        back to (Alpaca's live equity, False), as before. Added 2026-12-11: after the close, Alpaca's live 'equity'
+        prices positions at after-hours trades, which were 0.5-1% below the close on Dec 8-10, 2026 (Dec 10 read
+        -3.18% for the day, past the -3% bad-day line, vs about -2.4% close to close). The backtests, the SPY
+        yardstick, the sizing and the bad-day rules all mean the close."""
+        live = float(acct["equity"])
+        try:
+            total = float(acct["cash"])
+            for sym, qty in self.b.positions().items():
+                px = C[sym].dropna() if sym in C.columns else None
+                if px is None or px.empty or px.index[-1].date() != self.today:
+                    return live, False
+                total += qty * float(px.iloc[-1])
+            return total, True
+        except (KeyError, TypeError, ValueError):
+            return live, False
 
     def first_equity_date(self):
         """Date of the first runs.log line that reported equity (when the bot's money started), or None."""

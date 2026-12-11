@@ -33,6 +33,7 @@ class FakeBroker:
     already has; `refuse` holds (side, symbol, type) orders it refuses."""
     def __init__(self, b, equity=100_000, last=100_000, positions=None):
         self.b, self.eq, self.last = b, equity, last
+        self.cash = None        # set it to report cash, like Alpaca does (the bot then values the account at the close)
         self.pos = positions or {}
         self.orders, self.status = {}, {}
         self.cancelled = []
@@ -46,7 +47,10 @@ class FakeBroker:
         return self.b
 
     def account(self):
-        return {"equity": str(self.eq), "last_equity": str(self.last)}
+        a = {"equity": str(self.eq), "last_equity": str(self.last)}
+        if self.cash is not None:
+            a["cash"] = str(self.cash)
+        return a
 
     def positions(self):
         return dict(self.pos)
@@ -233,6 +237,49 @@ class RulesTests(unittest.TestCase):
         self.bot(fb).run()
         self.assertTrue((self.tmp / "PAUSE").exists())
         self.assertEqual(fb.orders, {})          # paused: no core switch-in, no sleeve buys
+
+    def _held_at_close(self, fb, day):
+        C = fb.b["C"]
+        return sum(q * float(C[s].dropna().iloc[-1]) for s, q in fb.pos.items()), str(C.index[-1].date()) == day
+
+    def test_equity_is_valued_at_the_close_not_after_hours(self):
+        # Added 2026-12-11: after the close Alpaca's live equity prices positions at after-hours trades (0.5-1% off
+        # the close on Dec 8-10, 2026). A -6% after-hours value must not auto-pause a day that was +1% at the close.
+        fb = FakeBroker(bars(trend=0.002))
+        self.bot(fb).run(); fb.fill_all()
+        self.assertTrue(fb.pos)
+        fb.b = bars(trend=0.002, end="2026-12-08")
+        held, ok = self._held_at_close(fb, "2026-12-08")
+        self.assertTrue(ok)
+        fb.cash = 30_000.0
+        at_close = 30_000.0 + held
+        fb.last = at_close / 1.01                 # Alpaca's value at yesterday's close: +1% today at the close
+        fb.eq = fb.last * 0.94                    # Alpaca's after-hours value: -6% (the old code paused here)
+        self.bot(fb, "2026-12-08").run()
+        self.assertFalse((self.tmp / "PAUSE").exists())
+        line = (self.tmp / "state" / "runs.log").read_text().splitlines()[-1]
+        self.assertIn(f"Equity ${at_close:,.0f} at the close (+1.00% today", line)
+        st = json.loads((self.tmp / "state" / "state.json").read_text())
+        self.assertAlmostEqual(st["closes"]["2026-12-08"], round(at_close, 2))
+        # next night: "today" is measured from the bot's own value at the last close, not Alpaca's number
+        fb.fill_all()
+        fb.b = bars(trend=0.002, end="2026-12-09")
+        held2, ok2 = self._held_at_close(fb, "2026-12-09")
+        self.assertTrue(ok2)
+        fb.cash = 31_000.0
+        at_close2 = fb.cash + held2
+        fb.last, fb.eq = 1.0, 1.0                 # nonsense from Alpaca: must not be used
+        self.bot(fb, "2026-12-09").run()
+        line2 = (self.tmp / "state" / "runs.log").read_text().splitlines()[-1]
+        self.assertIn(f"Equity ${at_close2:,.0f} at the close ({at_close2 / at_close - 1:+.2%} today", line2)
+
+    def test_equity_falls_back_to_alpaca_without_a_close_price(self):
+        fb = FakeBroker(bars(), positions={"TSLA": 5}, equity=99_000, last=100_000)
+        fb.cash = 98_000.0                        # TSLA has no daily bar: use Alpaca's own value, as before
+        self.bot(fb).run()
+        line = (self.tmp / "state" / "runs.log").read_text().splitlines()[-1]
+        self.assertIn("Equity $99,000 (-1.00% today", line)
+        self.assertNotIn("at the close", line)
 
     def test_sell_all(self):
         fb = FakeBroker(bars(trend=0.002))
