@@ -1,0 +1,40 @@
+# Crypto backtest c12 (research only): do limit orders really save money once missed fills are counted?
+# Started by hand (Actions -> crypto-backtest-c12 -> Run workflow). Never trades, never changes a bot.
+# Saves research/results/crypto_c12_results.md to main.
+name: crypto-backtest-c12
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: crypto-backtest-c12
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests pandas numpy
+      - name: Offline check on fake prices
+        run: BT_SYNTHETIC=1 BT_OUT=/tmp/c12_synthetic.md python research/backtest_c12_limit_fills.py > /dev/null
+      - name: Run the backtest (Coinbase hourly prices)
+        run: python research/backtest_c12_limit_fills.py
+      - name: Save results
+        run: |
+          git config user.name "crypto-backtest"
+          git config user.email "crypto-backtest@users.noreply.github.com"
+          git add research/results/crypto_c12_results.md
+          git diff --cached --quiet && exit 0
+          git commit -m "c12 results: limit order fills"
+          for i in 1 2 3; do git pull --rebase origin main && git push origin HEAD:main && exit 0; sleep 5; done
+          exit 1
