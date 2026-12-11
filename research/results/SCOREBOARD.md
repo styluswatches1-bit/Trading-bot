@@ -24,6 +24,8 @@ Every pass bar was written in the script before it ran. Paper only; no bot rule 
 | Dec 10 | c10: at the real 0.8% fee, slower breakouts (30/15, 55/20) or the 200-day trend vs the live 20/10, on the 63 c6 coins | yes (30/15, 55/20, T200 never run there) | FAIL: nothing passed. 30/15 came closest (beat 20/10 in 3 of 4 periods, but random-beating timing in only 2 of 4). Limit orders (0.4%) instead of market orders lifted the live 20/10 in every period (BTC/ETH/SOL 2024-now +19% vs +0%) | no new rule; the fee matters more than the rule |
 | Dec 10 | c11: volatility sizing for the live breakout on the 63 c6 coins at 0.8% | yes (sizing never run there) | FAIL (pre-set bar): more return per unit of drop in only 2 of 4 periods. It did cut every drop (e.g. 2024-now -48% vs -68%) and lost less in both down periods (2022-23 +10% vs -8%; 2024-now -13% vs -37%), with random-beating timing in 4 of 4, but gave up most of the bull run (2020-21 +542% vs +1865%) | no: a safety dial (smaller drops, smaller gains), not more profit |
 | Dec 11 | c12: limit orders vs market orders on the live 20/10 breakout, counting missed fills (Coinbase hourly prices; order style, not a rule) | yes (hourly fills never tested) | **PASS**: limit orders filled ~97% of the time within 6 hours; average cost per trade 0.46% (BTC/ETH/SOL) and 0.49% (basket) vs 0.80% for market orders; more money than market in every period; all 4 neighbor settings cheaper too. About 80% of c10's ideal saving is real | yes: cheaper orders are the clearest improvement found; no bot changed |
+| Dec 11 | v12: two published challengers vs the live stock bot, judged on the years after publication: Dual Momentum (Antonacci 2014; judged 2015-now) and Vigilant Asset Allocation G4 (Keller & Keuning 2017; judged 2018-now). Plus two ideas borrowed from them on the plain core | yes (post-publication years; published settings, nothing tuned) | **FAIL both**: Dual Momentum +6.6%/yr, worst drop -32.0% (as deep as SPY's), r/d 0.21; VAA +4.5%/yr, -20.3%, r/d 0.22; live bot over the same years r/d 0.73 / 0.86 (+11.9% / +14.0%/yr, -16.3%), SPY 0.39 / 0.41. Borrowed: safe asset by momentum (GLD/IEF/SHY) did not help; monthly switch helped the plain core (2012-22 r/d 0.68 vs 0.54) | no: the bot beat both famous strategies by a wide margin (its rules were picked on 2012-22, a head start in part of those years, but not one this size) |
+| Dec 11 | v12b: v12's monthly switch re-tested on the live bot (with its volatility control) | partly (2023-24) | FAIL: 2012-22 r/d 0.71 vs 0.69 (needed 0.76); 2023-24 2.57 vs 2.44; 2025-now (seen) +4.7%/yr vs +10.2% | no: the volatility control already does that job; keep the daily switch |
 
 ## Where things stand
 - **Stock bot drops (v10, Dec 8):** the live bot's worst drops were 22.5% (2012-22) and 18.9% (2025-now) vs Wyatt's 10% real-money limit. Shrinking the core when its asset is unusually jumpy passed (smaller drops per unit of return, neighbors too). The re-test with realistic (banded) rebalancing also PASSED (Dec 8, `rules_v10_results.md`) and it was switched on that day with Wyatt's OK (`rules/CHANGELOG.md`): worst drop 2012-22 -16.1% (was -22.5%). Still above 10%: real money at most ~55% in the bot.
@@ -55,6 +57,14 @@ Every pass bar was written in the script before it ran. Paper only; no bot rule 
   market orders, and left more money in every period. Crypto paper fee lowered from 0.8% to 0.5% for every wallet from
   the 2026-12-11 close (Wyatt: "whatever you think is best"). No wallet had traded at 0.8%. This assumes a real-money
   version places limit orders the way c12 tested (`crypto/README.md`); with market orders, count 0.8%. No rule changed.
+
+## Dec 11: challengers (v12, v12b)
+- Wyatt asked for better bots to compare with ("maybe we can apply stuff we learn from them"). Two famous published
+  strategies with fixed rules lost clearly to the live stock bot in the years after they were published. Neither
+  borrowed idea improves the live bot. Nothing changed in rules/. Results: rules_v12_results.md, rules_v12b_results.md.
+- v12 run 1 was flagged NOT TRUSTED by v10's 'matches approved numbers' check (figures frozen on Dec 8 that newer
+  prices moved: 2025-now +11.5%/yr vs +12.2%); run 2 lists v10's checks one by one, all others PASS, same numbers.
+- Crypto challengers were not tested: the coin sets are used up (see Dec 10); the live wallets are the test now.
 
 ## Dec 10: the AI trading course (Mind Math Money, "AI trading with Claude + TradingView")
 No new backtest. Its one rule, holding while above the 50-day average, is T50 from c2/c3 (BTC alone did well; 62 coins
