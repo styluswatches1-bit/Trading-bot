@@ -20,8 +20,9 @@ Local test: serve the repo root, open `/docs/flow.html?src=local` (add `&replay=
 
 War Room (`docs/index.html`, the GitHub Pages home page, arcade "fight" look): since Dec 11 it reads the same two
 dashboard files, playing each trade, the stock bot's nightly check and each crypto daily close. Before that it read the
-deleted meme-coin bot's `warroom/live/crypto.json` and the retired agent bot's trade log, both frozen on Dec 8;
-`warroom/feed.py` wrote that old feed and nothing runs it now. Local test: `/docs/index.html?src=local`.
+deleted meme-coin bot's `warroom/live/crypto.json` and the retired agent bot's trade log, both frozen on Dec 8. That
+old feed (`warroom/feed.py` and its test) was deleted on Dec 11 with Wyatt's OK; it is in git history. Local test:
+`/docs/index.html?src=local`.
 `tests/test_warroom_page.py` checks the dashboard fields it reads (a new crypto wallet needs a fighter in `ROOMS.crypto`).
 
 The VOID meme coin bot was DELETED on 2026-12-08 at Wyatt's request (every rule tested lost money); its code is in
