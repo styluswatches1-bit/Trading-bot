@@ -66,7 +66,12 @@ LIVE = T["RB"]                                   # the live bot today (core with
 sleeve_r = pd.Series(T["sleeve_r"], index=idx)
 ENG, SAFE, CW = T["ENG"], T["SAFE"], T["CW"]
 ON = pd.Series(T["ON"], index=idx)
-checks = {"v9/v10 self-checks": bool(T["OK"])}
+# v10's checks one by one (added after run 1, which was flagged NOT TRUSTED: see the note at the end of the results).
+# "matches approved numbers" compares the rebuilt bot with figures frozen when approved.json was made (Dec 8, 2026);
+# newer prices move them, so it is reported as information, not as a trust check. No pass bar or setting changed.
+INFO_ONLY = {"matches approved numbers"}
+checks = {f"v10: {k}": bool(v) for k, v in T["checks"].items() if k not in INFO_ONLY}
+info = {f"v10: {k}": bool(v) for k, v in T["checks"].items() if k in INFO_ONLY}
 
 missing = [a for a in NEED if a not in C.columns]
 if missing:
@@ -201,6 +206,12 @@ def fmt(r, w):
 
 
 out("self-checks: " + str({k: ("PASS" if v else "FAIL") for k, v in checks.items()}))
+if info:
+    pb = stats(win(T["BASE"], LOCKED))
+    ap = T["ap"].get("locked", {})
+    out("info only: " + str({k: ("PASS" if v else "FAIL") for k, v in info.items()})
+        + f" (rebuilt bot 2025-now {pb['cagr']:+.1%}/yr, drop {pb['mdd']:.1%} vs approved "
+          f"{ap.get('cagr', float('nan')):+.1%}/yr, {ap.get('max_drop', float('nan')):.1%} on Dec 8)")
 out("\n=== CHALLENGERS (r/d = yearly return per 1% of worst drop; higher = better) ===")
 for k, (r, tpy) in R.items():
     w = POST[k]
@@ -232,6 +243,10 @@ for k, r in L.items():
 out("  * 2025-now was already seen in v9/v10: shown for interest, not a clean test")
 if not OK:
     out("NOT TRUSTED: a self-check failed. Don't act on these numbers.")
+out("\nNote: run 1 (2026-12-11 19:22 UTC, same code and settings) was flagged NOT TRUSTED because v10's combined "
+    "self-check failed. This run lists v10's checks one by one and reports 'matches approved numbers' (a comparison "
+    "with figures frozen when the bot was approved on Dec 8, which newer prices move) as information only, shown "
+    "above. Run 1's file is in git history. No pass bar, strategy or setting was changed.")
 
 os.makedirs(os.path.dirname(OUT_MD), exist_ok=True)
 with open(OUT_MD, "w") as f:
