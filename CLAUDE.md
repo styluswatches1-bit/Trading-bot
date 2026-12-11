@@ -18,6 +18,12 @@ the replay still loads with `?replay=<file>`). It reads `rules/state/dashboard.j
 `rules/dashboard_export.py`, `crypto/state/dashboard.json`, and the f1 replay `research/results/flow_f1_replay.json`).
 Local test: serve the repo root, open `/docs/flow.html?src=local` (add `&replay=<file>` to replay a fake-data run).
 
+War Room (`docs/index.html`, the GitHub Pages home page, arcade "fight" look): since Dec 11 it reads the same two
+dashboard files, playing each trade, the stock bot's nightly check and each crypto daily close. Before that it read the
+deleted meme-coin bot's `warroom/live/crypto.json` and the retired agent bot's trade log, both frozen on Dec 8;
+`warroom/feed.py` wrote that old feed and nothing runs it now. Local test: `/docs/index.html?src=local`.
+`tests/test_warroom_page.py` checks the dashboard fields it reads (a new crypto wallet needs a fighter in `ROOMS.crypto`).
+
 The VOID meme coin bot was DELETED on 2026-12-08 at Wyatt's request (every rule tested lost money); its code is in
 git history before that date. Don't rebuild it unless he asks. The crypto bot's own memecoin wallet (Solana coin
 scouting, rug checks) was removed the same day for the same reason; it is in git history too.

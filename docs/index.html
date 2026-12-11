@@ -7,11 +7,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-/* VOICE: hype, arcade, TikTok-trading-edit energy — but every word is a real log line.
-   IDEA: each bot is a fighting game "house"; the trade is the prize in the middle.
-   PICTURE: the arena — agents ringed round a glowing trade core, beams firing, a tug meter deciding ENACT or DIE.
-   COLOUR/TYPE: night black, one accent per house (gold Council, cyan Gauntlet, magenta Pit); Chakra Petch + Inter.
-   LAYOUT: tabs, arena (hero), speech panel, stats, kill feed, graveyard. Stacks on phones. */
+/* VOICE: hype, arcade, TikTok-trading-edit energy — but every word comes from the bots' own saved data.
+   IDEA: each bot is a fighting game "house"; its rules (stock) or wallets (crypto) are the fighters, the trade is the prize.
+   PICTURE: the arena — fighters ringed round a glowing trade core, beams firing, a tug meter between BEAR and BULL.
+   COLOUR/TYPE: night black, one accent per house (gold Stock, cyan Crypto); Chakra Petch + Inter.
+   LAYOUT: tabs, arena (hero), speech panel, stats, trade feed, watch list. Stacks on phones.
+   DATA (since 2026-12-11): rules/state/dashboard.json and crypto/state/dashboard.json, the files the Flow screen reads.
+   Before that it read the deleted meme-coin bot's feed (warroom/live/crypto.json, frozen on Dec 8) and the retired
+   agent stock bot's trade log. Local test: serve the repo root and open /docs/index.html?src=local */
 :root{color-scheme:dark;--bg:#07060c;--panel:#100e19;--line:#262238;--ink:#f1eefb;--dim:#9a94b4;--go:#2ee59d;--die:#ff3b5c;--acc:#ffc83d;--acc2:#4da3ff}
 body[data-room=crypto]{--acc:#38e1ff;--acc2:#a78bfa}
 *{box-sizing:border-box;min-width:0}
@@ -61,7 +64,7 @@ h1 b{color:var(--acc);text-shadow:0 0 24px color-mix(in srgb,var(--acc) 70%,tran
 .topbtns{display:flex;gap:8px}
 .topbtns button{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:0 14px;font:700 14px "Chakra Petch",sans-serif}
 .topbtns button.on{border-color:var(--acc);box-shadow:0 0 18px -4px var(--acc);color:var(--acc)}
-.board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+.board{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:14px}
 .board button{text-align:left;background:linear-gradient(160deg,color-mix(in srgb,var(--c) 16%,var(--panel)),var(--panel) 60%);border:1px solid color-mix(in srgb,var(--c) 45%,var(--line));border-radius:14px;padding:10px 12px;position:relative;overflow:hidden}
 .board button::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.08) 50%,transparent 60%);transform:translateX(-100%);animation:shine 5s infinite;animation-delay:var(--dl)}
 @keyframes shine{0%,70%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
@@ -85,7 +88,7 @@ body.cine .stage{grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)}
   <div class="top">
     <div>
       <h1 class="glitch" data-text="BOT WAR ROOM">BOT <b>WAR ROOM</b></h1>
-      <p class="note">Live from your bots. When a bot buys, sells or kills a coin, the fight plays here within about a minute. Paper money only. <a href="flow.html" style="color:var(--acc)">Open the Flow screen →</a></p>
+      <p class="note">Live from your bots. Every trade, the stock bot's nightly check and each crypto daily close play here within about a minute of the bot saving them. Paper money only. <a href="flow.html" style="color:var(--acc)">Open the Flow screen →</a></p>
       <p class="live" id="status"><i class="dot"></i><span id="stxt">Connecting to your bots…</span></p>
     </div>
     <div class="topbtns"><button id="snd" aria-pressed="false">🔇 Sound</button><button id="cine" aria-pressed="false">⛶ Cinema</button></div>
@@ -160,7 +163,7 @@ svg.crack{position:absolute;inset:0;width:100%;height:100%;z-index:6;pointer-eve
     <svg class="beams" id="beams"></svg>
     <div class="core" id="core"><i></i><i></i><span class="orb"></span><span class="orb"></span><span class="orb"></span><div class="coin"><div><b id="sym"></b><small id="symsub"></small></div></div></div>
     <div id="agents"></div>
-    <div class="meterbox"><div class="mlab"><span class="down">DIE</span><span class="muted" id="mval">0</span><span class="up">ENACT</span></div>
+    <div class="meterbox"><div class="mlab"><span class="down">BEAR</span><span class="muted" id="mval">0</span><span class="up">BULL</span></div>
       <div class="meter"><div class="fill" id="fill"></div><div class="knob" id="knob"></div></div></div>
     <svg class="crack" id="crack"></svg>
     <div class="stamp" id="stamp"></div>
@@ -215,77 +218,140 @@ h2 small{font:400 14px Inter,sans-serif;color:var(--dim);margin-left:6px}
 .feed .s{font:700 17px "Chakra Petch",sans-serif;min-width:4.5em}
 .feed .o{font-size:14px;color:var(--dim);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .chip{font:700 13px "Chakra Petch",sans-serif;padding:3px 9px;border-radius:6px;border:1px solid;white-space:nowrap}
-.chip.go,.chip.win{color:var(--go)}.chip.kill,.chip.loss{color:var(--die)}.chip.stop{color:var(--acc)}
+.chip.buy,.chip.win,.chip.ok{color:var(--go)}.chip.loss,.chip.stop,.chip.halt,.chip.sellall{color:var(--die)}.chip.sell,.chip.resize,.chip.warn,.chip.paused,.chip.close{color:var(--acc)}.chip.skip{color:var(--dim)}
 .feed .tm{font-size:13px;color:var(--dim);white-space:nowrap}
 .empty{color:var(--dim);font-size:15px;padding:12px 0}
 .grave{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
-.gr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;font-size:14px;margin-bottom:9px}
+.gr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;font-size:14px;margin-bottom:10px}
+.gr small{display:block;font-size:13px;color:var(--dim);line-height:1.35}
 .gr .bar{grid-column:1/-1;height:6px;border-radius:9px;background:#1a1628;overflow:hidden}
-.gr .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--die),color-mix(in srgb,var(--die) 40%,var(--acc)));box-shadow:0 0 10px var(--die)}
-.gr b{font-family:"Chakra Petch",sans-serif;text-align:right}
+.gr .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--acc2),var(--acc));box-shadow:0 0 10px var(--acc)}
+.gr b{font-family:"Chakra Petch",sans-serif;text-align:right;white-space:nowrap}
 .gnote{font-size:13px;color:var(--dim);margin:8px 0 0}
 </style>
 <section class="lower">
-  <div><h2>Kill feed <small>newest first · tap to replay</small></h2><div class="feed" id="feed"></div></div>
-  <div><h2 id="gtitle">Graveyard</h2><div class="grave" id="grave"></div></div>
+  <div><h2>Trade feed <small>newest first · tap to replay</small></h2><div class="feed" id="feed"></div></div>
+  <div><h2 id="gtitle">On watch</h2><div class="grave" id="grave"></div></div>
 </section>
 </main>
 
 <script>
 {
 const OWNER='styluswatches1-bit',REPO='Trading-bot';
+const LOCAL=new URLSearchParams(location.search).get('src')==='local';   // ?src=local: read the repo's own files (local test)
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const cap=(t,n=180)=>{t=String(t||'').replace(/\s+/g,' ').trim();return t.length<=n?t:t.slice(0,n-1).replace(/\s\S*$/,'')+'…'};
 
+// Each house's fighters. Stock: the steps the rules bot goes through each night (rules/bot.py).
+// Crypto: its five paper wallets (crypto/trend.py). The role lines are replaced by the bots' own rule texts on load.
 const ROOMS={
-stock:{tab:'The Council',sub:'Stock bot',house:'HOUSE OF THE COUNCIL',color:'#ffc83d',
- cast:{res:['Researcher','Digs up the trade idea','#4da3ff','circle'],skp:['Skeptic','Hunts for a reason to say no','#ff3b5c','triangle'],
-       ldr:['Leader','Makes the final call','#ffc83d','hex'],trd:['Trader','Only one allowed to place orders','#2ee59d','square']},
- order:['res','skp','trd','ldr'],gtitle:'Ideas killed'},
-crypto:{tab:'The Gauntlet',sub:'Crypto bot',house:'HOUSE OF THE GAUNTLET',color:'#38e1ff',
- cast:{sct:['Scout','Finds new Solana coins nonstop','#38e1ff','circle'],sig:['Signal','Scores the buy signal','#a78bfa','diamond'],
-       rug:['Rug Checker','Kills scams and rugs (RugCheck + GoPlus)','#ff3b5c','triangle'],rsk:['Risk Boss','Sizes the bet, sets the stops','#ffc83d','hex'],exe:['Executor','Places the paper trade','#2ee59d','square']},
- order:['sct','sig','rug','rsk','exe'],gtitle:'Graveyard · last 24 hours'},
+stock:{tab:'Stock bot',sub:'Alpaca paper · decides each weeknight',house:'HOUSE OF THE RULES',color:'#ffc83d',
+ cast:{trend:['Trend rule','The core: the 200-day average rule','#4da3ff','circle'],sig:['Signals','Buy and sell signals for each sleeve','#a78bfa','diamond'],
+       risk:['Risk guard','Stops, sizing, pause and account checks','#ff3b5c','triangle'],trd:['Trader','Sends the paper orders; they fill at the open','#2ee59d','square']},
+ order:['trend','sig','risk','trd'],gtitle:'On watch'},
+crypto:{tab:'Crypto bot',sub:'Kraken prices · decides each daily close',house:'HOUSE OF THE WALLETS',color:'#38e1ff',
+ cast:{trend:['Trend','Holds a coin while it closes above its 200-day average','#38e1ff','circle'],
+       breakout:['Breakout','Buys a 20-day high, sells a 10-day low','#a78bfa','diamond'],
+       sma50:['50-day','Holds a coin while it closes above its 50-day average','#ff8a3d','triangle'],
+       hold:['Hold','Buys once, never sells: the yardstick','#ffc83d','hex'],
+       basket:['Basket','The breakout rule on 20 big coins','#2ee59d','square']},
+ order:['trend','breakout','sma50','hold','basket'],gtitle:'Closest to a trade'},
 };
-const STAMP={go:['ENACTED','var(--go)'],kill:['KILLED','var(--die)'],win:['CASHED OUT','var(--go)'],loss:['STOPPED OUT','var(--die)'],stop:['STOP SET','var(--acc)']};
+const STAMP={buy:['BOUGHT','var(--go)'],sell:['SOLD','var(--acc)'],resize:['RESIZED','var(--acc)'],win:['CASHED OUT','var(--go)'],
+  loss:['CUT LOSS','var(--die)'],stop:['STOPPED OUT','var(--die)'],ok:['ALL CLEAR','var(--go)'],warn:['WARNING','var(--acc)'],
+  halt:['HALTED','var(--die)'],sellall:['SELL ALL','var(--die)'],skip:['NO TRADING','var(--dim)'],paused:['PAUSED','var(--acc)'],close:['CLOSE CHECKED','var(--acc)']};
+const GOOD=['buy','win','ok'],BAD=['loss','stop','halt','sellall'],stampOf=v=>STAMP[v]||STAMP.close;
+const money=(v,d)=>{v=+v;if(!isFinite(v))return '?';const a=Math.abs(v),n=d??(a>=1000?0:a>=1||a===0?2:null);
+  return (v<0?'-$':'$')+(n==null?String(+a.toPrecision(4)):a.toLocaleString('en-US',{minimumFractionDigits:n,maximumFractionDigits:n}))};
+const pct=(v,d=1)=>{v=+v||0;return (v>0?'+':v<0?'-':'')+Math.abs(v).toFixed(d)+'%'};
+const updown=v=>+v>0?'up':+v<0?'down':'';
+const clamp=(v,a)=>Math.round(Math.max(-a,Math.min(a,v)));
+const dayTag=d=>new Date(d+'T12:00:00Z').toLocaleDateString('en-US',{month:'short',day:'numeric',timeZone:'UTC'}).toUpperCase();
 
-// Stock ideas the council killed before trades were logged as table rows (from RESEARCH-LOG, Dec 3-4).
-const STOCK_EARLY=[
- {id:'s-early-PD',t:'2026-12-03T20:00:00-06:00',sym:'PD',v:'kill',out:['Dropped. Not chasing a gap.','flat'],lines:[
-  ['res','PD up 9–13% after hours. EPS $0.42 vs $0.36, full-year guide raised.',35],
-  ['skp','Revenue only grew 1.2%, and it\'s under its 20- and 50-day averages. An 11% gap into supply. REJECT.',-45],
-  ['ldr','Skeptic stands. PD is dropped.',-30]]},
- {id:'s-early-IOT',t:'2026-12-04T07:15:00-06:00',sym:'IOT',v:'kill',out:['Held cash. SPY fell 1.47% that day.','flat'],lines:[
-  ['res','IOT beat and raised: revenue $541.2M, up 30%. EPS $0.24 vs $0.19 expected.',35],
-  ['skp','Pre-market it\'s down about 2.2%. The gap already failed.',-25],
-  ['skp','Their own Q4 guide means growth slows to 23–24%. $455M of insider selling, zero buys. REJECT.',-30],
-  ['ldr','The company\'s own guide undercuts the thesis. Plan cancelled.',-35],
-  ['trd','Standing down. No order sent.',0]]}];
+// Stock bot (rules/state/dashboard.json): one fight per fill, plus last night's check (the lines of its Discord message).
+function parseStock(D){
+  const S=D.summary||{},W=D.watch||[],ev=[];
+  const engine=(W.find(w=>w.role==='core engine')||{}).symbol||'QQQ',safe=(W.find(w=>w.role==='core safe asset')||{}).symbol||'GLD';
+  ROOMS.stock.cast.trend[1]=`The core: ${engine} while it's above its 200-day average, else ${safe}`;
+  const ruleOf=id=>(W.find(w=>w.role==='sleeve '+id)||{}).rule||'';
+  for(const t of (D.trades||[]).slice().reverse()){
+    const sym=t.symbol||'?',q=Math.round(+t.qty||0),px=money(t.price,2),ret=t.ret==null?null:+t.ret*100,why=String(t.why||''),buy=t.side==='buy',L=[];
+    const sold=`Filled: sold ${q} ${sym} at ${px}`+(ret==null?'.':` (${pct(ret)}).`),res=ret==null?0:ret>0?20:-20;
+    let v;
+    if(why==='SELL_ALL'||t.role==='sell_all'){
+      L.push(['risk','SELL_ALL: the panic button was pressed, so everything sells at the open and the bot pauses.',-40],['trd',sold,res]);
+      v=ret==null?'sell':ret>0?'win':'loss'}
+    else if(t.role==='core'&&why==='core resize'){
+      L.push(buy?['risk',`${sym} is calmer again, so the core holds more of it (volatility control).`,15]
+                :['risk',`${sym} got jumpier than usual, so the core holds less of it (volatility control).`,-15],
+             ['trd',buy?`Filled: bought ${q} more ${sym} at ${px}.`:sold,buy?10:0]);v='resize'}
+    else if(t.role==='core'){
+      if(buy)L.push(['trend',`${engine} is ${sym===engine?'above':'below'} its 200-day average, so the core holds ${sym}.`,sym===engine?35:20],
+        ['risk','Positions match the records and the bot is not paused: cleared to buy.',10],['trd',`Filled: bought ${q} ${sym} at ${px}.`,15]);
+      else L.push(['trend',sym===engine?`${engine} fell below its 200-day average, so the core sells it and moves to ${safe}.`
+        :sym===safe?`${engine} is back above its 200-day average, so the core sells ${safe} and moves to ${engine}.`:`The core switches away from ${sym}.`,
+        sym===engine?-30:20],['trd',sold,0]);
+      v=buy?'buy':'sell'}
+    else if(buy){const r=ruleOf(t.id);
+      L.push(['sig',`${sym}: the ${t.id||'sleeve'} signal fired${r?` (it ${r})`:''}.`,35],['risk','Its stop-loss order goes in with the buy and is held at Alpaca.',5],
+        ['trd',`Filled: bought ${q} ${sym} at ${px}.`,15]);v='buy'}
+    else{const stop=/^stop/.test(why);
+      L.push(stop?['risk',why==='stop'?`The stop-loss sold ${sym}.`:`${sym}'s stop had stopped working and the price closed below it, so it sold at the open.`,-30]
+        :['sig',`${sym}: the ${t.id||'sleeve'} rule says sell (${why||'exit signal'}).`,-15],['trd',sold,res]);
+      v=stop?'stop':ret==null?'sell':ret>0?'win':'loss'}
+    const out=v==='buy'?[`Bought ${q} ${sym} at ${px}`,'flat']:v==='resize'?[`${buy?'Added':'Trimmed'} ${q} ${sym} at ${px}`,'flat']
+      :[(ret==null?'':pct(ret)+' · ')+`Sold ${q} ${sym} at ${px}`,ret==null?'flat':ret>0?'up':'down'];
+    ev.push({id:`s-${t.date}-${t.side}-${sym}-${q}-${t.price}`,kind:'trade',t:t.date+'T09:30:00-05:00',sym,v,lines:L,out})}
+  const N=D.last_run;
+  if(N&&N.date){const s=String(N.status||''),msgs=(N.msgs||[]).filter(m=>!/^Fill check/.test(m));
+    const v=s==='ok'?(S.paused?'paused':'ok'):/^skipped/.test(s)?'skip':/^SELL_ALL/.test(s)?'sellall':/^(HALTED|CRASHED)/.test(s)?'halt':'warn';
+    const by=m=>/^Core/.test(m)?'trend':/^Sleeve/.test(m)?'sig':/^Filled/.test(m)?'trd':'risk';
+    const push=m=>{const x=m.match(/\(([+-]?[\d.]+)% today/);return x?clamp(+x[1]*8,30):/\bBUY\b/.test(m)?20:/\bSELL\b/.test(m)?-15:0};
+    const L=msgs.slice(0,6).map(m=>[by(m),cap(m,200),push(m)]),core=msgs.find(m=>/^Core:/.test(m));
+    ev.push({id:`s-run-${N.date}-${s}`,kind:'check',t:(S.last_run===N.date&&S.updated_at)||N.date+'T20:31:00-05:00',sym:dayTag(N.date),v,
+      lines:L.length?L:[['risk',cap(s||'No message.',200),0]],out:[cap(core?core.replace(/^Core: /,'Core '):s,90),'flat']})}
+  ev.sort((a,b)=>new Date(a.t)-new Date(b.t));
+  const held={};for(const h of D.holdings||[])held[h.symbol]=(held[h.symbol]||0)+(+h.qty||0);
+  const grave=W.map(w=>{const h=held[w.symbol],said=w.said&&!/^Core:/.test(w.said)&&w.said!=='no signal tonight'?w.said.replace(/^Sleeve \S+: /,''):'';
+    const trend=w.role==='core engine'&&(w.said||'').match(new RegExp(w.symbol+' (above|below) its 200-day'));   // from last night's Core line
+    return {k:`${w.symbol} · ${w.role}`,sub:w.rule,tone:h||trend?.[1]==='above'?'up':trend?'down':'',
+      v:h?`holding ${h}`:trend?`${trend[1]} its 200-day`:said?cap(said,30):/^sleeve/.test(w.role)?'no signal':w.role==='market check'?'checked nightly':'not held'}});
+  return {events:ev,grave,updated:S.updated_at||'',gnote:'What the stock bot checks each night, and what it did with each one last night.',
+    stats:[['Equity',money(S.equity),''],['Since start',pct(S.change_pct,2),updown(S.change_pct)],
+      ['vs SPY',S.vs_spy_pts==null?'?':`${+S.vs_spy_pts>0?'+':''}${(+S.vs_spy_pts).toFixed(2)} pts`,updown(S.vs_spy_pts)],['Closed trades',`${S.closed??0} of 50`,'']]}}
 
-function parseStock(md){
-  const rows=md.split('\n').filter(l=>/^\|\s*\d{4}-\d\d-\d\d\s*\|/.test(l)).map(l=>l.split('|').slice(1,-1).map(s=>s.trim()));
-  const ev=rows.map((c,i)=>{const [date,act,sym0,,qty,price,stop,,,reason,skep,,result]=c;const A=(act||'').toUpperCase();
-    const sym=sym0&&sym0!=='—'&&sym0!=='-'?sym0:'NO TRADE';
-    const sp=/REJECT/i.test(skep)?-35:/WITH CHANGES/i.test(skep)?-10:/APPROVE/i.test(skep)?15:-10;
-    const lines=[];
-    if(reason)lines.push(['res',cap(reason,190),A==='BUY'?35:20]);
-    if(skep)lines.push(['skp',cap(skep,170),sp]);
-    let v='kill';
-    if(A==='BUY'){v='go';lines.push(['ldr',`Approved: ${qty} shares at $${price}, stop ${stop}. Trader, go.`,30]);lines.push(['trd',cap(result||'Order sent.',150),15])}
-    else if(/SELL|CLOSE|TRIM|STOP-HIT/.test(A)){v=/\+|profit|gain/i.test(result)&&!/-\$|loss/i.test(result)?'win':'loss';lines.push(['ldr',`${A==='STOP-HIT'?'Stop fired on':'Closing'} ${sym}.`,v==='win'?20:-20]);lines.push(['trd',cap(result,150),0])}
-    else if(A==='STOP'){v='stop';lines.push(['trd',`Stop set: ${stop}.`,10])}
-    else{lines.push(['ldr','No trade.',-30]);if(result)lines.push(['trd',cap(result,150),0])}
-    return {id:`s-${date}-${A}-${sym}-${i}`,t:date+'T12:00:00-06:00',sym,v,lines,out:[cap(result||(v==='kill'?'No order sent.':''),90),v==='win'?'up':v==='loss'?'down':'flat']}});
-  const eods=[...md.matchAll(/^Equity: \$([\d,.]+)/gm)],day=[...md.matchAll(/Trial day: (\d+) of 10/g)],gap=[...md.matchAll(/gap ([+-][\d.]+) pts/g)];
-  const buys=ev.filter(e=>e.v==='go').length;
-  const stats=[['Equity',eods.length?'$'+eods.at(-1)[1].replace(/\.00$/,''):'?',''],['Trial day',day.length?day.at(-1)[1]+' of 10':'?',''],
-    ['vs SPY since start',gap.length?gap.at(-1)[1]+' pts':'?',gap.length?(+gap.at(-1)[1]>=0?'up':'down'):''],['Trades passed',String(buys),'']];
-  const all=[...STOCK_EARLY,...ev].sort((a,b)=>a.t<b.t?-1:1);
-  const grave=all.filter(e=>e.v==='kill'&&e.sym!=='NO TRADE').map(e=>[e.sym+' · '+cap(e.out[0],40),1]);
-  grave.push(['Days with no trade',ev.filter(e=>e.sym==='NO TRADE').length]);
-  return {events:all,stats,grave,updated:''};
-}
+// Crypto bot (crypto/state/dashboard.json): one fight per paper buy or sell, plus the latest daily close (each wallet's value).
+function parseCrypto(D){
+  const S=(D.summary||[])[0]||{},Ws=D.wallets||[],key={},ev=[];
+  for(const w of Ws){key[w.wallet]=w.key;const c=ROOMS.crypto.cast[w.key];if(c&&w.rule)c[1]=w.rule}
+  const WHY={trend:['closed above its 200-day average','closed below its 200-day average'],sma50:['closed above its 50-day average','closed below its 50-day average'],
+    breakout:['closed above its highest close of the 20 days before','closed below its lowest close of the 10 days before']};
+  WHY.basket=WHY.breakout;
+  const usd=p=>`${p>=0?'+':'-'}$${Math.abs(p).toFixed(2)}`;
+  for(const t of (D.trades||[]).slice().reverse()){
+    const k=key[t.wallet]||'?',coin=t.coin||'?',px=money(t.price),buy=t.side==='BUY',pnl=t.pnl==null?null:+t.pnl,L=[];
+    if(k==='hold'&&buy)L.push(['hold',`Buy ${coin} once and never sell. Every other wallet has to beat this.`,25]);
+    else L.push([k,`${coin} ${(WHY[k]||['gave a buy signal','gave a sell signal'])[buy?0:1]}: ${buy?'buy':'sell'}.`,buy?35:-30]);
+    L.push([k,buy?`Paper buy: ${coin} at ${px}.`:`Paper sell: ${coin} at ${px}`+(pnl==null?'.':` (${usd(pnl)}).`),buy?15:pnl==null?0:pnl>0?20:-20]);
+    const v=buy?'buy':!pnl?'sell':pnl>0?'win':'loss';
+    ev.push({id:`c-${t.wallet}-${t.day}-${coin}-${t.side}`,kind:'trade',t:t.day+'T23:59:00Z',sym:coin,v,lines:L,
+      out:[`${t.wallet}: `+(buy?`bought ${coin} at ${px}`:(pnl==null?'':usd(pnl)+' · ')+`sold ${coin} at ${px}`),v==='win'?'up':v==='loss'?'down':'flat']})}
+  if(S.last_close&&Ws.length)ev.push({id:`c-close-${S.last_close}`,kind:'check',t:S.last_close+'T23:59:30Z',sym:dayTag(S.last_close),v:'close',
+    lines:Ws.map(w=>[w.key,`${w.wallet}: ${money(w.value,2)} (${pct(w.change_pct)}), ${+w.held?'holding '+(w.held_list||w.held):'all in cash'}.`,clamp((+w.change_pct||0)*3,15)]),
+    out:[`All wallets ${money(S.total,2)} (${pct(S.change_pct)})`,updown(S.change_pct)||'flat']});
+  ev.sort((a,b)=>new Date(a.t)-new Date(b.t));
+  const watch=D.watch||[],near=[];
+  for(const w of watch.filter(w=>w.held==='no'&&w.to_buy_pct!=null).sort((a,b)=>a.to_buy_pct-b.to_buy_pct)){   // one row per coin and buy line
+    const same=near.find(x=>x.coin===w.coin&&x.buy_at===w.buy_at&&x.rule===w.rule);
+    if(same)same.wallet+=' + '+w.wallet;else if(near.length<6)near.push({...w})}
+  const exits=watch.filter(w=>w.held==='yes'&&w.to_sell_pct!=null).sort((a,b)=>Math.abs(a.to_sell_pct)-Math.abs(b.to_sell_pct)).slice(0,3);
+  const mx=Math.max(1,...near.map(w=>+w.to_buy_pct));
+  const grave=[...exits.map(w=>({k:`${w.coin} · ${w.wallet}`,sub:`held · sells below ${money(w.sell_at)} (${w.rule})`,v:`${Math.abs(w.to_sell_pct).toFixed(1)}% drop sells`,tone:'down'})),
+    ...near.map(w=>({k:`${w.coin} · ${w.wallet}`,sub:`buys above ${money(w.buy_at)} (${w.rule})`,v:+w.to_buy_pct>0?`${(+w.to_buy_pct).toFixed(1)}% to go`:'at its buy line',bar:1-Math.max(0,w.to_buy_pct)/(mx*1.15)}))];
+  return {events:ev,grave,updated:S.updated_at||'',gnote:`How far each coin closed from its buy line, or a held coin from its sell line, at the ${S.last_close?dayTag(S.last_close):'last'} daily close.`,
+    stats:[['All wallets',money(S.total,2),''],['Since start',pct(S.change_pct),updown(S.change_pct)],['Coins held',`${S.held??0} of ${S.coins??0}`,''],
+      ['Trades',String(S.trades??(D.trades||[]).length),'']]}}
 
 function av(shape,c){
   const body={circle:'<circle cx="40" cy="44" r="28"/>',square:'<rect x="13" y="17" width="54" height="54" rx="11"/>',
@@ -345,7 +411,7 @@ function confetti(){if(reduce)return;const a=$('arena'),cols=['#2ee59d','#ffc83d
 // ---- boot sequence (once per visit)
 (()=>{let seen=false;try{seen=sessionStorage.getItem('wr-boot')==='1';sessionStorage.setItem('wr-boot','1')}catch(e){}
   if(reduce||seen)return;const b=$('boot'),t=$('bootTxt');b.hidden=false;let stop=false;
-  const L=['> BOOTING BOT WAR ROOM v2.0','> LINKING 3 BOTS ......... COUNCIL · GAUNTLET · PIT','> LOADING FIGHT LOGS ...... OK','> MODE ..................... PAPER MONEY','> ALL HOUSES ONLINE','','  ▶ ENTERING THE ARENA'];
+  const L=['> BOOTING BOT WAR ROOM v3.0','> LINKING 2 BOTS ......... STOCK · CRYPTO','> LOADING TRADE LOGS ...... OK','> MODE ..................... PAPER MONEY','> ALL HOUSES ONLINE','','  ▶ ENTERING THE ARENA'];
   const end=()=>{if(stop)return;stop=true;b.animate([{opacity:1,filter:'none'},{opacity:0,filter:'blur(6px) brightness(3)'}],{duration:450}).onfinish=()=>b.remove()};
   b.addEventListener('click',end);let i=0,j=0;
   const step=()=>{if(stop)return;if(i>=L.length){t.textContent=L.join('\n');setTimeout(end,350);return}t.textContent=L.slice(0,i).join('\n')+(i?'\n':'')+L[i].slice(0,j)+'█';
@@ -364,7 +430,7 @@ $('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)l
 
 function place(){const ids=R.order,n=ids.length;const ang=n===4?[-135,-45,45,135]:ids.map((_,i)=>-90+i*360/n);
   $('agents').innerHTML=ids.map((id,i)=>{const [nm,,c,sh]=R.cast[id],a=ang[i]*Math.PI/180;
-    const x=50+Math.cos(a)*38,y=45+Math.sin(a)*(n===4?33:35);
+    const x=50+Math.cos(a)*38,y=n===4?45+Math.sin(a)*33:47+Math.sin(a)*34;   // 5 fighters: ring round the core, clear of the house label
     return `<div class="agent" id="ag-${id}" style="left:${x}%;top:${y}%;--c:${c};--d:${-i*.6}s">${av(sh,c)}<div class="nm">${esc(nm)}</div></div>`}).join('')}
 
 function setMeter(v){meter=Math.max(-100,Math.min(100,v));const f=$('fill');
@@ -406,7 +472,7 @@ async function fight(C,live){const id=++RID;cur=C;curLive=!!live;markFeed();
   $('sym').textContent=C.sym;$('sym').style.fontSize=C.sym.length>7?'14px':C.sym.length>5?'17px':'';$('symsub').textContent=live?'LIVE':ago(C.t);
   const tag=$('casetag');tag.className='casetag'+(live?' live':'');tag.textContent=live?'● LIVE':'REPLAY · '+ago(C.t);
   try{
-    $('introS').textContent=C.sym;$('introK').textContent=live?'● LIVE · JUST HAPPENED':(C.sym==='THE CULL'?'REPLAY · ROUND OF ELIMINATIONS':'REPLAY · '+ago(C.t).toUpperCase());
+    $('introS').textContent=C.sym;$('introK').textContent=live?'● LIVE · JUST HAPPENED':(C.kind==='check'?(room==='crypto'?'DAILY CLOSE · ':'NIGHTLY CHECK · '):'REPLAY · ')+ago(C.t).toUpperCase();
     if(!reduce)$('intro').animate([{opacity:0},{opacity:1,offset:.15},{opacity:1,offset:.8},{opacity:0}],{duration:(live?2200:1500)/speed,fill:'forwards'});
     $('arena').classList.toggle('livepulse',!!live);live?sfx.siren():sfx.whoosh();
     await wait(live?2200:1500,id);
@@ -417,14 +483,14 @@ async function fight(C,live){const id=++RID;cur=C;curLive=!!live;markFeed();
         const ag=$('ag-'+w);if(push<0&&ag&&!reduce)ag.animate([{marginLeft:'0'},{marginLeft:'-6px'},{marginLeft:'6px'},{marginLeft:'0'}],{duration:260})}
       await type(text,id);await wait(Math.max(1300,text.length*32),id)}
     document.querySelectorAll('.agent').forEach(a=>a.classList.remove('on'));beam(null);
-    const [word,col]=STAMP[C.v]||STAMP.go,good=C.v==='go'||C.v==='win',st=$('stamp');
-    st.textContent=word;st.style.color=col;setMeter(good?Math.max(meter,60):C.v==='stop'?meter:Math.min(meter,-60));
+    const [word,col]=stampOf(C.v),good=GOOD.includes(C.v),bad=BAD.includes(C.v),st=$('stamp');
+    st.textContent=word;st.style.color=col;setMeter(good?Math.max(meter,60):bad?Math.min(meter,-60):meter);
     if(reduce)st.style.opacity=1;
     else{st.animate([{transform:'translate(-50%,-50%) rotate(-10deg) scale(3)',opacity:0},{transform:'translate(-50%,-50%) rotate(-10deg) scale(1)',opacity:1}],{duration:280,easing:'cubic-bezier(.3,1.6,.6,1)',fill:'forwards'});
       st.classList.remove('glitchy');void st.offsetWidth;st.classList.add('glitchy');
-      setTimeout(()=>{sfx.boom();flash(good?'rgba(46,229,157,.55)':C.v==='stop'?'rgba(255,200,61,.5)':'rgba(255,59,92,.6)');
-        if(good){confetti();setTimeout(sfx.win,150)}else if(C.v!=='stop'){crack();sfx.kill()}},230);
-      setTimeout(()=>{$('arena').animate([{transform:'translate(0,0)'},{transform:'translate(-8px,5px)'},{transform:'translate(7px,-6px)'},{transform:'translate(-4px,3px)'},{transform:'translate(0,0)'}],{duration:320});burst(good?'#2ee59d':C.v==='stop'?'#ffc83d':'#ff3b5c')},240)}
+      setTimeout(()=>{sfx.boom();flash(good?'rgba(46,229,157,.55)':bad?'rgba(255,59,92,.6)':'rgba(255,200,61,.5)');
+        if(good){confetti();setTimeout(sfx.win,150)}else if(bad){crack();sfx.kill()}},230);
+      setTimeout(()=>{$('arena').animate([{transform:'translate(0,0)'},{transform:'translate(-8px,5px)'},{transform:'translate(7px,-6px)'},{transform:'translate(-4px,3px)'},{transform:'translate(0,0)'}],{duration:320});burst(good?'#2ee59d':bad?'#ff3b5c':'#ffc83d')},240)}
     const o=C.out||['',''];
     $('result').innerHTML=`<span class="muted">RESULT ▸</span> <span class="${o[1]==='up'?'up':o[1]==='down'?'down':''}">${esc(o[0])}</span>`;
     await wait(live?6000:4200,id);
@@ -437,36 +503,37 @@ function next(){const q=liveQ[room];
   histI=(histI+1)%h.length;fight(h[histI],false)}
 function jump(d){const h=hist();if(!h.length)return;histI=((histI<0?0:histI)+d+h.length)%h.length;fight(h[histI],false)}
 function idle(){RID++;cur=null;curLive=false;$('sym').textContent='…';$('symsub').textContent='waiting';$('casetag').className='casetag';$('casetag').textContent='';
-  $('who').innerHTML='';$('line').textContent=DATA[room]?'No fights yet. The next trade will play here live.':'Loading your bots…';$('result').textContent=''}
+  $('who').innerHTML='';$('line').textContent=DATA[room]?'No trades yet. The next one plays here live.':'Loading your bots…';$('result').textContent=''}
 
 function badge(k){const n=liveQ[k].length,b=$('b-'+k);if(!b)return;b.hidden=!n;b.textContent=n}
 
 function renderSide(){const D=DATA[room];
   $('stats').innerHTML=(D?.stats||[]).map(([l,v,t])=>`<div class="stat"><small>${esc(l)}</small><b class="${t==='up'?'up':t==='down'?'down':''}">${esc(v)}</b></div>`).join('');
   const evs=(D?.events||[]).slice().reverse();
-  $('feed').innerHTML=evs.length?evs.slice(0,20).map(c=>`<button data-id="${esc(c.id)}"><span class="s">${esc(c.sym)}</span><span class="o">${esc(c.out?.[0]||'')}</span><span class="tm">${esc(ago(c.t))}</span><span class="chip ${esc(c.v)}">${esc((STAMP[c.v]||STAMP.go)[0])}</span></button>`).join(''):'<p class="empty">No fights yet.</p>';
+  $('feed').innerHTML=evs.length?evs.slice(0,20).map(c=>`<button data-id="${esc(c.id)}"><span class="s">${esc(c.sym)}</span><span class="o">${esc(c.out?.[0]||'')}</span><span class="tm">${esc(ago(c.t))}</span><span class="chip ${esc(c.v)}">${esc(stampOf(c.v)[0])}</span></button>`).join(''):'<p class="empty">No trades yet.</p>';
   markFeed();
-  const g=(D?.grave||[]).filter(x=>x&&x[0]),mx=Math.max(1,...g.map(x=>+x[1]||0));
-  $('gtitle').textContent=R.gtitle;
-  $('grave').innerHTML=g.length?g.map(([l,n])=>`<div class="gr"><span>☠ ${esc(l)}</span><b>${(+n||0).toLocaleString()}</b><div class="bar"><i style="width:${Math.max(3,(+n||0)/mx*100)}%"></i></div></div>`).join(''):'<p class="empty">Nothing killed yet.</p>'}
+  const g=D?.grave||[];$('gtitle').textContent=R.gtitle;
+  $('grave').innerHTML=(g.length?g.map(r=>`<div class="gr"><span>${esc(r.k)}${r.sub?`<small>${esc(r.sub)}</small>`:''}</span><b class="${r.tone==='up'?'up':r.tone==='down'?'down':''}">${esc(r.v)}</b>`+
+    (r.bar!=null?`<div class="bar"><i style="width:${Math.max(3,Math.min(100,r.bar*100)).toFixed(0)}%"></i></div>`:'')+'</div>').join(''):'<p class="empty">Nothing on watch yet.</p>')+
+    (D?.gnote?`<p class="gnote">${esc(D.gnote)}</p>`:'')}
 
 function render(){R=ROOMS[room];document.body.dataset.room=room;
   document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.r===room));
   $('house').textContent=R.house;place();renderSide();histI=-1;next()}
 
 function renderBoard(){
-  $('board').innerHTML=Object.entries(ROOMS).map(([k,r],i)=>{const D=DATA[k],s=D?.stats||[];
-    const val=s[0]?.[1]||'…',chg=s[k==='stock'?2:1];const ex=(D?.events||[]).filter(e=>e.v==='win'||e.v==='loss').reverse();
-    let streak=0;for(const e of ex){if(e.v==='win')streak++;else break}
+  $('board').innerHTML=Object.entries(ROOMS).map(([k,r],i)=>{const D=DATA[k],s=D?.stats||[],ev=D?.events||[];
+    const val=s[0]?.[1]||'…',chg=s[1],n=ev.filter(e=>e.kind==='trade').length;
+    let streak=0;for(const e of ev.filter(e=>['win','loss','stop'].includes(e.v)).reverse()){if(e.v==='win')streak++;else break}
     return `<button data-r="${k}" style="--c:${r.color};--dl:${i*1.3}s"><small>${esc(r.tab.toUpperCase())}</small><b>${esc(val)}</b>`+
       `<span class="${chg?.[2]==='up'?'up':chg?.[2]==='down'?'down':''}">${esc(chg?.[1]||'')}</span> `+
-      `<span>${streak>=2?`<em class="hot">🔥 ${streak} win streak</em>`:`${(D?.events||[]).length} fights`}</span></button>`}).join('')}
+      `<span>${streak>=2?`<em class="hot">🔥 ${streak} win streak</em>`:`${n} trade${n===1?'':'s'}`}</span></button>`}).join('')}
 $('board').addEventListener('click',e=>{const b=e.target.closest('button');if(b)location.hash=b.dataset.r});
 function tape(){renderBoard();const out=[];
   for(const [k,r] of Object.entries(ROOMS)){const D=DATA[k];if(!D)continue;
-    if(D.stats?.[0])out.push(`${r.sub.toUpperCase()} ${D.stats[0][1]}`);
-    for(const e of (D.events||[]).slice(-4).reverse())out.push(`${e.sym} ${(STAMP[e.v]||STAMP.go)[0]}${e.out?.[1]!=='flat'&&e.out?.[0]?' · '+e.out[0]:''}`)}
-  if(out.length)$('tape').innerHTML=[...out,...out].map(t=>`<span class="${/STOPPED|KILLED|-\$|−/.test(t)?'down':/CASHED|\+/.test(t)?'up':''}">◆ ${esc(cap(t,60))}</span>`).join('')}
+    if(D.stats?.[0])out.push(`${r.tab.toUpperCase()} ${D.stats[0][1]} ${D.stats[1]?.[1]||''}`.trim());
+    for(const e of (D.events||[]).slice(-4).reverse())out.push(`${e.sym} ${stampOf(e.v)[0]}${e.out?.[0]?' · '+e.out[0]:''}`)}
+  if(out.length)$('tape').innerHTML=[...out,...out].map(t=>`<span class="${/STOPPED|CUT LOSS|HALTED|SELL ALL|-\$|-\d/.test(t)?'down':/CASHED|BOUGHT|ALL CLEAR|\+/.test(t)?'up':''}">◆ ${esc(cap(t,70))}</span>`).join('')}
 
 function ingest(k,D){if(!D)return;const prev=DATA[k];DATA[k]=D;
   for(const e of D.events||[]){if(seen.has(e.id))continue;seen.add(e.id);if(!firstLoad&&prev)liveQ[k].push(e)}
@@ -474,31 +541,32 @@ function ingest(k,D){if(!D)return;const prev=DATA[k];DATA[k]=D;
 
 // ------------- polling GitHub (public repo, no login): one tiny request per check, files only when something changed
 let sha='',lastOk=0,errMsg='',limitLeft=60,timer=0;
-async function getJSON(u){const r=await fetch(u);if(!r.ok)throw new Error(r.status);return r.json()}
-async function load(s){const base=`https://raw.githubusercontent.com/${OWNER}/${REPO}/${s}/`;
-  const [c,st]=await Promise.allSettled([getJSON(base+'warroom/live/crypto.json'),fetch(base+'old-bot/memory/TRADE-LOG.md').then(r=>{if(!r.ok)throw 0;return r.text()})]);
-  if(c.status==='fulfilled')ingest('crypto',c.value);
-  if(st.status==='fulfilled')ingest('stock',parseStock(st.value));
+async function getJSON(u){const r=await fetch(u,{cache:'no-cache'});if(!r.ok)throw new Error(r.status);return r.json()}
+function take(k,res,parse){if(res.status!=='fulfilled')return;try{ingest(k,parse(res.value))}catch(e){console.warn('War Room: could not read the',k,'bot:',e)}}
+async function load(base){
+  const [s,c]=await Promise.allSettled([getJSON(base+'rules/state/dashboard.json'),getJSON(base+'crypto/state/dashboard.json')]);
+  take('stock',s,parseStock);take('crypto',c,parseCrypto);
   const wasFirst=firstLoad;firstLoad=false;tape();
   if(wasFirst){render();return}
   renderSide();
   if(liveQ[room].length&&!curLive)next();        // a new trade cuts into any replay right away
 }
 async function poll(){clearTimeout(timer);
+  if(LOCAL){await load('../');errMsg='';lastOk=Date.now();paint();timer=setTimeout(poll,30000);return}
   try{const r=await fetch(`https://api.github.com/repos/${OWNER}/${REPO}/commits/main`,{cache:'no-cache',headers:{Accept:'application/vnd.github.sha'}});
     limitLeft=+(r.headers.get('x-ratelimit-remaining')??limitLeft);
     if(r.status===403||r.status===429){errMsg='GitHub says slow down. Checking again soon.';const reset=+(r.headers.get('x-ratelimit-reset')||0)*1000;
       timer=setTimeout(poll,Math.max(60000,reset-Date.now()+2000));paint();return}
     if(!r.ok)throw new Error(r.status);
     const s=(await r.text()).trim();errMsg='';lastOk=Date.now();
-    if(s&&s!==sha){sha=s;await load(s)}
+    if(s&&s!==sha){sha=s;await load(`https://raw.githubusercontent.com/${OWNER}/${REPO}/${s}/`)}
   }catch(e){errMsg="Can't reach GitHub. Retrying…";if(firstLoad)idle()}
   paint();
   const every=document.hidden?180000:limitLeft>40?30000:limitLeft>15?60000:120000;
   timer=setTimeout(poll,every)}
 function paint(){const a=lastOk?Math.round((Date.now()-lastOk)/1000):null;
   $('status').querySelector('.dot').className='dot '+(errMsg&&(!lastOk||a>150)?'err':lastOk?'on':'');
-  const ups=['crypto'].map(k=>DATA[k]?.updated?`${ROOMS[k].sub.split(' ')[0].replace('Meme','Meme coin')} bot ${ago(DATA[k].updated)}`:'').filter(Boolean).join(' · ');
+  const ups=Object.keys(ROOMS).map(k=>{const t=DATA[k]?.updated&&ago(DATA[k].updated);return t?`${ROOMS[k].tab.toLowerCase()} ${t}`:''}).filter(Boolean).join(' · ');
   $('stxt').textContent=errMsg&&(!lastOk||a>150)?errMsg:lastOk?`LIVE · checked ${a<5?'just now':a+'s ago'}${ups?' · last update: '+ups:''}`:'Connecting to your bots…'}
 setInterval(paint,1000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)poll()});
