@@ -28,11 +28,16 @@ def bars(n=400, end="2026-12-07", trend=0.001, seed=0, syms=("QQQ", "GLD", "SPY"
 
 
 class FakeBroker:
+    """Alpaca stand-in. Orders report "filled" when asked, unless self.status says otherwise; stop orders and the
+    stops of buy orders start working ("held"/"new"). Like Alpaca, it refuses a second order with a name (cid) it
+    already has; `refuse` holds (side, symbol, type) orders it refuses."""
     def __init__(self, b, equity=100_000, last=100_000, positions=None):
         self.b, self.eq, self.last = b, equity, last
         self.pos = positions or {}
         self.orders, self.status = {}, {}
         self.cancelled = []
+        self.refuse = set()
+        self.by_cid, self.filled = {}, set()
 
     def clock(self):
         return {"is_open": False}
@@ -46,32 +51,54 @@ class FakeBroker:
     def positions(self):
         return dict(self.pos)
 
-    def _new(self, **o):
+    def _new(self, cid=None, **o):
+        if cid and cid in self.by_cid:
+            raise RuntimeError("Alpaca POST /v2/orders -> 422: client_order_id must be unique")
+        if (o["side"], o["symbol"], o.get("type", "market")) in self.refuse:
+            raise RuntimeError("Alpaca POST /v2/orders -> 403: insufficient qty available for order")
         oid = f"o{len(self.orders) + 1}"
-        o["id"] = oid
-        if o.get("stop_price"):
+        o.update(id=oid, client_order_id=cid)
+        if o.get("type") == "stop":
+            self.status[oid] = {"status": "new", "stop_price": f"{o['stop_price']:.2f}", "filled_qty": "0"}
+        elif o.get("stop_price"):
             o["legs"] = [{"id": oid + "-stop"}]
+            self.status[oid + "-stop"] = {"status": "held", "stop_price": f"{o['stop_price']:.2f}", "filled_qty": "0"}
         self.orders[oid] = o
+        if cid:
+            self.by_cid[cid] = oid
         return o
 
-    def buy(self, symbol, qty, stop_price=None):
-        return self._new(side="buy", symbol=symbol, qty=qty, stop_price=stop_price)
+    def buy(self, symbol, qty, stop_price=None, cid=None):
+        return self._new(side="buy", symbol=symbol, qty=qty, stop_price=stop_price, cid=cid)
 
-    def sell(self, symbol, qty):
-        return self._new(side="sell", symbol=symbol, qty=qty)
+    def sell(self, symbol, qty, cid=None):
+        return self._new(side="sell", symbol=symbol, qty=qty, cid=cid)
+
+    def stop_sell(self, symbol, qty, stop_price, cid=None):
+        return self._new(side="sell", symbol=symbol, qty=qty, stop_price=stop_price, type="stop", cid=cid)
+
+    def order_by_cid(self, cid):
+        return self.order(self.by_cid[cid]) if cid in self.by_cid else None
 
     def cancel(self, oid):
         self.cancelled.append(oid)
+        st = self.status.get(oid)
+        if st and st.get("status") != "filled":
+            st["status"] = "canceled"
 
     def order(self, oid):
         if oid in self.status:
-            return self.status[oid]
+            return dict(self.status[oid], id=oid)
         o = self.orders[oid]
-        return {"status": "filled", "filled_qty": o["qty"], "filled_avg_price": "100", "legs": o.get("legs"),
+        return {"id": oid, "status": "filled", "filled_qty": o["qty"], "filled_avg_price": "100", "legs": o.get("legs"),
                 "filled_at": "2026-12-08T14:30:00Z"}
 
     def fill_all(self):
-        for o in self.orders.values():
+        """The next open: every market order not filled yet fills (stops keep waiting)."""
+        for oid, o in self.orders.items():
+            if oid in self.filled or o.get("type") == "stop" or oid in self.status:
+                continue
+            self.filled.add(oid)
             q = int(o["qty"]) * (1 if o["side"] == "buy" else -1)
             self.pos[o["symbol"]] = self.pos.get(o["symbol"], 0) + q
             if self.pos[o["symbol"]] == 0:
@@ -93,7 +120,8 @@ class RulesTests(unittest.TestCase):
 
     def bot(self, broker, day="2026-12-07"):
         return Bot(broker, state_dir=self.tmp / "state", approved_path=self.ap, pause_path=self.tmp / "PAUSE",
-                   sell_all_path=self.tmp / "SELL_ALL", today=pd.Timestamp(day).date(), notify=self.sent.append)
+                   sell_all_path=self.tmp / "SELL_ALL", today=pd.Timestamp(day).date(), notify=self.sent.append,
+                   sleep=lambda s: None)
 
     def test_signals_block_matches_backtest(self):
         a = sync_signals.block(sync_signals.SRC.read_text())
@@ -324,6 +352,214 @@ class RulesTests(unittest.TestCase):
         self.assertEqual("\n".join(parts), msg)
         self.assertEqual(chunks("short"), ["short"])
         self.assertTrue(all(len(p) <= 1900 for p in chunks("y" * 5000)))
+
+
+def hold_state(tmp, core=None, sleeves=None, **extra):
+    """Writes a state.json in which the bot already holds `core` ({"symbol", "qty"}) and `sleeves`."""
+    st = pathlib.Path(tmp) / "state"
+    st.mkdir(parents=True, exist_ok=True)
+    (st / "state.json").write_text(json.dumps(dict({"core": core or {"symbol": None, "qty": 0}, "sleeves": sleeves or {},
+                                                    "pending": [], "start_equity": 100000.0}, **extra)))
+
+
+class SafetyTests(unittest.TestCase):
+    """Plumbing added 2026-12-11 (no rule changed): crashes, refused orders, re-runs, stops, SELL_ALL, late starts."""
+    setUp = RulesTests.setUp
+    bot = RulesTests.bot
+
+    def state(self):
+        return json.loads((self.tmp / "state" / "state.json").read_text())
+
+    def sleeve(self, fb, stop_status="new", stop_px=None, qty=50):
+        """The bot holds 50 XLF in the XLF-dip sleeve, with stop order s1 in the given state at Alpaca."""
+        px = float(fb.b["C"]["XLF"].iloc[-1])
+        stop_px = round(px * 0.92, 2) if stop_px is None else stop_px
+        hold_state(self.tmp, sleeves={"XLF-dip": {"symbol": "XLF", "qty": qty, "entry_px": px, "entry_date": "2026-12-03",
+                                                  "stop_order": "s1", "stop_px": stop_px}})
+        fb.pos["XLF"] = qty
+        fb.status["s1"] = {"status": stop_status, "stop_price": f"{stop_px:.2f}", "filled_qty": "0"}
+        return stop_px
+
+    def no_signals(self, exit=False):
+        from unittest import mock
+        return mock.patch.multiple(sg, entry_signal=mock.Mock(side_effect=lambda k, c, p: pd.Series(False, index=c.index)),
+                                   exit_signal=mock.Mock(side_effect=lambda k, c, p: pd.Series(exit, index=c.index)))
+
+    def test_crash_saves_orders_already_sent_and_alerts(self):
+        import contextlib
+        import io
+        from unittest import mock
+        from rules.bot import run_safely
+        fb = FakeBroker(bars(trend=0.002))
+        with mock.patch.object(Bot, "do_sleeves", side_effect=RuntimeError("boom")), \
+                contextlib.redirect_stderr(io.StringIO()):
+            status, code = run_safely(self.bot(fb))
+        self.assertEqual((status, code), ("CRASHED", 1))
+        self.assertEqual([p["symbol"] for p in self.state()["pending"]], ["QQQ"])   # the core buy sent before the crash
+        self.assertIn("2026-12-07 CRASHED", (self.tmp / "state" / "runs.log").read_text())
+        self.assertIn("ALERT: The run stopped with an error: RuntimeError: boom", self.sent[-1])
+        # the next night the order is found and filled normally: no "foreign position" halt
+        fb.fill_all()
+        fb.b = bars(trend=0.002, end="2026-12-08")
+        self.assertIn(self.bot(fb, "2026-12-08").run(), ("ok", "warning"))
+        self.assertEqual(self.state()["core"]["symbol"], "QQQ")
+
+    def test_refused_order_is_reported_and_the_run_goes_on(self):
+        fb = FakeBroker(bars(trend=0.002))
+        fb.refuse.add(("buy", "QQQ", "market"))
+        self.assertEqual(self.bot(fb).run(), "warning")
+        self.assertIn("ALERT: Core buy QQQ: Alpaca refused the order", self.sent[-1])
+        self.assertIn("Scorecard:", self.sent[-1])                       # the rest of the night still ran
+        self.assertEqual(self.state()["pending"], [])
+
+    def test_core_switch_never_buys_when_the_old_core_cannot_be_sold(self):
+        fb = FakeBroker(bars(trend=0.002), positions={"GLD": 100})        # QQQ trending up: switch GLD -> QQQ
+        hold_state(self.tmp, core={"symbol": "GLD", "qty": 100})
+        fb.refuse.add(("sell", "GLD", "market"))
+        self.bot(fb).run()
+        self.assertEqual(fb.orders, {})                                   # holding both would mean borrowing
+        self.assertIn("not buying QQQ tonight, because selling GLD was refused", self.sent[-1])
+
+    def test_second_run_the_same_night_never_sends_an_order_twice(self):
+        fb = FakeBroker(bars(trend=0.002))
+        self.bot(fb).run()
+        n = len(fb.orders)
+        self.assertTrue(n)
+        self.assertTrue(all(o["client_order_id"].startswith("rb-2026-12-07-") for o in fb.orders.values()))
+        for oid in fb.orders:                                             # the market is closed: nothing filled yet
+            fb.status.setdefault(oid, {"status": "accepted", "filled_qty": "0"})
+        (self.tmp / "state" / "state.json").unlink()                     # as if the first run's state was lost
+        self.bot(fb).run()
+        self.assertEqual(len(fb.orders), n)                               # Alpaca refused the repeats...
+        self.assertEqual(len(self.state()["pending"]), n)                 # ...and the bot kept the first orders
+        self.assertIn("already sent under the same name earlier tonight", self.sent[-1])
+        self.bot(fb).run()                                                # a third run, state kept this time
+        self.assertEqual(len(fb.orders), n)
+        self.assertEqual(len(self.state()["pending"]), n)
+        b = self.bot(fb)
+        b.pend(fb.orders["o1"], side="buy", symbol="QQQ", role="core")    # an order already waited for
+        self.assertEqual(len(b.state["pending"]), n)
+
+    def test_new_sleeve_records_its_stop_and_reports_it(self):
+        from unittest import mock
+        fb = FakeBroker(bars(trend=0.002))
+        with mock.patch.object(sg, "entry_signal", side_effect=lambda k, c, p: pd.Series(True, index=c.index)):
+            self.bot(fb).run()
+        buy = next(o for o in fb.orders.values() if o["symbol"] == "XLF")
+        self.assertTrue(buy["stop_price"])
+        fb.fill_all()
+        fb.b = bars(trend=0.002, end="2026-12-08")
+        with self.no_signals():
+            self.bot(fb, "2026-12-08").run()
+        rec = self.state()["sleeves"]["XLF-dip"]
+        self.assertEqual(rec["stop_order"], buy["id"] + "-stop")
+        self.assertAlmostEqual(rec["stop_px"], round(buy["stop_price"], 2))
+        self.assertIn(f"Stops held at Alpaca: XLF-dip sells {rec['qty']} XLF at ${rec['stop_px']:.2f}.", self.sent[-1])
+
+    def test_stop_alpaca_cancelled_is_put_back(self):
+        fb = FakeBroker(bars(trend=0.002))
+        stop_px = self.sleeve(fb, stop_status="canceled")
+        with self.no_signals():
+            self.assertEqual(self.bot(fb).run(), "warning")
+        stops = [o for o in fb.orders.values() if o.get("type") == "stop"]
+        self.assertEqual([(o["symbol"], o["qty"], o["stop_price"]) for o in stops], [("XLF", 50, stop_px)])
+        self.assertEqual(self.state()["sleeves"]["XLF-dip"]["stop_order"], stops[0]["id"])
+        self.assertIn("XLF-dip: its stop was canceled at Alpaca, so the bot placed it again", self.sent[-1])
+        self.assertFalse([o for o in fb.orders.values() if o["symbol"] == "XLF" and o.get("type") != "stop"])
+
+    def test_dead_stop_with_the_price_below_it_sells_at_the_open(self):
+        fb = FakeBroker(bars(trend=0.002))
+        self.sleeve(fb, stop_status="expired", stop_px=float(fb.b["C"]["XLF"].iloc[-1]) + 1)
+        with self.no_signals():
+            self.bot(fb).run()
+        sells = [o for o in fb.orders.values() if o["symbol"] == "XLF"]
+        self.assertEqual([(o["side"], o.get("type", "market"), o["qty"]) for o in sells], [("sell", "market", 50)])
+        self.assertEqual([x["why"] for x in self.state()["pending"] if x["symbol"] == "XLF"],
+                         ["stop (it had stopped working)"])
+
+    def test_working_stop_is_left_alone(self):
+        fb = FakeBroker(bars(trend=0.002))
+        self.sleeve(fb)
+        with self.no_signals():
+            self.bot(fb).run()
+        self.assertFalse([o for o in fb.orders.values() if o["symbol"] == "XLF"])
+        self.assertEqual(fb.cancelled, [])
+
+    def test_exit_cancels_the_stop_first_and_puts_it_back_if_the_sell_is_refused(self):
+        fb = FakeBroker(bars(trend=0.002))
+        stop_px = self.sleeve(fb)
+        with self.no_signals(exit=True):                                 # the rule says sell tonight
+            self.bot(fb).run()
+        self.assertEqual(fb.cancelled, ["s1"])
+        self.assertEqual([o["side"] for o in fb.orders.values() if o["symbol"] == "XLF"], ["sell"])
+        # same night, but Alpaca refuses the sell: the stop comes back, never shares without one
+        other = FakeBroker(bars(trend=0.002))
+        self.tmp = pathlib.Path(tempfile.mkdtemp())
+        self.ap = self.tmp / "approved.json"
+        self.ap.write_text(json.dumps(APPROVED))
+        self.sleeve(other)
+        other.refuse.add(("sell", "XLF", "market"))
+        with self.no_signals(exit=True):
+            self.bot(other).run()
+        stops = [o for o in other.orders.values() if o.get("type") == "stop"]
+        self.assertEqual([(o["qty"], o["stop_price"]) for o in stops], [(50, stop_px)])
+        self.assertEqual(self.state()["sleeves"]["XLF-dip"]["stop_order"], stops[0]["id"])
+        self.assertIn("Sleeve XLF-dip sell: Alpaca refused the order", self.sent[-1])
+
+    def test_sell_all_works_even_when_positions_dont_match(self):
+        fb = FakeBroker(bars(trend=0.002), positions={"GLD": 10, "TSLA": 5})   # TSLA: the bot never bought it
+        hold_state(self.tmp, core={"symbol": "GLD", "qty": 10})
+        (self.tmp / "SELL_ALL").write_text("x")
+        self.assertTrue(self.bot(fb).run().startswith("SELL_ALL"))
+        self.assertEqual(sorted((o["side"], o["symbol"], o["qty"]) for o in fb.orders.values()),
+                         [("sell", "GLD", 10), ("sell", "TSLA", 5)])
+        self.assertTrue((self.tmp / "PAUSE").exists())
+        self.assertFalse((self.tmp / "SELL_ALL").exists())
+        fb.fill_all()                                                    # sold at the next open
+        fb.b = bars(trend=0.002, end="2026-12-08")
+        st = self.bot(fb, "2026-12-08").run()
+        self.assertFalse(st.startswith("HALTED"))
+        self.assertEqual(self.state()["core"], {"symbol": None, "qty": 0})
+        self.assertIn("Sold 5 TSLA at $100.00 (SELL_ALL)", self.sent[-1])
+
+    def test_sell_all_logs_sleeve_results_for_the_scorecard(self):
+        fb = FakeBroker(bars(trend=0.002))
+        self.sleeve(fb)
+        (self.tmp / "SELL_ALL").write_text("x")
+        with self.no_signals():
+            self.bot(fb).run()
+        self.assertEqual(fb.cancelled, ["s1"])                           # the stop goes first
+        fb.fill_all()
+        fb.b = bars(trend=0.002, end="2026-12-08")
+        with self.no_signals():
+            self.bot(fb, "2026-12-08").run()
+        self.assertEqual(self.state()["sleeves"], {})
+        self.assertIn("1/50 closed trades", self.sent[-1])
+
+    def late(self, now, end):
+        tmp = pathlib.Path(tempfile.mkdtemp())
+        fb, sent = FakeBroker(bars(trend=0.002, end=end)), []
+        st = Bot(fb, state_dir=tmp / "state", approved_path=self.ap, pause_path=tmp / "PAUSE", sell_all_path=tmp / "SELL_ALL",
+                 notify=sent.append, now=now, sleep=lambda s: None).run()
+        return st, fb, sent, tmp
+
+    def test_run_github_started_after_midnight_still_acts_on_the_last_close(self):
+        from rules.bot import ET
+        import datetime as dt
+        st, fb, sent, tmp = self.late(dt.datetime(2026, 12, 8, 0, 40, tzinfo=ET), "2026-12-07")   # Tue 12:40 AM
+        self.assertEqual(st, "ok")
+        self.assertTrue(fb.orders)
+        self.assertTrue((tmp / "state" / "runs.log").read_text().startswith("2026-12-07 ok"))
+        self.assertIn("Late start", sent[-1])
+        self.assertTrue(all("-2026-12-07-" in o["client_order_id"] for o in fb.orders.values()))
+        monday = self.late(dt.datetime(2026, 12, 7, 1, 0, tzinfo=ET), "2026-12-04")   # Mon 1 AM, Friday's close
+        self.assertEqual(monday[0], "ok")
+        for now, end in ((dt.datetime(2026, 12, 8, 10, 0, tzinfo=ET), "2026-12-07"),    # after the open: too late
+                         (dt.datetime(2026, 12, 8, 0, 40, tzinfo=ET), "2026-12-04"),    # a day missing: skip
+                         (dt.datetime(2026, 12, 8, 8, 0, tzinfo=ET), "2026-12-08")):    # a pre-market bar for today
+            st, fb, _, _ = self.late(now, end)
+            self.assertTrue(st.startswith("skipped"), st)
+            self.assertEqual(fb.orders, {})
 
 
 def jumpy(n=400, end="2026-12-07", jump=0.04):

@@ -3,3 +3,4 @@
 !env.template
 __pycache__/
 .DS_Store
+*.tmp

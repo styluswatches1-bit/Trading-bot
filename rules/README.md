@@ -19,6 +19,13 @@ Orders fill at the next morning's open. It must be the only thing trading Wyatt'
 equity under $90k-equivalent (10% below start) = PAUSE · positions it didn't place = it stops trading ·
 every sleeve buy has an 8% stop held at Alpaca (10% sleeve x 8% stop = under 1% of the account at risk per trade) ·
 paper URL hard-coded.
+Added 2026-12-11 (plumbing only, no rule changed): each night the bot checks every stop is still working at Alpaca and
+puts back one that was cancelled or expired (or sells at the open if the price already closed below it) · an exit
+cancels the stop and waits before selling, and puts the stop back if the sale is refused · `SELL_ALL` works even when
+positions don't match · one refused order no longer stops the run · a crash saves every order already sent, alerts,
+and the state is still committed · every order has its own name at Alpaca, so a re-run can't send it twice · a run
+GitHub starts after midnight still acts on the last close · the watchdog starts a nightly run GitHub dropped (after
+9:30 PM Central, or until 8 AM) and alerts when a run fails.
 Each nightly message has a **scorecard** (added 2026-12-08, reporting only): closed trades out of 50, wins and win rate,
 average win vs. average loss, expectancy (the average closed trade, added 2026-12-10), worst drop from the peak.
 Real money isn't discussed before 50 closed trades with a net gain.
@@ -33,6 +40,9 @@ Agreed 2026-12-10: no new rules, rule tweaks or new `approved.json` for the stoc
 bot-vs-SPY check on **March 8, 2027**. Every change restarts the evidence (50 closed trades here, 30 for crypto), so
 changing things every few days means never finding out if anything works. Still allowed: bug fixes, safety fixes
 (pause, sell everything), reports and dashboards that don't change trades. Wyatt can lift the freeze any time by saying so.
+**2026-12-11: Wyatt lifted it** ("make bots better", "I don't care about the rule"). No rule changed that day: no tested
+change beats the current rules (`research/results/SCOREBOARD.md`), and an untested one would restart the evidence. Only
+the safety fixes above went in.
 Dec 10 additions from the AI trading course (chart read, scorecard numbers, TradingView indicator) are reporting only;
 the stock bot's rules and `approved.json` did not change.
 

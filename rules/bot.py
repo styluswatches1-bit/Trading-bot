@@ -6,12 +6,20 @@ at the next open. It must be the ONLY thing trading its Alpaca paper account.
 
 Safety (can only make the bot do LESS, never change a rule):
   - rules/PAUSE exists     -> no new sleeve buys and no core switch-ins; exits and stops keep working.
-  - rules/SELL_ALL exists  -> sell everything, then pause.
+  - rules/SELL_ALL exists  -> sell everything the account holds, then pause (works even when halted, below).
   - account down >5% today -> the bot creates rules/PAUSE itself and alerts you.
   - account down >3% today -> no new sleeve buys tonight (clears itself tomorrow).
   - equity under 90% of the start -> PAUSE (Wyatt's 10% max drawdown).
   - positions it didn't place / that don't match its records -> it stops trading and alerts you.
   - no borrowing: core 70% + at most 3 sleeves x 10% = 100% of equity, never more.
+Added 2026-12-11 (plumbing only; no rule changed):
+  - every sleeve's 8% stop is checked each night; one that Alpaca no longer runs (cancelled, expired, rejected) is
+    put back, or the shares are sold at the open if the price already fell through it.
+  - an order Alpaca refuses is reported (ALERT) instead of stopping the run; a core switch never buys the new asset
+    if the old one couldn't be sold.
+  - every order carries the bot's own name for it, so a run started twice in one night never sends it twice.
+  - a crash saves what was done so far (every order already sent), logs it and alerts.
+  - a run GitHub starts late (after midnight, before the 9:30 AM open) still acts on the last close.
 Run:  python -m rules.bot   (needs ALPACA_API_KEY / ALPACA_SECRET_KEY)
 """
 import csv
@@ -21,6 +29,8 @@ import math
 import os
 import pathlib
 import sys
+import time
+import traceback
 import zoneinfo
 
 import requests
@@ -39,6 +49,10 @@ FLOOR = 0.90
 CHECKPOINTS = [("3-month", 91), ("6-month", 182), ("12-month", 365)]   # reporting only: bot vs SPY verdicts
 SCORECARD_MIN_TRADES = 50   # closed paper trades (with a net gain) before real money is even discussed
 BACKTEST_COST = 0.0005    # the v9 backtest charges 0.05% a trade on top of the open price (fill check compares to this)
+OPEN_TIME = dt.time(9, 30)  # a run that starts after midnight still acts on the last close if it is before the open
+DEAD = ("canceled", "expired", "rejected", "done_for_day", "suspended")   # Alpaca order states that no longer work
+CANCEL_WAIT = 10            # seconds to wait for Alpaca to confirm a cancelled stop before selling its shares
+DEFAULT_STOP = 0.08         # the sleeves' stop when approved.json has none for a sleeve
 
 
 def load_json(path, default):
@@ -50,21 +64,28 @@ def load_json(path, default):
 
 class Bot:
     def __init__(self, broker, state_dir=STATE_DIR, approved_path=APPROVED, pause_path=PAUSE,
-                 sell_all_path=SELL_ALL, today=None, notify=None):
+                 sell_all_path=SELL_ALL, today=None, notify=None, now=None, sleep=None):
         self.b = broker
         self.dir = pathlib.Path(state_dir)
         self.dir.mkdir(parents=True, exist_ok=True)
         self.state_path = self.dir / "state.json"
         self.approved_path, self.pause_path, self.sell_all_path = map(pathlib.Path, (approved_path, pause_path, sell_all_path))
-        self.today = today or dt.datetime.now(ET).date()
+        if now is None:              # tests pass only `today`: they run at the usual 8:31 PM Eastern
+            now = dt.datetime.combine(today, dt.time(20, 31), ET) if today else dt.datetime.now(ET)
+        self.now = now
+        self.today = today or now.date()
         self.notify_fn = notify or discord
+        self.sleep = sleep or time.sleep
         self.msgs, self.alerts = [], []
         self.state = load_json(self.state_path, {})
         self.state.setdefault("core", {"symbol": None, "qty": 0})
         self.state.setdefault("sleeves", {})
         self.state.setdefault("pending", [])
+        self.ap = {}
         self.bars = None     # today's daily bars, set in run(); used by the fill check
         self.chart_text = None   # tonight's chart read (info only), sent at the end of the Discord message
+        self.dead_stops, self.stop_note = [], None
+        self.names = set()   # order names used this run
 
     # ---------- helpers ----------
     def say(self, m):
@@ -74,7 +95,10 @@ class Bot:
         self.alerts.append(m)
 
     def save(self):
-        self.state_path.write_text(json.dumps(self.state, indent=1, default=str))
+        """Writes state.json in one step (a crash mid-write can't leave half a file)."""
+        tmp = self.state_path.with_name(self.state_path.name + ".tmp")
+        tmp.write_text(json.dumps(self.state, indent=1, default=str))
+        tmp.replace(self.state_path)
 
     def log_trade(self, **row):
         f = self.dir / "trades.csv"
@@ -96,8 +120,23 @@ class Bot:
             body = "\n".join([head] + ["ALERT: " + a for a in self.alerts] + self.msgs)
             if self.chart_text:                              # info only; kept out of runs.log
                 body += "\n\n" + self.chart_text
-            self.notify_fn(body)
+            try:
+                self.notify_fn(body)
+            except Exception as e:  # noqa: BLE001 - a Discord problem must never undo the night's bookkeeping
+                print(f"[discord] failed: {type(e).__name__}: {e}")
         return status
+
+    def crashed(self, err):
+        """The run stopped on an error (Alpaca down, odd data, a bug). Saves what was done so far (every order already
+        sent is in state["pending"], saved as it was sent), logs it and alerts on Discord. Added 2026-12-11: before, a
+        crash lost the night's state and sent nothing, so orders already sent were later seen as foreign positions."""
+        self.alert(f"The run stopped with an error: {type(err).__name__}: {str(err)[:200]}. Orders it sent before "
+                   "that are saved and checked tomorrow; nothing else was done tonight.")
+        try:
+            return self.finish("CRASHED")
+        except Exception as e:  # noqa: BLE001 - last resort: at least say it in the GitHub log
+            print(f"could not save after the crash: {type(e).__name__}: {e}")
+            return "CRASHED"
 
     # ---------- main ----------
     def run(self):
@@ -112,6 +151,7 @@ class Bot:
                 self.state["not_approved_said"] = str(self.today)
                 self.say("No approved rules yet (rules/approved.json missing or from a failed/synthetic backtest). Not trading.")
             return self.finish("not approved")
+        self.ap = ap
         clock = self.b.clock()
         if clock.get("is_open"):
             return self.finish("skipped: market open (this bot runs after the close)")
@@ -122,8 +162,13 @@ class Bot:
         bars = self.b.daily_bars(syms)
         self.bars = bars
         C = bars["C"]
-        if C.empty or C.index[-1].date() != self.today:
+        session = self.session_day(C)
+        if session is None:
             return self.finish("skipped: no completed bar for today (holiday or data not ready)")
+        if session != self.today:
+            self.say(f"Late start (GitHub started this run at {self.now:%a %I:%M %p} Eastern): acting on the "
+                     f"{session} close; orders still fill at the next open.")
+            self.today = session
         self.chart_text = self.chart_read(bars, [core["engine"], core["safe"]] + [s["ticker"] for s in sleeves] + ["SPY"])
 
         self.check_pending()
@@ -141,8 +186,7 @@ class Bot:
         for m in self.checkpoints(equity):
             self.say(m)
 
-        if not self.reconcile():
-            return self.finish("HALTED: positions don't match the bot's records")
+        matched = self.reconcile()
         if day <= BAD_DAY_PAUSE and not self.pause_path.exists():
             self.pause_path.write_text(f"auto-paused {self.today}: account fell {day:.1%} in one day\n")
             self.alert(f"Account fell {day:.1%} today -> bot PAUSED (delete rules/PAUSE to resume).")
@@ -150,22 +194,44 @@ class Bot:
             self.pause_path.write_text(f"auto-paused {self.today}: equity under {FLOOR:.0%} of start\n")
             self.alert("Equity is 10%+ below the start -> bot PAUSED (Wyatt's max drawdown).")
 
-        if self.sell_all_path.exists():
+        if self.sell_all_path.exists():              # read even when positions don't match: the panic button must work
             self.sell_everything()
             self.sell_all_path.unlink()
             self.pause_path.write_text(f"paused {self.today} after SELL_ALL\n")
             return self.finish("SELL_ALL: selling everything, now paused")
+        if not matched:
+            return self.finish("HALTED: positions don't match the bot's records")
 
+        self.guard_stops()
         paused = self.pause_path.exists()
         if paused:
             self.say("PAUSED: no new sleeve buys or core switch-ins; exits and stops still work.")
         self.do_core(core, C, equity, paused)
         self.do_sleeves(ap, sleeves, bars, equity, paused or day <= BAD_DAY_SKIP)
+        if self.stop_note:
+            self.say(self.stop_note)
         self.say(self.scorecard())
         fs = self.fill_summary()
         if fs:
             self.say(fs)
         return self.finish("ok" if not self.alerts else "warning")
+
+    def session_day(self, C):
+        """The trading day whose close this run acts on, or None (holiday, data not ready). Normally today. GitHub
+        sometimes starts the 7:31 PM run hours late: a run after midnight but before the 9:30 AM open still acts on the
+        last trading day's close, and its orders still fill at that next open, as the backtest assumes. Only the
+        weekday right before counts (after a holiday it skips, as before). Added 2026-12-11: before, a run that
+        started after midnight Eastern skipped the night."""
+        if C.empty:
+            return None
+        last = C.index[-1].date()
+        early = self.now.time() < OPEN_TIME
+        if last == self.today:
+            return None if early else last          # a bar dated today before the open is pre-market, not a close
+        before = self.today - dt.timedelta(days={0: 3, 6: 2}.get(self.today.weekday(), 1))   # Mon -> Fri, Sun -> Fri
+        if early and last == before:
+            return last
+        return None
 
     def first_equity_date(self):
         """Date of the first runs.log line that reported equity (when the bot's money started), or None."""
@@ -282,13 +348,40 @@ class Bot:
         ready = len(rets) >= SCORECARD_MIN_TRADES and sum(rets) > 0
         return "Scorecard: " + ", ".join(parts) + (" -> READY to talk about real money." if ready else ".")
 
+    # ---------- sending orders ----------
+    def send(self, what, tag, fn):
+        """Sends one order under the bot's own name for it ("rb-<night>-<tag>", Alpaca's client_order_id) and returns
+        it, or None. If Alpaca refuses it or its answer is lost, the bot looks the name up: an order sent under it
+        earlier tonight (a run started twice, or a lost answer) is kept instead of sending a second one. Otherwise
+        it says so (ALERT) and the rest of the run goes on. Added 2026-12-11: before, one refused order stopped the
+        whole run, and a run started again after a crash could send the same order twice."""
+        cid, n = f"rb-{self.today}-{tag}", 2
+        while cid in self.names:                    # the same order type twice in one run: keep the names apart
+            cid, n = f"rb-{self.today}-{tag}-{n}", n + 1
+        self.names.add(cid)
+        try:
+            return fn(cid)
+        except Exception as e:  # noqa: BLE001 - Alpaca refused it, or the answer was lost
+            try:
+                o = self.b.order_by_cid(cid)
+            except Exception:  # noqa: BLE001
+                o = None
+            if o and o.get("id") and o.get("status") not in DEAD:
+                self.say(f"{what}: already sent under the same name earlier tonight; kept that order.")
+                return o
+            self.alert(f"{what}: Alpaca refused the order ({str(e)[:160]}).")
+            return None
+
     # ---------- order bookkeeping ----------
     def pend(self, order, **info):
+        if any(p["oid"] == order["id"] for p in self.state["pending"]):
+            return                                   # already waiting for it (an order kept from earlier tonight)
         rec = {"oid": order["id"], "date": str(self.today), **info}
         px = self.bar_px("C", info.get("symbol"), self.today)
         if px:
             rec["decide_px"] = round(px, 4)          # the close the bot decided on (for the fill check)
         self.state["pending"].append(rec)
+        self.save()                                  # saved at once: a crash later tonight can't lose the order
 
     def bar_px(self, field, sym, day):
         """One price from today's bars (field "O" or "C"), or None if it isn't there."""
@@ -367,6 +460,9 @@ class Bot:
         if note:
             self.say(note)
         core = self.state["core"]
+        if p["role"] == "sell_all":
+            self.apply_sell_all(p, qty, px)
+            return
         if p["role"] == "core":
             if p["side"] == "buy":
                 core["symbol"], core["qty"] = p["symbol"], core["qty"] + qty if core["symbol"] == p["symbol"] else qty
@@ -379,7 +475,8 @@ class Bot:
                 legs = o.get("legs") or []
                 self.state["sleeves"][p["id"]] = {"symbol": p["symbol"], "qty": qty, "entry_px": px,
                                                   "entry_date": o.get("filled_at", "")[:10] or str(self.today),
-                                                  "stop_order": legs[0]["id"] if legs else None}
+                                                  "stop_order": legs[0]["id"] if legs else None,
+                                                  "stop_px": p.get("stop_px")}
             else:
                 rec = self.state["sleeves"].pop(p["id"], None)
                 if rec:
@@ -391,17 +488,145 @@ class Bot:
                        qty=qty, price=px, why=p.get("why", ""))
         self.say(f"Filled: {p['side']} {qty} {p['symbol']} at ${px:.2f} ({p['role']} {p.get('id', '')}).".replace(" )", ")"))
 
+    def apply_sell_all(self, p, qty, px):
+        """A SELL_ALL sale filled: the records it closed (core, sleeves) are cleared; each sleeve's trade is logged with
+        its result, so the scorecard keeps counting."""
+        sold = 0
+        for sid, r in (p.get("sleeves") or {}).items():
+            rec = self.state["sleeves"].pop(sid, None) or r
+            q = min(int(rec["qty"]), qty - sold)
+            sold += q
+            self.log_trade(date=self.today, role="sleeve", id=sid, side="sell", symbol=p["symbol"], qty=q, price=px,
+                           ret=f"{px / rec['entry_px'] - 1:.4f}", why="SELL_ALL")
+        if p.get("core") and self.state["core"]["symbol"] == p["symbol"]:
+            self.state["core"] = {"symbol": None, "qty": 0}
+        if qty > sold:
+            self.log_trade(date=self.today, role="core" if p.get("core") else "sell_all", side="sell",
+                           symbol=p["symbol"], qty=qty - sold, price=px, why="SELL_ALL")
+        self.say(f"Sold {qty} {p['symbol']} at ${px:.2f} (SELL_ALL).")
+
+    # ---------- stops (each sleeve's 8% stop, held at Alpaca) ----------
+    def stop_pct(self, sid):
+        s = next((s for s in self.ap.get("sleeves", []) if s.get("id") == sid), None)
+        return float((s or {}).get("params", {}).get("stop", DEFAULT_STOP))
+
     def check_stops(self):
+        """Each held sleeve's stop at Alpaca, every night before anything else:
+        - filled: the stop sold the shares; the trade is logged and the sleeve closed.
+        - working: listed in tonight's message ("Stops held at Alpaca").
+        - no longer working (cancelled, expired, rejected; e.g. Alpaca cancels open orders around a split or
+          merger): kept in self.dead_stops; guard_stops() puts it back once the positions check out.
+        Added 2026-12-11: before, only 'filled' was checked, so a stop Alpaca had cancelled left the sleeve
+        without its 8% stop and nobody was told."""
+        self.dead_stops, working = [], []
         for sid, rec in list(self.state["sleeves"].items()):
-            if not rec.get("stop_order"):
+            if self.has_pending(id=sid, side="sell"):
+                continue                             # its sell is waiting for the open: the stop was dropped for it
+            oid = rec.get("stop_order")
+            if not oid:
+                self.dead_stops.append((sid, None))
                 continue
-            o = self.b.order(rec["stop_order"])
-            if o.get("status") == "filled":
+            try:
+                o = self.b.order(oid)
+                for _ in range(3):                   # Alpaca replaced it (e.g. adjusted for a split): follow it
+                    if o.get("status") != "replaced" or not o.get("replaced_by"):
+                        break
+                    rec["stop_order"] = o["replaced_by"]
+                    o = self.b.order(rec["stop_order"])
+            except Exception as e:  # noqa: BLE001
+                self.alert(f"Sleeve {sid}: couldn't check its stop at Alpaca ({str(e)[:120]}).")
+                continue
+            st = o.get("status")
+            if st == "filled":
                 px = float(o["filled_avg_price"])
                 self.state["sleeves"].pop(sid)
                 self.log_trade(date=self.today, role="sleeve", id=sid, side="sell", symbol=rec["symbol"],
                                qty=rec["qty"], price=px, ret=f"{px / rec['entry_px'] - 1:.4f}", why="stop")
                 self.say(f"Stop hit: {sid} sold at ${px:.2f} ({px / rec['entry_px'] - 1:+.1%}).")
+            elif st in DEAD:
+                self.dead_stops.append((sid, o))
+            else:
+                at = float(o.get("stop_price") or rec.get("stop_px") or 0)
+                working.append(f"{sid} sells {rec['qty']} {rec['symbol']} at ${at:.2f}" if at else f"{sid} ({st})")
+        self.stop_note = ("Stops held at Alpaca: " + "; ".join(working) + ".") if working else None
+
+    def guard_stops(self):
+        """Puts back each stop check_stops found not working (same stop price), so a sleeve is never held without its
+        stop. If the price already closed at or below that stop, the shares are sold at the open instead, as the stop
+        would have done. Runs only when the positions match the bot's records; also while paused (it only cuts risk)."""
+        for sid, old in self.dead_stops:
+            rec = self.state["sleeves"].get(sid)
+            if not rec or self.has_pending(id=sid):
+                continue
+            if old and float(old.get("filled_qty") or 0) > 0:
+                self.alert(f"Sleeve {sid}: its stop sold part of the shares, then stopped working. Check Alpaca.")
+                continue
+            why = f"was {old.get('status')} at Alpaca" if old else "was missing"
+            px = self.stop_price(sid, rec, old)
+            close = self.bar_px("C", rec["symbol"], self.today)
+            if close is not None and close <= px:
+                self.alert(f"Sleeve {sid}: its stop {why} and the close ${close:.2f} is at or below its stop price "
+                           f"${px:.2f}, so it sells at the open, as the stop would have.")
+                self.exit_sleeve(sid, rec, "stop (it had stopped working)")
+            else:
+                self.replace_stop(sid, rec, px, why)
+
+    def stop_price(self, sid, rec, old=None):
+        return round(float(rec.get("stop_px") or (old or {}).get("stop_price") or 0)
+                     or rec["entry_px"] * (1 - self.stop_pct(sid)), 2)
+
+    def replace_stop(self, sid, rec, px, why):
+        o = self.send(f"Sleeve {sid} stop", f"{sid}-stop",
+                      lambda cid: self.b.stop_sell(rec["symbol"], rec["qty"], px, cid=cid))
+        if o:
+            rec["stop_order"], rec["stop_px"] = o["id"], px
+            self.save()
+            self.alert(f"Sleeve {sid}: its stop {why}, so the bot placed it again (sells {rec['qty']} {rec['symbol']} "
+                       f"if the price falls to ${px:.2f}).")
+            return True
+        self.alert(f"Sleeve {sid}: holding {rec['qty']} {rec['symbol']} WITHOUT a stop. Set one in Alpaca or sell it.")
+        return False
+
+    def cancel_wait(self, oid):
+        """Cancels an order (a stop, or an order still open from an earlier night), then waits up to CANCEL_WAIT seconds
+        until Alpaca says it is gone: while a stop is open its shares are held for it, and a sell sent too soon is
+        refused. Returns the order's last status ("canceled" etc., "filled", or None if unknown)."""
+        st = None
+        try:
+            self.b.cancel(oid)
+            for i in range(CANCEL_WAIT + 1):
+                st = self.b.order(oid).get("status")
+                if st in DEAD or st == "filled":
+                    return st
+                if i < CANCEL_WAIT:
+                    self.sleep(1)
+        except Exception as e:  # noqa: BLE001
+            self.alert(f"Couldn't cancel order {str(oid)[:8]} at Alpaca: {str(e)[:120]}")
+        return st
+
+    def stop_working(self, oid):
+        """True if this stop order is still open at Alpaca (unknown counts as open: never stack a second stop on it)."""
+        try:
+            return self.b.order(oid).get("status") not in DEAD + ("filled",)
+        except Exception:  # noqa: BLE001
+            return True
+
+    def exit_sleeve(self, sid, rec, why):
+        """Sells a sleeve at the next open: its stop first (waiting until Alpaca confirms it is gone), then the market
+        sell. If Alpaca refuses the sell, the stop is put back, so the shares are never left without one; the exit is
+        tried again on the next night its rule still says sell."""
+        oid = rec.get("stop_order")
+        if oid and self.cancel_wait(oid) == "filled":
+            self.say(f"Sleeve {sid}: its stop already sold it; it is recorded on the next run.")
+            return
+        o = self.send(f"Sleeve {sid} sell", f"{sid}-sell", lambda cid: self.b.sell(rec["symbol"], rec["qty"], cid=cid))
+        if o:
+            self.pend(o, role="sleeve", id=sid, side="sell", symbol=rec["symbol"], qty=rec["qty"], why=why)
+            self.say(f"Sleeve {sid}: SELL {rec['qty']} at the open ({why}).")
+        elif oid and self.stop_working(oid):
+            self.alert(f"Sleeve {sid}: the sell was refused, but its stop is still in place at Alpaca.")
+        else:
+            self.replace_stop(sid, rec, self.stop_price(sid, rec), "was cancelled for a sell Alpaca refused")
 
     def expected(self):
         exp = {}
@@ -447,23 +672,34 @@ class Bot:
                 self.say(f"Core: holding {cur['qty']} {target} ({why}; {size}).")
                 return
             if diff < 0:                                             # jumpier than usual: hold less (allowed even when paused)
-                self.pend(self.b.sell(target, -diff), role="core", side="sell", symbol=target, qty=-diff, why="core resize")
-                self.say(f"Core: SELL {-diff} {target} at the open ({target} jumpier than usual; {size}).")
+                o = self.send(f"Core sell {target}", f"core-sell-{target}", lambda cid: self.b.sell(target, -diff, cid=cid))
+                if o:
+                    self.pend(o, role="core", side="sell", symbol=target, qty=-diff, why="core resize")
+                    self.say(f"Core: SELL {-diff} {target} at the open ({target} jumpier than usual; {size}).")
             elif paused:
                 self.say(f"Core: would buy {diff} more {target} ({size}), but the bot is paused.")
             else:
-                self.pend(self.b.buy(target, diff), role="core", side="buy", symbol=target, qty=diff, why="core resize")
-                self.say(f"Core: BUY {diff} more {target} at the open ({target} calmer again; {size}).")
+                o = self.send(f"Core buy {target}", f"core-buy-{target}", lambda cid: self.b.buy(target, diff, cid=cid))
+                if o:
+                    self.pend(o, role="core", side="buy", symbol=target, qty=diff, why="core resize")
+                    self.say(f"Core: BUY {diff} more {target} at the open ({target} calmer again; {size}).")
             return
         if cur["symbol"] and cur["qty"]:
-            self.pend(self.b.sell(cur["symbol"], cur["qty"]), role="core", side="sell", symbol=cur["symbol"], qty=cur["qty"], why="core switch")
-            self.say(f"Core: SELL {cur['qty']} {cur['symbol']} at the open (switching to {target}).")
+            old, n = cur["symbol"], cur["qty"]
+            o = self.send(f"Core sell {old}", f"core-sell-{old}", lambda cid: self.b.sell(old, n, cid=cid))
+            if not o:                                # holding both would mean borrowing: no buy without the sell
+                self.say(f"Core: not buying {target} tonight, because selling {old} was refused.")
+                return
+            self.pend(o, role="core", side="sell", symbol=old, qty=n, why="core switch")
+            self.say(f"Core: SELL {n} {old} at the open (switching to {target}).")
         if paused:
             self.say(f"Core: would buy {target}, but the bot is paused.")
             return
         if want > 0:
-            self.pend(self.b.buy(target, want), role="core", side="buy", symbol=target, qty=want, why="core switch")
-            self.say(f"Core: BUY {want} {target} at the open ({why}; {size}).")
+            o = self.send(f"Core buy {target}", f"core-buy-{target}", lambda cid: self.b.buy(target, want, cid=cid))
+            if o:
+                self.pend(o, role="core", side="buy", symbol=target, qty=want, why="core switch")
+                self.say(f"Core: BUY {want} {target} at the open ({why}; {size}).")
 
     def do_sleeves(self, ap, sleeves, bars, equity, no_new):
         O, H, L, C = bars["O"], bars["H"], bars["L"], bars["C"]
@@ -486,11 +722,7 @@ class Bot:
                 elif p.get("max_days") and days >= p["max_days"]:
                     why = f"{p['max_days']}-day time limit"
             if why:
-                if rec.get("stop_order"):
-                    self.b.cancel(rec["stop_order"])
-                self.pend(self.b.sell(rec["symbol"], rec["qty"]), role="sleeve", id=sid, side="sell",
-                          symbol=rec["symbol"], qty=rec["qty"], why=why)
-                self.say(f"Sleeve {sid}: SELL {rec['qty']} at the open ({why}).")
+                self.exit_sleeve(sid, rec, why)
         for s in sleeves:                                              # then entries
             sid = s["id"]
             if sid in self.state["sleeves"] or self.has_pending(id=sid):
@@ -506,20 +738,48 @@ class Bot:
             qty = math.floor(w * equity / px)
             if qty <= 0:
                 continue
-            stop = px * (1 - s["params"].get("stop", 0.08))
-            self.pend(self.b.buy(s["ticker"], qty, stop_price=stop), role="sleeve", id=sid, side="buy",
-                      symbol=s["ticker"], qty=qty, why="entry signal")
-            self.say(f"Sleeve {sid}: BUY {qty} {s['ticker']} at the open, stop ${stop:.2f}.")
+            stop = px * (1 - s["params"].get("stop", DEFAULT_STOP))
+            o = self.send(f"Sleeve {sid} buy", f"{sid}-buy",
+                          lambda cid: self.b.buy(s["ticker"], qty, stop_price=stop, cid=cid))
+            if o:
+                self.pend(o, role="sleeve", id=sid, side="buy", symbol=s["ticker"], qty=qty, why="entry signal",
+                          stop_px=round(stop, 2))
+                self.say(f"Sleeve {sid}: BUY {qty} {s['ticker']} at the open, stop ${stop:.2f}.")
 
     def sell_everything(self):
-        for sid, rec in list(self.state["sleeves"].items()):
+        """SELL_ALL: queues a sale of everything the ACCOUNT holds at the next open (the caller then pauses the bot).
+        Orders still open from earlier nights are cancelled and every stop is dropped first (waiting until Alpaca
+        confirms, or the sells would be refused). Since 2026-12-11 it sells what the account really holds, so it also
+        works when the positions don't match the bot's records: before, that mismatch halted the bot before SELL_ALL
+        was read, so the panic button did nothing."""
+        for p in list(self.state["pending"]):
+            self.cancel_wait(p["oid"])
+            self.state["pending"].remove(p)
+            self.alert(f"SELL_ALL: cancelled the open {p['side']} {p['symbol']} order from {p['date']}.")
+        for rec in self.state["sleeves"].values():
             if rec.get("stop_order"):
-                self.b.cancel(rec["stop_order"])
-            self.pend(self.b.sell(rec["symbol"], rec["qty"]), role="sleeve", id=sid, side="sell",
-                      symbol=rec["symbol"], qty=rec["qty"], why="SELL_ALL")
-        c = self.state["core"]
-        if c["symbol"] and c["qty"]:
-            self.pend(self.b.sell(c["symbol"], c["qty"]), role="core", side="sell", symbol=c["symbol"], qty=c["qty"], why="SELL_ALL")
+                self.cancel_wait(rec["stop_order"])
+        have = self.b.positions()
+        core = self.state["core"]
+        for sym in sorted(set(have) | set(self.expected())):
+            qty = have.get(sym, 0)
+            sleeves = {sid: {"qty": r["qty"], "entry_px": r["entry_px"]}
+                       for sid, r in self.state["sleeves"].items() if r["symbol"] == sym}
+            is_core = core["symbol"] == sym
+            if qty <= 0:
+                if qty < 0:
+                    self.alert(f"SELL_ALL: the account is SHORT {-qty} {sym}; the bot never shorts. Close it in Alpaca.")
+                for sid in sleeves:                   # the records say it holds shares the account doesn't have
+                    self.state["sleeves"].pop(sid)
+                if is_core:
+                    self.state["core"] = {"symbol": None, "qty": 0}
+                if sleeves or is_core:
+                    self.alert(f"SELL_ALL: the account holds no {sym}, although the bot's records said so; records cleared.")
+                continue
+            o = self.send(f"SELL_ALL {sym}", f"sellall-{sym}", lambda cid: self.b.sell(sym, qty, cid=cid))
+            if o:
+                self.pend(o, role="sell_all", side="sell", symbol=sym, qty=qty, why="SELL_ALL", sleeves=sleeves,
+                          core=is_core)
         self.alert("SELL_ALL: every position queued to sell at the open; bot paused.")
 
 
@@ -563,6 +823,16 @@ def discord(msg):
         fh.write(f"- {dt.datetime.utcnow():%Y-%m-%dT%H:%MZ} {msg}\n")
 
 
+def run_safely(bot):
+    """Runs one night. Returns (status, exit code): 1 after a crash, which is saved, logged and alerted first; the
+    workflow still commits the state, so orders already sent are never forgotten."""
+    try:
+        return bot.run(), 0
+    except Exception as e:  # noqa: BLE001
+        traceback.print_exc()
+        return bot.crashed(e), 1
+
+
 def main():
     STATE_DIR.mkdir(exist_ok=True)
     try:
@@ -574,9 +844,9 @@ def main():
             fh.write(f"{today} not set up: {e}\n")
         print(f"Rules bot not set up: {e}. Nothing to do.")
         return 0
-    status = Bot(broker).run()
+    status, code = run_safely(Bot(broker))
     print(status)
-    return 0
+    return code
 
 
 if __name__ == "__main__":

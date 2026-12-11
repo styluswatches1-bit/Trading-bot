@@ -170,7 +170,31 @@ class DailyAllTests(unittest.TestCase):
                 raise RuntimeError("network down")
             paths = {"sma200": os.path.join(d, "t.json"), "breakout": os.path.join(d, "b.json")}
             self.assertIn("error", trend.daily_all(lambda m: None, get=boom, paths=paths))
-            self.assertIsNone(trend.daily_all(lambda m: None, get=lambda u, p: None, paths=paths))
+            line = trend.daily_all(lambda m: None, get=lambda u, p: None, paths=paths)   # Kraken down
+            self.assertIn(f"{trend.WAITING} for the ", line)
+            self.assertIn("Trend wallet, Breakout wallet", line)
+            self.assertFalse(os.path.exists(paths["sma200"]))
+
+    def test_never_redecides_an_older_day(self):
+        s, sent = trend.new_state(), []
+        self.assertIsNotNone(trend.step(s, closes([100.0] * 199 + [120.0]), sent.append))
+        day, n = s["last_day"], len(sent)
+        self.assertIsNone(trend.step(s, closes([100.0] * 198 + [80.0]), sent.append))   # Kraken sent the day before
+        self.assertEqual((s["last_day"], len(sent)), (day, n))
+
+    def test_wallet_still_behind_after_a_run_is_named(self):
+        import datetime as dt
+        with tempfile.TemporaryDirectory() as d:
+            paths = {"sma200": os.path.join(d, "t.json")}
+            def get(url, params):                              # Kraken still ends at the day already decided
+                out = [[1767225600 + i * 86400, "1", "1", "1", "100", "1", "1", 1] for i in range(201)]
+                return {"error": [], "result": {"X": out, "last": 1}}
+            trend.daily_all(lambda m: None, get=get, paths=paths)
+            with open(paths["sma200"]) as f:
+                last = dt.date.fromisoformat(json.load(f)["last_day"])
+            line = trend.daily_all(lambda m: None, get=get, paths=paths, today=last + dt.timedelta(days=2))
+            self.assertEqual(line, f"{trend.WAITING} for the {last + dt.timedelta(days=1)} close: Trend wallet")
+            self.assertIsNone(trend.daily_all(lambda m: None, get=get, paths=paths, today=last + dt.timedelta(days=1)))
 
 
 
@@ -371,7 +395,9 @@ class KrakenPacingTests(unittest.TestCase):
             ok = {"XBTUSD", "ETHUSD", "SOLUSD", "XRPUSD", "ADAUSD"}          # only 5 of 20 answer
             def get(url, params):
                 return self.answer() if params["pair"] in ok else {"error": ["EGeneral:Too many requests"]}
-            self.assertIsNone(trend.daily_all(lambda m: None, get=get, wallets=w))
+            line = trend.daily_all(lambda m: None, get=get, wallets=w)
+            self.assertTrue(line.startswith(f"{trend.WAITING} for the "), line)
+            self.assertTrue(line.endswith("close: Breakout basket"), line)
             self.assertFalse(os.path.exists(w["basket"]["file"]))           # not even started: next run
 
     def test_tests_fake_downloads_are_not_paced(self):

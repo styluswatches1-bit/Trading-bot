@@ -47,17 +47,41 @@ class Alpaca:
                 raise
 
     # --- orders (all market orders submitted after the close fill at the next open) ---
-    def buy(self, symbol, qty, stop_price=None):
+    # cid: the bot's own name for an order (Alpaca's client_order_id, e.g. "rb-2026-12-11-core-buy-QQQ"). Alpaca refuses
+    # a second order with a name it already has, so a run started twice in one night can't send the same order twice
+    # (added 2026-12-11).
+    def _send(self, body, cid):
+        if cid:
+            body["client_order_id"] = cid
+        return self._req("POST", f"{PAPER_URL}/v2/orders", json=body)
+
+    def buy(self, symbol, qty, stop_price=None, cid=None):
         body = {"symbol": symbol, "qty": str(int(qty)), "side": "buy", "type": "market",
                 "time_in_force": "gtc" if stop_price else "day"}
         if stop_price:
             body["order_class"] = "oto"
             body["stop_loss"] = {"stop_price": f"{stop_price:.2f}"}
-        return self._req("POST", f"{PAPER_URL}/v2/orders", json=body)
+        return self._send(body, cid)
 
-    def sell(self, symbol, qty):
+    def sell(self, symbol, qty, cid=None):
         body = {"symbol": symbol, "qty": str(int(qty)), "side": "sell", "type": "market", "time_in_force": "day"}
-        return self._req("POST", f"{PAPER_URL}/v2/orders", json=body)
+        return self._send(body, cid)
+
+    def stop_sell(self, symbol, qty, stop_price, cid=None):
+        """A good-till-cancelled stop: sells `qty` at market if the price falls to `stop_price`. Used to put back a
+        sleeve's 8% stop when the one from its buy order is no longer working (added 2026-12-11)."""
+        body = {"symbol": symbol, "qty": str(int(qty)), "side": "sell", "type": "stop",
+                "stop_price": f"{stop_price:.2f}", "time_in_force": "gtc"}
+        return self._send(body, cid)
+
+    def order_by_cid(self, cid):
+        """The order the bot sent under this name, or None if Alpaca has none."""
+        try:
+            return self._req("GET", f"{PAPER_URL}/v2/orders:by_client_order_id", params={"client_order_id": cid})
+        except RuntimeError as e:
+            if "-> 404:" in str(e):
+                return None
+            raise
 
     # --- daily bars (split/dividend adjusted, free IEX feed) ---
     def daily_bars(self, symbols, days=520):
