@@ -5,9 +5,13 @@ Discord when one has stopped. Read-only for trading: it never places, changes or
   run has started recently, or if their last runs keep failing. A stalled bot is restarted (the same
   thing the workflow's hourly timer does). Alarm if the repo is private (free GitHub minutes are limited then).
 - Stock (rules) bot: on market days, alarm if its nightly commit ("rules-bot YYYY-MM-DD") is missing
-  past its deadline.
+  past its deadline (the alarm stays until the bot runs again), or if its last run failed. If GitHub never started
+  the night's run, the watchdog starts it (from 9:30 PM, or until 8 AM the next morning: the bot still acts on that
+  close before the open). Added 2026-12-11.
 - One alert per problem, a reminder every REMIND_H hours while it lasts, an "all clear" when fixed, and
-  a daily status line after 11 PM Central (after the stock bot's deadline, so it reports the real result). Alert memory lives in watchdog/state.json.
+  a daily status line after 11 PM Central (after the stock bot's deadline, so it reports the real result); if GitHub
+  skipped the watchdog that late (it often runs only every 1-2 hours), the line comes on its next run instead.
+  Alert memory lives in watchdog/state.json.
 
     python scripts/watchdog.py          (needs GITHUB_TOKEN, GITHUB_REPOSITORY; DISCORD_WEBHOOK_URL optional)
 """
@@ -27,6 +31,10 @@ FAILS = 2                      # this many failed runs in a row = problem
 REMIND_H = 6
 DAILY_HOUR = 23                # after the stock bot's deadline below, so the daily line is accurate
 BOTS = {"crypto": ("crypto-bot.yml", "crypto/state", "Crypto bot")}
+STOCK_WF = "rules-bot.yml"
+STOCK_RESTART = (21, 30)       # no stock run yet by 9:30 PM Central (due 7:31 PM): the watchdog starts it
+STOCK_LATE_UNTIL = 8           # ...or the next morning until 8 AM Central (the bot acts on the close until the open)
+RUNNING = ("in_progress", "queued", "pending", "waiting", "requested")
 STOCK_START = dt.date(2026, 12, 8)     # rules bot replaced the Claude stock team on Dec 7
 STOCK_DUE = [("rules-bot", 22, 30)]   # rules bot commits "rules-bot YYYY-MM-DD" after its 7:31 PM run;
                                       # GitHub's timer often starts it an hour+ late (Dec 7: 8:40 PM), so allow until 10:30
@@ -39,10 +47,30 @@ def market_day(d):
     return d.weekday() < 5 and d.isoformat() not in HOLIDAYS and d >= STOCK_START
 
 
+def last_due_night(local):
+    """The latest market day whose stock run is past its deadline (STOCK_DUE), or None."""
+    d = local.date()
+    if (local.hour, local.minute) < STOCK_DUE[0][1:]:
+        d -= dt.timedelta(days=1)
+    for _ in range(10):
+        if market_day(d):
+            return d
+        d -= dt.timedelta(days=1)
+    return None
+
+
+def stock_ran(info, d, or_later=False):
+    """True if the stock bot's commit for night d ("rules-bot YYYY-MM-DD") is there (or_later: or one for a later night)."""
+    days = [x.split()[1] for x in info.get("stock", []) if x.startswith("rules-bot ") and len(x.split()) > 1]
+    return any(x == str(d) or (or_later and x > str(d)) for x in days)
+
+
 def find_problems(now, info):
     """now: aware datetime. info: {"public": bool, "bots": {key: {"last": dt|None, "started": dt|None,
-    "running": bool, "fails": int}}, "stock": [commit messages from today, Central]}.
-    Returns ({problem_key: message}, [bot keys to restart])."""
+    "running": bool, "fails": int}}, "stock": [rules/state commit messages of the last few days],
+    "stock_running": bool, "stock_failed": bool (its last finished run failed), "stock_restarted": "YYYY-MM-DD" (the
+    night the watchdog last started it)}.
+    Returns ({problem_key: message}, [bots to restart: "crypto", or "stock:YYYY-MM-DD" for that night's run])."""
     probs, restart = {}, []
     if info.get("public") is False:
         probs["private"] = "The repo is private, so GitHub's free run-time is limited and the bots may stop when it runs out."
@@ -59,18 +87,32 @@ def find_problems(now, info):
         if b.get("fails", 0) >= FAILS:
             probs[f"{key}-failing"] = f"{name}: its last {b['fails']} runs failed. Check the Actions tab on GitHub."
     local = now.astimezone(CT)
-    if market_day(local.date()):
-        msgs = info.get("stock", [])
-        for routine, h, m in STOCK_DUE:
-            if (local.hour, local.minute) >= (h, m) and not any(x.startswith(f"{routine} {local.date()}") for x in msgs):
-                probs[f"stock-{routine}"] = (f"Stock bot: the {routine} routine didn't log anything today "
-                                             f"(due by {h % 12 or 12}:{m:02d} {'AM' if h < 12 else 'PM'}).")
+    night = last_due_night(local)
+    if night and not stock_ran(info, night, or_later=True):   # open until the bot runs again (no false all-clear at midnight)
+        routine, h, m = STOCK_DUE[0]
+        probs[f"stock-{routine}"] = (f"Stock bot: no run logged for {night:%a %b %d} "
+                                     f"(due by {h % 12 or 12}:{m:02d} {'AM' if h < 12 else 'PM'}).")
+    if info.get("stock_failed"):
+        probs["stock-failed"] = ("Stock bot: its last run failed on GitHub. It says what happened on Discord when it "
+                                 "can; check the Actions tab.")
+    for d, due in ((local.date(), (local.hour, local.minute) >= STOCK_RESTART),
+                   (local.date() - dt.timedelta(days=1), local.hour < STOCK_LATE_UNTIL)):
+        if (due and market_day(d) and not stock_ran(info, d) and not info.get("stock_running")
+                and info.get("public") is not False and info.get("stock_restarted") != str(d)):
+            restart.append(f"stock:{d}")
+            break
     return probs, restart
+
+
+def report_day(local):
+    """The day the daily check reports on: today from DAILY_HOUR on, else yesterday. So when GitHub skips the
+    watchdog's late runs, the check still comes, on its next run."""
+    return local.date() if local.hour >= DAILY_HOUR else local.date() - dt.timedelta(days=1)
 
 
 def plan_messages(now, probs, state, status_line):
     """Decides what to post. Returns (messages, new_state)."""
-    state = {"open": dict(state.get("open") or {}), "daily": state.get("daily", "")}
+    state = dict(state, open=dict(state.get("open") or {}), daily=state.get("daily", ""))
     out, iso = [], now.isoformat(timespec="minutes")
     for k, msg in probs.items():
         o = state["open"].get(k)
@@ -83,12 +125,12 @@ def plan_messages(now, probs, state, status_line):
     for k in [k for k in state["open"] if k not in probs]:
         del state["open"][k]
         out.append(f"✅ Watchdog: fixed — {k.replace('-', ' ')} is back to normal.")
-    local = now.astimezone(CT)
-    if local.hour >= DAILY_HOUR and state["daily"] != local.date().isoformat():
-        state["daily"] = local.date().isoformat()
-        head = "✅ Watchdog daily check: both bots are running." if not probs else \
-               f"⚠️ Watchdog daily check: {len(probs)} problem(s) open."
-        out.append(head + "\n" + status_line)
+    day = report_day(now.astimezone(CT))
+    if state["daily"] < day.isoformat():
+        state["daily"] = day.isoformat()
+        head = f"✅ Watchdog daily check ({day:%a %b %d}): both bots are running." if not probs else \
+               f"⚠️ Watchdog daily check ({day:%a %b %d}): {len(probs)} problem(s) open."
+        out.append(head + "\n" + (status_line(day) if callable(status_line) else status_line))
     return out, state
 
 
@@ -114,7 +156,7 @@ def gather(http, token, repo, now):
             b["last"] = _when(c.json()[0]["commit"]["committer"]["date"])
         runs = _gh(http, token, f"/repos/{repo}/actions/workflows/{wf}/runs", params={"per_page": 10})
         rs = runs.json().get("workflow_runs", []) if runs.status_code == 200 else []
-        b["running"] = any(x["status"] in ("in_progress", "queued", "pending", "waiting", "requested") for x in rs)
+        b["running"] = any(x["status"] in RUNNING for x in rs)
         starts = [_when(x.get("run_started_at") or x["created_at"]) for x in rs]
         b["started"] = max(starts) if starts else None
         fails = 0
@@ -126,24 +168,34 @@ def gather(http, token, repo, now):
             fails += 1
         b["fails"] = fails
         info["bots"][key] = b
-    midnight = now.astimezone(CT).replace(hour=0, minute=0, second=0, microsecond=0)
-    c = _gh(http, token, f"/repos/{repo}/commits", params={"path": "rules/state", "since": midnight.isoformat(), "per_page": 50})
+    since = now.astimezone(CT).replace(hour=0, minute=0, second=0, microsecond=0) - dt.timedelta(days=5)
+    c = _gh(http, token, f"/repos/{repo}/commits", params={"path": "rules/state", "since": since.isoformat(), "per_page": 50})
     if c.status_code == 200:
         info["stock"] = [x["commit"]["message"].split("\n")[0] for x in c.json()]
+    runs = _gh(http, token, f"/repos/{repo}/actions/workflows/{STOCK_WF}/runs", params={"per_page": 5})
+    rs = runs.json().get("workflow_runs", []) if runs.status_code == 200 else []
+    info["stock_running"] = any(x["status"] in RUNNING for x in rs)
+    done = [x for x in rs if x["status"] == "completed" and x["conclusion"] not in ("cancelled", "skipped")]
+    info["stock_failed"] = bool(done) and done[0]["conclusion"] in ("failure", "timed_out", "startup_failure")
     return info
 
 
-def status_line(now, info):
+def status_line(now, info, day=None):
+    """One line on both bots for the daily check. day: the night the stock part reports on (default: today, Central)."""
     parts = []
     for key, b in info["bots"].items():
         last = b.get("last")
         parts.append(f"{BOTS[key][2]}: last save {int((now - last).total_seconds() // 60)} min ago" if last else f"{BOTS[key][2]}: no saves")
-    local = now.astimezone(CT)
-    if market_day(local.date()):
-        done = [r for r, _, _ in STOCK_DUE if any(m.startswith(f"{r} {local.date()}") for m in info["stock"])]
-        parts.append("Stock bot: ran tonight" if len(done) == len(STOCK_DUE) else "Stock bot: no run logged tonight")
+    day = day or now.astimezone(CT).date()
+    if market_day(day):
+        when = "tonight" if day == now.astimezone(CT).date() else f"on {day:%a %b %d}"
+        if stock_ran(info, day):
+            parts.append(f"Stock bot: ran {when}" + (" (the watchdog had to start it)"
+                                                     if info.get("stock_restarted") == str(day) else ""))
+        else:
+            parts.append(f"Stock bot: no run logged {when}")
     else:
-        parts.append("Stock bot: market closed today")
+        parts.append("Stock bot: market closed" + (" today" if day == now.astimezone(CT).date() else f" on {day:%a %b %d}"))
     return " · ".join(parts)
 
 
@@ -155,19 +207,28 @@ def main():
         return 1
     http = requests.Session()
     now = dt.datetime.now(dt.timezone.utc)
-    info = gather(http, token, repo, now)
-    probs, restart = find_problems(now, info)
-    for key in restart:
-        r = _gh(http, token, f"/repos/{repo}/actions/workflows/{BOTS[key][0]}/dispatches", "POST", json={"ref": "main"})
-        print(f"restart {key}: {r.status_code}")
-        if r.status_code == 204:
-            probs[f"{key}-stale"] += " The watchdog restarted it."
     f = _gh(http, token, f"/repos/{repo}/contents/{STATE_PATH}", params={"ref": "main"})
     sha, state = None, {}
     if f.status_code == 200:
         sha = f.json()["sha"]
         state = json.loads(base64.b64decode(f.json()["content"]))
-    msgs, new_state = plan_messages(now, probs, state, status_line(now, info))
+    saved = state
+    info = gather(http, token, repo, now)
+    info["stock_restarted"] = state.get("stock_restart", "")
+    probs, restart = find_problems(now, info)
+    for key in restart:
+        stock = key.startswith("stock:")
+        wf = STOCK_WF if stock else BOTS[key][0]
+        r = _gh(http, token, f"/repos/{repo}/actions/workflows/{wf}/dispatches", "POST", json={"ref": "main"})
+        print(f"restart {key}: {r.status_code}")
+        if r.status_code == 204 and stock:
+            state = dict(state, stock_restart=key.split(":", 1)[1])
+            info["stock_restarted"] = state["stock_restart"]
+            if "stock-rules-bot" in probs:
+                probs["stock-rules-bot"] += " GitHub never started it, so the watchdog did."
+        elif r.status_code == 204:
+            probs[f"{key}-stale"] += " The watchdog restarted it."
+    msgs, new_state = plan_messages(now, probs, state, lambda day: status_line(now, info, day))
     hook = os.environ.get("DISCORD_WEBHOOK_URL", "").strip()
     for m in msgs:
         print(m)
@@ -176,7 +237,7 @@ def main():
                 http.post(hook, json={"username": "Bot Watchdog", "content": m[:1900]}, timeout=15)
             except requests.RequestException as e:
                 print(f"discord failed: {e}")
-    if new_state != state:
+    if new_state != saved:
         body = {"message": "watchdog: state", "branch": "main",
                 "content": base64.b64encode(json.dumps(new_state, indent=1).encode()).decode(),
                 "committer": {"name": "watchdog", "email": "watchdog@users.noreply.github.com"}}

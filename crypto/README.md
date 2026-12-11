@@ -47,14 +47,17 @@ a low-fee exchange, never an app's instant-buy button.
 
 Kraken is only asked for prices when a new daily close is ready, about one call per second; if BTC gets no answer,
 nothing else is asked that run, and the download never holds up a run for more than 90 s. The basket waits for the
-next run if more than 5 of its 20 coins have no price.
+next run if more than 5 of its 20 coins have no price. A wallet never decides a day it already decided, even if Kraken
+sends an older day again (since 2026-12-11).
 
 ## Discord
 Trend, breakout, 50-day and hold wallet buys and sells as they happen · a daily summary of every wallet after 8 PM Central
 (with each wallet vs just holding, the coins closest to a buy, closed trades so far with wins and the average trade, and
 the chart read for BTC/ETH/SOL: trend from swing highs and lows daily and weekly, support and resistance, MACD 3/10/16,
 the 50-day average; info only) ·
-the Friday review's report card. A manual "Run workflow" with "send a test summary" ticked sends a summary at once.
+the Friday review's report card · an alert, once a day, if some wallet still has no Kraken prices for yesterday's close
+6 hours after 00:00 UTC (since 2026-12-11; `state/runs.log` says "waiting for Kraken prices" meanwhile). The wallets
+catch up by themselves when prices come back. A manual "Run workflow" with "send a test summary" ticked sends a summary at once.
 
 ## Before any real money
 Judge it on months of results compared with the hold wallet, and on at least 30 closed trades. Going live would need

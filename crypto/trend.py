@@ -55,6 +55,7 @@ WALLETS = {
                    strict=False),
 }
 NEED = {"sma200": SMA_DAYS, "sma50": SMA50_DAYS, "breakout": BRK_HIGH + 1, "hold": 1}
+WAITING = "waiting for Kraken prices"            # run-log note; crypto/bot.py alerts if it lasts
 OHLC = {}   # {Kraken pair: [(day, high, low, close)]} from this run's download, for the chart read (no extra calls)
 
 
@@ -137,7 +138,7 @@ def step(s, closes, notify, rule="sma200", label=None, strict=True):
     if strict and (len(days) != len(vals) or len(set(days)) != 1):
         return None                                   # missing or mismatched data: decide next run
     day = max(days)
-    if s["last_day"] == day:
+    if day <= s["last_day"]:                          # already decided (or Kraken sent an older day again)
         return None
     prices, notes = {}, []
     for c, series in closes.items():
@@ -265,7 +266,7 @@ def daily_all(notify, get=_get, paths=None, wallets=None, today=None, sleep=None
     try:
         closes = fetch_closes(pairs, get, sleep=sleep)
     except Exception as e:
-        return f"trend wallets error: {type(e).__name__}"
+        return " | ".join([f"trend wallets error: {type(e).__name__}"] + waiting(states, wallets, yday))
     lines = []
     for k, w in wallets.items():
         try:
@@ -279,6 +280,7 @@ def daily_all(notify, get=_get, paths=None, wallets=None, today=None, sleep=None
                 s["last_day"] = day
                 s["history"].append({"day": day, "equity": SLOT * len(w["coins"]), "held": []})
                 save(s, w["file"])
+                states[k] = s
                 lines.append(f"{w['label'].lower()} started (first decision after the next daily close)")
                 continue
             s = states[k]
@@ -294,4 +296,12 @@ def daily_all(notify, get=_get, paths=None, wallets=None, today=None, sleep=None
                         notify(msg)
         except Exception as e:                        # a wallet must never break the main bot
             lines.append(f"{w['label'].lower()} error: {type(e).__name__}")
-    return " | ".join(lines) or None
+    return " | ".join(lines + waiting(states, wallets, yday)) or None
+
+
+def waiting(states, wallets, yday):
+    """The run-log note naming the wallets that still have no decision on yesterday's close (Kraken prices
+    missing, late or mismatched), as a list of at most one line. Added 2026-12-11: before, a Kraken outage only
+    showed as "no new daily close"; crypto/bot.py now alerts once a day when it lasts."""
+    behind = [w["label"] for k, w in wallets.items() if states.get(k, {}).get("last_day", "") < yday]
+    return [f"{WAITING} for the {yday} close: {', '.join(behind)}"] if behind else []

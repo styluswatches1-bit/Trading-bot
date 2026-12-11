@@ -51,3 +51,24 @@
   50-day average strategy is the c2/c3 "T50" (on the stock core even a 100-day line did worse than the 200-day, v10),
   day/1-hour/5-minute entries failed in v5 and c8, and support/resistance and MACD 3/10/16 are chart reading for a
   person deciding each trade.
+\n- 2026-12-11: SAFETY AND PLUMBING ONLY (Wyatt: "make bots better"; he lifted the rule freeze, but no tested rule change
+  beats the current rules, so no rule, setting or approved.json changed). rules/bot.py, rules/broker.py, the workflow and
+  the watchdog:
+  - Every order is sent under its own name at Alpaca (client_order_id "rb-<night>-<what>"); if a run is started twice or
+    an answer is lost, the order already there is kept instead of sending a second one.
+  - One refused order is reported and the run goes on (it used to stop the whole run). A core switch never buys the new
+    asset when selling the old one was refused.
+  - A crash saves every order already sent, writes CRASHED to runs.log, alerts on Discord, and the workflow still
+    commits the state (before, the state was lost and the orders later looked like positions the bot didn't place).
+  - Stops: each night the bot checks every sleeve's stop at Alpaca. One that was cancelled or expired is placed again
+    at the same price, or, if the price already closed at or below it, the shares are sold at the open.
+  - Exits cancel the stop and wait for Alpaca to confirm before selling (selling right away can be refused while the
+    stop still holds the shares); if the sale is refused anyway, the stop is put back.
+  - SELL_ALL now also works when the positions don't match (it used to be blocked by the HALT), and its sales are
+    logged as closed trades for the scorecard.
+  - A run GitHub starts after midnight (they often start 1-2 hours late) acts on the last close instead of skipping the
+    night; the nightly commit is named after the trading day it acted on.
+  - Watchdog: a missed night stays flagged until the bot runs again; after 9:30 PM Central (until 8 AM) it starts a
+    nightly run GitHub dropped, once; it alerts when a run fails; the daily check is sent on the next watchdog run when
+    GitHub skipped the 11 PM one.
+  - state.json is written atomically (a half-written file can't happen).

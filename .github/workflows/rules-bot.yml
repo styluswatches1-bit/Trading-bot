@@ -33,19 +33,27 @@ jobs:
       - name: Tests (the bot won't run if a safety test fails)
         run: python -m unittest tests.test_rules tests.test_watchdog
       - name: Run the rules bot
+        id: bot
         env:
           ALPACA_API_KEY: ${{ secrets.ALPACA_API_KEY }}
           ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
           DISCORD_WEBHOOK_URL: ${{ secrets.STOCK_DISCORD_WEBHOOK_URL || secrets.DISCORD_WEBHOOK_URL }}
         run: python -m rules.bot
+      # The next two steps also run after a crash (the bot saves what it did and alerts first), so orders it already
+      # sent are never forgotten. They don't run when the tests failed (the bot didn't run then).
       - name: Flow screen data (reporting only, never stops the bot)
+        if: ${{ always() && (steps.bot.outcome == 'success' || steps.bot.outcome == 'failure') }}
         run: python -m rules.dashboard_export || true
       - name: Save state
+        if: ${{ always() && (steps.bot.outcome == 'success' || steps.bot.outcome == 'failure') }}
         run: |
           git config user.name "rules-bot"
           git config user.email "rules-bot@users.noreply.github.com"
           git add -A rules/
           git diff --cached --quiet && exit 0
-          git commit -m "rules-bot $(TZ=America/Chicago date +%F)"
+          # the trading day the bot acted on (a run GitHub started after midnight acts on the day before)
+          day=$(python3 -c "import json; print(json.load(open('rules/state/state.json')).get('last_run', ''))" 2>/dev/null)
+          [ -n "$day" ] || day=$(TZ=America/Chicago date +%F)
+          git commit -m "rules-bot $day"
           for i in 1 2 3; do git pull --rebase origin main && git push origin HEAD:main && exit 0; sleep 5; done
           exit 1

@@ -5,7 +5,8 @@
 
 Each run:
   1. trend.daily_all: the trend, breakout, 50-day, hold and basket wallets act on a new daily close, if one is ready
-     (otherwise nothing happens; buys and sells go to the crypto Discord).
+     (otherwise nothing happens; buys and sells go to the crypto Discord). If a wallet still has no prices for
+     yesterday's close 6 hours after 00:00 UTC (Kraken down), one alert a day (price_alert, since 2026-12-11).
   2. On a new daily close, the chart read for BTC/ETH/SOL (info only, chartread/; added 2026-12-10) from the same
      download: crypto/state/chart_read.json and chart_reads.csv. No wallet reads it.
   3. Sends crypto/outbox.md once, if the Friday review wrote a new report.
@@ -36,6 +37,7 @@ CHART_FILE = os.path.join(STATE_DIR, "chart_read.json")
 CHART_CSV = os.path.join(STATE_DIR, "chart_reads.csv")
 CENTRAL = ZoneInfo("America/Chicago")
 SUMMARY_HOUR_CENTRAL = 20
+PRICE_ALERT_HOURS = 6       # hours after the 00:00 UTC close: a wallet still waiting for Kraken prices alerts once a day
 WALLET_FILES = [(w["label"], w["file"], w["coins"]) for w in trend.WALLETS.values()]
 
 
@@ -191,6 +193,19 @@ def chart_lines(path=None):
         return []
 
 
+def price_alert(state, notify, now, line):
+    """Once a UTC day, if some wallet is still waiting for Kraken prices PRICE_ALERT_HOURS after the daily close
+    (added 2026-12-11; before, a Kraken outage stopped the wallets with no alert: the watchdog only sees that the
+    bot runs). The wallets catch up on their own when prices come back."""
+    note = next((p for p in (line or "").split(" | ") if p.startswith(trend.WAITING)), None)
+    utc = now.astimezone(dt.timezone.utc)
+    if not note or utc.hour < PRICE_ALERT_HOURS or state.get("price_alert") == utc.date().isoformat():
+        return
+    state["price_alert"] = utc.date().isoformat()
+    notify(f"⚠️ Crypto bot: {note} ({utc.hour} hours after that close). They decide as soon as Kraken sends the "
+           "prices; nothing else is affected. (One alert a day.)")
+
+
 def run(notify, now=None, state=None, outbox_path=OUTBOX_FILE, wallets=None, daily_all=trend.daily_all,
         chart=chart_update):
     """One run. Returns the runs.log line."""
@@ -201,6 +216,7 @@ def run(notify, now=None, state=None, outbox_path=OUTBOX_FILE, wallets=None, dai
     trend.OHLC.clear()                                # the chart read only uses prices downloaded by this run
     line = daily_all(notify)
     parts.append(line or "no new daily close")
+    price_alert(state, notify, now, line)
     note = chart()
     if note:
         parts.append(note)

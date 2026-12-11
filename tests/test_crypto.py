@@ -50,6 +50,23 @@ class BotTests(unittest.TestCase):
         line = self.go(NOON_CT, {}, daily_all=lambda notify: "trend wallet 2026-12-08: $31.50 (BTC)")
         self.assertIn("trend wallet 2026-12-08", line)
 
+    def test_alerts_once_a_day_when_kraken_prices_stay_missing(self):
+        note = f"{trend.WAITING} for the 2026-12-09 close: Trend wallet"
+        waiting = lambda notify: note   # noqa: E731
+        alerts = lambda: [m for m in self.msgs if m.startswith("⚠️ Crypto bot")]   # noqa: E731
+        state, dec10 = {}, dt.datetime(2026, 12, 10, tzinfo=dt.timezone.utc)
+        self.go(dec10 + dt.timedelta(hours=5, minutes=30), state, waiting)        # 5:30 UTC: Kraken may just be slow
+        self.assertEqual(alerts(), [])
+        line = self.go(dec10 + dt.timedelta(hours=6, minutes=7), state, waiting)
+        self.assertIn(note, line)
+        self.assertEqual(len(alerts()), 1)
+        self.assertIn(f"Crypto bot: {note} (6 hours after that close)", alerts()[0])
+        self.go(dec10 + dt.timedelta(hours=9), state, waiting)                    # once a day
+        self.go(dec10 + dt.timedelta(hours=9), state, lambda notify: "trend wallet 2026-12-09: $31.50")
+        self.assertEqual(len(alerts()), 1)
+        self.go(dec10 + dt.timedelta(days=1, hours=7), state, waiting)
+        self.assertEqual(len(alerts()), 2)
+
     def test_daily_summary_once_after_8pm(self):
         state = {}
         self.go(EVENING_CT, state)
