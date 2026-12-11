@@ -1,0 +1,40 @@
+# Stock backtest v12b (research only): v12 lesson L2, the monthly core switch, re-tested on the live bot with
+# its volatility control. Started by hand (Actions -> rules-backtest-v12b -> Run workflow).
+# Never trades, never changes rules/. Saves research/results/rules_v12b_results.md to main.
+name: rules-backtest-v12b
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: rules-backtest-v12b
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install yfinance pandas numpy requests
+      - name: Offline check on fake prices
+        run: BT_SYNTHETIC=1 BT_OUT=/tmp/v12b_synthetic.md python research/backtest_v12b_monthly_switch.py > /dev/null
+      - name: Run the backtest (Yahoo prices)
+        run: python research/backtest_v12b_monthly_switch.py
+      - name: Save results
+        run: |
+          git config user.name "rules-backtest"
+          git config user.email "rules-backtest@users.noreply.github.com"
+          git add research/results/rules_v12b_results.md
+          git diff --cached --quiet && exit 0
+          git commit -m "v12b results: monthly switch on the live bot"
+          for i in 1 2 3; do git pull --rebase origin main && git push origin HEAD:main && exit 0; sleep 5; done
+          exit 1
