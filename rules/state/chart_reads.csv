@@ -1,0 +1,7 @@
+day,asset,close,trend,weekly,note,testing_lo,testing_hi,support_lo,support_hi,support_touches,resistance_lo,resistance_hi,resistance_touches,macd,macd_cross,sma50,above_sma50
+2026-12-10,QQQ,632.21,down,sideways,,623.32,634.4,604.99,615.4,6,647.27,660.46,2,down,down,690.7552,False
+2026-12-10,GLD,338.21,down,down,,,,314.01,314.01,1,363.32,366.63,3,up,,360.7831,False
+2026-12-10,AAPL,341.34,sideways,sideways,,340.57,345.02,334.44,338.45,2,347.85,351.41,2,down,down,345.6747,False
+2026-12-10,IEF,91.515,up,up,,,,90.76,91.45,5,91.52,92.25,14,up,,90.2922,True
+2026-12-10,XLI,162.45,sideways,sideways,,161.74,162.995,155.28,156.62,3,164.665,166.19,3,down,,167.2712,False
+2026-12-10,SPY,703.47,down,sideways,,,,686.22,692.38,6,714.81,718.96,2,down,,750.1312,False
