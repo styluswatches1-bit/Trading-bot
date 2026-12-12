@@ -316,6 +316,19 @@ class HoldAndBasketTests(unittest.TestCase):
             self.assertAlmostEqual(s["history"][-1]["hold_equity"], (19 * 0.5 + 1) * 10 * (1 - trend.OLD_COST))
             self.assertNotIn("hold_ref", trend.load(w["hold"]["file"]))          # only the basket has one
 
+    def test_basket_values_a_coin_without_todays_price_at_its_last_close(self):
+        """Since 2026-12-12 (quant review): not at its buy price."""
+        s, quiet = trend.new_state({"BTC": "x", "DOGE": "y"}), (lambda m: None)
+        up = [100.0] * 20 + [101.0]                                              # a 20-day high: both bought
+        trend.step(s, {"BTC": series(up), "DOGE": series(up)}, quiet, "breakout", "Breakout basket", strict=False)
+        trend.step(s, {"BTC": series(up + [110.0]), "DOGE": series(up + [120.0])}, quiet, "breakout",
+                   "Breakout basket", strict=False)
+        line = trend.step(s, {"BTC": series(up + [110.0, 110.0]), "DOGE": series(up + [120.0])}, quiet,
+                          "breakout", "Breakout basket", strict=False)               # DOGE: no price today
+        self.assertIn("DOGE no price", line)
+        qty = 10 * (1 - trend.COST) / 101.0
+        self.assertAlmostEqual(s["history"][-1]["equity"], qty * 110.0 + qty * 120.0, places=3)
+
     def test_own_hold_never_breaks_a_wallet(self):
         s = trend.new_state(trend.BASKET)
         s["history"] = [{"day": "2026-12-07", "equity": 200.0}, {"day": "2026-12-08", "equity": 200.0}]

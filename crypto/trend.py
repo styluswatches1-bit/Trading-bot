@@ -130,7 +130,12 @@ def fetch_closes(pairs, get=_get, sleep=time.sleep, clock=time.monotonic):
 
 
 def equity(s, prices):
-    return sum(sl["cash"] + sl["qty"] * prices.get(c, sl["entry"] or 0) for c, sl in s["slots"].items())
+    """Cash plus each holding at today's close. A held coin with no price today (the basket can skip one) is valued
+    at its last known close (s["watch"]), else its buy price. Last known close since 2026-12-12 (quant review);
+    before, always the buy price. Reporting only: it changes no trade."""
+    last = s.get("watch") or {}
+    return sum(sl["cash"] + sl["qty"] * (prices.get(c) or (last.get(c) or {}).get("close") or sl["entry"] or 0)
+               for c, sl in s["slots"].items())
 
 
 def step(s, closes, notify, rule="sma200", label=None, strict=True):

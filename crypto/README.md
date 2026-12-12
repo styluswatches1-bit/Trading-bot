@@ -13,7 +13,8 @@ new close and log one line. There is no live-trading code: it refuses to run in 
 | `../chartread/` | The chart read (info only, added 2026-12-10): computed on each new daily close from the same Kraken download, saved to `state/chart_read.json` and `state/chart_reads.csv`. No wallet reads it |
 | `clients.py` | Kraken downloads and Discord |
 | `REVIEW.md` | What the Friday-evening review session does (reports only, changes nothing) |
-| `BACKTEST.md` | The backtests (c1-c9) behind these rules |
+| `BACKTEST.md` | The backtests (c1-c12) behind these rules, and each wallet's pass bar |
+| `../research/forward_check_crypto.py` | The luck check (info only, added 2026-12-12): did each wallet's timing beat random timing on its live days? Runs Fridays on GitHub (`crypto-forward-check.yml`), writes `research/results/crypto_forward_check.md`. Parity with the backtests: `tests/test_crypto_parity.py` |
 
 ## The wallets
 Each has $10 per coin, pays 0.5% on every buy and sell, and fills at the daily close it decided on.

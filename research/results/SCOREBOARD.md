@@ -90,6 +90,11 @@ Every pass bar was written in the script before it ran. Paper only; no bot rule 
   wallet under 10 closed trades, basket under 30; `crypto/BACKTEST.md`); the basket is judged against holding its own
   20 coins, and every wallet against holding over its own days (dashboard, daily summary); a Kraken order-minimum
   note before real money (0.01 ETH is more than a $10 slot; `crypto/README.md`).
+- Also added (Wyatt: "if you want"): the luck check for the live wallets (`research/forward_check_crypto.py`,
+  Fridays, info only: did each wallet's timing beat random timing so far), basket coins without a price that day
+  valued at their last close instead of their buy price, and a fill-timing note in `crypto/BACKTEST.md`. Not done, on
+  purpose: replaying a missed daily close (rare, and it would fill paper trades at past prices a real account
+  couldn't get) and the c3 engine details (they only matter if the retired coin tests are ever rerun).
 
 ## Dec 10: the AI trading course (Mind Math Money, "AI trading with Claude + TradingView")
 No new backtest. Its one rule, holding while above the 50-day average, is T50 from c2/c3 (BTC alone did well; 62 coins

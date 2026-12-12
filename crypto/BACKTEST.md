@@ -98,8 +98,15 @@ BRK 20/10 on BTC, ETH and SOL, $10 per coin, 0.3% per buy/sell (the live paper w
 - Added 2026-12-12 (quant review, Wyatt OK), before this wallet's first trade: with fewer than 10 closed trades by
   then, the verdict is "not enough data", not a pass. A wallet that sits in cash through a falling market loses less
   than holding without showing anything about the rule. (BTC/ETH/SOL averaged about 11 closed trades per 6 months
-  in c10, so 10 is reachable.)
+  in c10, so 10 is reachable.) Information only, next to the bar: the weekly forward check
+  (`research/forward_check_crypto.py` -> `research/results/crypto_forward_check.md`) shows whether the wallet's
+  timing beat random timing on its live days (the backtests' coin flip). It doesn't change the bar.
 - Real money is a separate decision for Wyatt, and only after that.
+
+Fill timing (noted 2026-12-12, quant review): c2-c11 decide at the close and trade at the NEXT day's close; the live
+wallets fill at the close they decide on (c12 tested that timing with hourly fills). So live results won't line up
+one-to-one with c2-c11, which are the cautious side (c5: one more day of delay lowered results in 3 of 4 periods).
+Compare live results with c12 where possible.
 
 ## c6, run 2026-12-08 on GitHub (research/backtest_c6_breakout_new_coins.py)
 63 coins never used by any earlier test (bar fixed in advance: smaller drop than holding in every period, money

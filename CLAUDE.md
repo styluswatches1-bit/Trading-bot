@@ -32,6 +32,9 @@ The finished research backtests' GitHub jobs (crypto c3–c9, flow f1, rules v9�
 the repo; the scripts are still in `research/` and the old workflow files are in git history if one needs re-running.
 Results: `research/results/` (stock v9 in `rules_v9_results.md`; never changes `rules/approved.json`). Progress: `research/results/SCOREBOARD.md`. Overnight log:
 `research/results/OVERNIGHT.md`.
+Crypto luck check (info only, added 2026-12-12): `research/forward_check_crypto.py`, run Fridays by
+`crypto-forward-check.yml` (Kraken can't be reached from Claude's own workspace; offline: `--fake`), writes
+`research/results/crypto_forward_check.md`: did each live wallet's timing beat random timing so far.
 
 `old-bot/` is the retired Claude agent stock bot (Leader/Researcher/Skeptic/Trader, Dec 2–7, 2026),
 kept for reference only. Never run its routines or scripts, and never trade with it.

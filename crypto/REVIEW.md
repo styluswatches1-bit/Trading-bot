@@ -24,12 +24,18 @@ You never trade. You never change any rule, setting or `.py` file, and you never
 ## 2. Judge (honestly, and only on what the data shows)
 - Each wallet's value now, change this week, change since it started, and trades this week.
 - Trend, breakout and 50-day vs. the hold wallet over the SAME days (the hold wallet started 2026-12-08, the 50-day
-  wallet 2026-12-11; compare each from its own start). The 50-day wallet's pass bar is written in `crypto/BACKTEST.md`.
+  wallet 2026-12-11; compare each from its own start). `crypto/state/dashboard.json` has it worked out per wallet
+  since 2026-12-12: `vs_hold_pts` (points ahead of holding) from `vs_hold_from`. The 50-day wallet's pass bar is
+  written in `crypto/BACKTEST.md`.
 - The chart read (`crypto/state/chart_read.json`, `chart_reads.csv`) is info only: you may mention what it said, but
   never suggest a rule from it without a backtest.
-- Basket vs. holding its 20 coins equally since it started (work it out from Kraken closes if you can; otherwise say so).
+- Basket vs. holding its 20 coins equally since it started: `hold_equity` in the last entry of its `history` (from the
+  2026-12-12 close; before that, say it isn't tracked yet), also its `vs_hold_pts` in `crypto/state/dashboard.json`.
+- Luck check: `research/results/crypto_forward_check.md` (written Fridays before this review) says whether each
+  wallet's timing beat random timing so far. Mention it in the Verdict only for a wallet with enough closed trades.
 - These rules trade rarely: a few weeks prove nothing. Say how many trades each has made, and don't call a winner
-  on fewer than about 10 closed trades. Rule changes are Wyatt's call, made only after a backtest; you can suggest one.
+  on fewer than about 10 closed trades (30 for the basket). Rule changes are Wyatt's call, made only after a backtest;
+  you can suggest one.
 
 ## 3. Report to Wyatt
 Write `crypto/outbox.md` (the bot sends it to the crypto Discord on its next run). Plain text, under 1800 characters,
