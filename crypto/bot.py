@@ -120,10 +120,10 @@ def extra_lines(build=None):
         from crypto import dashboard_export
         d = (build or dashboard_export.build)(dt.datetime.now(dt.timezone.utc))
         out = []
-        vs = [f"{w['wallet'].replace(' wallet', '')} {w['vs_hold_pts']:+.1f} pts" for w in d["wallets"]
-              if w.get("vs_hold_pts") is not None]
-        if vs:
-            out.append(f"Vs just holding (since {d['summary'][0]['hold_from']}): " + ", ".join(vs))
+        vs = [f"{w['wallet'].replace(' wallet', '').replace('Breakout basket', 'Basket')} {w['vs_hold_pts']:+.1f} pts"
+              for w in d["wallets"] if w.get("vs_hold_pts") is not None]
+        if vs:                                        # each wallet over its own days since 2026-12-12 (quant review)
+            out.append("Vs just holding, same days (basket: vs its own 20 coins): " + ", ".join(vs))
         near = [r for r in d["watch"] if r["to_buy_pct"] is not None][:3]
         if near:
             out.append("Closest to a buy: " + ", ".join(

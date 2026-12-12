@@ -95,6 +95,10 @@ BRK 20/10 on BTC, ETH and SOL, $10 per coin, 0.3% per buy/sell (the live paper w
   of results mean little.
 - It counts as working if, by then, it made money OR lost clearly less than holding BTC/ETH/SOL equally, with a
   smaller worst drop than holding.
+- Added 2026-12-12 (quant review, Wyatt OK), before this wallet's first trade: with fewer than 10 closed trades by
+  then, the verdict is "not enough data", not a pass. A wallet that sits in cash through a falling market loses less
+  than holding without showing anything about the rule. (BTC/ETH/SOL averaged about 11 closed trades per 6 months
+  in c10, so 10 is reachable.)
 - Real money is a separate decision for Wyatt, and only after that.
 
 ## c6, run 2026-12-08 on GitHub (research/backtest_c6_breakout_new_coins.py)
@@ -149,6 +153,10 @@ Side note: on Coinbase-listed (bigger, vetted) coins the daily breakout made mon
   months (about 2027-06-08) the rule counts as still working live if the basket made money OR lost clearly less than
   holding its 20 coins equally, with a smaller worst drop. It trades ~7x more often than the 3-coin wallet, so this
   verdict is much surer than the 3-coin wallet's alone.
+  Added 2026-12-12 (quant review, Wyatt OK), before the basket's first trade: with fewer than 30 closed trades by
+  then, the verdict is "not enough data", not a pass. Its yardstick, holding its own 20 coins equally from its first
+  decision close (2026-12-08, one 0.3% buy, as the hold wallet paid), is tracked from the 2026-12-12 close on
+  (`hold_ref` and `hold_equity` in its state file); before, the dashboard compared it with the 3-coin hold wallet.
 
 ## Paper test added 2026-12-10 (Wyatt: "add everything you see fit"): 50-day wallet
 The rule from the Mind Math Money "AI trading with Claude + TradingView" course: hold a coin while its daily close is

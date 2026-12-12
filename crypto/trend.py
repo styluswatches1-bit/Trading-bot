@@ -38,6 +38,8 @@ COST = 0.005      # per buy and per sell, all-in (fee + price difference). Krake
                   # 2026-12-10 close only (no wallet traded on it), 0.5% from the 2026-12-11 close. Each buy saves the
                   # fee it paid in slot["fee"], so positions are valued correctly when sold.
 OLD_COST = 0.003  # what buys made before 2026-12-10 paid
+FEE_CHANGE_DAY = "2026-12-10"   # buys on closes before this day paid OLD_COST, later ones COST (the 2026-12-10
+                                # close's 0.8% never applied to a trade). Also used by crypto/dashboard_export.py
 SMA_DAYS = 200
 SMA50_DAYS = 50                                       # the AI trading course's average (50-day wallet)
 BRK_HIGH, BRK_LOW = 20, 10                            # breakout: 20-day high to buy, 10-day low to sell
@@ -57,7 +59,7 @@ WALLETS = {
     "sma50": dict(label="50-day wallet", rule="sma50", coins=COINS, file=SMA50_FILE, loud=True, strict=True),
     "hold": dict(label="Hold wallet", rule="hold", coins=COINS, file=HOLD_FILE, loud=True, strict=True),
     "basket": dict(label="Breakout basket", rule="breakout", coins=BASKET, file=BASKET_FILE, loud="digest",
-                   strict=False),
+                   strict=False, own_hold=True),   # own_hold: judged against holding its own coins (track_own_hold)
 }
 NEED = {"sma200": SMA_DAYS, "sma50": SMA50_DAYS, "breakout": BRK_HIGH + 1, "hold": 1}
 WAITING = "waiting for Kraken prices"            # run-log note; crypto/bot.py alerts if it lasts
@@ -204,6 +206,40 @@ def step(s, closes, notify, rule="sma200", label=None, strict=True):
     return f"{label.lower()} {day}: ${eq:.2f} ({held})" + (f"; {', '.join(notes)}" if notes else "")
 
 
+def track_own_hold(s, closes):
+    """REPORTING ONLY (added 2026-12-12 after the quant review, Wyatt OK): a wallet's own just-hold yardstick, used
+    for the breakout basket, whose pass bar is "beat holding its own 20 coins" (crypto/BACKTEST.md). Before, the
+    dashboard compared the basket with the 3-coin hold wallet. Holding means $SLOT in each of the wallet's coins,
+    bought at its first decision close with one buy fee, the way the hold wallet holds BTC/ETH/SOL. Saves the buy
+    prices as s["hold_ref"] and the yardstick's value at this close as history[-1]["hold_equity"]. A coin with no
+    close on that first day counts as cash; a coin with no price today keeps its last one. Changes no trade and
+    never raises. closes: {coin: [(day, close), ...] or None}, this run's download."""
+    try:
+        hist = s.get("history") or []
+        if len(hist) < 2:                             # history[0] is the start record: no decision yet
+            return
+        ref = s.get("hold_ref")
+        if not ref:
+            day = hist[1]["day"]                      # the first decision close: when holding would have bought
+            start = {}
+            for c in s["slots"]:
+                px = next((p for d, p in (closes.get(c) or []) if d == day), None)
+                if px:
+                    start[c] = px
+            ref = s["hold_ref"] = {"day": day, "fee": OLD_COST if day < FEE_CHANGE_DAY else COST,
+                                   "start": start, "last": dict(start)}
+        today = hist[-1]["day"]
+        for c in ref["start"]:
+            series = closes.get(c) or []
+            if series and series[-1][0] == today:
+                ref["last"][c] = series[-1][1]
+        eq = sum(SLOT * (1 - ref["fee"]) * ref["last"][c] / ref["start"][c] if c in ref["start"] else SLOT
+                 for c in s["slots"])
+        hist[-1]["hold_equity"] = round(eq, 4)
+    except Exception:                                 # a yardstick must never break a wallet
+        pass
+
+
 def digest(s, label):
     """One short Discord message with everything a wallet bought and sold at its last close, or None."""
     done = [t for t in reversed(s["log"]) if t["day"] == s["last_day"]]   # log is newest first
@@ -293,6 +329,8 @@ def daily_all(notify, get=_get, paths=None, wallets=None, today=None, sleep=None
             line = step(s, wc if w["strict"] else avail, (lambda m: None) if quiet else notify,
                         w["rule"], w["label"], w["strict"])
             if line:
+                if w.get("own_hold"):
+                    track_own_hold(s, wc)             # reporting only: the basket's own just-hold yardstick
                 save(s, w["file"])
                 lines.append(line)
                 if quiet:

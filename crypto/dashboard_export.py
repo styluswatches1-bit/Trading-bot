@@ -5,7 +5,8 @@ each wallet's last daily close (the wallets only price coins once a day). PAPER 
 Tables (each a list of rows):
   summary    one row: all wallets together, and when this file was written
   wallets    one row per wallet: value, change since start, coins held, closed trades (win rate, average win and
-             loss, expectancy = the average closed trade, in %)
+             loss, expectancy = the average closed trade, in %), and points ahead of just holding over the same
+             days (vs_hold_pts, from vs_hold_from; the basket against holding its own 20 coins)
   wallet     value history: one row per wallet per daily close
   positions  coins held now: wallet, coin, entry price, since
   trades     the wallets' buys and sells, newest first
@@ -30,9 +31,9 @@ NOTES = {
     "basket": "Breakout rule on 20 big coins (research)",
 }
 MAX_TRADES = 300
-FEE_CHANGE_DAY = "2026-12-10"   # trades decided on daily closes before this day paid trend.OLD_COST, later ones trend.COST
-                                # (0.8% on the 2026-12-10 close, 0.5% after; no wallet traded on that close, so every
-                                # trade from this day on is at trend.COST)
+FEE_CHANGE_DAY = trend.FEE_CHANGE_DAY   # trades decided on daily closes before this day paid trend.OLD_COST, later
+                                # ones trend.COST (0.8% on the 2026-12-10 close, 0.5% after; no wallet traded on that
+                                # close, so every trade from this day on is at trend.COST)
 
 
 def closed_returns(log):
@@ -73,6 +74,42 @@ def _value_on(history, day):
         if h["day"] >= day:
             return h["equity"]
     return None
+
+
+def _value_at(history, day):
+    """A wallet's value at the last daily close on or before day, or None."""
+    for h in reversed(history):
+        if h["day"] <= day:
+            return h["equity"]
+    return None
+
+
+def vs_hold(s, hold_state, own=False):
+    """How far a wallet is ahead (+) or behind (-) just holding, in percentage points, over the SAME days, and the
+    first of those days: (points, day), or (None, None) when there is nothing to compare yet.
+    own (the basket): against holding its own coins (trend.track_own_hold), over its whole life. Others: against the
+    hold wallet, from the later of the two first days to the earlier of the two last days.
+    Since 2026-12-12 (quant review, Wyatt OK). Before, every wallet was compared with the hold wallet's change since
+    the hold wallet started, so a wallet that started later (the 50-day wallet) was measured over different days,
+    and the 20-coin basket was measured against 3 coins."""
+    hist = s.get("history") or []
+    if not hist:
+        return None, None
+    if own:
+        yardstick, start = hist[-1].get("hold_equity"), hist[0]["equity"]
+        if yardstick is None or not start:
+            return None, None                         # tracked from the basket's first close after 2026-12-12
+        return round((hist[-1]["equity"] - yardstick) / start * 100, 2), hist[0]["day"]
+    hh = (hold_state or {}).get("history") or []
+    if not hh:
+        return None, None
+    first, last = max(hist[0]["day"], hh[0]["day"]), min(hist[-1]["day"], hh[-1]["day"])
+    if last < first:
+        return None, None
+    w0, w1, h0, h1 = _value_on(hist, first), _value_at(hist, last), _value_on(hh, first), _value_at(hh, last)
+    if not (w0 and w1 and h0 and h1):
+        return None, None
+    return round((w1 / w0 - h1 / h0) * 100, 2), first
 
 
 def watch_rows(label, s):
@@ -143,10 +180,6 @@ def build(now, wallets=None):
         states[key] = (trend.load(w["file"], w["coins"]) if started else trend.new_state(w["coins"]), started)
     hold = states.get("hold")
     hold_from = hold[0]["history"][0]["day"] if hold and hold[0]["history"] else None
-    hold_change = None
-    if hold_from:
-        hs = hold[0]
-        hold_change = hs["history"][-1]["equity"] / (trend.SLOT * len(hs["slots"])) - 1
     for key, w in wallets.items():
         start = trend.SLOT * len(w["coins"])
         s, started = states[key]
@@ -169,12 +202,12 @@ def build(now, wallets=None):
             "win_rate": round(100 * sum(1 for t in sells if (t.get("pnl") or 0) > 0) / len(sells), 1) if sells else None,
             **trade_stats(s["log"]),
             "vs_hold_pts": None,
+            "vs_hold_from": "",                       # first day of that comparison (since 2026-12-12)
             "started": started,
         })
-        if hold_change is not None and key != "hold":
-            base = _value_on(s["history"], hold_from)
-            if base:
-                rows[-1]["vs_hold_pts"] = round((value / base - 1 - hold_change) * 100, 2)
+        if key != "hold":
+            pts, first = vs_hold(s, hold[0] if hold else None, own=bool(w.get("own_hold")))
+            rows[-1]["vs_hold_pts"], rows[-1]["vs_hold_from"] = pts, first or ""
         watch.extend(watch_rows(w["label"], s))
         for h in s["history"]:
             history.append({"day": h["day"], "wallet": w["label"], "value": round(h["equity"], 2),

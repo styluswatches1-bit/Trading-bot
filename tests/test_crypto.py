@@ -146,7 +146,38 @@ class BotTests(unittest.TestCase):
         self.assertEqual((tw["vs_hold_pts"], hw["vs_hold_pts"]), (10.0, None))   # flat vs -10%
         self.assertEqual(tw["win_rate"], 50.0)
         self.assertEqual(d["summary"][0]["hold_from"], "2026-12-07")
+        self.assertEqual(tw["vs_hold_from"], "2026-12-07")
         self.assertEqual([(r["coin"], r["to_buy_pct"]) for r in d["watch"]], [("ETH", 1.0), ("BTC", 20.0)])
+
+    def test_dashboard_vs_hold_uses_the_same_days(self):
+        """Since 2026-12-12 (quant review): a wallet that started after the hold wallet is compared over its own
+        days, and the basket against holding its own coins (history "hold_equity"), not the 3-coin hold wallet."""
+        from crypto import dashboard_export
+        hold = trend.new_state()
+        hold["history"] = [{"day": "2026-12-07", "equity": 30.0, "held": []},
+                           {"day": "2026-12-08", "equity": 27.0, "held": ["BTC", "ETH", "SOL"]},
+                           {"day": "2026-12-09", "equity": 24.0, "held": ["BTC", "ETH", "SOL"]}]
+        late = trend.new_state()                                         # starts Dec 8, all cash
+        late["history"] = [{"day": "2026-12-08", "equity": 30.0, "held": []},
+                           {"day": "2026-12-09", "equity": 30.0, "held": []}]
+        basket = trend.new_state(trend.BASKET)
+        basket["history"] = [{"day": "2026-12-07", "equity": 200.0, "held": []},
+                             {"day": "2026-12-08", "equity": 200.0, "held": []},
+                             {"day": "2026-12-09", "equity": 210.0, "held": [], "hold_equity": 150.0}]
+        files = {}
+        for k, s in (("hold", hold), ("sma50", late), ("basket", basket)):
+            files[k] = os.path.join(self.tmp.name, f"{k}.json")
+            trend.save(s, files[k])
+        wallets = {k: dict(trend.WALLETS[k], file=files[k]) for k in files}
+        rows = {r["key"]: r for r in dashboard_export.build(NOON_CT, wallets)["wallets"]}
+        # hold went 27 -> 24 over the 50-day wallet's own days (-11.1%), not 30 -> 24 (-20%) since Dec 7
+        self.assertEqual((rows["sma50"]["vs_hold_pts"], rows["sma50"]["vs_hold_from"]), (11.11, "2026-12-08"))
+        self.assertEqual((rows["basket"]["vs_hold_pts"], rows["basket"]["vs_hold_from"]), (30.0, "2026-12-07"))
+        self.assertIsNone(rows["hold"]["vs_hold_pts"])
+        del basket["history"][-1]["hold_equity"]                       # not tracked yet: no comparison at all
+        trend.save(basket, files["basket"])
+        rows = {r["key"]: r for r in dashboard_export.build(NOON_CT, wallets)["wallets"]}
+        self.assertEqual((rows["basket"]["vs_hold_pts"], rows["basket"]["vs_hold_from"]), (None, ""))
 
     def test_summary_extra_lines(self):
         fake = lambda now: {"summary": [{"hold_from": "2026-12-07"}],
@@ -154,7 +185,8 @@ class BotTests(unittest.TestCase):
                                         {"wallet": "Hold wallet", "vs_hold_pts": None}],
                             "watch": [{"coin": "ETH", "wallet": "Breakout basket", "to_buy_pct": 1.0},
                                       {"coin": "BTC", "wallet": "Trend wallet", "to_buy_pct": None}]}
-        self.assertEqual(bot.extra_lines(fake), ["Vs just holding (since 2026-12-07): Trend +10.0 pts",
+        self.assertEqual(bot.extra_lines(fake), ["Vs just holding, same days (basket: vs its own 20 coins): "
+                                                 "Trend +10.0 pts",
                                                  "Closest to a buy: ETH (Breakout basket) needs +1.0%"])
         self.assertEqual(bot.extra_lines(lambda now: 1 / 0), [])
 

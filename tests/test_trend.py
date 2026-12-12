@@ -288,6 +288,42 @@ class HoldAndBasketTests(unittest.TestCase):
             self.assertIsNone(trend.daily_all(lambda m: None, get=get2, wallets=w, today=today))
             self.assertEqual(calls2, [])                           # nothing new to decide: no Kraken calls
 
+    def kraken_by_pair(self, prices, short=()):
+        """Like kraken(), but the pairs in `short` end a day earlier (no price for the latest day)."""
+        def get(url, params):
+            p = prices[:-1] if params["pair"] in short else prices
+            out = [[1767225600 + i * 86400, "1", "1", "1", str(x), "1", "1", 1] for i, x in enumerate(p)]
+            return {"error": [], "result": {"X": out + [out[-1]], "last": 1}}
+        return get
+
+    def test_basket_tracks_holding_its_own_coins(self):
+        """Reporting only (2026-12-12, quant review): the basket's yardstick is holding its own 20 coins from its
+        first decision close (one buy fee), not the 3-coin hold wallet. It never changes a trade."""
+        flat = [100.0] * 21
+        with tempfile.TemporaryDirectory() as d:
+            w = self.wallets(d)
+            trend.daily_all(lambda m: None, get=self.kraken_by_pair(flat), wallets=w)            # starts quietly
+            trend.daily_all(lambda m: None, get=self.kraken_by_pair(flat + [100.0]), wallets=w)  # first decision
+            s = trend.load(w["basket"]["file"], trend.BASKET)
+            self.assertEqual(s["hold_ref"]["day"], s["history"][1]["day"])
+            self.assertEqual(len(s["hold_ref"]["start"]), 20)
+            self.assertAlmostEqual(s["history"][-1]["hold_equity"], 200 * (1 - trend.OLD_COST))  # bought, flat
+            trend.daily_all(lambda m: None, get=self.kraken_by_pair(flat + [100.0, 50.0], short={"XDGUSD"}),
+                            wallets=w)
+            s = trend.load(w["basket"]["file"], trend.BASKET)
+            self.assertEqual(s["history"][-1]["equity"], 200.0)                  # the basket itself stayed in cash
+            # 19 coins halved; DOGE had no price that day, so it keeps its last one
+            self.assertAlmostEqual(s["history"][-1]["hold_equity"], (19 * 0.5 + 1) * 10 * (1 - trend.OLD_COST))
+            self.assertNotIn("hold_ref", trend.load(w["hold"]["file"]))          # only the basket has one
+
+    def test_own_hold_never_breaks_a_wallet(self):
+        s = trend.new_state(trend.BASKET)
+        s["history"] = [{"day": "2026-12-07", "equity": 200.0}, {"day": "2026-12-08", "equity": 200.0}]
+        s["hold_ref"] = "broken"
+        trend.track_own_hold(s, {"BTC": [("2026-12-08", 1.0)]})                 # must not raise
+        self.assertNotIn("hold_equity", s["history"][-1])
+        trend.track_own_hold(trend.new_state(trend.BASKET), {})                 # no decision yet: nothing to do
+
 
 class FiftyDayWalletTests(unittest.TestCase):
     """The 50-day wallet (added 2026-12-10): the AI trading course's rule, run next to the other wallets."""

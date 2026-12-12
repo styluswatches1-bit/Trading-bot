@@ -66,6 +66,19 @@ Every pass bar was written in the script before it ran. Paper only; no bot rule 
   prices moved: 2025-now +11.5%/yr vs +12.2%); run 2 lists v10's checks one by one, all others PASS, same numbers.
 - Crypto challengers were not tested: the coin sets are used up (see Dec 10); the live wallets are the test now.
 
+## Dec 12: crypto quant review (read-only; no new test, no rule changed)
+- Checked for look-ahead, backtest/live drift, costs, overfitting and survivor bias. No look-ahead found. The live
+  wallets and every backtest copy of their rules make the same decision on every day (new `tests/test_crypto_parity.py`).
+  The 0.5% fee holds up (c12, and Kraken Pro's starting tier: 0.40% limit / 0.80% market).
+- Read the old results with care: the coin lists were picked in 2026 from coins that still exist, so backtest
+  profits (most of all 2018-2021) are rosier than real life. The timing checks against random are less affected.
+  Every test of 2024-now alone found timing no better than random (p 0.08-0.43): lately the breakout mostly saved
+  money by sitting in cash.
+- Changed with Wyatt's OK (reporting and safety only): a "not enough data" floor in the June 2027 bars (breakout
+  wallet under 10 closed trades, basket under 30; `crypto/BACKTEST.md`); the basket is judged against holding its own
+  20 coins, and every wallet against holding over its own days (dashboard, daily summary); a Kraken order-minimum
+  note before real money (0.01 ETH is more than a $10 slot; `crypto/README.md`).
+
 ## Dec 10: the AI trading course (Mind Math Money, "AI trading with Claude + TradingView")
 No new backtest. Its one rule, holding while above the 50-day average, is T50 from c2/c3 (BTC alone did well; 62 coins
 lost money in 2022-now; twice the trades of T200), and its other workflows (swing structure, support/resistance, MACD

@@ -45,6 +45,9 @@ kept for reference only. Never run its routines or scripts, and never trade with
   `rules/PAUSE`), resume (delete it) or sell everything (create `rules/SELL_ALL`); commit and push to main.
 - `rules/signals.py` is the single rules file. After editing it, run `python -m rules.sync_signals`
   so the Colab backtest stays identical, then `python3 -m unittest discover -s tests`.
+- The crypto rules have separate copies in `crypto/trend.py` (live) and the `research/backtest_c*.py` scripts. After
+  editing any of them, run `python3 -m unittest tests.test_crypto_parity` (needs pandas): it fails if the live wallets
+  and the backtests stop making the same decision on every day (added 2026-12-12, quant review).
 - `rules/approved.json` changes only from a passing v9 backtest that Wyatt sent, and only when he asks.
 - RULE FREEZE until 2027-03-08 (Wyatt, 2026-12-10): no new or tweaked trading rules, wallets or `approved.json`
   for either bot. Bug fixes, safety fixes and reporting-only changes are fine. If Wyatt asks for a rule change, remind

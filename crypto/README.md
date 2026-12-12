@@ -48,7 +48,9 @@ and send a market order. Never an app's instant-buy button (1%). With market ord
 - **Breakout basket** ($200, research only; one short Discord message on a daily close when it trades): the breakout rule on 20 big coins (BTC, ETH, SOL,
   XRP, ADA, DOGE, LINK, AVAX, DOT, LTC, BCH, XLM, ATOM, UNI, AAVE, NEAR, TRX, ETC, FIL, ALGO). Three coins trade too
   rarely to tell within months whether the rule still works live; 20 coins give a surer answer sooner.
-  State `state/basket_state.json`.
+  State `state/basket_state.json`. Its yardstick is holding its own 20 coins equally from its first decision close
+  (`hold_ref`, and `hold_equity` in its history, from the 2026-12-12 close; reporting only), not the 3-coin hold
+  wallet.
 
 Kraken is only asked for prices when a new daily close is ready, about one call per second; if BTC gets no answer,
 nothing else is asked that run, and the download never holds up a run for more than 90 s. The basket waits for the
@@ -57,7 +59,8 @@ sends an older day again (since 2026-12-11).
 
 ## Discord
 Trend, breakout, 50-day and hold wallet buys and sells as they happen · a daily summary of every wallet after 8 PM Central
-(with each wallet vs just holding, the coins closest to a buy, closed trades so far with wins and the average trade, and
+(with each wallet vs just holding over the same days, the basket vs holding its own 20 coins (since 2026-12-12), the
+coins closest to a buy, closed trades so far with wins and the average trade, and
 the chart read for BTC/ETH/SOL: trend from swing highs and lows daily and weekly, support and resistance, MACD 3/10/16,
 the 50-day average; info only) ·
 the Friday review's report card · an alert, once a day, if some wallet still has no Kraken prices for yesterday's close
@@ -67,6 +70,15 @@ catch up by themselves when prices come back. A manual "Run workflow" with "send
 ## Before any real money
 Judge it on months of results compared with the hold wallet, and on at least 30 closed trades. Going live would need
 a real exchange account, its keys stored as secrets, and live order code. That is a separate step only the owner decides on.
+
+**Order minimums (checked 2026-12-12, quant review):** Kraken won't take an order under 0.0001 BTC or 0.01 ETH
+(Kraken support, "Overview of deposit and trade minimums"; they can change). At the 2026-12-11 close, 0.01 ETH cost
+about $14.49, more than a $10 slot, so the wallets' ETH positions could not be bought on Kraken Pro as they are (the
+hold wallet holds 0.007 ETH). BTC was fine (0.0001 BTC was about $4.69); SOL and the basket's coins weren't checked.
+A real-money version needs every coin's slot well above its exchange minimum (ETH: $30 or more at that price, more if
+ETH rises), checked coin by coin from the exchange's own limits (CCXT's `market["limits"]`; see
+`../.claude/skills/ccxt-python/`), and the paper slots resized to the same amount so the paper results stay
+comparable. The Kraken app's instant buy takes smaller orders but costs 1% a trade, twice the 0.5% the wallets assume.
 
 ## Setup
 Repo → Settings → Secrets and variables → Actions: `DISCORD_WEBHOOK_URL` (optional). Then Actions tab →
