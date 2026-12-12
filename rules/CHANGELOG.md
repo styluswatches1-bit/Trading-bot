@@ -104,7 +104,8 @@
     high, low and close are regular-hours prices, with the close from the closing auction. If the SIP request fails for
     any reason, it uses IEX bars (the old feed, so the night still trades) and the night's message ALERTs with the
     reason; if IEX fails too, the run crashes and alerts as before. The fill check now compares fills with the official
-    open. Not yet tried with the real keys: the first live check is the next nightly run. The first
+    open. Checked with the real keys on 2026-12-12 (a manual Saturday run, Wyatt's OK): Alpaca accepted the SIP
+    request (no fallback, no alert) and the run logged "skipped", as on any non-trading day; nothing traded. The first
     night's "today" change mixes an IEX close (Dec 11) with a SIP one: a few cents at most.
   - Same-risk SPY (reporting only): the 3/6/12-month checks also say how SPY did when held at the share that gives the
     bot's own worst drop (the rest in cash at 0%, as in the backtests), and whether the bot was ahead at that equal
