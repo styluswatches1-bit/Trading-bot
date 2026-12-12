@@ -101,8 +101,10 @@
   - All-exchange prices: the bot's daily bars were IEX-only (one exchange, about 2.5% of trading), while the backtests
     use official all-exchange prices; a few cents on a close call can flip RSI(2) < 10 or a crossing. broker.py now
     asks Alpaca for SIP (all-exchange) bars ending 16 minutes before now, which the free data plan allows; their open,
-    high, low and close are regular-hours prices, with the close from the closing auction. If Alpaca refuses SIP, it
-    uses IEX bars and the night's message ALERTs. The fill check now compares fills with the official open. The first
+    high, low and close are regular-hours prices, with the close from the closing auction. If the SIP request fails for
+    any reason, it uses IEX bars (the old feed, so the night still trades) and the night's message ALERTs with the
+    reason; if IEX fails too, the run crashes and alerts as before. The fill check now compares fills with the official
+    open. Not yet tried with the real keys: the first live check is the next nightly run. The first
     night's "today" change mixes an IEX close (Dec 11) with a SIP one: a few cents at most.
   - Same-risk SPY (reporting only): the 3/6/12-month checks also say how SPY did when held at the share that gives the
     bot's own worst drop (the rest in cash at 0%, as in the backtests), and whether the bot was ahead at that equal

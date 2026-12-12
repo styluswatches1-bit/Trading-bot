@@ -29,8 +29,9 @@ GitHub starts after midnight still acts on the last close · the watchdog starts
 Added 2026-12-12 (quant review; plumbing only, no rule changed; each makes the live bot do what the backtests assume):
 no re-buy on the night a sleeve's stop sold it · once a buy fills, its stop moves to 8% below the price paid ·
 a crossover from a night the bot never ran is bought on the next run (up to 5 trading days back, while the fast
-average is still above the slow one) · daily prices from all US exchanges (SIP) instead of IEX only, with an ALERT if
-Alpaca refuses · the 3/6/12-month checks also compare the bot with SPY held at the bot's own worst drop. See CHANGELOG.
+average is still above the slow one) · daily prices from all US exchanges (SIP) instead of IEX only (if that request
+fails, IEX prices and an ALERT with the reason) · the 3/6/12-month checks also compare the bot with SPY held at the
+bot's own worst drop. See CHANGELOG.
 Each nightly message has a **scorecard** (added 2026-12-08, reporting only): closed trades out of 50, wins and win rate,
 average win vs. average loss, expectancy (the average closed trade, added 2026-12-10), worst drop from the peak.
 Real money isn't discussed before 50 closed trades with a net gain.

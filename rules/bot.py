@@ -173,8 +173,10 @@ class Bot:
         bars = self.b.daily_bars(syms)
         self.bars = bars
         if getattr(self.b, "feed", "sip") == "iex":
-            self.alert("Alpaca refused the all-exchange (SIP) prices tonight, so the rules used IEX-only prices (one "
-                       "exchange; the backtests use all-exchange prices). Close calls may differ from the backtest.")
+            why = getattr(self.b, "feed_error", None)
+            self.alert("The all-exchange (SIP) prices failed tonight" + (f" ({why})" if why else "") + ", so the rules "
+                       "used IEX-only prices (one exchange; the backtests use all-exchange prices). Close calls may "
+                       "differ from the backtest.")
         C = bars["C"]
         session = self.session_day(C)
         if session is None:

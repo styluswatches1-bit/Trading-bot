@@ -90,16 +90,17 @@ class Alpaca:
         Changed 2026-12-12 (quant review; no rule changed): these were IEX-only bars (one exchange, about 2.5% of
         trading), whose closes can differ by a few cents from the official close, enough to flip RSI(2) < 10 or an
         average crossing on a close call. The free plan serves SIP bars that end 15+ minutes ago, so the request ends
-        16 minutes before now (the bot runs hours after the close). If Alpaca refuses SIP, it falls back to IEX bars;
-        self.feed says which feed was used ("sip" or "iex") so the bot can alert."""
+        16 minutes before now (the bot runs hours after the close). If the SIP request fails for any reason, it uses
+        IEX bars (the old feed) rather than lose the night: self.feed says which feed was used ("sip" or "iex") and
+        self.feed_error why, so the bot can alert. If IEX fails too, the error is raised as before."""
         now = now or dt.datetime.now(dt.timezone.utc)
         end = (now - SIP_DELAY).strftime("%Y-%m-%dT%H:%M:%SZ")
+        self.feed_error = None
         try:
             out = self._bars(symbols, days, "sip", end, now)
             self.feed = "sip"
-        except RuntimeError as e:
-            if "subscription" not in str(e).lower() and "-> 403" not in str(e):
-                raise                                # a real error (bad request, Alpaca down): don't hide it
+        except (RuntimeError, requests.RequestException) as e:
+            self.feed_error = str(e)[:200]
             out = self._bars(symbols, days, "iex", end, now)
             self.feed = "iex"
         return out

@@ -234,21 +234,31 @@ class SipBarsTests(unittest.TestCase):
         self.assertEqual(float(out["C"]["SPY"].iloc[-1]), 602.9)
         self.assertEqual(a.feed, "iex")
 
-    def test_other_errors_are_not_hidden(self):
-        bad = self.Resp(422, {"message": "invalid start"})
+    def test_any_sip_error_falls_back_to_iex_and_keeps_the_reason(self):
+        # A night on the old IEX prices beats a crashed night with no trading; the reason goes in the alert.
+        bad = self.Resp(422, {"message": "invalid end"})
+        a, out, calls = self.fetch({"sip": bad, "iex": self.Resp(200, self.BARS)})
+        self.assertEqual([c["feed"] for c in calls], ["sip", "iex"])
+        self.assertEqual(a.feed, "iex")
+        self.assertIn("invalid end", a.feed_error)
+
+    def test_raises_when_iex_fails_too(self):
+        down = self.Resp(500, {"message": "internal error"})
         with self.assertRaises(RuntimeError):
-            self.fetch({"sip": bad, "iex": self.Resp(200, self.BARS)})
+            self.fetch({"sip": down, "iex": down})
 
     def test_bot_alerts_when_it_had_to_use_iex(self):
         fb = FakeBroker(bars(trend=0.002))
-        fb.feed = "iex"
+        fb.feed, fb.feed_error = "iex", "Alpaca GET /v2/stocks/bars -> 422: invalid end"
         tmp = pathlib.Path(tempfile.mkdtemp())
         ap = tmp / "approved.json"
         ap.write_text(json.dumps(APPROVED))
         sent = []
         Bot(fb, state_dir=tmp / "state", approved_path=ap, pause_path=tmp / "PAUSE", sell_all_path=tmp / "SELL_ALL",
             today=pd.Timestamp("2026-12-07").date(), notify=sent.append, sleep=lambda s: None).run()
-        self.assertTrue(any(line.startswith("ALERT:") and "IEX" in line for line in sent[-1].splitlines()))
+        alerts = [line for line in sent[-1].splitlines() if line.startswith("ALERT:") and "IEX" in line]
+        self.assertEqual(len(alerts), 1)
+        self.assertIn("422: invalid end", alerts[0])
 
 
 class SameRiskSpyTests(FixTests):
