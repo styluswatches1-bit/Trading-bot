@@ -82,3 +82,33 @@
   its own value at the previous close (state["closes"]; Alpaca's last_equity until it has one). If a closing price
   or the cash is missing it falls back to Alpaca's live value, as before. The Dec 7-10 lines in runs.log, and the
   peak and worst drop so far (-2.2%), were read after hours and are left as they were. No rule or trade changed.
+- 2026-12-12: QUANT REVIEW FIXES (Wyatt: "do what's best"). A review with the quant-review skill compared the live bot
+  with the v9/v10 backtests line by line; each fix makes the live bot do what the backtests already assume. No rule,
+  setting or approved.json changed. Tests: tests/test_review_fixes.py.
+  - No re-buy on a stop night: a sleeve whose stop sold it during the day doesn't buy again that night, even if its buy
+    signal is on. The backtest (simulate_sleeve) can't buy on the stop day's close, so its next buy fills two days
+    after the stop at the earliest; live used to buy at the very next open (likely for XLI-dip after a sharp drop).
+    A stop that filled on an earlier day (a missed run) doesn't block the buy, as in the backtest.
+  - Stop from the price paid: the buy order has to set its 8% stop from the evening close, before the fill price is
+    known; the backtest's stop is 8% below the fill (the open). When a sleeve buy fills, the stop is now moved to 8%
+    below the fill if that changes it by 0.1% or more (a 1% gap up had left it about 8.9% below). If Alpaca refuses the
+    new stop, the old one is put back (alert if that fails too). The entry day itself still runs on the old stop.
+  - Missed crossover nights: a 20/50 crossover buy fires only on the crossover close, so a night GitHub never ran (and
+    the watchdog couldn't restart) lost a trade the backtest takes. The next run now buys it while the fast average is
+    still above the slow one, if the crossover is at most 5 trading days back and the bot never checked that close
+    (state["last_entries_day"]). Dip sleeves are not caught up (their trades are short). Starts after this fix's
+    first run.
+  - All-exchange prices: the bot's daily bars were IEX-only (one exchange, about 2.5% of trading), while the backtests
+    use official all-exchange prices; a few cents on a close call can flip RSI(2) < 10 or a crossing. broker.py now
+    asks Alpaca for SIP (all-exchange) bars ending 16 minutes before now, which the free data plan allows; their open,
+    high, low and close are regular-hours prices, with the close from the closing auction. If Alpaca refuses SIP, it
+    uses IEX bars and the night's message ALERTs. The fill check now compares fills with the official open. The first
+    night's "today" change mixes an IEX close (Dec 11) with a SIP one: a few cents at most.
+  - Same-risk SPY (reporting only): the 3/6/12-month checks also say how SPY did when held at the share that gives the
+    bot's own worst drop (the rest in cash at 0%, as in the backtests), and whether the bot was ahead at that equal
+    risk (state["checkpoints"][...]["beat_same_risk"]). A bot that holds cash gets smaller drops than SPY
+    automatically, so "smaller drops than SPY" alone is too easy a bar.
+  - Research: backtest v13 (research/backtest_v13_half_size.py, job rules-backtest-v13) re-tests "half size on
+    volatile days" the way the live bot does it (size fixed at the buy; v9/v10 resized every day of a trade, in 29% of
+    trades on fake prices) and runs a luck check (Deflated Sharpe) on the live version. Results in
+    research/results/rules_v13_results.md; approved.json changes only if Wyatt asks.

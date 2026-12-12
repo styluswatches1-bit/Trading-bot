@@ -495,6 +495,11 @@ class SafetyTests(unittest.TestCase):
         buy = next(o for o in fb.orders.values() if o["symbol"] == "XLF")
         self.assertTrue(buy["stop_price"])
         fb.fill_all()
+        # A realistic fill: at the close the bot decided on (the fake broker's default fill price is $100, and since
+        # 2026-12-12 a stop is moved to 8% below the fill when the fill lands 0.1%+ away; tests/test_review_fixes.py).
+        close = round(float(fb.b["C"]["XLF"].iloc[-1]), 2)
+        fb.status[buy["id"]] = {"status": "filled", "filled_qty": str(buy["qty"]), "filled_avg_price": f"{close:.2f}",
+                                "legs": [{"id": buy["id"] + "-stop"}], "filled_at": "2026-12-08T14:30:00Z"}
         fb.b = bars(trend=0.002, end="2026-12-08")
         with self.no_signals():
             self.bot(fb, "2026-12-08").run()

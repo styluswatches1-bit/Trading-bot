@@ -9,6 +9,7 @@ import requests
 
 PAPER_URL = "https://paper-api.alpaca.markets"
 DATA_URL = "https://data.alpaca.markets"
+SIP_DELAY = dt.timedelta(minutes=16)   # Alpaca's free data plan serves all-exchange (SIP) bars that end 15+ minutes ago
 
 
 class Alpaca:
@@ -83,13 +84,32 @@ class Alpaca:
                 return None
             raise
 
-    # --- daily bars (split/dividend adjusted, free IEX feed) ---
-    def daily_bars(self, symbols, days=520):
-        start = (dt.date.today() - dt.timedelta(days=days)).isoformat()
+    # --- daily bars (split/dividend adjusted) ---
+    def daily_bars(self, symbols, days=520, now=None):
+        """Daily bars from all US exchanges (Alpaca's SIP feed), like the official prices the backtests use (yfinance).
+        Changed 2026-12-12 (quant review; no rule changed): these were IEX-only bars (one exchange, about 2.5% of
+        trading), whose closes can differ by a few cents from the official close, enough to flip RSI(2) < 10 or an
+        average crossing on a close call. The free plan serves SIP bars that end 15+ minutes ago, so the request ends
+        16 minutes before now (the bot runs hours after the close). If Alpaca refuses SIP, it falls back to IEX bars;
+        self.feed says which feed was used ("sip" or "iex") so the bot can alert."""
+        now = now or dt.datetime.now(dt.timezone.utc)
+        end = (now - SIP_DELAY).strftime("%Y-%m-%dT%H:%M:%SZ")
+        try:
+            out = self._bars(symbols, days, "sip", end, now)
+            self.feed = "sip"
+        except RuntimeError as e:
+            if "subscription" not in str(e).lower() and "-> 403" not in str(e):
+                raise                                # a real error (bad request, Alpaca down): don't hide it
+            out = self._bars(symbols, days, "iex", end, now)
+            self.feed = "iex"
+        return out
+
+    def _bars(self, symbols, days, feed, end, now):
+        start = (now.date() - dt.timedelta(days=days)).isoformat()
         rows, token = [], None
         while True:
-            params = {"symbols": ",".join(symbols), "timeframe": "1Day", "start": start,
-                      "adjustment": "all", "feed": "iex", "limit": 10000}
+            params = {"symbols": ",".join(symbols), "timeframe": "1Day", "start": start, "end": end,
+                      "adjustment": "all", "feed": feed, "limit": 10000}
             if token:
                 params["page_token"] = token
             j = self._req("GET", f"{DATA_URL}/v2/stocks/bars", params=params)

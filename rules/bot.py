@@ -20,6 +20,14 @@ Added 2026-12-11 (plumbing only; no rule changed):
   - every order carries the bot's own name for it, so a run started twice in one night never sends it twice.
   - a crash saves what was done so far (every order already sent), logs it and alerts.
   - a run GitHub starts late (after midnight, before the 9:30 AM open) still acts on the last close.
+Added 2026-12-12 (quant review; each makes the live bot do what the v9/v10 backtests already assume, no rule changed):
+  - a sleeve whose stop sold it today doesn't buy again tonight (the backtest waits a day after a stop).
+  - when a sleeve buy fills, its stop moves to 8% below the price paid (the backtest's stop), not 8% below the close.
+  - a crossover from a night the bot didn't run is bought on the next run while the fast average is still above the
+    slow one (the backtest takes every crossover; at most CATCH_UP_DAYS trading days back).
+  - prices come from all US exchanges (SIP), like the backtests' official prices; an ALERT says when Alpaca refused
+    and IEX-only prices were used.
+  - reporting: the 3/6/12-month checks also compare the bot with SPY held at the bot's own worst drop.
 Run:  python -m rules.bot   (needs ALPACA_API_KEY / ALPACA_SECRET_KEY)
 """
 import csv
@@ -53,6 +61,8 @@ OPEN_TIME = dt.time(9, 30)  # a run that starts after midnight still acts on the
 DEAD = ("canceled", "expired", "rejected", "done_for_day", "suspended")   # Alpaca order states that no longer work
 CANCEL_WAIT = 10            # seconds to wait for Alpaca to confirm a cancelled stop before selling its shares
 DEFAULT_STOP = 0.08         # the sleeves' stop when approved.json has none for a sleeve
+CATCH_UP_DAYS = 5           # a crossover from a night the bot didn't run is caught up at most this many trading days on
+STOP_MOVE_MIN = 0.001       # a stop is moved to the fill price only if that changes it by 0.1%+ (not for a cent of rounding)
 
 
 def load_json(path, default):
@@ -85,6 +95,7 @@ class Bot:
         self.bars = None     # today's daily bars, set in run(); used by the fill check
         self.chart_text = None   # tonight's chart read (info only), sent at the end of the Discord message
         self.dead_stops, self.stop_note = [], None
+        self.stopped_today = set()   # sleeves whose stop sold them on tonight's session (no new buy tonight)
         self.names = set()   # order names used this run
 
     # ---------- helpers ----------
@@ -161,6 +172,9 @@ class Bot:
                       | ({self.state["core"]["symbol"]} if self.state["core"]["symbol"] else set()))
         bars = self.b.daily_bars(syms)
         self.bars = bars
+        if getattr(self.b, "feed", "sip") == "iex":
+            self.alert("Alpaca refused the all-exchange (SIP) prices tonight, so the rules used IEX-only prices (one "
+                       "exchange; the backtests use all-exchange prices). Close calls may differ from the backtest.")
         C = bars["C"]
         session = self.session_day(C)
         if session is None:
@@ -313,6 +327,11 @@ class Bot:
                 spy_worst = min(spy_worst, v / peak - 1)
             bot_ret, spy_ret = equity / start - 1, closes[max(closes)] / c0 - 1
             bot_worst = self.state.get("worst_drop", 0.0)
+            # Same risk (added 2026-12-12, quant review): SPY held at the share that gives the bot's own worst drop, the
+            # rest in cash at 0% (as in the bot's backtests). A bot that holds cash gets smaller drops than SPY
+            # automatically; this asks whether it earned more than SPY at the SAME risk. Over 100% = SPY alone had the
+            # smaller drop.
+            share = bot_worst / spy_worst if spy_worst < 0 else None
             for name, days in CHECKPOINTS:
                 due = dt.date.fromisoformat(start_date) + dt.timedelta(days=days)
                 if name in done or self.today < due:
@@ -320,8 +339,17 @@ class Bot:
                 met = bot_worst > spy_worst
                 done[name] = {"date": str(self.today), "bot_return": round(bot_ret, 4), "spy_return": round(spy_ret, 4),
                               "bot_worst_drop": round(bot_worst, 4), "spy_worst_drop": round(spy_worst, 4), "goal_met": met}
-                out.append(f"{name.upper()} CHECK: bot {bot_ret:+.1%} vs SPY {spy_ret:+.1%}; worst drop bot {bot_worst:.1%} "
-                           f"vs SPY {spy_worst:.1%} -> goal (smaller drops than SPY) {'MET' if met else 'NOT met'}.")
+                line = (f"{name.upper()} CHECK: bot {bot_ret:+.1%} vs SPY {spy_ret:+.1%}; worst drop bot {bot_worst:.1%} "
+                        f"vs SPY {spy_worst:.1%} -> goal (smaller drops than SPY) {'MET' if met else 'NOT met'}.")
+                if share is not None:
+                    same = share * spy_ret
+                    beat = bot_ret > same
+                    done[name].update({"spy_same_risk_share": round(share, 4), "spy_same_risk_return": round(same, 4),
+                                       "beat_same_risk": beat})
+                    line += (f" Same risk: SPY held at the bot's worst drop ({share:.0%} SPY, rest in cash) {same:+.1%} "
+                             f"vs bot {bot_ret:+.1%} -> bot {'AHEAD' if beat else 'BEHIND'} at equal risk"
+                             + (" (over 100%: SPY alone had the smaller drop)." if share > 1 else "."))
+                out.append(line)
         except Exception:  # noqa: BLE001 - reporting must never break a run
             return []
         return out
@@ -505,6 +533,7 @@ class Bot:
                                                   "entry_date": o.get("filled_at", "")[:10] or str(self.today),
                                                   "stop_order": legs[0]["id"] if legs else None,
                                                   "stop_px": p.get("stop_px")}
+                self.stop_to_fill(p["id"], self.state["sleeves"][p["id"]])
             else:
                 rec = self.state["sleeves"].pop(p["id"], None)
                 if rec:
@@ -567,6 +596,8 @@ class Bot:
             st = o.get("status")
             if st == "filled":
                 px = float(o["filled_avg_price"])
+                if ((o.get("filled_at") or "")[:10] or str(self.today)) >= str(self.today):
+                    self.stopped_today.add(sid)      # sold by its stop today: like the backtest, no new buy tonight
                 self.state["sleeves"].pop(sid)
                 self.log_trade(date=self.today, role="sleeve", id=sid, side="sell", symbol=rec["symbol"],
                                qty=rec["qty"], price=px, ret=f"{px / rec['entry_px'] - 1:.4f}", why="stop")
@@ -598,6 +629,31 @@ class Bot:
                 self.exit_sleeve(sid, rec, "stop (it had stopped working)")
             else:
                 self.replace_stop(sid, rec, px, why)
+
+    def stop_to_fill(self, sid, rec):
+        """Added 2026-12-12 (quant review; no rule changed): the backtest puts a sleeve's stop 8% below the price paid
+        (the open), but the buy order had to set it 8% below the evening close, before the price was known. Once the
+        buy has filled, the stop is moved to 8% below the fill (a 1% gap up had left it about 8.9% below). If Alpaca
+        refuses the new stop, the old one is put back (replace_stop alerts if that fails too)."""
+        want = round(rec["entry_px"] * (1 - self.stop_pct(sid)), 2)
+        have, oid = rec.get("stop_px"), rec.get("stop_order")
+        if not oid or have is None or abs(want - float(have)) < STOP_MOVE_MIN * want:
+            return
+        st = self.cancel_wait(oid)
+        if st == "filled":
+            return                                   # the stop already sold the shares today; check_stops logs it
+        if st not in DEAD:
+            self.alert(f"Sleeve {sid}: couldn't move its stop to ${want:.2f}; it stays at ${float(have):.2f}.")
+            return
+        o = self.send(f"Sleeve {sid} stop", f"{sid}-stop",
+                      lambda cid: self.b.stop_sell(rec["symbol"], rec["qty"], want, cid=cid))
+        if o:
+            rec["stop_order"], rec["stop_px"] = o["id"], want
+            self.save()
+            self.say(f"Sleeve {sid}: stop moved to ${want:.2f}, {self.stop_pct(sid):.0%} below the "
+                     f"${rec['entry_px']:.2f} paid (as the backtest assumes).")
+        else:
+            self.replace_stop(sid, rec, float(have), "could not be moved to the fill price")
 
     def stop_price(self, sid, rec, old=None):
         return round(float(rec.get("stop_px") or (old or {}).get("stop_price") or 0)
@@ -756,7 +812,12 @@ class Bot:
             if sid in self.state["sleeves"] or self.has_pending(id=sid):
                 continue
             c = C[s["ticker"]].dropna()
-            if not bool(sg.entry_signal(s["kind"], c, s["params"]).iloc[-1]):
+            sig = sg.entry_signal(s["kind"], c, s["params"])
+            if not bool(sig.iloc[-1]) and not (s["kind"] == "cross" and self.missed_cross(sid, s, c, sig)):
+                continue
+            if sid in self.stopped_today:
+                self.say(f"Sleeve {sid}: buy signal skipped tonight: its stop sold it today, and the backtest waits a "
+                         "day after a stop.")
                 continue
             if no_new:
                 self.say(f"Sleeve {sid}: buy signal skipped (paused or a bad day).")
@@ -773,6 +834,23 @@ class Bot:
                 self.pend(o, role="sleeve", id=sid, side="buy", symbol=s["ticker"], qty=qty, why="entry signal",
                           stop_px=round(stop, 2))
                 self.say(f"Sleeve {sid}: BUY {qty} {s['ticker']} at the open, stop ${stop:.2f}.")
+        self.state["last_entries_day"] = str(self.today)   # this close's buy signals were seen (missed_cross)
+
+    def missed_cross(self, sid, s, c, sig):
+        """Added 2026-12-12 (quant review; no rule changed): a crossover buy fires only on the crossover night, so a
+        night GitHub never ran (and the watchdog couldn't restart) used to lose a trade the backtest takes. True if
+        the fast average crossed above the slow one on a close the bot never looked at (after the last night it
+        checked buy signals, at most CATCH_UP_DAYS trading days ago) and is still above it tonight."""
+        last = self.state.get("last_entries_day")
+        if not last:
+            return False                             # first run with this fix: nothing is known to be missed
+        unseen = [d for d in sig.index if last < str(d.date()) < str(self.today)][-CATCH_UP_DAYS:]
+        hits = [d for d in unseen if bool(sig.loc[d])]
+        if not hits or bool(sg.exit_signal(s["kind"], c, s["params"]).iloc[-1]):
+            return False
+        self.say(f"Sleeve {sid}: catching up the {hits[-1].date()} crossover (the bot didn't run that night; "
+                 "the fast average is still above the slow one).")
+        return True
 
     def sell_everything(self):
         """SELL_ALL: queues a sale of everything the ACCOUNT holds at the next open (the caller then pauses the bot).
