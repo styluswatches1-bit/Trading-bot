@@ -26,6 +26,7 @@ Every pass bar was written in the script before it ran. Paper only; no bot rule 
 | Dec 11 | c12: limit orders vs market orders on the live 20/10 breakout, counting missed fills (Coinbase hourly prices; order style, not a rule) | yes (hourly fills never tested) | **PASS**: limit orders filled ~97% of the time within 6 hours; average cost per trade 0.46% (BTC/ETH/SOL) and 0.49% (basket) vs 0.80% for market orders; more money than market in every period; all 4 neighbor settings cheaper too. About 80% of c10's ideal saving is real | yes: cheaper orders are the clearest improvement found; no bot changed |
 | Dec 11 | v12: two published challengers vs the live stock bot, judged on the years after publication: Dual Momentum (Antonacci 2014; judged 2015-now) and Vigilant Asset Allocation G4 (Keller & Keuning 2017; judged 2018-now). Plus two ideas borrowed from them on the plain core | yes (post-publication years; published settings, nothing tuned) | **FAIL both**: Dual Momentum +6.6%/yr, worst drop -32.0% (as deep as SPY's), r/d 0.21; VAA +4.5%/yr, -20.3%, r/d 0.22; live bot over the same years r/d 0.73 / 0.86 (+11.9% / +14.0%/yr, -16.3%), SPY 0.39 / 0.41. Borrowed: safe asset by momentum (GLD/IEF/SHY) did not help; monthly switch helped the plain core (2012-22 r/d 0.68 vs 0.54) | no: the bot beat both famous strategies by a wide margin (its rules were picked on 2012-22, a head start in part of those years, but not one this size) |
 | Dec 11 | v12b: v12's monthly switch re-tested on the live bot (with its volatility control) | partly (2023-24) | FAIL: 2012-22 r/d 0.71 vs 0.69 (needed 0.76); 2023-24 2.57 vs 2.44; 2025-now (seen) +4.7%/yr vs +10.2% | no: the volatility control already does that job; keep the daily switch |
+| Dec 12 | v13: "half size on volatile days" sized at the buy, as the live bot does it (v9/v10 resized every day of a trade), vs full size; plus a luck check (Deflated Sharpe) on the live bot | partly (2023-24 check) | FAIL (pre-set bar: beat full size in both periods): sized at the buy it barely matters (2012-22 r/d 0.69 vs 0.67; 2023-24 2.54 vs 2.60). Luck check: the bot's edge over its SPY exposure is positive in all 3 periods (Sharpe +0.66 / +0.49 / +0.57 a year) but scores 0.50-0.78 (2012-22 at N = 40 / 10 tries: 0.50 / 0.73), short of the 0.95 that would rule out luck | no: half size can go (a wash; Wyatt decides). The bot's edge is not proven yet |
 
 ## Where things stand
 - **Stock bot drops (v10, Dec 8):** the live bot's worst drops were 22.5% (2012-22) and 18.9% (2025-now) vs Wyatt's 10% real-money limit. Shrinking the core when its asset is unusually jumpy passed (smaller drops per unit of return, neighbors too). The re-test with realistic (banded) rebalancing also PASSED (Dec 8, `rules_v10_results.md`) and it was switched on that day with Wyatt's OK (`rules/CHANGELOG.md`): worst drop 2012-22 -16.1% (was -22.5%). Still above 10%: real money at most ~55% in the bot.
@@ -65,6 +66,16 @@ Every pass bar was written in the script before it ran. Paper only; no bot rule 
 - v12 run 1 was flagged NOT TRUSTED by v10's 'matches approved numbers' check (figures frozen on Dec 8 that newer
   prices moved: 2025-now +11.5%/yr vs +12.2%); run 2 lists v10's checks one by one, all others PASS, same numbers.
 - Crypto challengers were not tested: the coin sets are used up (see Dec 10); the live wallets are the test now.
+
+## Dec 12: stock quant review (plumbing fixes; no rule changed)
+- Four gaps where the live stock bot didn't do what the backtests assume were fixed (`rules/CHANGELOG.md`): no re-buy
+  on a stop night, stops measured from the price paid, missed crossover nights caught up, all-exchange (SIP) prices
+  instead of IEX only. The 3/6/12-month checks now also compare the bot with SPY held at the bot's own worst drop.
+- Sleeve luck check from v9's locked test: the 8 sleeve ideas that passed every 2012-24 check split 4 up / 4 down on
+  2025-now (+0.8% total on average), what a coin flip gives. The 3 live sleeves were chosen from the 4 winners, so
+  their locked numbers prove nothing yet: the paper trial is their real test.
+- v13 (above): half size on volatile days is a wash once it's sized at the buy; the bot's edge over its SPY exposure
+  is positive in every period but not yet beyond luck.
 
 ## Dec 12: crypto quant review (read-only; no new test, no rule changed)
 - Checked for look-ahead, backtest/live drift, costs, overfitting and survivor bias. No look-ahead found. The live
