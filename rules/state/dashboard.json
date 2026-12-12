@@ -1,15 +1,15 @@
 {
  "summary": {
-  "updated_at": "2026-12-11T03:16+00:00",
+  "updated_at": "2026-12-12T03:07+00:00",
   "mode": "paper",
   "start": 100000.0,
-  "equity": 97813.0,
-  "pnl": -2187.0,
-  "change_pct": -2.19,
+  "equity": 98980.0,
+  "pnl": -1020.0,
+  "change_pct": -1.02,
   "peak": 100000.0,
   "worst_drop": -0.02187490000000003,
   "paused": false,
-  "last_run": "2026-12-10",
+  "last_run": "2026-12-11",
   "last_status": "ok",
   "closed": 0,
   "wins": 0,
@@ -17,9 +17,9 @@
   "win_rate": null,
   "approved": true,
   "fingerprint": "54a1f544f7",
-  "spy_equity": 97556.48,
-  "spy_change_pct": -2.44,
-  "vs_spy_pts": 0.25,
+  "spy_equity": 97817.19,
+  "spy_change_pct": -2.18,
+  "vs_spy_pts": 1.16,
   "spy_worst_drop": -0.02917428572423708,
   "bench_since": "2026-12-07",
   "checkpoints": [
@@ -63,6 +63,10 @@
   [
    "2026-12-10",
    97813.0
+  ],
+  [
+   "2026-12-11",
+   98980.0
   ]
  ],
  "trades": [
@@ -103,13 +107,13 @@
    "symbol": "QQQ",
    "role": "core engine",
    "rule": "hold it while above its 200-day average",
-   "said": "Core: holding 170 GLD (QQQ below its 200-day; core at 76% of full size)."
+   "said": "Core: holding 170 GLD (QQQ below its 200-day; core at 79% of full size)."
   },
   {
    "symbol": "GLD",
    "role": "core safe asset",
    "rule": "hold it while QQQ is below its 200-day",
-   "said": "Core: holding 170 GLD (QQQ below its 200-day; core at 76% of full size)."
+   "said": "Core: holding 170 GLD (QQQ below its 200-day; core at 79% of full size)."
   },
   {
    "symbol": "AAPL",
@@ -137,12 +141,12 @@
   }
  ],
  "last_run": {
-  "date": "2026-12-10",
+  "date": "2026-12-11",
   "status": "ok",
   "msgs": [
-   "Equity $97,813 (-3.18% today, -2.19% since start).",
-   "SPY yardstick: $97,556 (-2.44% since start); bot is 0.26 pts ahead of SPY.",
-   "Core: holding 170 GLD (QQQ below its 200-day; core at 76% of full size).",
+   "Equity $98,980 at the close (+0.44% today, -1.02% since start).",
+   "SPY yardstick: $97,817 (-2.18% since start); bot is 1.16 pts ahead of SPY.",
+   "Core: holding 170 GLD (QQQ below its 200-day; core at 79% of full size).",
    "Scorecard: 0/50 closed trades, 0 wins, worst drop from peak -2.2%."
   ]
  },
@@ -162,47 +166,54 @@
   [
    "2026-12-10",
    97556.48
+  ],
+  [
+   "2026-12-11",
+   97817.19
   ]
  ],
- "review": null,
+ "review": {
+  "date": "2026-12-11",
+  "text": "# Rules bot weekly review \u2014 Friday 2026-12-11\n\nCovers the nightly runs of Dec 7\u201310 (its first trading week). Tonight's Dec 11 run hadn't happened yet when this\nwas written (it runs at 7:31 PM Central), so it counts next week. Not the first Friday of the month: weekly checks only.\n\n## The week in one look\n| | |\n|---|---|\n| Equity (Dec 10 run) | **$97,813** (started at $100,000) |\n| P&L this week | **-$2,187 (-2.19%)** |\n| SPY over the same days | -2.44% (721.09 \u2192 703.47), so the bot is **0.25 pts ahead of SPY** |\n| Trades | 2 (buy 202 GLD, sell 32 GLD), both core; 0 closed trades for the scorecard (0/50) |\n| Worst drop from the peak | -2.2% (backtest's worst: -18.9%) |\n| What it holds | 170 GLD (QQQ is below its 200-day average, so the core sits in gold) |\n\nNote: these equity numbers were read after hours, which on Dec 8\u201310 was 0.5\u20131% below the close. That was fixed\ntoday (`rules/CHANGELOG.md`, \"ACCOUNT VALUED AT THE CLOSE\"); from tonight the bot values the account at the close.\n\n## Did everything run?\n- Yes. Every weekday run happened and finished OK on GitHub (Dec 7, 8, 9, 10 nights). No crashes, no missed nights.\n- ALERTs: **0**. No HALTED, no PAUSE, no SELL_ALL. No Discord failures (no `outbox.md`).\n- No order was rejected; both orders filled.\n- Dec 10 showed -3.18% for the day, past the -3% \"no new sleeve buys\" line. It didn't matter (no sleeve had a\n  signal), and close to close the day was about -2.4%; the after-hours reading behind it is what was fixed today.\n\n## Sleeves\nNone bought this week. AAPL and IEF (20/50-day crossover) and XLI (dip in an uptrend) had no signal any night.\n\n## Fills vs. the backtest (open price)\n| Day | Order | Fill |\n|---|---|---|\n| Dec 8 | buy 202 GLD | $346.78 |\n| Dec 9 | sell 32 GLD | $347.36 |\n\nI couldn't compare these with that day's opening price: this review runs without the Alpaca keys and can't reach a\nprice site, so the slippage check is **not done** this week. Both were market orders at the open, the normal way the\nbot trades. See the suggestion below so future reviews can do this check.\n\n## Chart read (info only, not a rule)\nDec 10: QQQ and SPY in downtrends under their 50-day averages; GLD in a downtrend too (daily and weekly), which is\nwhy the core's gold lost money this week; IEF (bonds) the only uptrend. No rule uses this.\n\n## Plumbing\nNo bugs found. All 157 tests pass. Nothing changed in code.",
+  "suggestions": [
+   "Rules bot: log the opening price next to each fill: have the nightly run save that day's open beside every fill in",
+   "`trades.csv` so the weekly review can measure slippage (reporting only, no trade changes)."
+  ]
+ },
  "chart_read": {
-  "day": "2026-12-10",
+  "day": "2026-12-11",
   "rows": [
    {
     "asset": "QQQ",
-    "day": "2026-12-10",
-    "close": 632.21,
+    "day": "2026-12-11",
+    "close": 640.19,
     "trend": "down",
     "weekly": "sideways",
     "note": "",
     "swing_high": 675.45,
     "swing_low": 606.28,
     "support": {
-     "lo": 604.99,
-     "hi": 615.4,
-     "touches": 6
+     "lo": 623.32,
+     "hi": 634.4,
+     "touches": 3
     },
     "resistance": {
      "lo": 647.27,
      "hi": 660.46,
      "touches": 2
     },
-    "testing": {
-     "lo": 623.32,
-     "hi": 634.4,
-     "touches": 4
-    },
+    "testing": null,
     "macd": "down",
-    "macd_cross": "down",
-    "sma50": 690.7552,
+    "macd_cross": "",
+    "sma50": 688.7186,
     "above_sma50": false,
     "agree": false,
-    "text": "QQQ $632.21: downtrend, weekly sideways \u00b7 testing $623.32-$634.40 (4 touches) \u00b7 support $604.99-$615.40 (6 touches) \u00b7 resistance $647.27-$660.46 (2 touches) \u00b7 MACD 3/10/16 down (crossed down today) \u00b7 below 50-day avg"
+    "text": "QQQ $640.19: downtrend, weekly sideways \u00b7 support $623.32-$634.40 (3 touches) \u00b7 resistance $647.27-$660.46 (2 touches) \u00b7 MACD 3/10/16 down \u00b7 below 50-day avg"
    },
    {
     "asset": "GLD",
-    "day": "2026-12-10",
-    "close": 338.21,
+    "day": "2026-12-11",
+    "close": 340.67,
     "trend": "down",
     "weekly": "down",
     "note": "",
@@ -222,18 +233,18 @@
     "testing": null,
     "macd": "up",
     "macd_cross": "",
-    "sma50": 360.7831,
+    "sma50": 359.9409,
     "above_sma50": false,
     "agree": true,
-    "text": "GLD $338.21: downtrend (weekly too) \u00b7 support $314.01 (52-wk low) \u00b7 resistance $363.32-$366.63 (3 touches) \u00b7 MACD 3/10/16 up \u00b7 below 50-day avg"
+    "text": "GLD $340.67: downtrend (weekly too) \u00b7 support $314.01 (52-wk low) \u00b7 resistance $363.32-$366.63 (3 touches) \u00b7 MACD 3/10/16 up \u00b7 below 50-day avg"
    },
    {
     "asset": "AAPL",
-    "day": "2026-12-10",
-    "close": 341.34,
+    "day": "2026-12-11",
+    "close": 338.5,
     "trend": "sideways",
     "weekly": "sideways",
-    "note": "",
+    "note": "broke down below its last swing low",
     "swing_high": 359.49,
     "swing_low": 340.57,
     "support": {
@@ -242,26 +253,22 @@
      "touches": 2
     },
     "resistance": {
-     "lo": 347.85,
-     "hi": 351.41,
-     "touches": 2
-    },
-    "testing": {
      "lo": 340.57,
      "hi": 345.02,
      "touches": 3
     },
+    "testing": null,
     "macd": "down",
-    "macd_cross": "down",
-    "sma50": 345.6747,
+    "macd_cross": "",
+    "sma50": 345.8409,
     "above_sma50": false,
     "agree": false,
-    "text": "AAPL $341.34: sideways, weekly sideways \u00b7 testing $340.57-$345.02 (3 touches) \u00b7 support $334.44-$338.45 (2 touches) \u00b7 resistance $347.85-$351.41 (2 touches) \u00b7 MACD 3/10/16 down (crossed down today) \u00b7 below 50-day avg"
+    "text": "AAPL $338.50: sideways, weekly sideways, broke down below its last swing low \u00b7 support $334.44-$338.45 (2 touches) \u00b7 resistance $340.57-$345.02 (3 touches) \u00b7 MACD 3/10/16 down \u00b7 below 50-day avg"
    },
    {
     "asset": "IEF",
-    "day": "2026-12-10",
-    "close": 91.515,
+    "day": "2026-12-11",
+    "close": 91.72,
     "trend": "up",
     "weekly": "up",
     "note": "",
@@ -273,30 +280,34 @@
      "touches": 5
     },
     "resistance": {
+     "lo": 92.44,
+     "hi": 93.13,
+     "touches": 8
+    },
+    "testing": {
      "lo": 91.52,
      "hi": 92.25,
      "touches": 14
     },
-    "testing": null,
     "macd": "up",
     "macd_cross": "",
-    "sma50": 90.2922,
+    "sma50": 90.3524,
     "above_sma50": true,
     "agree": true,
-    "text": "IEF $91.52: uptrend (weekly too) \u00b7 support $90.76-$91.45 (5 touches) \u00b7 resistance $91.52-$92.25 (14 touches) \u00b7 MACD 3/10/16 up \u00b7 above 50-day avg"
+    "text": "IEF $91.72: uptrend (weekly too) \u00b7 testing $91.52-$92.25 (14 touches) \u00b7 support $90.76-$91.45 (5 touches) \u00b7 resistance $92.44-$93.13 (8 touches) \u00b7 MACD 3/10/16 up \u00b7 above 50-day avg"
    },
    {
     "asset": "XLI",
-    "day": "2026-12-10",
-    "close": 162.45,
+    "day": "2026-12-11",
+    "close": 163.515,
     "trend": "sideways",
     "weekly": "sideways",
     "note": "",
     "swing_high": 173.035,
     "swing_low": 155.715,
     "support": {
-     "lo": 155.28,
-     "hi": 156.62,
+     "lo": 161.74,
+     "hi": 162.995,
      "touches": 3
     },
     "resistance": {
@@ -304,22 +315,18 @@
      "hi": 166.19,
      "touches": 3
     },
-    "testing": {
-     "lo": 161.74,
-     "hi": 162.995,
-     "touches": 3
-    },
+    "testing": null,
     "macd": "down",
     "macd_cross": "",
-    "sma50": 167.2712,
+    "sma50": 167.1683,
     "above_sma50": false,
     "agree": false,
-    "text": "XLI $162.45: sideways, weekly sideways \u00b7 testing $161.74-$163.00 (3 touches) \u00b7 support $155.28-$156.62 (3 touches) \u00b7 resistance $164.66-$166.19 (3 touches) \u00b7 MACD 3/10/16 down \u00b7 below 50-day avg"
+    "text": "XLI $163.51: sideways, weekly sideways \u00b7 support $161.74-$163.00 (3 touches) \u00b7 resistance $164.66-$166.19 (3 touches) \u00b7 MACD 3/10/16 down \u00b7 below 50-day avg"
    },
    {
     "asset": "SPY",
-    "day": "2026-12-10",
-    "close": 703.47,
+    "day": "2026-12-11",
+    "close": 705.35,
     "trend": "down",
     "weekly": "sideways",
     "note": "",
@@ -338,10 +345,10 @@
     "testing": null,
     "macd": "down",
     "macd_cross": "",
-    "sma50": 750.1312,
+    "sma50": 748.9562,
     "above_sma50": false,
     "agree": false,
-    "text": "SPY $703.47: downtrend, weekly sideways \u00b7 support $686.22-$692.38 (6 touches) \u00b7 resistance $714.81-$718.96 (2 touches) \u00b7 MACD 3/10/16 down \u00b7 below 50-day avg"
+    "text": "SPY $705.35: downtrend, weekly sideways \u00b7 support $686.22-$692.38 (6 touches) \u00b7 resistance $714.81-$718.96 (2 touches) \u00b7 MACD 3/10/16 down \u00b7 below 50-day avg"
    }
   ]
  }
