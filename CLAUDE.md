@@ -39,6 +39,8 @@ kept for reference only. Never run its routines or scripts, and never trade with
 ## Rules for any session working here
 - Paper only. Never change `PAPER_URL` in `rules/broker.py`, never add live-trading code, never
   touch `.env`, keys or secrets. Never print or commit API keys.
+- `.claude/skills/ccxt-python/` (added 2026-12-12 at Wyatt's request) is CCXT's official Python how-to for crypto
+  exchanges (prices, balances, orders). Reference only: it never overrides the paper-only rule above.
 - Never place, change or cancel orders yourself. Wyatt can ask to pause the rules bot (create
   `rules/PAUSE`), resume (delete it) or sell everything (create `rules/SELL_ALL`); commit and push to main.
 - `rules/signals.py` is the single rules file. After editing it, run `python -m rules.sync_signals`
