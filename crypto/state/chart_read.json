@@ -1,10 +1,10 @@
 {
- "day": "2026-12-12",
+ "day": "2026-12-13",
  "rows": [
   {
    "asset": "BTC",
-   "day": "2026-12-12",
-   "close": 47602.1,
+   "day": "2026-12-13",
+   "close": 47570.5,
    "trend": "down",
    "weekly": "up",
    "note": "",
@@ -24,15 +24,15 @@
    "testing": null,
    "macd": "up",
    "macd_cross": "",
-   "sma50": 64998.974,
+   "sma50": 64334.946,
    "above_sma50": false,
    "agree": false,
-   "text": "BTC $47,602: downtrend, weekly up \u00b7 support $40,703 (52-wk low) \u00b7 resistance $57,740-$59,071 (3 touches) \u00b7 MACD 3/10/16 up \u00b7 below 50-day avg"
+   "text": "BTC $47,570: downtrend, weekly up \u00b7 support $40,703 (52-wk low) \u00b7 resistance $57,740-$59,071 (3 touches) \u00b7 MACD 3/10/16 up \u00b7 below 50-day avg"
   },
   {
    "asset": "ETH",
-   "day": "2026-12-12",
-   "close": 1457.51,
+   "day": "2026-12-13",
+   "close": 1469.16,
    "trend": "down",
    "weekly": "up",
    "note": "",
@@ -52,15 +52,15 @@
    "testing": null,
    "macd": "up",
    "macd_cross": "",
-   "sma50": 1873.7868,
+   "sma50": 1856.0588,
    "above_sma50": false,
    "agree": false,
-   "text": "ETH $1,458: downtrend, weekly up \u00b7 support $1,240 (52-wk low) \u00b7 resistance $1,506-$1,536 (3 touches) \u00b7 MACD 3/10/16 up \u00b7 below 50-day avg"
+   "text": "ETH $1,469: downtrend, weekly up \u00b7 support $1,240 (52-wk low) \u00b7 resistance $1,506-$1,536 (3 touches) \u00b7 MACD 3/10/16 up \u00b7 below 50-day avg"
   },
   {
    "asset": "SOL",
-   "day": "2026-12-12",
-   "close": 57.08,
+   "day": "2026-12-13",
+   "close": 57.43,
    "trend": "down",
    "weekly": "up",
    "note": "",
@@ -79,11 +79,11 @@
    },
    "testing": null,
    "macd": "up",
-   "macd_cross": "up",
-   "sma50": 77.8388,
+   "macd_cross": "",
+   "sma50": 76.9426,
    "above_sma50": false,
    "agree": false,
-   "text": "SOL $57.08: downtrend, weekly up \u00b7 support $52.99 (52-wk low) \u00b7 resistance $63.72-$64.79 (2 touches) \u00b7 MACD 3/10/16 up (crossed up today) \u00b7 below 50-day avg"
+   "text": "SOL $57.43: downtrend, weekly up \u00b7 support $52.99 (52-wk low) \u00b7 resistance $63.72-$64.79 (2 touches) \u00b7 MACD 3/10/16 up \u00b7 below 50-day avg"
   }
  ]
 }
