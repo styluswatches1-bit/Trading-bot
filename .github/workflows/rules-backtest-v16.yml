@@ -1,0 +1,46 @@
+# Stock backtest v16 (research only, Dec 15, 2026): the live stock bot, unchanged, vs 1000 random-timing copies on
+# 2006-2011, years no earlier stock test ever loaded. Pass marks fixed in the script before the run.
+# Runs when the script is pushed, or by hand (Actions -> rules-backtest-v16 -> Run workflow).
+# Never trades, never changes rules/. Saves research/results/rules_v16_results.md to main.
+name: rules-backtest-v16
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - research/backtest_v16_unseen_years.py
+      - .github/workflows/rules-backtest-v16.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: rules-backtest-v16
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install yfinance pandas numpy requests
+      - name: Offline check on fake prices
+        run: BT_SYNTHETIC=1 BT_OUT=/tmp/v16_synthetic.md python research/backtest_v16_unseen_years.py > /dev/null
+      - name: Run the backtest (Yahoo prices)
+        run: python research/backtest_v16_unseen_years.py
+      - name: Save results
+        run: |
+          git config user.name "rules-backtest"
+          git config user.email "rules-backtest@users.noreply.github.com"
+          git add research/results/rules_v16_results.md
+          git diff --cached --quiet && exit 0
+          git commit -m "v16 results: live bot vs coin flip on never-seen years 2006-2011"
+          for i in 1 2 3; do git pull --rebase origin main && git push origin HEAD:main && exit 0; sleep 5; done
+          exit 1
