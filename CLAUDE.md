@@ -32,6 +32,10 @@ The finished research backtests' GitHub jobs (crypto c3â€“c9, flow f1, rules v9â
 the repo; the scripts are still in `research/` and the old workflow files are in git history if one needs re-running.
 Results: `research/results/` (stock v9 in `rules_v9_results.md`; never changes `rules/approved.json`). Progress: `research/results/SCOREBOARD.md`. Overnight log:
 `research/results/OVERNIGHT.md`.
+Stock coin-flip tests (Dec 15, research only): `research/backtest_v14_coin_flip.py` to `backtest_v19_world_bear_markets.py`
+(jobs `rules-backtest-v14`..`v19`, run only when their script changes; results `research/results/rules_v14..v19_results.md`,
+summary in SCOREBOARD.md). Every clean stretch of history within reach is now used (live assets 2006-11, S&P 500
+1928-2005, Japan/Germany/UK/Hong Kong to 2011): don't run new stock-rule tests on them again; use the paper trial.
 Crypto luck check (info only, added 2026-12-12): `research/forward_check_crypto.py`, run Fridays by
 `crypto-forward-check.yml` (Kraken can't be reached from Claude's own workspace; offline: `--fake`), writes
 `research/results/crypto_forward_check.md`: did each live wallet's timing beat random timing so far.
