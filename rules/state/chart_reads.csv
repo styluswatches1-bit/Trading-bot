@@ -11,3 +11,9 @@ day,asset,close,trend,weekly,note,testing_lo,testing_hi,support_lo,support_hi,su
 2026-12-11,IEF,91.72,up,up,,91.52,92.25,90.76,91.45,5,92.44,93.13,8,up,,90.3524,True
 2026-12-11,XLI,163.515,sideways,sideways,,,,161.74,162.995,3,164.665,166.19,3,down,,167.1683,False
 2026-12-11,SPY,705.35,down,sideways,,,,686.22,692.38,6,714.81,718.96,2,down,,748.9562,False
+2026-12-14,QQQ,631.8,down,sideways,,623.39,634.44,604.99,615.42,6,647.05,660.45,2,down,,686.3412,False
+2026-12-14,GLD,335.36,down,down,,,,313.96,313.96,1,363.32,366.526,3,down,down,359.0394,False
+2026-12-14,AAPL,332.67,sideways,sideways,broke down below its last swing low,,,325.08,325.56,2,334.45,338.44,2,down,,345.804,False
+2026-12-14,IEF,92.03,up,up,,91.52,92.24,90.75,91.45,4,92.26,92.94,6,up,,90.4252,True
+2026-12-14,XLI,162.15,sideways,sideways,,161.74,162.97,155.28,156.67,3,164.66,166.18,3,down,,167.015,False
+2026-12-14,SPY,697.43,down,down,,,,686.27,692.4,6,714.81,718.95,2,down,,747.4748,False
