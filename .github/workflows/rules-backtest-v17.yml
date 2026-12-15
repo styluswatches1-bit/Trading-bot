@@ -1,0 +1,46 @@
+# Stock backtest v17 (research only, Dec 15, 2026): every idea fixed before v16 (8 of them), tested once vs 1000
+# random-timing copies on the never-seen years 2006-2011, with a strict bar for 8 tries. Fixed in the script before the run.
+# Runs when the script is pushed, or by hand (Actions -> rules-backtest-v17 -> Run workflow).
+# Never trades, never changes rules/. Saves research/results/rules_v17_results.md to main.
+name: rules-backtest-v17
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - research/backtest_v17_unseen_sweep.py
+      - .github/workflows/rules-backtest-v17.yml
+
+permissions:
+  contents: write
+
+concurrency:
+  group: rules-backtest-v17
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install yfinance pandas numpy requests
+      - name: Offline check on fake prices
+        run: BT_SYNTHETIC=1 BT_OUT=/tmp/v17_synthetic.md python research/backtest_v17_unseen_sweep.py > /dev/null
+      - name: Run the backtest (Yahoo prices)
+        run: python research/backtest_v17_unseen_sweep.py
+      - name: Save results
+        run: |
+          git config user.name "rules-backtest"
+          git config user.email "rules-backtest@users.noreply.github.com"
+          git add research/results/rules_v17_results.md
+          git diff --cached --quiet && exit 0
+          git commit -m "v17 results: every pre-set idea on never-seen years 2006-2011"
+          for i in 1 2 3; do git pull --rebase origin main && git push origin HEAD:main && exit 0; sleep 5; done
+          exit 1
