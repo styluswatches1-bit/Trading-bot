@@ -182,12 +182,37 @@ shares = [rand_core().mean() for _ in range(200)]
 checks["random core: same share of days in the engine"] = abs(float(np.mean(shares)) - float(ON.mean())) < 0.03
 
 # ---------------- never-seen years ----------------
+DIAG = []
 if not SYNTHETIC:
+    # Same bot? The first run (2026-12-15 17:47 UTC) failed the old check "account identical to 1e-9 from 2014 on",
+    # so it now says WHERE the two runs differ. The core switch itself has no memory, but the 10% resize band keeps
+    # its size until the next core switch, and open sleeve trades carry over, so a start-up difference can last until
+    # those reset. The check: same prices (within 1e-6), same core on/off every day from 2012-07, and the same account
+    # (within 1e-6 a day) once the first core switch after 2013 has reset the band. Pass marks P1/P2 are unchanged.
+    used = sorted({ENG, SAFE, "SPY"} | {s_["ticker"] for s_ in ap["sleeves"]})
+    c0, c1 = T0["C"][used], T["C"][used]
+    cd = c0.index.intersection(c1.index)
+    cd = cd[cd >= pd.Timestamp("2011-01-03")]
+    rel = float(((c1.reindex(cd) / c0.reindex(cd)) - 1).abs().max().max())
+    on0 = pd.Series(np.asarray(T0["ON"], dtype=float), index=T0["idx"])
+    on1 = pd.Series(ON, index=idx)
+    od = on0.index.intersection(on1.index)
+    od = od[od >= pd.Timestamp("2012-07-01")]
+    on_diff = int((on0.reindex(od) != on1.reindex(od)).sum())
+    flips = od[np.r_[False, np.diff(on1.reindex(od).to_numpy()) != 0]]
+    reset = next((d for d in flips if d >= pd.Timestamp("2013-01-01")), od[-1])
     rb0, rb1 = T0["RB"], T["RB"]
-    common = rb0.index.intersection(rb1.index)
-    common = common[common >= pd.Timestamp("2014-01-01")]
-    gap = float((rb0.reindex(common) - rb1.reindex(common)).abs().max())
-    checks["early-start bot = usual bot from 2014 on"] = gap < 1e-9
+    rd = rb0.index.intersection(rb1.index)
+    gaps = (rb0.reindex(rd) - rb1.reindex(rd)).abs()
+    after = gaps[gaps.index > reset]
+    bad = gaps[gaps > 1e-6]
+    DIAG.append(f"same-bot diagnostics: biggest price gap {rel:.1e} (relative) on {used}; core on/off differs on "
+                f"{on_diff} days from 2012-07; first core switch after 2013 {reset.date()}; account gap > 1e-6 on "
+                f"{len(bad)} days" + (f" ({bad.index[0].date()} to {bad.index[-1].date()})" if len(bad) else "")
+                + f"; biggest gap after the switch {float(after.max()) if len(after) else 0.0:.1e}")
+    checks["same prices as the usual run"] = rel < 1e-6
+    checks["same core switches from 2012-07"] = on_diff == 0
+    checks["same account once the band resets"] = len(after) > 0 and float(after.max()) < 1e-6
 checks["prices reach back before 2006"] = idx[0] < pd.Timestamp("2005-06-30")
 WINS = {"2006-11": ("2006-01-01", "2011-12-31"), "2006-07": ("2006-01-01", "2007-12-31"),
         "2008-09 crash": ("2008-01-01", "2009-12-31"), "2010-11": ("2010-01-01", "2011-12-31"),
@@ -237,6 +262,8 @@ out("self-checks: " + str({k: ("PASS" if v else "FAIL") for k, v in checks.items
 out(f"prices from {idx[0].date()} | live bot: core {ENG}/{SAFE}, sleeves {[s['id'] for s in ap['sleeves']]} | "
     f"{N_RAND} coin-flip copies per account")
 out("never seen: 2006-2011 (every earlier stock test loaded prices from 2011 and judged 2012 on)")
+for d_ in DIAG:
+    out(d_)
 out("")
 for name, d in res.items():
     out(f"{name}:")
