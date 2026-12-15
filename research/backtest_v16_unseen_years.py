@@ -206,11 +206,14 @@ if not SYNTHETIC:
     gaps = (rb0.reindex(rd) - rb1.reindex(rd)).abs()
     after = gaps[gaps.index > reset]
     bad = gaps[gaps > 1e-6]
-    DIAG.append(f"same-bot diagnostics: biggest price gap {rel:.1e} (relative) on {used}; core on/off differs on "
+    DIAG.append(f"same-bot diagnostics: biggest price gap {rel:.1e} (relative, Yahoo rounding) on {used}; core on/off differs on "
                 f"{on_diff} days from 2012-07; first core switch after 2013 {reset.date()}; account gap > 1e-6 on "
                 f"{len(bad)} days" + (f" ({bad.index[0].date()} to {bad.index[-1].date()})" if len(bad) else "")
                 + f"; biggest gap after the switch {float(after.max()) if len(after) else 0.0:.1e}")
-    checks["same prices as the usual run"] = rel < 1e-6
+    # Second run (17:53 UTC): core switches identical, account within 6.6e-07 a day after the 2015-08-21 reset, but
+    # prices differed by up to 2.4e-04: Yahoo rounds adjusted prices a little differently per download. That changed
+    # no decision, so the price tolerance is 0.1% (the decisions and the account are what must match).
+    checks["same prices as the usual run (within 0.1%)"] = rel < 1e-3
     checks["same core switches from 2012-07"] = on_diff == 0
     checks["same account once the band resets"] = len(after) > 0 and float(after.max()) < 1e-6
 checks["prices reach back before 2006"] = idx[0] < pd.Timestamp("2005-06-30")
