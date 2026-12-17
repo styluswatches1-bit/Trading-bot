@@ -39,6 +39,10 @@ Below it comes the **chart read** (added 2026-12-10, info only, `chartread/`): f
 the AI trading course's reading of the daily chart: trend from swing highs and lows (daily and weekly), the nearest
 support and resistance price tested 2+ times, MACD 3/10/16 and the 50-day average. No rule uses it; it is saved in
 `state/state.json` (Flow screen) and `state/chart_reads.csv` so a review can later check it against what happened.
+After the chart read comes **SEC filings (info only)** (added 2026-12-17, `filings/`): each new 8-K, 10-Q and 10-K of
+AAPL, GLD and the ~10 biggest companies in QQQ and in XLI (`filings.STOCK`), with the form, a plain label for the 8-K's
+items and the EDGAR link, each posted once (`state/filings_seen.json`, written after Discord took the message). It is fetched after every order of the night
+was sent and no rule reads it; Wyatt chose info only on 2026-12-16 because no backtest shows filings improve the rules.
 To pause/resume/sell everything, just tell Claude "pause the rules bot" / "resume" / "sell everything".
 
 ## Rule freeze (until 2027-03-08)

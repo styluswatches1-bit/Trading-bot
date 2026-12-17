@@ -1,0 +1,51 @@
+# SpaceX watcher (spacex/): INFO ONLY, no orders and no wallet. Each weekday after the US market close it posts
+# SpaceX's (SPCX) new SEC filings and its daily close and % change to the stock bot's Discord channel.
+# Secrets: the stock bot's existing ones, nothing new to set up:
+#   STOCK_DISCORD_WEBHOOK_URL (falls back to DISCORD_WEBHOOK_URL) - where it posts
+#   ALPACA_API_KEY, ALPACA_SECRET_KEY - only for Alpaca's market data (prices), never its trading API
+# Run it by hand: Actions -> spacex-watch -> Run workflow.
+name: spacex-watch
+
+on:
+  schedule:
+    - cron: "47 22 * * 1-5"   # 22:47 UTC Mon-Fri = 4:47 PM Central (5:47 PM in summer), after the 3 PM Central close
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: spacex-watch
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - name: Tests (the watcher won't run if one fails)
+        run: python -m unittest tests.test_filings
+      - name: Run the SpaceX watcher
+        id: watch
+        env:
+          ALPACA_API_KEY: ${{ secrets.ALPACA_API_KEY }}
+          ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
+          DISCORD_WEBHOOK_URL: ${{ secrets.STOCK_DISCORD_WEBHOOK_URL || secrets.DISCORD_WEBHOOK_URL }}
+        run: python -m spacex.watch
+      - name: Save state (what was posted, so nothing posts twice)
+        if: ${{ always() && (steps.watch.outcome == 'success' || steps.watch.outcome == 'failure') }}
+        run: |
+          git config user.name "spacex-watch"
+          git config user.email "spacex-watch@users.noreply.github.com"
+          git add spacex/state 2>/dev/null || exit 0
+          git diff --cached --quiet && exit 0
+          git commit -m "spacex-watch $(TZ=America/Chicago date +%F)"
+          for i in 1 2 3; do git pull --rebase origin main && git push origin HEAD:main && exit 0; sleep 5; done
+          exit 1

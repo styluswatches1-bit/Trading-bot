@@ -28,6 +28,10 @@ Added 2026-12-12 (quant review; each makes the live bot do what the v9/v10 backt
   - prices come from all US exchanges (SIP), like the backtests' official prices; an ALERT says when Alpaca refused
     and IEX-only prices were used.
   - reporting: the 3/6/12-month checks also compare the bot with SPY held at the bot's own worst drop.
+Added 2026-12-17 (reporting only, no rule changed; Wyatt chose info only on Dec 16):
+  - the nightly message ends with "SEC filings (info only)" after the chart read: new 8-K, 10-Q and 10-K filings of
+    AAPL, GLD and the biggest companies in QQQ and XLI (filings/). Fetched after every order of the night was sent;
+    a filings problem never stops the run or its message.
 Run:  python -m rules.bot   (needs ALPACA_API_KEY / ALPACA_SECRET_KEY)
 """
 import csv
@@ -74,7 +78,7 @@ def load_json(path, default):
 
 class Bot:
     def __init__(self, broker, state_dir=STATE_DIR, approved_path=APPROVED, pause_path=PAUSE,
-                 sell_all_path=SELL_ALL, today=None, notify=None, now=None, sleep=None):
+                 sell_all_path=SELL_ALL, today=None, notify=None, now=None, sleep=None, filings=None):
         self.b = broker
         self.dir = pathlib.Path(state_dir)
         self.dir.mkdir(parents=True, exist_ok=True)
@@ -93,7 +97,10 @@ class Bot:
         self.state.setdefault("pending", [])
         self.ap = {}
         self.bars = None     # today's daily bars, set in run(); used by the fill check
-        self.chart_text = None   # tonight's chart read (info only), sent at the end of the Discord message
+        self.chart_text = None   # tonight's chart read (info only), near the end of the message (before SEC filings)
+        # SEC filings block (info only, filings/; added 2026-12-17). Off unless main() passes the real check, so tests
+        # never reach SEC. Fetched in finish(), after every order of the night was sent, on trading nights only.
+        self.filings_fn, self.filings_on = filings, False
         self.dead_stops, self.stop_note = [], None
         self.stopped_today = set()   # sleeves whose stop sold them on tonight's session (no new buy tonight)
         self.names = set()   # order names used this run
@@ -131,10 +138,19 @@ class Bot:
             body = "\n".join([head] + ["ALERT: " + a for a in self.alerts] + self.msgs)
             if self.chart_text:                              # info only; kept out of runs.log
                 body += "\n\n" + self.chart_text
+            filings_text, filings_posted = self.filings_read()   # info only, after the chart read; not in runs.log
+            if filings_text:
+                body += "\n\n" + filings_text
             try:
-                self.notify_fn(body)
+                sent = self.notify_fn(body)
             except Exception as e:  # noqa: BLE001 - a Discord problem must never undo the night's bookkeeping
                 print(f"[discord] failed: {type(e).__name__}: {e}")
+                sent = False
+            if filings_posted and sent is not False:     # False = Discord didn't take it: show them again next time
+                try:
+                    filings_posted()
+                except Exception:  # noqa: BLE001
+                    pass
         return status
 
     def crashed(self, err):
@@ -186,6 +202,7 @@ class Bot:
                      f"{session} close; orders still fill at the next open.")
             self.today = session
         self.chart_text = self.chart_read(bars, [core["engine"], core["safe"]] + [s["ticker"] for s in sleeves] + ["SPY"])
+        self.filings_on = True       # a trading night: the SEC filings block comes after the chart read (finish())
 
         self.check_pending()
         self.check_stops()
@@ -360,7 +377,8 @@ class Bot:
         """REPORTING ONLY (added 2026-12-10; Wyatt: "add everything you see fit"): the AI trading course's chart read
         (chartread/: swing trend daily and weekly, support/resistance zones, MACD 3/10/16, 50-day average) for each
         asset the bot trades, plus SPY. Saved in state["chart_read"] for the Flow screen and in chart_reads.csv;
-        returned as the text block that ends tonight's Discord message. No rule reads it. Never raises."""
+        returned as the text block near the end of tonight's Discord message (only the SEC filings block comes after
+        it). No rule reads it. Never raises."""
         try:
             import chartread
             reads = []
@@ -379,6 +397,20 @@ class Bot:
             return chartread.block(reads)
         except Exception:  # noqa: BLE001 - reporting must never break a run
             return None
+
+    def filings_read(self):
+        """REPORTING ONLY (added 2026-12-17; on 2026-12-16 Wyatt chose info only because no backtest shows filings
+        improve the rules): new SEC filings (8-K, 10-Q, 10-K) of AAPL, GLD and the biggest companies in QQQ and XLI
+        (filings.STOCK), as the block after the chart read. Fetched in finish(), after every order of the night was
+        sent, so no rule can read it. Only on trading nights, only when main() turned it on. Returns (text, posted):
+        posted() is called once Discord took the message (None if there is nothing to remember). Never raises."""
+        if not (self.filings_on and self.filings_fn):
+            return None, None
+        try:
+            got = self.filings_fn(self.now)
+            return got if isinstance(got, tuple) else (got, None)
+        except Exception:  # noqa: BLE001 - reporting must never break a run or its message
+            return None, None
 
     def scorecard(self):
         """Track record of closed sleeve trades (reporting only; changes no trade). Added 2026-12-08 from
@@ -913,7 +945,9 @@ def chunks(msg, size=1900):
 
 def discord(msg):
     """Posts to Discord in pieces of up to 1,900 characters (since 2026-12-10; before, longer messages were cut).
-    Without a webhook, or if a piece fails, the whole message goes to state/outbox.md."""
+    Without a webhook, or if a piece fails, the whole message goes to state/outbox.md. Returns True if Discord took
+    every piece, False if the message went to the outbox (since 2026-12-17: the SEC filings block is remembered as
+    posted only after True)."""
     url = os.environ.get("DISCORD_WEBHOOK_URL")
     if url:
         ok = True
@@ -926,9 +960,21 @@ def discord(msg):
                 print(f"[discord] failed: {type(e).__name__}")
                 ok = False
         if ok:
-            return
+            return True
     with (STATE_DIR / "outbox.md").open("a") as fh:
         fh.write(f"- {dt.datetime.utcnow():%Y-%m-%dT%H:%MZ} {msg}\n")
+    return False
+
+
+def stock_filings(now, state_path=None, sec=None):
+    """The real SEC check for the nightly message (filings/; info only, added 2026-12-17). Returns (block, posted);
+    finish() calls posted() once Discord took the message, which records the filings in state/filings_seen.json so
+    each is posted once. Never raises (filings.prepare doesn't)."""
+    try:
+        import filings
+        return filings.prepare(filings.STOCK, state_path or STATE_DIR / "filings_seen.json", now=now, sec=sec)
+    except Exception:  # noqa: BLE001 - e.g. the filings folder missing: the night goes on without the block
+        return None, None
 
 
 def run_safely(bot):
@@ -952,7 +998,7 @@ def main():
             fh.write(f"{today} not set up: {e}\n")
         print(f"Rules bot not set up: {e}. Nothing to do.")
         return 0
-    status, code = run_safely(Bot(broker))
+    status, code = run_safely(Bot(broker, filings=stock_filings))
     print(status)
     return code
 

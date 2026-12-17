@@ -11,7 +11,8 @@ Each run:
      download: crypto/state/chart_read.json and chart_reads.csv. No wallet reads it.
   3. Sends crypto/outbox.md once, if the Friday review wrote a new report.
   4. After 8 PM Central, once a day: a short Discord summary of every wallet, the closed-trade scorecard and the
-     chart read.
+     chart read, then (since 2026-12-17, info only, filings/) "SEC filings (info only)": new 8-K, 10-Q and 10-K
+     filings of Coinbase, Robinhood and Strategy. No wallet reads it.
   5. Appends one line to crypto/state/runs.log (the watchdog's sign of life).
   6. Writes crypto/state/dashboard.json for Wyatt's Crypto Bot Dashboard (crypto/dashboard_export.py).
 
@@ -35,6 +36,7 @@ RUN_LOG = os.path.join(STATE_DIR, "runs.log")
 OUTBOX_FILE = os.path.join(HERE, "outbox.md")
 CHART_FILE = os.path.join(STATE_DIR, "chart_read.json")
 CHART_CSV = os.path.join(STATE_DIR, "chart_reads.csv")
+FILINGS_FILE = os.path.join(STATE_DIR, "filings_seen.json")   # SEC filings already posted (info only, filings/)
 CENTRAL = ZoneInfo("America/Chicago")
 SUMMARY_HOUR_CENTRAL = 20
 PRICE_ALERT_HOURS = 6       # hours after the 00:00 UTC close: a wallet still waiting for Kraken prices alerts once a day
@@ -206,9 +208,45 @@ def price_alert(state, notify, now, line):
            "prices; nothing else is affected. (One alert a day.)")
 
 
+def crypto_filings(now, state_path=None, sec=None):
+    """The real SEC check for the daily summary (filings/; info only, added 2026-12-17): new 8-K, 10-Q and 10-K
+    filings of Coinbase, Robinhood and Strategy (Strategy's 8-Ks report its bitcoin buys). Returns (block, posted):
+    posted() records them in state/filings_seen.json once Discord took the summary, so each is posted once.
+    Never raises."""
+    try:
+        import filings
+        return filings.prepare(filings.CRYPTO, state_path or FILINGS_FILE, now=now, sec=sec)
+    except Exception:  # noqa: BLE001 - e.g. the filings folder missing: the summary goes out without the block
+        return None, None
+
+
+def with_filings(text, filings, now):
+    """(summary with the SEC filings block after its chart read, posted). Info only: on 2026-12-16 Wyatt chose info
+    only because no backtest shows filings improve the rules, and no wallet reads it. `filings` is None (off) unless
+    main() or a test passes one. Never raises: a filings problem must never stop the summary."""
+    if not filings:
+        return text, None
+    try:
+        got = filings(now)
+        block, posted = got if isinstance(got, tuple) else (got, None)
+    except Exception:  # noqa: BLE001
+        block, posted = None, None
+    return (f"{text}\n\n{block}" if block else text), posted
+
+
+def send_summary(notify, text, posted):
+    """Sends the summary; the filings in it count as posted unless Discord refused it (notify returned False)."""
+    sent = notify(text)
+    if posted and sent is not False:
+        try:
+            posted()
+        except Exception:  # noqa: BLE001
+            pass
+
+
 def run(notify, now=None, state=None, outbox_path=OUTBOX_FILE, wallets=None, daily_all=trend.daily_all,
-        chart=chart_update):
-    """One run. Returns the runs.log line."""
+        chart=chart_update, filings=None):
+    """One run. Returns the runs.log line. `filings`: the SEC filings check for the daily summary (info only)."""
     now = now or dt.datetime.now(dt.timezone.utc)
     state = state if state is not None else {}
     today = now.astimezone(CENTRAL).date().isoformat()
@@ -223,10 +261,11 @@ def run(notify, now=None, state=None, outbox_path=OUTBOX_FILE, wallets=None, dai
     if send_outbox(state, notify, outbox_path):
         parts.append("sent the weekly review report")
     if os.environ.get("CRYPTO_FORCE_SUMMARY") == "true":
-        notify(summary(wallets) + "\n(manual run)")
+        text, posted = with_filings(summary(wallets), filings, now)
+        send_summary(notify, text + "\n(manual run)", posted)
     elif now.astimezone(CENTRAL).hour >= SUMMARY_HOUR_CENTRAL and state.get("last_summary") != today:
         state["last_summary"] = today
-        notify(summary(wallets))
+        send_summary(notify, *with_filings(summary(wallets), filings, now))
         parts.append("sent the daily summary")
     return f"{now.isoformat(timespec='minutes')} | " + " | ".join(parts)
 
@@ -237,7 +276,7 @@ def main():
         return 1
     from crypto.clients import notify
     state = load_state()
-    line = run(notify, state=state)
+    line = run(notify, state=state, filings=crypto_filings)
     save_state(state)
     append_run_log(line)
     from crypto import dashboard_export

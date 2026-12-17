@@ -51,14 +51,19 @@ def pieces(message, size=1900):
 
 
 def notify(message):
-    """Posts to the crypto Discord (DISCORD_WEBHOOK_URL). Without a webhook it just prints."""
+    """Posts to the crypto Discord (DISCORD_WEBHOOK_URL). Without a webhook it just prints. Returns True if Discord
+    took every piece, else False (since 2026-12-17: the daily summary's SEC filings count as posted only after True)."""
     url = os.environ.get("DISCORD_WEBHOOK_URL", "").strip()
     if not url:
         print("[discord off] " + message)
-        return
+        return False
+    ok = True
     for part in pieces(message):
         try:
             r = requests.post(url, json={"content": part}, timeout=TIMEOUT)
             print(f"[discord] status {r.status_code}" + ("" if r.ok else f": {r.text[:200]}"))
+            ok = ok and r.ok
         except requests.RequestException as e:
             print(f"[discord] failed: {type(e).__name__}")
+            ok = False
+    return ok

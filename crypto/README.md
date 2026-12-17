@@ -63,7 +63,8 @@ Trend, breakout, 50-day and hold wallet buys and sells as they happen · a daily
 (with each wallet vs just holding over the same days, the basket vs holding its own 20 coins (since 2026-12-12), the
 coins closest to a buy, closed trades so far with wins and the average trade, and
 the chart read for BTC/ETH/SOL: trend from swing highs and lows daily and weekly, support and resistance, MACD 3/10/16,
-the 50-day average; info only) ·
+the 50-day average; info only; then, since 2026-12-17, "SEC filings (info only)": new 8-K, 10-Q and 10-K
+filings of Coinbase, Robinhood and Strategy (whose 8-Ks report its bitcoin buys), each posted once, no wallet reads them) ·
 the Friday review's report card · an alert, once a day, if some wallet still has no Kraken prices for yesterday's close
 6 hours after 00:00 UTC (since 2026-12-11; `state/runs.log` says "waiting for Kraken prices" meanwhile). The wallets
 catch up by themselves when prices come back. A manual "Run workflow" with "send a test summary" ticked sends a summary at once.

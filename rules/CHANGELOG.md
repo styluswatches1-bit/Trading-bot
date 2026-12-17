@@ -115,3 +115,18 @@
     volatile days" the way the live bot does it (size fixed at the buy; v9/v10 resized every day of a trade, in 29% of
     trades on fake prices) and runs a luck check (Deflated Sharpe) on the live version. Results in
     research/results/rules_v13_results.md; approved.json changes only if Wyatt asks.
+- 2026-12-17: SEC FILINGS, info only (Wyatt chose info only on Dec 16 because no backtest shows filings improve the
+  rules). No rule, approved.json, wallet or PAPER_URL changed.
+  - New shared module `filings/`: new 8-K, 10-Q and 10-K filings from SEC EDGAR (declared User-Agent, under 10
+    requests a second, never raises), with a plain label for each 8-K's items (Brain 3D's LABELS/PRIORITY) and the
+    EDGAR link. Each filing posted once: remembered only after Discord took the message, so a refused post shows
+    it again next time. A check slower than 90 s is dropped for the night. `discord()` (and the crypto bot's
+    `notify()`) now return True/False for that.
+  - Stock bot: an "SEC filings (info only)" block after the chart read in the nightly message, for AAPL, GLD and the
+    ~10 biggest companies in QQQ and XLI (Dec 15 holdings). Fetched after every order of the night was sent; a
+    filings problem never stops the run or its message. `state/filings_seen.json` remembers what was posted.
+  - Crypto bot: the same block for COIN, HOOD and MSTR once a day in the daily summary.
+  - New SpaceX watcher `spacex/` (`spacex-watch.yml`, weekdays 4:47 PM Central): SPCX's new SEC filings and its daily
+    close and % change to the stock bot's Discord channel. No orders, no wallet.
+  - Tests: tests/test_filings.py, tests/test_filings_bots.py (offline, saved SEC data in tests/data/sec/), kept out
+    of the bots' pre-run test steps.
