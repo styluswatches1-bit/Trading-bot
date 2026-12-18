@@ -1,10 +1,10 @@
 {
- "day": "2026-12-16",
+ "day": "2026-12-17",
  "rows": [
   {
    "asset": "BTC",
-   "day": "2026-12-16",
-   "close": 43980.8,
+   "day": "2026-12-17",
+   "close": 44774.6,
    "trend": "down",
    "weekly": "sideways",
    "note": "",
@@ -24,15 +24,15 @@
    "testing": null,
    "macd": "up",
    "macd_cross": "",
-   "sma50": 62196.308,
+   "sma50": 61466.058,
    "above_sma50": false,
    "agree": false,
-   "text": "BTC $43,981: downtrend, weekly sideways \u00b7 support $40,703 (52-wk low) \u00b7 resistance $57,740-$59,071 (3 touches) \u00b7 MACD 3/10/16 up \u00b7 below 50-day avg"
+   "text": "BTC $44,775: downtrend, weekly sideways \u00b7 support $40,703 (52-wk low) \u00b7 resistance $57,740-$59,071 (3 touches) \u00b7 MACD 3/10/16 up \u00b7 below 50-day avg"
   },
   {
    "asset": "ETH",
-   "day": "2026-12-16",
-   "close": 1358.81,
+   "day": "2026-12-17",
+   "close": 1435.42,
    "trend": "down",
    "weekly": "sideways",
    "note": "",
@@ -52,15 +52,15 @@
    "testing": null,
    "macd": "up",
    "macd_cross": "",
-   "sma50": 1798.5998,
+   "sma50": 1780.1638,
    "above_sma50": false,
    "agree": false,
-   "text": "ETH $1,359: downtrend, weekly sideways \u00b7 support $1,240 (52-wk low) \u00b7 resistance $1,506-$1,536 (3 touches) \u00b7 MACD 3/10/16 up \u00b7 below 50-day avg"
+   "text": "ETH $1,435: downtrend, weekly sideways \u00b7 support $1,240 (52-wk low) \u00b7 resistance $1,506-$1,536 (3 touches) \u00b7 MACD 3/10/16 up \u00b7 below 50-day avg"
   },
   {
    "asset": "SOL",
-   "day": "2026-12-16",
-   "close": 54.15,
+   "day": "2026-12-17",
+   "close": 56.04,
    "trend": "down",
    "weekly": "up",
    "note": "",
@@ -79,10 +79,10 @@
    "testing": null,
    "macd": "up",
    "macd_cross": "",
-   "sma50": 74.1746,
+   "sma50": 73.2488,
    "above_sma50": false,
    "agree": false,
-   "text": "SOL $54.15: downtrend, weekly up \u00b7 support $52.99 \u00b7 resistance $63.72-$64.79 (2 touches) \u00b7 MACD 3/10/16 up \u00b7 below 50-day avg"
+   "text": "SOL $56.04: downtrend, weekly up \u00b7 support $52.99 \u00b7 resistance $63.72-$64.79 (2 touches) \u00b7 MACD 3/10/16 up \u00b7 below 50-day avg"
   }
  ]
 }
