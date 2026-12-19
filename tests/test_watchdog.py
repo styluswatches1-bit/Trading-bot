@@ -134,5 +134,54 @@ class StockNight(unittest.TestCase):
         self.assertIn("Stock bot: no run logged on Wed Dec 09", wd.status_line(THU_1AM, self.info(), night))
 
 
+class SpaceX(unittest.TestCase):
+    """Added 2026-12-18: the SpaceX watcher's missing post, failed runs, a one-time start, and the status line."""
+    FRI_9_45PM = dt.datetime(2026, 12, 19, 3, 45, tzinfo=UTC)     # Fri Dec 18, 9:45 PM Central
+    SAT_1AM = dt.datetime(2026, 12, 19, 7, 0, tzinfo=UTC)         # Sat Dec 19, 1:00 AM Central
+
+    def info(self, commits=(), running=False, fails=0, **kw):
+        return dict({"public": True, "bots": {}, "stock": ["rules-bot 2026-12-18"], "stock_running": False,
+                     "stock_failed": False,
+                     "spacex": {"commits": list(commits), "running": running, "fails": fails}}, **kw)
+
+    def test_missing_post_alerts_and_starts_it_once(self):
+        probs, restart = wd.find_problems(self.FRI_9_45PM, self.info())
+        self.assertIn("Fri Dec 18", probs["spacex-missing"])
+        self.assertEqual(restart, ["spacex:2026-12-18"])
+        for info in (self.info(commits=["spacex-watch 2026-12-18"]), self.info(running=True),
+                     self.info(spacex_restarted="2026-12-18"), self.info(public=False)):
+            self.assertEqual(wd.find_problems(self.FRI_9_45PM, info)[1], [], info)
+        self.assertNotIn("spacex-missing", wd.find_problems(self.FRI_9_45PM,
+                                                            self.info(commits=["spacex-watch 2026-12-18"]))[0])
+
+    def test_alarm_stays_after_midnight_but_no_late_start(self):
+        probs, restart = wd.find_problems(self.SAT_1AM, self.info())
+        self.assertIn("spacex-missing", probs)
+        self.assertEqual(restart, [])
+
+    def test_not_due_yet_weekend_holiday_or_before_start(self):
+        for now in (self.FRI_9_45PM - dt.timedelta(minutes=30),                  # 9:15 PM: not due yet
+                    dt.datetime(2026, 12, 18, 3, 45, tzinfo=UTC)):                # Thu Dec 17: before SPACEX_START
+            self.assertNotIn("spacex-missing", wd.find_problems(now, self.info(commits=["spacex-watch 2026-12-17"]
+                                                                               if now.day == 18 else []))[0], now)
+        xmas = dt.datetime(2026, 12, 26, 3, 45, tzinfo=UTC)                       # Christmas night: Thu's post counts
+        self.assertNotIn("spacex-missing", wd.find_problems(xmas, self.info(commits=["spacex-watch 2026-12-24"],
+                                                                            stock=["rules-bot 2026-12-24"]))[0])
+
+    def test_failing_runs_alert(self):
+        probs, _ = wd.find_problems(self.FRI_9_45PM, self.info(commits=["spacex-watch 2026-12-18"], fails=2))
+        self.assertIn("spacex-failing", probs)
+
+    def test_no_spacex_info_no_check(self):
+        info = self.info()
+        del info["spacex"]
+        self.assertEqual(wd.find_problems(self.FRI_9_45PM, info), ({}, []))
+
+    def test_status_line(self):
+        night = dt.date(2026, 12, 18)
+        self.assertIn("SpaceX: posted", wd.status_line(self.SAT_1AM, self.info(commits=["spacex-watch 2026-12-18"]), night))
+        self.assertIn("SpaceX: no post logged", wd.status_line(self.SAT_1AM, self.info(), night))
+
+
 if __name__ == "__main__":
     unittest.main()

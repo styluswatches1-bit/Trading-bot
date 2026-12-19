@@ -8,6 +8,9 @@ Discord when one has stopped. Read-only for trading: it never places, changes or
   past its deadline (the alarm stays until the bot runs again), or if its last run failed. If GitHub never started
   the night's run, the watchdog starts it (from 9:30 PM, or until 8 AM the next morning: the bot still acts on that
   close before the open). Added 2026-12-11.
+- SpaceX watcher (info only, added 2026-12-18): on market days, alarm if its "spacex-watch YYYY-MM-DD" commit is
+  missing by SPACEX_DUE (it runs at 4:47 PM Central), or if its last FAILS runs failed. If GitHub never started that
+  day's run, the watchdog starts it once.
 - One alert per problem, a reminder every REMIND_H hours while it lasts, an "all clear" when fixed, and
   a daily status line after 11 PM Central (after the stock bot's deadline, so it reports the real result); if GitHub
   skipped the watchdog that late (it often runs only every 1-2 hours), the line comes on its next run instead.
@@ -38,6 +41,9 @@ RUNNING = ("in_progress", "queued", "pending", "waiting", "requested")
 STOCK_START = dt.date(2026, 12, 8)     # rules bot replaced the Claude stock team on Dec 7
 STOCK_DUE = [("rules-bot", 22, 30)]   # rules bot commits "rules-bot YYYY-MM-DD" after its 7:31 PM run;
                                       # GitHub's timer often starts it an hour+ late (Dec 7: 8:40 PM), so allow until 10:30
+SPACEX_WF = "spacex-watch.yml"
+SPACEX_START = dt.date(2026, 12, 18)  # first full day the watchdog checks it (the watcher was added Dec 17)
+SPACEX_DUE = (21, 30)                 # its post (due ~4:47 PM Central) must be committed by 9:30 PM Central
 # NYSE full-day closures (no stock routines expected)
 HOLIDAYS = {"2026-12-25", "2027-01-01", "2027-01-18", "2027-02-15", "2027-03-26", "2027-05-31",
             "2027-06-18", "2027-07-05", "2027-09-06", "2027-11-25", "2027-12-24"}
@@ -69,8 +75,9 @@ def find_problems(now, info):
     """now: aware datetime. info: {"public": bool, "bots": {key: {"last": dt|None, "started": dt|None,
     "running": bool, "fails": int}}, "stock": [rules/state commit messages of the last few days],
     "stock_running": bool, "stock_failed": bool (its last finished run failed), "stock_restarted": "YYYY-MM-DD" (the
-    night the watchdog last started it)}.
-    Returns ({problem_key: message}, [bots to restart: "crypto", or "stock:YYYY-MM-DD" for that night's run])."""
+    night the watchdog last started it), "spacex": {"commits": [spacex/state commit messages], "running": bool,
+    "fails": int} (optional), "spacex_restarted": "YYYY-MM-DD"}.
+    Returns ({problem_key: message}, [bots to restart: "crypto", "stock:YYYY-MM-DD" or "spacex:YYYY-MM-DD"])."""
     probs, restart = {}, []
     if info.get("public") is False:
         probs["private"] = "The repo is private, so GitHub's free run-time is limited and the bots may stop when it runs out."
@@ -95,6 +102,21 @@ def find_problems(now, info):
     if info.get("stock_failed"):
         probs["stock-failed"] = ("Stock bot: its last run failed on GitHub. It says what happened on Discord when it "
                                  "can; check the Actions tab.")
+    sx = info.get("spacex")
+    if sx is not None:                                        # SpaceX watcher (info only)
+        d = local.date() if (local.hour, local.minute) >= SPACEX_DUE else local.date() - dt.timedelta(days=1)
+        for _ in range(10):                                   # the latest market day past its deadline
+            if market_day(d):
+                break
+            d -= dt.timedelta(days=1)
+        if d >= SPACEX_START and f"spacex-watch {d}" not in sx.get("commits", []):   # open until it posts (no all-clear at midnight)
+            probs["spacex-missing"] = f"SpaceX watcher: no post logged for {d:%a %b %d} (due by 9:30 PM)."
+            if (d == local.date() and not sx.get("running") and info.get("public") is not False
+                    and info.get("spacex_restarted") != str(d)):
+                restart.append(f"spacex:{d}")
+        if sx.get("fails", 0) >= FAILS:
+            probs["spacex-failing"] = (f"SpaceX watcher: its last {sx['fails']} runs failed. Check the Actions tab "
+                                       "on GitHub.")
     for d, due in ((local.date(), (local.hour, local.minute) >= STOCK_RESTART),
                    (local.date() - dt.timedelta(days=1), local.hour < STOCK_LATE_UNTIL)):
         if (due and market_day(d) and not stock_ran(info, d) and not info.get("stock_running")
@@ -177,6 +199,22 @@ def gather(http, token, repo, now):
     info["stock_running"] = any(x["status"] in RUNNING for x in rs)
     done = [x for x in rs if x["status"] == "completed" and x["conclusion"] not in ("cancelled", "skipped")]
     info["stock_failed"] = bool(done) and done[0]["conclusion"] in ("failure", "timed_out", "startup_failure")
+    sx = {"commits": []}
+    c = _gh(http, token, f"/repos/{repo}/commits", params={"path": "spacex/state", "since": since.isoformat(), "per_page": 20})
+    if c.status_code == 200:
+        sx["commits"] = [x["commit"]["message"].split("\n")[0] for x in c.json()]
+    runs = _gh(http, token, f"/repos/{repo}/actions/workflows/{SPACEX_WF}/runs", params={"per_page": 5})
+    rs = runs.json().get("workflow_runs", []) if runs.status_code == 200 else []
+    sx["running"] = any(x["status"] in RUNNING for x in rs)
+    fails = 0
+    for x in rs:
+        if x["status"] != "completed" or x["conclusion"] in ("cancelled", "skipped"):
+            continue
+        if x["conclusion"] not in ("failure", "timed_out", "startup_failure"):
+            break
+        fails += 1
+    sx["fails"] = fails
+    info["spacex"] = sx
     return info
 
 
@@ -196,6 +234,9 @@ def status_line(now, info, day=None):
             parts.append(f"Stock bot: no run logged {when}")
     else:
         parts.append("Stock bot: market closed" + (" today" if day == now.astimezone(CT).date() else f" on {day:%a %b %d}"))
+    sx = info.get("spacex")
+    if sx is not None and market_day(day) and day >= SPACEX_START:
+        parts.append("SpaceX: posted" if f"spacex-watch {day}" in sx.get("commits", []) else "SpaceX: no post logged")
     return " · ".join(parts)
 
 
@@ -215,10 +256,12 @@ def main():
     saved = state
     info = gather(http, token, repo, now)
     info["stock_restarted"] = state.get("stock_restart", "")
+    info["spacex_restarted"] = state.get("spacex_restart", "")
     probs, restart = find_problems(now, info)
     for key in restart:
         stock = key.startswith("stock:")
-        wf = STOCK_WF if stock else BOTS[key][0]
+        spacex = key.startswith("spacex:")
+        wf = STOCK_WF if stock else SPACEX_WF if spacex else BOTS[key][0]
         r = _gh(http, token, f"/repos/{repo}/actions/workflows/{wf}/dispatches", "POST", json={"ref": "main"})
         print(f"restart {key}: {r.status_code}")
         if r.status_code == 204 and stock:
@@ -226,6 +269,9 @@ def main():
             info["stock_restarted"] = state["stock_restart"]
             if "stock-rules-bot" in probs:
                 probs["stock-rules-bot"] += " GitHub never started it, so the watchdog did."
+        elif r.status_code == 204 and spacex:
+            state = dict(state, spacex_restart=key.split(":", 1)[1])
+            probs["spacex-missing"] += " GitHub never started it, so the watchdog did."
         elif r.status_code == 204:
             probs[f"{key}-stale"] += " The watchdog restarted it."
     msgs, new_state = plan_messages(now, probs, state, lambda day: status_line(now, info, day))
