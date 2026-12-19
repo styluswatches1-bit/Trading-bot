@@ -16,6 +16,7 @@ Each wallet has $10 per coin, 0.5% is charged on every buy and sell (limit order
 2026-12-10 close, when no wallet traded; 0.3% before), and fills are at the daily close decided on.
 Backtests: crypto/BACKTEST.md (c2-c9). PAPER ONLY: nothing is ever traded.
 """
+import csv
 import datetime as dt
 import json
 import os
@@ -63,6 +64,8 @@ WALLETS = {
 }
 NEED = {"sma200": SMA_DAYS, "sma50": SMA50_DAYS, "breakout": BRK_HIGH + 1, "hold": 1}
 WAITING = "waiting for Kraken prices"            # run-log note; crypto/bot.py alerts if it lasts
+DD_STEP = 10                                          # % drop from a wallet's high per warning (reporting only)
+JOURNAL_FIELDS = ["day", "wallet", "coin", "side", "price", "pnl", "why"]
 OHLC = {}   # {Kraken pair: [(day, high, low, close)]} from this run's download, for the chart read (no extra calls)
 
 
@@ -186,13 +189,14 @@ def step(s, closes, notify, rule="sma200", label=None, strict=True):
         if buy and sl["qty"] == 0 and sl["cash"] > 0:
             sl["qty"] = sl["cash"] * (1 - COST) / close
             sl["entry"], sl["since"], sl["cash"], sl["fee"] = close, day, 0.0, COST
-            s["log"].insert(0, {"day": day, "coin": c, "side": "BUY", "price": close, **level})
+            s["log"].insert(0, {"day": day, "coin": c, "side": "BUY", "price": close, **level, "why": why_buy})
             notify(f"📈 {label} (paper): bought {c} at ${close:,.2f}, {why_buy}")
             notes.append(f"bought {c}")
         elif sell and sl["qty"] > 0:
             out = sl["qty"] * close * (1 - COST)
             pnl = out - sl["qty"] * sl["entry"] / (1 - sl.get("fee", OLD_COST))
-            s["log"].insert(0, {"day": day, "coin": c, "side": "SELL", "price": close, **level, "pnl": round(pnl, 4)})
+            s["log"].insert(0, {"day": day, "coin": c, "side": "SELL", "price": close, **level, "pnl": round(pnl, 4),
+                                "why": why_sell})
             notify(f"📉 {label} (paper): sold {c} at ${close:,.2f} ({'+' if pnl >= 0 else '-'}${abs(pnl):.2f}); "
                    f"{why_sell}")
             sl["cash"], sl["qty"], sl["entry"], sl["since"] = out, 0.0, None, None
@@ -242,6 +246,50 @@ def track_own_hold(s, closes):
                  for c in s["slots"])
         hist[-1]["hold_equity"] = round(eq, 4)
     except Exception:                                 # a yardstick must never break a wallet
+        pass
+
+
+def journal(s, label, path):
+    """REPORTING ONLY (added 2026-12-18, Wyatt): append the trades a wallet made at its last close to a CSV trade log
+    (crypto/state/trades.csv, next to the wallet's state file), one row per buy or sell with the reason. The wallet
+    state keeps only its last 300 log entries; this file keeps every trade for the 2027 checks. Never raises."""
+    try:
+        done = [t for t in reversed(s["log"]) if t["day"] == s["last_day"]]
+        if not done:
+            return
+        new = not os.path.exists(path)
+        with open(path, "a", newline="") as fh:
+            w = csv.DictWriter(fh, fieldnames=JOURNAL_FIELDS)
+            if new:
+                w.writeheader()
+            for t in done:
+                w.writerow({"day": t["day"], "wallet": label, "coin": t["coin"], "side": t["side"],
+                            "price": t["price"], "pnl": t.get("pnl", ""), "why": t.get("why", "")})
+    except Exception:
+        pass
+
+
+def drawdown_alert(s, label, notify):
+    """REPORTING ONLY (added 2026-12-18, Wyatt): one Discord warning each time a wallet's value falls another DD_STEP%
+    below its highest daily value (10%, 20%, ...). It changes no trade and stops nothing: the rules keep running. The
+    level already warned about is saved as s["dd_warned"] and resets when the wallet makes a new high. Never raises."""
+    try:
+        hist = s.get("history") or []
+        if len(hist) < 2:
+            return
+        peak = max(h["equity"] for h in hist)
+        now = hist[-1]["equity"]
+        if peak <= 0 or now >= peak:
+            s["dd_warned"] = 0
+            return
+        drop = (1 - now / peak) * 100
+        level = int(drop // DD_STEP) * DD_STEP
+        if level >= DD_STEP and level > s.get("dd_warned", 0):
+            s["dd_warned"] = level
+            notify(f"⚠️ {label} (paper) is down {drop:.0f}% from its high (${peak:.2f} → ${now:.2f}). Info only: "
+                   f"nothing changes automatically and the rules keep running. Big drops are worth a look before "
+                   f"any real money goes in.")
+    except Exception:
         pass
 
 
@@ -336,6 +384,9 @@ def daily_all(notify, get=_get, paths=None, wallets=None, today=None, sleep=None
             if line:
                 if w.get("own_hold"):
                     track_own_hold(s, wc)             # reporting only: the basket's own just-hold yardstick
+                journal(s, w["label"], os.path.join(os.path.dirname(w["file"]), "trades.csv"))   # reporting only
+                if w["rule"] != "hold":
+                    drawdown_alert(s, w["label"], notify)     # reporting only: warns, changes no trade
                 save(s, w["file"])
                 lines.append(line)
                 if quiet:

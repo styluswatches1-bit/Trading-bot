@@ -96,3 +96,9 @@ Until 2026-12-08 the bot's main wallet scouted trending Solana coins nonstop wit
 (Dec 3-8: 15 closed trades, 5 wins, -$1.44; the wallet was worth about $18.51 when removed, with 2 coins, CATE and
 neet, still held and not sold). It was paused that morning and removed at Wyatt's request. Its code, state and tests
 are in git history before that date.
+
+## Trade log and drop warnings (added 2026-12-18, reporting only)
+- `crypto/state/trades.csv`: every buy and sell from the BTC/ETH/SOL wallets and the basket, one row each, with the
+  price, profit or loss on sells, and the reason. Wallet state files keep only their last 300 trades; this keeps them all.
+- Discord warning when a wallet (not the hold yardstick) falls 10%, 20%, 30%... below its highest daily value. One
+  warning per step, reset at a new high. It changes no trade and stops nothing.
